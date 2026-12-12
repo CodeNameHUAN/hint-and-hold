@@ -1,21 +1,50 @@
 # Hint & Hold
 
-Schätzpoker für Spieleabende: Poker ohne Karten, mit Schätzfragen und drei Tipps pro Frage.
+Schätzpoker für Spieleabende: Poker ohne Karten. Statt Karten gibt es eine Schätzfrage mit einer Zahl als Antwort. Alle schätzen verdeckt, dann werden nacheinander drei Tipps aufgedeckt, mit Setzrunden dazwischen. Am Ende gewinnt, wer von den Verbliebenen am nächsten dran ist.
 
-Web-Version: https://codenamehuan.github.io/hint-and-hold/
+Live (GitHub Pages, deployt automatisch aus `main`):
+- Spieleabend-Version: https://codenamehuan.github.io/hint-and-hold/
+- Spielgeld-Version: https://codenamehuan.github.io/hint-and-hold/chips/
 
-Spielgeld-Version (App zählt Chips, Blinds und Pot, Schätzungen werden verdeckt eingetippt): Unterordner `chips/`, erreichbar unter https://codenamehuan.github.io/hint-and-hold/chips/
+## Regeln in Kürze
+1. Der Dealer liest die Frage vor, alle schätzen verdeckt (auf Papier oder in der App).
+2. Small und Big Blind links vom Dealer.
+3. Setzrunde → Tipp 1 → Setzrunde → Tipp 2 → Setzrunde → Tipp 3 → letzte Setzrunde → Antwort.
+4. Aussteigen, mitgehen/schieben oder erhöhen wie beim Poker. Nächste Schätzung gewinnt den Pot, bei Gleichstand wird geteilt.
 
-## Raum-Modus (mehrere Handys, nur `chips/`)
+## Aufbau
+Reines HTML/CSS/JS ohne Build-Schritt und ohne Bundler. Jede Version ist eine eigenständige PWA mit eigenem Service Worker.
 
-Gastgeber eröffnet einen Raum mit 5-stelligem Code, die anderen treten auf ihrem eigenen Handy bei. Das Gastgeber-Handy rechnet alles (Chips, Bots, Reihenfolge) und veröffentlicht einen Spielstand ohne Geheimnisse unter `rooms/CODE/pub`. Mitspieler schreiben nur ihre Schätzung (`guess`, für andere erst ab Showdown lesbar, nach Beginn der Setzrunden gesperrt) und ihre Aktion (`act`, nur für den Gastgeber lesbar).
+| Pfad | Inhalt |
+|---|---|
+| `/` (Root) | **Spieleabend-Version.** Nur Fragen und Tipps aufdecken, Chips liegen echt auf dem Tisch. Wird für Spieleabende genutzt: **nicht ändern**, außer ausdrücklich gewünscht. |
+| `/chips/` | **Spielgeld-Version.** App zählt Chips, Blinds und Pot, verdeckte Schätzungen, Bots (Anfänger/Mittel/Profi), Timer, Sounds und Jazz-Musik (Web Audio, alles im Gerät erzeugt), Raum-Modus, Bank mit Holds, Fragenpakete. Fast alles in `chips/app.js`. |
+| `questions/`, `chips/questions/` | Fragenkataloge (je 300 Fragen DE+EN). |
+| `datenschutz.html` | Datenschutzerklärung für beide Versionen. |
+| `database.rules.json`, `firebase.json` | Firebase-Regeln und Emulator-Einstellungen. |
 
-- Backend: Firebase Realtime Database + anonyme Anmeldung, Regeln in `database.rules.json`.
-- Zugangsdaten: `chips/firebase-config.js` (`null` = Raum-Modus ausgeblendet). Nach Änderungen den Cache-Namen in `chips/sw.js` hochzählen.
-- SDK: `chips/fb.js` ist ein esbuild-Bundle von `firebase` 12 (app, auth, database), damit nichts von fremden CDNs geladen wird.
-- Lokal testen: `npx firebase emulators:start --project demo-hh --only auth,database`, Seite mit `?emu` öffnen (`/chips/?emu`).
+Der Capacitor-Rahmen für die Store-Apps (iOS/Android) liegt bisher nicht im Repo, sondern als separates Projekt außerhalb.
 
-## Bank, Fragenpakete, Rauswerfen (chips/)
-- Währung „Holds“, Zeichen Ħ (`CUR` in `chips/app.js`). Bank: täglich gratis auf 2.500 aufgefüllt, nie kaufbar. Startchips kommen aus der Bank des ersten Menschen auf dem Handy, der Endstand geht zurück; im Raum-Modus hat jedes Handy seine eigene Bank. Werte in `COIN`. Gespeichert lokal und unter `users/UID/coins` (Regeln: Gutschrift höchstens +20.000 und frühestens 10 s nach der letzten Änderung). Werbeclip-Platzhalter (`COIN.AD_ON=false`, +1.000 unter 500) für später mit AdMob in der Store-App.
-- Rauswerfen (Raum-Modus): jedes Handy eine Stimme, Mehrheit der übrigen Handys im Spiel; Stimmen unter `rooms/CODE/kick`.
-- Fragenpakete: `chips/questions/packs.json`. Neues Paket = JSON-Datei in `chips/questions/` plus Eintrag `{"id","file","name":{"de","en"},"free":false,"product":"<Store-Produkt-ID>"}`. Nicht-freie Pakete erscheinen erst, wenn freigeschaltet (`hhc-packs`, später per In-App-Kauf). Auswahl wird ab 2 Paketen angezeigt. Danach Cache in `chips/sw.js` hochzählen.
+## Fragen
+JSON-Array, DE und EN in einer Datei. Pro Eintrag: `id` (Kategorie-Kürzel + Nummer, z. B. `geo-001`, DE und EN teilen die id), `lang` (`de`/`en`), `category`, `difficulty` (1–3), `q` (Frage), `h` (genau 3 Tipps, grob → scharf, ohne aufzulösen), `a` (Antwort als Text mit Einheit, Zahlen in der Schreibweise der Sprache: DE `1.665`, EN `1,665`), `n` (Zusatzinfo, darf leer sein), optional `asOf` (`YYYY-MM`). Einträge ohne `q`/`a` oder mit ≠ 3 Tipps werden ignoriert.
+
+**Fragenpakete (nur `chips/`):** `chips/questions/packs.json` listet die Pakete. Das Grundpaket (`questions.json`) ist gratis. Neues Paket = JSON-Datei in `chips/questions/` plus Eintrag `{"id","file","name":{"de","en"},"free":false,"product":"<Store-Produkt-ID>"}`. Nicht freie Pakete erscheinen erst, wenn freigeschaltet (localStorage `hhc-packs`, später per In-App-Kauf). Die Auswahl wird erst ab 2 Paketen angezeigt.
+
+## Bank mit Holds (nur `chips/`)
+- Spielwährung „Holds“, Zeichen Ħ (`CUR` in `chips/app.js`). **Holds sind nie kaufbar und haben keinen Geldwert.** Ziel des Projekts ist nur Kostendeckung, nichts soll nach Geldmacherei aussehen.
+- Bank wird täglich (UTC) gratis auf 2.500 aufgefüllt. Startchips kommen aus der Bank, der Endstand geht zurück. Lokal zahlt die Bank des ersten Menschen in der Liste, im Raum-Modus hat jedes Handy seine eigene Bank. Werte in `COIN`.
+- Gespeichert lokal (`hhc-coins`) und unter `users/UID/coins`. Die Regeln erlauben nur Ausgeben, Auffüllen am neuen Tag und Gutschriften bis +20.000 frühestens 10 s nach der letzten Änderung.
+- Platzhalter für einen freiwilligen Werbeclip (+1.000 unter 500 Holds), ausgeschaltet (`COIN.AD_ON=false`). Gedacht für AdMob Rewarded in der Store-App, nie als Pop-up.
+
+## Raum-Modus und Firebase (nur `chips/`)
+- Mehrere Handys: Gastgeber eröffnet einen Raum mit 5-stelligem Code, die anderen treten bei. Das Gastgeber-Handy rechnet alles und veröffentlicht einen Spielstand ohne Geheimnisse unter `rooms/CODE/pub`. Mitspieler schreiben nur ihre Schätzung (`guess`, erst ab Showdown lesbar), ihre Aktion (`act`) und Stimmen zum Rauswerfen (`kick`, Mehrheit der übrigen Handys).
+- Backend: Firebase Realtime Database (europe-west1) + anonyme Anmeldung, kein Analytics. `chips/firebase-config.js` enthält die Web-Config; sie ist öffentlich und nicht geheim, geschützt wird alles durch `database.rules.json`.
+- Regeln werden **nicht automatisch** deployt: nach einer Änderung an `database.rules.json` muss der Inhalt in der Firebase-Konsole unter Realtime Database → Regeln eingefügt werden. Im PR darauf hinweisen.
+- `chips/fb.js` ist ein esbuild-Bundle von `firebase` 12 (app, auth, database), damit nichts von fremden CDNs geladen wird.
+- Lokal testen: `npx firebase-tools emulators:start --project demo-hh --only auth,database`, dazu `python3 -m http.server 8080` im Repo und `http://localhost:8080/chips/?emu` öffnen.
+
+## Arbeitsweise
+- Änderungen immer per Branch und Pull Request auf `main`, nie direkt pushen. Nach dem Merge ist die Seite in ein bis zwei Minuten live.
+- Nach Änderungen an Dateien einer Version den Cache-Namen in deren `sw.js` hochzählen (`chips/sw.js`: `hhc-vN`), sonst sehen Handys die alte Fassung. In `chips/index.html` die angezeigte Versionsnummer mitziehen.
+- Alle Texte gibt es auf Deutsch und Englisch (`T` in `app.js`). Ton: freundlich, unaufdringlich.
+- Neue Datenflüsse (Firebase, Werbung, Käufe) brauchen eine Anpassung von `datenschutz.html`.
