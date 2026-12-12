@@ -277,7 +277,7 @@ function handScreen(i,text,btn,phaseText){
  $("handText").textContent=text;
  bar(phaseText,btn);
 }
-function toHand(){stopTimer();handFor="deal";if(isBot(dealer)||isRemote(dealer)){toPlay();return}handScreen(dealer,t("youDeal"),t("havePhone"),t("qCount")(qi+1,Q.length))}
+function toHand(){stopTimer();handFor="deal";if(isBot(dealer)||isRemote(dealer)||room){toPlay();return} /* Raum-Modus: jeder hat sein eigenes Handy, keine Übergabe */handScreen(dealer,t("youDeal"),t("havePhone"),t("qCount")(qi+1,Q.length))}
 
 /* ---------- Spielgeld ---------- */
 const seats=()=>players.map((_,i)=>i).filter(i=>G.stack[i]>0);
