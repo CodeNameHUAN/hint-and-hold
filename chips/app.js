@@ -488,7 +488,7 @@ async function openRoom(code){
   else for(let k=0;;k++){room.code=newCode();
    try{await c.F.set(R(),{host:c.uid,t:c.F.serverTimestamp()});break}catch(e){if(k>4)throw e}}
   store("hhc-room",{c:room.code,h:1});
-  room.unsub.push(c.F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}}));
+  room.unsub.push(c.F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}schedulePub()}));
   room.unsub.push(c.F.onValue(R("in"),s=>{room.ins=s.val()||{};if(H&&H.stage==="wait")afterGuesses()}));
   room.unsub.push(c.F.onValue(R("act"),s=>onActs(s.val()||{})));
   mpMsg("");renderMp();schedulePub();
