@@ -147,6 +147,8 @@ button:disabled{opacity:.4;cursor:default}
 #mpMsg:empty{display:none}
 .coins{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:-6px 0 18px;color:var(--soft);font-size:14px}
 .coins .cn{font-weight:600;color:var(--card)}.coins .cn b{color:var(--gold);font-weight:800}
+.coins .sym{font-style:normal;font-weight:800;color:var(--gold);font-family:system-ui,sans-serif}
+.kick p{color:var(--soft);font-size:14px;margin:8px 0}.kick .seg{justify-content:flex-start}
 .coins small{flex:1 1 16em;font-size:13px}.coins .ghost{padding:0;color:var(--gold)}
 
 @keyframes spin{from{transform:rotate(-200deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
@@ -159,7 +161,7 @@ button:disabled{opacity:.4;cursor:default}
   <section id="setup">
     <h1>Hint &amp; Hold <span class="sub">Chips</span></h1>
     <p class="intro" data-i18n="intro">Poker without cards: everyone writes down a secret guess, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.</p>
-    <div class="coins" id="coinBox"><span class="cn">🪙 <b id="coinN">2500</b> <span data-i18n="coins">Coins</span></span><small id="coinInfo"></small><button class="ghost hidden" id="coinAd" type="button"></button></div>
+    <div class="coins" id="coinBox"><span class="cn"><i class="sym" id="coinSym">Ħ</i> <b id="coinN">2500</b> <span id="coinName">Holds</span></span><small id="coinInfo"></small><button class="ghost hidden" id="coinAd" type="button"></button></div>
     <div class="label" style="color:var(--soft)" data-i18n="playersLabel">Players in seating order (at least 2)</div>
     <div class="players" id="players"></div>
     <form class="add" id="addForm">
@@ -218,6 +220,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="card"><span class="pip">♠</span><div class="label" data-i18n="question">The question</div><div class="q" id="qText"></div></div>
     <div class="slots" id="slots"></div>
     <div id="result" class="hidden" aria-live="polite"></div>
+    <details class="kick hidden" id="kickBox"><summary data-i18n="kickT">Is someone cheating?</summary><p data-i18n="kickInfo"></p><div class="seg" id="kickList"></div></details>
   </section>
 
   <section id="room" class="hand hidden">

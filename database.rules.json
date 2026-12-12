@@ -51,6 +51,13 @@
             ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $code + '/host').exists()",
             ".validate": "newData.hasChildren(['h', 's', 'k']) && newData.child('k').isString()"
           }
+        },
+        "kick": {
+          ".read": "auth != null && root.child('rooms/' + $code + '/host').val() === auth.uid",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $code + '/host').exists()",
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          }
         }
       }
     },
@@ -58,7 +65,7 @@
       "$uid": {
         "coins": {
           ".read": "auth != null && auth.uid === $uid",
-          ".write": "auth != null && auth.uid === $uid && ((!data.exists() && newData.child('c').val() <= 2500) || (data.exists() && newData.child('d').val() === data.child('d').val() && (newData.child('c').val() <= data.child('c').val() || (newData.child('c').val() <= data.child('c').val() + 500 && now >= data.child('t').val() + 30000))) || (data.exists() && newData.child('d').val() > data.child('d').val() && (newData.child('c').val() <= 2500 || newData.child('c').val() <= data.child('c').val())))",
+          ".write": "auth != null && auth.uid === $uid && ((!data.exists() && newData.child('c').val() <= 2500) || (data.exists() && newData.child('d').val() === data.child('d').val() && (newData.child('c').val() <= data.child('c').val() || (newData.child('c').val() <= data.child('c').val() + 20000 && now >= data.child('t').val() + 10000))) || (data.exists() && newData.child('d').val() > data.child('d').val() && (newData.child('c').val() <= 2500 || newData.child('c').val() <= data.child('c').val())))",
           ".validate": "newData.hasChildren(['c','d','t']) && newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('d').isNumber() && newData.child('d').val() <= now / 86400000 && newData.child('t').val() === now"
         }
       }
