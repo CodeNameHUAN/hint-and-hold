@@ -5,7 +5,7 @@
 const T={
  en:{intro:"Poker without cards: everyone types a secret guess into the phone, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.",
   playersLabel:"Players in seating order (at least 2)",addBot:"Add a bot",lv:["","Rookie","Regular","Pro"],botThinks:n=>`${n} is thinking…`,needHuman:"Add at least one human player",next:"Next question",namePh:"Enter a name",add:"Add",rules:"Rules",
-  rulesList:["Everyone starts with the same stack of play chips. They have no real value and can't be bought.","The dealer reads the question aloud. Then the phone goes round: everyone types their guess in secret.","The two players left of the dealer post the small and big blind automatically.","Betting round, then hint 1. Betting round, hint 2. Betting round, hint 3. Final betting round.","On your turn: fold, call (or check) or raise. The app keeps track of who has to act.","Showdown: the closest guess among the players still in wins the pot, ties split it. Out of chips means out of the game.","Bots play along on their own: rookies guess roughly, pros quite accurately, and every bot bluffs now and then.","The game ends when one player has all the chips, no human has chips left, or the questions run out.","Several phones: open a room, the others join with the code. Everyone types their guess and bets on their own phone, the host phone reveals the hints."],
+  rulesList:["Everyone starts with the same stack of play chips. They have no real value and can't be bought.","The dealer reads the question aloud. Then the phone goes round: everyone types their guess in secret.","The two players left of the dealer post the small and big blind automatically.","Betting round, then hint 1. Betting round, hint 2. Betting round, hint 3. Final betting round.","On your turn: fold, call (or check) or raise. The app keeps track of who has to act.","Showdown: the closest guess among the players still in wins the pot, ties split it. Out of chips means out of the game.","Bots play along on their own: rookies guess roughly, pros quite accurately, and every bot bluffs now and then.","The game ends when one player has all the chips, no human has chips left, or the questions run out.","Several phones: open a room, the others join with the code. Everyone types their guess and bets on their own phone, the host phone reveals the hints.","Coins: every day you get 2,500 free coins. Starting a game costs 250, joining someone else's room is free. Coins can never be bought."],
   langLabel:"Language",soundLabel:"Sound",musicLabel:"Jazz music",on:"On",timerLabel:"Timer per betting round",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
   playMoney:"Play money only. No real money, nothing to buy, nothing to win.",dealer:"Dealer",question:"The question",
   endTitle:"Game over",endText:"Final standings:",skip:"Skip question",menu:"Edit players",
@@ -21,10 +21,10 @@ const T={
   roundDone:r=>r===4?"Betting done · reveal the answer":`Betting round ${r} done`,
   showdown:"Showdown",wins:(n,c)=>`${n} wins ${c}`,split:"Pot split",foldWin:n=>`Everyone else folded · ${n} takes the pot`,
   folded:"folded",broke:n=>`${n} is out of chips`,off2:"off by",exact:"spot on!",
-  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`},
+  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coins:"Coins",coinInfo:g=>`A game costs ${g}. New coins every day, free. They can’t be bought.`,noCoins:"That’s all the coins for today. New ones tomorrow!",coinAd:n=>`Watch a short clip: +${n} coins`,packs:"Question packs"},
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
-  rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Der Dealer liest die Frage vor. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Die zwei Spieler links vom Dealer zahlen automatisch Small und Big Blind.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat oder die Fragen ausgehen.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy deckt die Tipps auf."],
+  rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Der Dealer liest die Frage vor. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Die zwei Spieler links vom Dealer zahlen automatisch Small und Big Blind.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat oder die Fragen ausgehen.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy deckt die Tipps auf.","Coins: Jeden Tag gibt es 2.500 Coins geschenkt. Ein Spiel zu starten kostet 250, einem Raum beitreten ist gratis. Coins kann man nie kaufen."],
   langLabel:"Sprache",soundLabel:"Ton",musicLabel:"Jazz-Musik",on:"An",timerLabel:"Timer pro Setzrunde",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
   playMoney:"Nur Spielgeld. Kein echtes Geld, nichts zu kaufen, nichts zu gewinnen.",dealer:"Dealer",question:"Die Frage",
   endTitle:"Spiel vorbei",endText:"Endstand:",skip:"Frage überspringen",menu:"Spieler bearbeiten",
@@ -40,7 +40,7 @@ const T={
   roundDone:r=>r===4?"Setzen beendet · Antwort aufdecken":`Setzrunde ${r} beendet`,
   showdown:"Showdown",wins:(n,c)=>`${n} gewinnt ${c}`,split:"Pot wird geteilt",foldWin:n=>`Alle anderen sind ausgestiegen · ${n} gewinnt den Pot`,
   folded:"ausgestiegen",broke:n=>`${n} hat keine Chips mehr`,off2:"daneben um",exact:"genau richtig!",
-  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`}
+  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coins:"Coins",coinInfo:g=>`Ein Spiel kostet ${g}. Jeden Tag gibt es neue, gratis. Kaufen kann man sie nicht.`,noCoins:"Für heute sind die Coins aufgebraucht. Morgen gibt es neue!",coinAd:n=>`Kurzen Clip ansehen: +${n} Coins`,packs:"Fragenpakete"}
 };
 
 /* ---------- Native Funktionen (Capacitor), mit Web-Fallback ---------- */
@@ -182,7 +182,7 @@ const isBot=i=>!!(players[i]&&players[i].b);
 const isRemote=i=>!!(players[i]&&players[i].r); /* r: Spieler auf eigenem Handy (Raum-Modus) */
 const storeP=()=>store("hhc-players",players.filter(p=>!p.r));
 const pColor=i=>COLORS[i%COLORS.length];
-function pool(){const p=ALL.filter(x=>x.lang===lang);return p.length?p:ALL}
+function pool(){const sel=ALL.filter(x=>packSel.includes(x.pack)),src=sel.length?sel:ALL,p=src.filter(x=>x.lang===lang);return p.length?p:src}
 const fmt=n=>n.toLocaleString(lang==="de"?"de-DE":"en-US",{maximumFractionDigits:3,useGrouping:Math.abs(n)>=10000});
 const chips=n=>n.toLocaleString(lang==="de"?"de-DE":"en-US");
 
@@ -225,7 +225,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n-lv]").forEach(el=>el.textContent=t("lv")[+el.dataset.i18nLv]);
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
  $("rulesList").innerHTML=t("rulesList").map(r=>`<li>${esc(r)}</li>`).join("");
- $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());
+ $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());renderCoins();renderPacks();
  seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("chipsSeg",String(startChips));seg("soundSeg",soundOn?"1":"0");seg("musicSeg",musicOn?"1":"0");
 }
 function seg(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
@@ -481,10 +481,11 @@ function nextQuestion(){
 function newGame(){
  if(players.length<2){bar(t("need2"),t("start"));$("nameIn").focus();return}
  if(!players.some(p=>!p.b)){bar(t("needHuman"),t("start"));$("nameIn").focus();return}
+ if(!coinPay()){bar(t("noCoins"),t("start"));renderCoins();return}
  Q=pool();order=shuffle(Q.map((_,i)=>i));qi=0;dealer=Math.max(0,players.findIndex(p=>!p.b));started=true;
  G={stack:players.map(()=>startChips)};H=null;awake.on();toHand();
 }
-const invalidate=()=>{started=false;order=[];H=null};
+const invalidate=()=>{if(started&&qi===0)coinRefund();started=false;order=[];H=null}; /* Spiel vor der ersten fertigen Frage abgebrochen: Coins zurück */
 
 /* ---------- Ereignisse ---------- */
 $("mainBtn").addEventListener("click",()=>{
@@ -756,7 +757,67 @@ $("mpJoin").addEventListener("submit",e=>{
 });
 $("mpName").value=load("hhc-myname","");
 {const saved=load("hhc-room",null);if(saved&&saved.c&&fbReady()){saved.h?openRoom(saved.c):joinRoom(saved.c,"")}}
+/* ---------- Coins: Tageskontingent, gratis, niemals kaufbar ----------
+   Jeden Tag (UTC) wird auf DAY aufgefüllt, ein Spiel starten kostet GAME. Gespeichert lokal und, sobald online,
+   pro anonymem Firebase-Konto unter users/UID/coins, damit Neuladen nichts bringt (Regeln: database.rules.json).
+   Später: freiwilliger Werbeclip (AdMob Rewarded, nur in der Store-App) gibt AD Coins. Bis dahin AD_ON=false. */
+const COIN={DAY:2500,GAME:250,AD:500,AD_ON:false};
+const today=()=>Math.floor(Date.now()/864e5);
+let coins=load("hhc-coins",null),coinDb=null;
+function coinFresh(){
+ if(!coins||typeof coins.c!=="number"||typeof coins.d!=="number")coins={c:COIN.DAY,d:today()};
+ else if(coins.d<today())coins={c:Math.max(coins.c,COIN.DAY),d:today()};
+ store("hhc-coins",coins);
+}
+function coinPush(){if(coinDb)coinDb.F.set(coinDb.ref,{c:coins.c,d:coins.d,t:coinDb.F.serverTimestamp()}).catch(()=>{})}
+function coinSync(){
+ if(!fbReady())return;
+ fb().then(c=>{const ref=c.F.ref(c.db,"users/"+c.uid+"/coins");
+  return c.F.get(ref).then(s=>{const v=s.val();coinDb={F:c.F,ref};
+   if(v&&typeof v.c==="number"&&typeof v.d==="number"){coins={c:v.c,d:v.d};const d=coins.d;coinFresh();if(coins.d!==d)coinPush()}
+   else{coinFresh();coinPush()}
+   renderCoins()})}).catch(()=>{}); /* offline oder Regeln noch alt: lokal weiterspielen */
+}
+let paidGame=false;
+function coinPay(){coinFresh();if(coins.c<COIN.GAME)return false;coins.c-=COIN.GAME;paidGame=true;store("hhc-coins",coins);coinPush();renderCoins();return true}
+function coinRefund(){if(!paidGame)return;paidGame=false;coins.c+=COIN.GAME;store("hhc-coins",coins);coinPush();renderCoins()}
+function coinAdd(n){coinFresh();coins.c+=n;store("hhc-coins",coins);coinPush();renderCoins()}
+function renderCoins(){
+ coinFresh();const low=coins.c<COIN.GAME;
+ $("coinN").textContent=chips(coins.c);
+ $("coinInfo").textContent=low?t("noCoins"):t("coinInfo")(chips(COIN.GAME));
+ $("coinAd").textContent=t("coinAd")(chips(COIN.AD));
+ $("coinAd").classList.toggle("hidden",!(COIN.AD_ON&&low&&native&&P.AdMob));
+}
+/* Platzhalter für später: Werbeclip nur auf Wunsch, Belohnung erst nach dem ganzen Clip */
+$("coinAd").addEventListener("click",()=>{
+ if(!(COIN.AD_ON&&native&&P.AdMob))return;
+ P.AdMob.showRewardVideoAd().then(()=>coinAdd(COIN.AD)).catch(()=>{});
+});
+/* ---------- Fragenpakete ----------
+   questions/packs.json listet die Pakete. free:true = für alle, sonst nur wenn freigeschaltet (hhc-packs,
+   später per In-App-Kauf mit product-ID). Ausgewählte Pakete: hhc-packsel. Auswahl erscheint erst ab 2 Paketen. */
+let PACKS=[],packSel=load("hhc-packsel",[]);
+const owned=()=>{const o=load("hhc-packs",[]);return PACKS.filter(p=>p.free||(Array.isArray(o)&&o.includes(p.id)))};
+const validQ=x=>x&&x.q&&Array.isArray(x.h)&&x.h.length===3&&x.a&&parseAnswer(x);
+function loadPacks(){
+ fetch("questions/packs.json").then(r=>r.json()).catch(()=>[{id:"basis",free:true,file:"questions.json"}]).then(list=>{
+  PACKS=Array.isArray(list)?list.filter(p=>p&&p.id&&p.file):[];
+  const mine=owned();
+  if(!Array.isArray(packSel)||!packSel.some(id=>mine.some(p=>p.id===id)))packSel=mine.map(p=>p.id);
+  return Promise.all(mine.map(p=>fetch("questions/"+p.file).then(r=>r.json()).then(d=>(Array.isArray(d)?d:[]).filter(validQ).map(x=>(x.pack=p.id,x))).catch(()=>[])));
+ }).then(parts=>{ALL=[].concat(...parts);renderPacks()}).catch(()=>{ALL=[]});
+}
+function renderPacks(){
+ const mine=owned();$("packBox").classList.toggle("hidden",mine.length<2);if(mine.length<2)return;
+ $("packSeg").innerHTML=mine.map(p=>`<button data-v="${esc(p.id)}" aria-pressed="${packSel.includes(p.id)}">${esc((p.name&&p.name[lang])||p.id)}</button>`).join("");
+}
+$("packSeg").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const id=b.dataset.v;
+ const next=packSel.includes(id)?packSel.filter(x=>x!==id):[...packSel,id];if(!next.length)return;
+ packSel=next;store("hhc-packsel",packSel);invalidate();renderPacks();bar("",t("start"));
+});
 /* ---------- Start ---------- */
 toSetup();
-fetch("questions/questions.json").then(r=>r.json()).then(d=>{ALL=Array.isArray(d)?d.filter(x=>x&&x.q&&Array.isArray(x.h)&&x.h.length===3&&x.a&&parseAnswer(x)):[]}).catch(()=>{ALL=[]});
+loadPacks();coinSync();
 })();

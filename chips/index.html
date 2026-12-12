@@ -145,6 +145,9 @@ button:disabled{opacity:.4;cursor:default}
 .mp .host{background:var(--gold);color:var(--ink);font-weight:800;width:100%}
 .mp .code,#roomCode{font-family:"Alfa Slab One",Georgia,serif;font-size:44px;letter-spacing:.14em;color:var(--gold);text-align:center;line-height:1.1}
 #mpMsg:empty{display:none}
+.coins{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:-6px 0 18px;color:var(--soft);font-size:14px}
+.coins .cn{font-weight:600;color:var(--card)}.coins .cn b{color:var(--gold);font-weight:800}
+.coins small{flex:1 1 16em;font-size:13px}.coins .ghost{padding:0;color:var(--gold)}
 
 @keyframes spin{from{transform:rotate(-200deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}.bigchip{animation:none}}
@@ -156,6 +159,7 @@ button:disabled{opacity:.4;cursor:default}
   <section id="setup">
     <h1>Hint &amp; Hold <span class="sub">Chips</span></h1>
     <p class="intro" data-i18n="intro">Poker without cards: everyone writes down a secret guess, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.</p>
+    <div class="coins" id="coinBox"><span class="cn">🪙 <b id="coinN">2500</b> <span data-i18n="coins">Coins</span></span><small id="coinInfo"></small><button class="ghost hidden" id="coinAd" type="button"></button></div>
     <div class="label" style="color:var(--soft)" data-i18n="playersLabel">Players in seating order (at least 2)</div>
     <div class="players" id="players"></div>
     <form class="add" id="addForm">
@@ -186,10 +190,11 @@ button:disabled{opacity:.4;cursor:default}
       <div class="opt"><span data-i18n="musicLabel">Jazz music</span><div class="seg" id="musicSeg"><button data-v="1" data-i18n="on">On</button><button data-v="0" data-i18n="off">Off</button></div></div>
       <div class="opt"><span data-i18n="soundLabel">Sound</span><div class="seg" id="soundSeg"><button data-v="1" data-i18n="on">On</button><button data-v="0" data-i18n="off">Off</button></div></div>
       <div class="opt"><span data-i18n="timerLabel">Timer per betting round</span><div class="seg" id="timerSeg"><button data-v="0" data-i18n="off">Off</button><button data-v="30">30 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button></div></div>
+      <div class="opt hidden" id="packBox"><span data-i18n="packs">Question packs</span><div class="seg" id="packSeg"></div></div>
       <div class="opt"><span id="chipsLabel">Starting chips</span><div class="seg" id="chipsSeg"><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button></div></div>
     </div>
     <p class="money" data-i18n="playMoney">Play money only.</p>
-    <p class="money" style="opacity:.6">Version 8</p>
+    <p class="money" style="opacity:.6">Version 9</p>
   </section>
 
   <section id="hand" class="hand hidden">
