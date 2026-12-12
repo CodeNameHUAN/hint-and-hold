@@ -59,6 +59,7 @@ const sfx=(()=>{
  const AC=window.AudioContext||window.webkitAudioContext;
  function init(){
   if(!AC)return false;
+  try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){} /* iPhone: auch bei Lautlos-Schalter hörbar, Ton-Schalter in der App entscheidet */
   if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination);
    noise=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   if(ctx.state==="suspended")ctx.resume().catch(()=>{});
