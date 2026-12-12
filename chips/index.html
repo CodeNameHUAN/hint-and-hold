@@ -139,6 +139,13 @@ button:disabled{opacity:.4;cursor:default}
 .ranking li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 14px}
 .ranking li .nm{flex:1;text-align:left}
 .botrow{margin-top:10px}
+.mp{margin-top:22px;background:rgba(0,0,0,.2);border-radius:14px;padding:12px 16px;display:grid;gap:10px}
+.mp .label{color:var(--gold);margin:0}.mp p{margin:0;color:var(--soft);font-size:14px}
+.mp .add input{width:0}.mp #mpCode{flex:0 0 6.5em;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.mp .host{background:var(--gold);color:var(--ink);font-weight:800;width:100%}
+.mp .code,#roomCode{font-family:"Alfa Slab One",Georgia,serif;font-size:44px;letter-spacing:.14em;color:var(--gold);text-align:center;line-height:1.1}
+#mpMsg:empty{display:none}
+
 @keyframes spin{from{transform:rotate(-200deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}.bigchip{animation:none}}
 </style>
@@ -156,6 +163,20 @@ button:disabled{opacity:.4;cursor:default}
       <button type="submit" data-i18n="add">Add</button>
     </form>
     <div class="opt botrow"><span data-i18n="addBot">Add a bot</span><div class="seg" id="botSeg"><button data-v="1">+ <span data-i18n-lv="1"></span></button><button data-v="2">+ <span data-i18n-lv="2"></span></button><button data-v="3">+ <span data-i18n-lv="3"></span></button></div></div>
+    <div class="mp hidden" id="mpBox">
+      <div class="label" data-i18n="mpTitle">Play on several phones</div>
+      <div id="mpIdle" style="display:grid;gap:10px">
+        <p><span data-i18n="mpInfo"></span> <a href="../datenschutz.html" style="color:var(--gold)">Datenschutz / Privacy</a></p>
+        <button class="host" id="mpHost" type="button" data-i18n="mpHost">Open room</button>
+        <form class="add" id="mpJoin"><input id="mpCode" maxlength="5" placeholder="Code" data-i18n-ph="mpCodePh" autocomplete="off" autocapitalize="characters" aria-label="Code"><input id="mpName" maxlength="20" placeholder="Your name" data-i18n-ph="mpNamePh" autocomplete="off" aria-label="Name"><button type="submit" data-i18n="mpJoin">Join</button></form>
+      </div>
+      <div id="mpOn" class="hidden" style="display:grid;gap:8px">
+        <div class="code" id="mpCodeShow"></div>
+        <p data-i18n="mpHostInfo"></p>
+        <button class="ghost" id="mpClose" type="button" data-i18n="mpClose">Close room</button>
+      </div>
+      <p id="mpMsg" aria-live="polite"></p>
+    </div>
     <details>
       <summary data-i18n="rules">Rules</summary>
       <ol id="rulesList"></ol>
@@ -191,6 +212,12 @@ button:disabled{opacity:.4;cursor:default}
     <div id="result" class="hidden" aria-live="polite"></div>
   </section>
 
+  <section id="room" class="hand hidden">
+    <div><div class="label" style="color:var(--soft)" data-i18n="mpRoom">Room</div><div id="roomCode"></div></div>
+    <p id="roomText"></p>
+    <div class="players" id="roomPlayers" style="width:min(100%,360px);text-align:left"></div>
+  </section>
+
   <section id="end" class="hand hidden">
     <h1 data-i18n="endTitle">Game over</h1>
     <h2 id="winner" style="font-size:24px;color:var(--gold)"></h2>
@@ -211,6 +238,7 @@ button:disabled{opacity:.4;cursor:default}
   </div>
 </div>
 
+<script src="firebase-config.js"></script>
 <script src="app.js"></script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
 </body>

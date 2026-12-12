@@ -5,7 +5,7 @@
 const T={
  en:{intro:"Poker without cards: everyone types a secret guess into the phone, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.",
   playersLabel:"Players in seating order (at least 2)",addBot:"Add a bot",lv:["","Rookie","Regular","Pro"],botThinks:n=>`${n} is thinking…`,needHuman:"Add at least one human player",next:"Next question",namePh:"Enter a name",add:"Add",rules:"Rules",
-  rulesList:["Everyone starts with the same stack of play chips. They have no real value and can't be bought.","The dealer reads the question aloud. Then the phone goes round: everyone types their guess in secret.","The two players left of the dealer post the small and big blind automatically.","Betting round, then hint 1. Betting round, hint 2. Betting round, hint 3. Final betting round.","On your turn: fold, call (or check) or raise. The app keeps track of who has to act.","Showdown: the closest guess among the players still in wins the pot, ties split it. Out of chips means out of the game.","Bots play along on their own: rookies guess roughly, pros quite accurately, and every bot bluffs now and then.","The game ends when one player has all the chips, no human has chips left, or the questions run out."],
+  rulesList:["Everyone starts with the same stack of play chips. They have no real value and can't be bought.","The dealer reads the question aloud. Then the phone goes round: everyone types their guess in secret.","The two players left of the dealer post the small and big blind automatically.","Betting round, then hint 1. Betting round, hint 2. Betting round, hint 3. Final betting round.","On your turn: fold, call (or check) or raise. The app keeps track of who has to act.","Showdown: the closest guess among the players still in wins the pot, ties split it. Out of chips means out of the game.","Bots play along on their own: rookies guess roughly, pros quite accurately, and every bot bluffs now and then.","The game ends when one player has all the chips, no human has chips left, or the questions run out.","Several phones: open a room, the others join with the code. Everyone types their guess and bets on their own phone, the host phone reveals the hints."],
   langLabel:"Language",timerLabel:"Timer per betting round",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
   playMoney:"Play money only. No real money, nothing to buy, nothing to win.",dealer:"Dealer",question:"The question",
   endTitle:"Game over",endText:"Final standings:",skip:"Skip question",menu:"Edit players",
@@ -21,10 +21,10 @@ const T={
   roundDone:r=>r===4?"Betting done · reveal the answer":`Betting round ${r} done`,
   showdown:"Showdown",wins:(n,c)=>`${n} wins ${c}`,split:"Pot split",foldWin:n=>`Everyone else folded · ${n} takes the pot`,
   folded:"folded",broke:n=>`${n} is out of chips`,off2:"off by",exact:"spot on!",
-  endGame:"Show results",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`},
+  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`},
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
-  rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Der Dealer liest die Frage vor. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Die zwei Spieler links vom Dealer zahlen automatisch Small und Big Blind.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat oder die Fragen ausgehen."],
+  rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Der Dealer liest die Frage vor. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Die zwei Spieler links vom Dealer zahlen automatisch Small und Big Blind.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat oder die Fragen ausgehen.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy deckt die Tipps auf."],
   langLabel:"Sprache",timerLabel:"Timer pro Setzrunde",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
   playMoney:"Nur Spielgeld. Kein echtes Geld, nichts zu kaufen, nichts zu gewinnen.",dealer:"Dealer",question:"Die Frage",
   endTitle:"Spiel vorbei",endText:"Endstand:",skip:"Frage überspringen",menu:"Spieler bearbeiten",
@@ -40,7 +40,7 @@ const T={
   roundDone:r=>r===4?"Setzen beendet · Antwort aufdecken":`Setzrunde ${r} beendet`,
   showdown:"Showdown",wins:(n,c)=>`${n} gewinnt ${c}`,split:"Pot wird geteilt",foldWin:n=>`Alle anderen sind ausgestiegen · ${n} gewinnt den Pot`,
   folded:"ausgestiegen",broke:n=>`${n} hat keine Chips mehr`,off2:"daneben um",exact:"genau richtig!",
-  endGame:"Ergebnis zeigen",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`}
+  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`}
 };
 
 /* ---------- Native Funktionen (Capacitor), mit Web-Fallback ---------- */
@@ -78,6 +78,8 @@ const SB=()=>Math.max(1,Math.round(startChips/100)),BB=()=>SB()*2;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pName=i=>players[i]?players[i].n:"";
 const isBot=i=>!!(players[i]&&players[i].b);
+const isRemote=i=>!!(players[i]&&players[i].r); /* r: Spieler auf eigenem Handy (Raum-Modus) */
+const storeP=()=>store("hhc-players",players.filter(p=>!p.r));
 const pColor=i=>COLORS[i%COLORS.length];
 function pool(){const p=ALL.filter(x=>x.lang===lang);return p.length?p:ALL}
 const fmt=n=>n.toLocaleString(lang==="de"?"de-DE":"en-US",{maximumFractionDigits:3,useGrouping:Math.abs(n)>=10000});
@@ -136,7 +138,7 @@ function startTimer(){
 }
 function renderTimer(){
  const el=$("phase"),base=el.dataset.base||"";
- if(!timerSec||screen!=="play"||!H||H.stage!=="bet"||peeking){el.textContent=base;return}
+ if(!timerSec||client()||screen!=="play"||!H||H.stage!=="bet"||peeking){el.textContent=base;return}
  if(tmLeft<=0){el.classList.add("over");el.textContent=`${t("timeUp")} · ${base}`;return}
  const m=Math.floor(tmLeft/60),s=String(tmLeft%60).padStart(2,"0");
  el.innerHTML=`<span class="tm">${m}:${s}</span> · ${esc(base)}`;
@@ -144,11 +146,11 @@ function renderTimer(){
 
 /* ---------- Bildschirme ---------- */
 function renderPlayers(){
- $("players").innerHTML=players.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
+ $("players").innerHTML=players.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
 }
 function show(s){
  screen=s;
- for(const id of ["setup","hand","guess","play","end"])$(id).classList.toggle("hidden",id!==s);
+ for(const id of ["setup","hand","guess","play","end","room"])$(id).classList.toggle("hidden",id!==s);
  window.scrollTo(0,0);
 }
 function bar(phaseText,btnText,warn){
@@ -156,16 +158,16 @@ function bar(phaseText,btnText,warn){
  $("mainBtn").textContent=btnText;
  $("mainBtn").classList.toggle("warn",!!warn);
  $("mainBtn").classList.toggle("hidden",!btnText);
- const betting=screen==="play"&&H&&H.stage==="bet";
+ const betting=screen==="play"&&H&&H.stage==="bet"&&(client()?H.turn===room.me:!isRemote(H.turn));
  $("acts").classList.toggle("hidden",!betting||raising);
  $("rz").classList.toggle("hidden",!betting||!raising);
- $("skipBtn").classList.toggle("hidden",!(screen==="play"&&H&&H.stage==="intro"));
- $("menuBtn").classList.toggle("hidden",!((screen==="hand"&&handFor==="deal")||(screen==="play"&&H&&H.stage==="intro")));
+ $("skipBtn").classList.toggle("hidden",client()||!(screen==="play"&&H&&H.stage==="intro"));
+ $("menuBtn").classList.toggle("hidden",client()||!((screen==="hand"&&handFor==="deal")||(screen==="play"&&H&&H.stage==="intro")));
  $("peekBtn").classList.toggle("hidden",!betting);
- renderTimer();
+ renderTimer();schedulePub();
 }
 function toSetup(){stopTimer();if(H&&H.stage!=="done"&&G){H.inHand.forEach(i=>G.stack[i]+=H.total[i]||0);H=null} /* abgebrochene Runde: Einsätze zurück */
- awake.off();show("setup");applyLang();renderPlayers();bar("",started?t("resume"):t("start"))}
+ awake.off();show("setup");applyLang();syncRemote();renderPlayers();renderMp();bar("",started?t("resume"):t("start"))}
 function handScreen(i,text,btn,phaseText){
  show("hand");
  $("handName").textContent=pName(i);
@@ -174,7 +176,7 @@ function handScreen(i,text,btn,phaseText){
  $("handText").textContent=text;
  bar(phaseText,btn);
 }
-function toHand(){stopTimer();handFor="deal";if(isBot(dealer)){toPlay();return}handScreen(dealer,t("youDeal"),t("havePhone"),t("qCount")(qi+1,Q.length))}
+function toHand(){stopTimer();handFor="deal";if(isBot(dealer)||isRemote(dealer)){toPlay();return}handScreen(dealer,t("youDeal"),t("havePhone"),t("qCount")(qi+1,Q.length))}
 
 /* ---------- Spielgeld ---------- */
 const seats=()=>players.map((_,i)=>i).filter(i=>G.stack[i]>0);
@@ -184,8 +186,8 @@ const inH=i=>H.inHand.includes(i),live=i=>inH(i)&&!H.folded[i],canAct=i=>live(i)
 const pot=()=>H.inHand.reduce((s,i)=>s+(H.total[i]||0),0);
 function newHand(){
  const inHand=seats();
- H={inHand,folded:{},allin:{},bet:{},total:{},guess:{},cur:0,minR:BB(),need:[],turn:-1,stage:"intro",gi:0,won:null,note:"",
-  order:[...inHand].sort((a,b)=>seatPos(a)-seatPos(b)).filter(i=>!isBot(i)),ans:parseAnswer(Q[order[qi]]),botP:{}};
+ H={id:Date.now(),seq:0,inHand,folded:{},allin:{},bet:{},total:{},guess:{},cur:0,minR:BB(),need:[],turn:-1,stage:"intro",gi:0,won:null,note:"",
+  order:[...inHand].sort((a,b)=>seatPos(a)-seatPos(b)).filter(i=>!isBot(i)&&!isRemote(i)),ans:parseAnswer(Q[order[qi]]),botP:{}};
  inHand.filter(isBot).forEach(i=>H.guess[i]=botGuess(players[i].b,Q[order[qi]]));
  if(inHand.length===2){H.sb=dealer;H.bb=nextSeat(dealer,inH)}
  else{H.sb=nextSeat(dealer,inH);H.bb=nextSeat(H.sb,inH)}
@@ -199,10 +201,11 @@ function startRound(r){
  H.need=H.inHand.filter(canAct);
  if(H.need.length===1&&(H.bet[H.need[0]]||0)>=H.cur)H.need=[];
  if(!H.need.length){roundDone();return}
- H.stage="bet";H.turn=first;startTimer();renderPlay();
+ H.stage="bet";H.turn=first;H.seq++;startTimer();renderPlay();
 }
 function act(kind,to){
- const i=H.turn;if(i<0)return;
+ if(client()){sendAct(kind,to);return}
+ const i=H.turn;if(i<0)return;H.seq++;
  if(kind==="fold")H.folded[i]=true;
  else if(kind==="call")pay(i,H.cur-H.bet[i]);
  else{pay(i,to-H.bet[i]);const nb=H.bet[i];
@@ -229,6 +232,7 @@ function settle(){ /* Pot und Nebenpots verteilen */
  return won;
 }
 function finishHand(){
+ if(room&&room.host&&!H.revealed){H.revealed=true;H.stage="busy";renderPlay();revealGuesses().then(finishHand);return}
  H.won=settle();H.stage="done";phase=4;stopTimer();
  const ids=Object.keys(H.won).map(Number);
  if(!H.note)H.note=ids.map(i=>t("wins")(pName(i),chips(H.won[i]))).join(" · ");
@@ -305,6 +309,7 @@ function renderPlay(){
  if(H.stage==="intro")bar(t("guessIntro"),t("enterGuesses"));
  else if(H.stage==="bet"){
   const i=H.turn,toCall=H.cur-H.bet[i],st=G.stack[i];
+  if(isRemote(i)){bar(t("botThinks")(pName(i)),"");return}
   if(isBot(i)){bar(t("botThinks")(pName(i)),"");$("acts").classList.add("hidden");$("peekBtn").classList.add("hidden");botTurn();return}
   bar(`${t("turn")(pName(i))} · ${t("round")(r)}`,"");
   $("callBtn").textContent=toCall<=0?t("check"):toCall>=st?`${t("allin")} ${chips(st)}`:t("call")(chips(toCall));
@@ -316,7 +321,9 @@ function renderPlay(){
   if(phase<3)bar(t("roundDone")(r),t("reveal")(phase+1));
   else bar(t("roundDone")(4),confirm?t("sure"):t("revealA"),confirm);
  }
- else{const nd=nextDealer();bar(H.note,last?t("endGame"):isBot(nd)?t("next"):t("nextTo")(pName(nd)))}
+ else if(H.stage==="wait")bar(t("waitGuess")(missingGuess().map(pName).join(", ")),"");
+ else if(H.stage==="busy")bar("…","");
+ else{const nd=nextDealer();bar(H.note,last?t("endGame"):isBot(nd)||isRemote(nd)?t("next"):t("nextTo")(pName(nd)))}
 }
 function raiseBounds(){const i=H.turn,max=H.bet[i]+G.stack[i];return{min:Math.min(H.cur+H.minR,max),max}}
 function renderRaise(){
@@ -333,9 +340,12 @@ function toPlay(){
  $("dealer").textContent=pName(dealer);
  $("qText").textContent=q.q;
  $("result").classList.add("hidden");
+ buildSlots(q);
+ renderPlay();
+}
+function buildSlots(q){
  $("slots").innerHTML=q.h.map((h,i)=>`<div class="slot" id="s${i}"><div class="flip"><div class="face back"><span>${t("hint")} ${i+1}</span></div><div class="face front card"><span class="pip">${["♥","♦","♣"][i]}</span><div class="label">${t("hint")} ${i+1}</div><div class="t">${esc(h)}</div></div></div></div>`).join("")+
   `<div class="slot answer" id="s3"><div class="flip"><div class="face back"><span>${t("answer")}</span></div><div class="face front card"><span class="pip">★</span><div class="label">${t("answer")}</div><div class="big">${esc(q.a)}</div>${q.n?`<div class="note">${esc(q.n)}</div>`:""}</div></div></div>`;
- renderPlay();
 }
 function guessHand(){const p=H.order[H.gi];handFor="guess";if(H.order.length===1){toGuess();return}handScreen(p,t("guessText"),t("iAm")(pName(p)),t("guessOf")(H.gi+1,H.order.length))}
 function toGuess(){
@@ -352,7 +362,7 @@ function submitGuess(){
  if(v==null){$("gPrev").textContent=t("enterNumber");$("gIn").focus();return}
  H.guess[H.order[H.gi]]=v;$("gIn").value="";$("gIn").blur();haptic.tap();H.gi++;
  if(H.gi<H.order.length){guessHand();return}
- show("play");startRound(1);
+ show("play");afterGuesses();
 }
 function open(i){const s=$("s"+i);s.classList.add("open");setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"center"}),120)}
 function endGame(){
@@ -377,12 +387,13 @@ const invalidate=()=>{started=false;order=[];H=null};
 
 /* ---------- Ereignisse ---------- */
 $("mainBtn").addEventListener("click",()=>{
+ if(client()){clientMain();return}
  if(!ALL.length)return;
  if(screen==="setup"){haptic.tap();if(started&&order.length){awake.on();toHand()}else newGame();return}
  if(screen==="hand"){haptic.tap();handFor==="guess"?toGuess():toPlay();return}
  if(screen==="guess"){submitGuess();return}
  if(screen==="end"){toSetup();return}
- if(H.stage==="intro"){haptic.tap();H.gi=0;guessHand();return}
+ if(H.stage==="intro"){haptic.tap();H.gi=0;H.order.length?guessHand():afterGuesses();return}
  if(H.stage==="reveal"){
   if(phase<3){open(phase);haptic.reveal();phase++;startRound(phase+1);return}
   if(!confirm){confirm=true;haptic.tap();renderPlay();setTimeout(()=>{if(confirm&&H&&H.stage==="reveal"){confirm=false;renderPlay()}},3500);return}
@@ -400,7 +411,7 @@ $("rzPlus").addEventListener("click",()=>{raiseTo+=BB();renderRaise()});
 $("rzAll").addEventListener("click",()=>{raiseTo=raiseBounds().max;renderRaise()});
 $("rzCancel").addEventListener("click",()=>{raising=false;renderPlay()});
 $("rzOk").addEventListener("click",()=>act("raise",raiseTo));
-const peekOn=e=>{if(!H||H.turn<0||isBot(H.turn))return;e.preventDefault();peeking=true;const g=H.guess[H.turn];$("phase").textContent=`${pName(H.turn)}: ${showVal(g)}`};
+const peekOn=e=>{if(!H||H.turn<0||isBot(H.turn)||isRemote(H.turn))return;e.preventDefault();peeking=true;const g=client()?(myGuess.h===H.id?myGuess.v:null):H.guess[H.turn];$("phase").textContent=`${pName(H.turn)}: ${showVal(g)}`};
 const peekOff=()=>{if(!peeking)return;peeking=false;renderTimer()};
 $("peekBtn").addEventListener("pointerdown",peekOn);
 ["pointerup","pointerleave","pointercancel"].forEach(ev=>$("peekBtn").addEventListener(ev,peekOff));
@@ -410,17 +421,17 @@ $("menuBtn").addEventListener("click",toSetup);
 $("phase").addEventListener("click",()=>{if(screen==="play"&&H&&H.stage==="bet"&&timerSec)startTimer()});
 $("addForm").addEventListener("submit",e=>{
  e.preventDefault();const v=$("nameIn").value.trim();if(!v||players.length>=8)return;
- players.push({n:v,b:0});store("hhc-players",players);$("nameIn").value="";invalidate();renderPlayers();bar("",t("start"));$("nameIn").focus();
+ players.push({n:v,b:0});storeP();$("nameIn").value="";invalidate();renderPlayers();bar("",t("start"));$("nameIn").focus();
 });
 const BOTNAMES=["Ada","Bruno","Coco","Dax","Edi","Fini","Gus"];
 $("botSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||players.length>=8)return;
  const n=BOTNAMES.map(x=>"🤖 "+x).find(x=>!players.some(p=>p.n===x))||"🤖 Bot "+(players.length+1);
- players.push({n,b:+b.dataset.v});store("hhc-players",players);invalidate();renderPlayers();bar("",t("start"));
+ players.push({n,b:+b.dataset.v});storeP();invalidate();renderPlayers();bar("",t("start"));
 });
 $("players").addEventListener("click",e=>{
  const b=e.target.closest("button[data-i]");if(!b)return;
- players.splice(+b.dataset.i,1);store("hhc-players",players);invalidate();renderPlayers();bar("",t("start"));
+ players.splice(+b.dataset.i,1);storeP();invalidate();renderPlayers();bar("",t("start"));
 });
 $("langSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.dataset.v===lang)return;
@@ -435,8 +446,207 @@ $("chipsSeg").addEventListener("click",e=>{
  startChips=+b.dataset.v;store("hhc-chips",startChips);invalidate();applyLang();bar("",t("start"));
 });
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&started&&screen!=="setup"&&screen!=="end")awake.on()});
-if(native&&P.App)P.App.addListener("backButton",()=>{if(screen==="setup")P.App.exitApp();else toSetup()});
+if(native&&P.App)P.App.addListener("backButton",()=>{if(client())return;if(screen==="setup")P.App.exitApp();else toSetup()});
 
+/* ---------- Raum-Modus: mehrere Handys über Firebase ----------
+   Gastgeber-Handy rechnet alles (Chips, Bots, Reihenfolge) und veröffentlicht unter rooms/CODE/pub einen
+   Spielstand ohne Geheimnisse. Mitspieler schreiben nur ihre Schätzung (guess, erst ab Showdown lesbar)
+   und ihre Aktion (act, nur für den Gastgeber lesbar). Regeln: database.rules.json im Repo. */
+let room=null,myGuess={h:0,v:null},fbP=null,pubQ=false,remoteSnap={},lastPub=null,lastHid=0,guessHid=0;
+function client(){return !!(room&&!room.host)}
+const emu=/[?&]emu\b/.test(location.search);
+function fbReady(){return emu||!!window.HH_FIREBASE}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function fb(){
+ if(fbP)return fbP;
+ fbP=loadScript("fb.js").then(()=>{
+  const F=window.FB,cfg=emu?{apiKey:"demo-key",projectId:"demo-hh",databaseURL:"http://"+location.hostname+":9000?ns=demo-hh-default-rtdb"}:window.HH_FIREBASE;
+  const app=F.initializeApp(cfg),auth=F.getAuth(app),db=F.getDatabase(app);
+  if(emu){F.connectAuthEmulator(auth,"http://"+location.hostname+":9099",{disableWarnings:true});F.connectDatabaseEmulator(db,location.hostname,9000)}
+  return F.signInAnonymously(auth).then(c=>({F,db,uid:c.user.uid}));
+ });
+ fbP.catch(()=>{fbP=null});
+ return fbP;
+}
+const R=(k)=>room.F.ref(room.db,"rooms/"+room.code+(k?"/"+k:""));
+const CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const newCode=()=>Array.from({length:5},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("");
+function mpMsg(m){$("mpMsg").textContent=m||""}
+function renderMp(){
+ $("mpBox").classList.toggle("hidden",!fbReady());
+ const on=!!(room&&room.host);
+ $("mpIdle").classList.toggle("hidden",on);$("mpOn").classList.toggle("hidden",!on);
+ if(on)$("mpCodeShow").textContent=room.code;
+}
+/* --- Gastgeber --- */
+async function openRoom(code){
+ mpMsg(t("mpConn"));
+ try{
+  const c=await fb();
+  room={host:true,F:c.F,db:c.db,uid:c.uid,code:code||"",unsub:[]};
+  if(code){const h=await c.F.get(R("host"));if(h.val()!==c.uid)throw 0}
+  else for(let k=0;;k++){room.code=newCode();
+   try{await c.F.set(R(),{host:c.uid,t:c.F.serverTimestamp()});break}catch(e){if(k>4)throw e}}
+  store("hhc-room",{c:room.code,h:1});
+  room.unsub.push(c.F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}}));
+  room.unsub.push(c.F.onValue(R("in"),s=>{room.ins=s.val()||{};if(H&&H.stage==="wait")afterGuesses()}));
+  room.unsub.push(c.F.onValue(R("act"),s=>onActs(s.val()||{})));
+  mpMsg("");renderMp();schedulePub();
+ }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":t("mpErr"));renderMp()}
+}
+function closeRoom(){
+ if(!room)return;const r=room;
+ r.unsub.forEach(u=>u());r.F.remove(R()).catch(()=>{});
+ room=null;store("hhc-room",null);remoteSnap={};
+ players=players.filter(p=>!p.r);invalidate();renderPlayers();renderMp();bar("",t("start"));
+}
+function syncRemote(){ /* beigetretene Handys in die Spielerliste übernehmen (nur zwischen den Spielen) */
+ if(!room||!room.host||started){if(!room)players=players.filter(p=>!p.r);return}
+ const before=players.length;
+ players=players.filter(p=>!p.r||remoteSnap[p.r]);
+ Object.keys(remoteSnap).forEach(u=>{const n=String(remoteSnap[u].n||"").slice(0,20);const p=players.find(x=>x.r===u);
+  if(p)p.n=n;else if(players.length<8)players.push({n,b:0,r:u})});
+ if(players.length!==before)invalidate();
+}
+function schedulePub(){if(!room||!room.host||pubQ)return;pubQ=true;Promise.resolve().then(()=>{pubQ=false;pubNow()})}
+function pubNow(){
+ if(!room||!room.host)return;
+ const st=screen==="setup"||!started&&screen!=="end"?"setup":screen==="end"?"end":H?H.stage:"setup";
+ const P={stage:st,lang,players:players.map(p=>({n:p.n,b:p.b||0,r:p.r||""})),stack:G?G.stack:[],dealer,phase,ph:$("phase").textContent};
+ if(H&&st!=="setup"&&st!=="end"){
+  const q=Q[order[qi]],done=H.stage==="done",open=[0,1,2,3].filter(i=>{const e=$("s"+i);return e&&e.classList.contains("open")&&(i<3||done)});
+  P.hid=H.id;P.seq=H.seq;P.qi=qi;P.qn=Q.length;P.open=open;
+  P.q={q:q.q,h:q.h.map((h,i)=>open.includes(i)?h:""),a:done?q.a:"",n:done?(q.n||""):""};
+  P.unit=H.ans?H.ans.unit:"";P.neg=!!(H.ans&&H.ans.neg);
+  const keep=["inHand","folded","allin","bet","total","cur","minR","turn","sb","bb","stage","note"];
+  if(done)keep.push("won","guess","ans");
+  P.H={};keep.forEach(k=>P.H[k]=H[k]);
+  P.wait=H.stage==="wait"?missingGuess():[];
+ }
+ const js=JSON.stringify(P);if(js===lastPub)return;lastPub=js;
+ room.F.set(R("pub"),JSON.parse(js)).catch(()=>{});
+}
+function missingGuess(){const ins=(room&&room.ins)||{};return H.inHand.filter(i=>isRemote(i)&&ins[players[i].r]!==H.id)}
+function afterGuesses(){
+ if(!room||!room.host){startRound(1);return}
+ if(missingGuess().length){H.stage="wait";show("play");renderPlay();return}
+ H.stage="busy";room.F.set(R("lock"),H.id).catch(()=>{}).then(()=>{if(H&&H.stage==="busy")startRound(1)});
+}
+function onActs(all){
+ if(!H||H.stage!=="bet"||!isRemote(H.turn))return;
+ const a=all[players[H.turn].r];
+ if(!a||a.h!==H.id||a.s!==H.seq)return;
+ if(a.k==="fold"||a.k==="call")act(a.k);
+ else if(a.k==="raise"){const{min,max}=raiseBounds();act("raise",Math.max(min,Math.min(max,Math.round(+a.to)||min)))}
+}
+async function revealGuesses(){
+ try{
+  await room.F.set(R("sd"),H.id);
+  await Promise.all(H.inHand.filter(isRemote).map(i=>room.F.get(R("guess/"+players[i].r)).then(s=>{const v=s.val();if(v&&v.h===H.id)H.guess[i]=v.v}).catch(()=>{})));
+ }catch(e){}
+}
+/* --- Mitspieler --- */
+async function joinRoom(code,name){
+ mpMsg(t("mpConn"));
+ try{
+  const c=await fb();
+  room={host:false,F:c.F,db:c.db,uid:c.uid,code,me:-1,unsub:[]};
+  const h=await c.F.get(R("host"));
+  if(!h.exists()){room=null;store("hhc-room",null);mpMsg(t("mpNoRoom"));return}
+  if(name)await c.F.set(R("players/"+c.uid),{n:name});
+  store("hhc-room",{c:code});
+  const g=await c.F.get(R("guess/"+c.uid)).catch(()=>null);if(g&&g.val())myGuess=g.val();
+  room.unsub.push(c.F.onValue(R("pub"),s=>{if(room&&!room.host)onPub(s.val())}));
+  room.unsub.push(c.F.onValue(R("host"),s=>{if(room&&!room.host&&!s.exists())leaveRoom(t("mpClosed"))}));
+  mpMsg("");awake.on();onPub(null);
+ }catch(e){room=null;mpMsg(t("mpErr"))}
+}
+function leaveRoom(msg){
+ if(room){room.unsub.forEach(u=>u());if(room.F&&!msg)room.F.remove(R("players/"+room.uid)).catch(()=>{})}
+ room=null;store("hhc-room",null);lastHid=0;H=null;G=null;started=false;awake.off();
+ players=load("hhc-players",[]);toSetup();mpMsg(msg||"");
+}
+function arr(x){return Array.isArray(x)?x:x?Object.assign([],x):[]}
+function onPub(P){
+ lastPub=P;
+ const me=P?arr(P.players).findIndex(p=>p&&p.r===room.uid):-1;
+ room.me=me;
+ if(!P||P.stage==="setup"||P.stage==="end"&&me<0||me<0){roomScreen(P,me);return}
+ players=arr(P.players);G={stack:arr(P.stack)};dealer=P.dealer;phase=P.phase||0;
+ if(P.stage==="end"){started=false;show("end");
+  const rank=players.map((_,i)=>i).sort((a,b)=>G.stack[b]-G.stack[a]);
+  $("winner").textContent=t("winner")(pName(rank[0]));
+  $("ranking").innerHTML=rank.map(i=>`<li><i class="c" style="--c:${pColor(i)}"></i><span class="nm">${esc(pName(i))}</span><b>${chips(G.stack[i]||0)}</b></li>`).join("");
+  H=null;bar("",t("mpLeave"));return}
+ const h=P.H||{},wasTurn=H&&H.turn===me&&H.stage==="bet";
+ H={id:P.hid,seq:P.seq,inHand:arr(h.inHand),folded:h.folded||{},allin:h.allin||{},bet:arr(h.bet),total:arr(h.total),cur:h.cur||0,minR:h.minR||BB(),turn:h.turn==null?-1:h.turn,sb:h.sb,bb:h.bb,stage:h.stage,note:h.note||"",
+  won:h.won||null,guess:h.guess||{},ans:h.ans||{unit:P.unit,neg:P.neg}};
+ H.inHand.forEach(i=>{H.bet[i]=H.bet[i]||0;H.total[i]=H.total[i]||0});
+ started=true;
+ const inHand=H.inHand.includes(me);
+ if(inHand&&myGuess.h!==H.id&&(H.stage==="intro"||H.stage==="wait")){
+  if(screen!=="guess"||guessHid!==H.id){guessHid=H.id;toGuessRemote(P)}
+  return}
+ if(lastHid!==H.id){lastHid=H.id;show("play");buildSlots(P.q);$("qText").textContent=P.q.q;$("result").classList.add("hidden")}
+ else if(screen!=="play")show("play");
+ $("qCount").innerHTML=esc(t("qCount")(P.qi+1,P.qn)).replace(/(\d+)/g,"<b>$1</b>");
+ $("dealer").textContent=pName(dealer);
+ arr(P.open).forEach(i=>{const s=$("s"+i);if(s&&!s.classList.contains("open")){
+  if(i<3)s.querySelector(".t").textContent=P.q.h[i];else{s.querySelector(".big").textContent=P.q.a;if(P.q.n)s.querySelector(".big").insertAdjacentHTML("afterend",`<div class="note">${esc(P.q.n)}</div>`)}
+  s.classList.add("open");haptic.reveal()}});
+ renderTable();
+ if(H.stage==="done")renderResult();else $("result").classList.add("hidden");
+ if(H.stage==="bet"&&H.turn===me){
+  if(!wasTurn){haptic.alarm();raising=false}
+  const toCall=H.cur-H.bet[me],st=G.stack[me];
+  bar(`${t("turn")(pName(me))} · ${t("round")(phase+1)}`,"");
+  $("callBtn").textContent=toCall<=0?t("check"):toCall>=st?`${t("allin")} ${chips(st)}`:t("call")(chips(toCall));
+  $("raiseBtn").textContent=H.cur>0?t("raise"):t("bet");$("raiseBtn").disabled=st<=toCall;renderRaise();return}
+ raising=false;
+ const txt=H.stage==="wait"?t("waitGuess")(arr(P.wait).map(pName).join(", ")):H.stage==="done"?H.note:inHand&&H.stage==="intro"?t("mpGuessed"):(P.ph||"");
+ bar(txt,"");
+}
+function roomScreen(P,me){
+ show("room");H=null;started=false;
+ $("roomCode").textContent=room.code;
+ $("roomText").textContent=P&&P.stage!=="setup"&&me<0?t("mpRunning"):t("mpWait");
+ const ps=P?arr(P.players):[];
+ $("roomPlayers").innerHTML=ps.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:""}${p.r===room.uid?" ✓":""}</span></div>`).join("");
+ bar("",t("mpLeave"));
+}
+function toGuessRemote(P){
+ show("guess");
+ $("gWho").textContent=pName(room.me);$("gWho").style.setProperty("--c",pColor(room.me));
+ $("gQ").textContent=P.q.q;$("gUnit").textContent=P.unit||"";$("gNeg").classList.toggle("hidden",!P.neg);
+ $("gIn").value="";$("gPrev").textContent="";
+ bar(t("yourGuess"),t("submit"));setTimeout(()=>$("gIn").focus(),50);
+}
+async function submitRemoteGuess(){
+ const v=parseGuess($("gIn").value);
+ if(v==null){$("gPrev").textContent=t("enterNumber");$("gIn").focus();return}
+ const h=H.id;$("gIn").blur();haptic.tap();
+ try{await room.F.set(R("guess/"+room.uid),{h,v});await room.F.set(R("in/"+room.uid),h);myGuess={h,v};onPub(lastPub)}
+ catch(e){$("gPrev").textContent=t("mpErr")}
+}
+function sendAct(k,to){
+ if(!H||H.turn!==room.me)return;haptic.tap();raising=false;
+ room.F.set(R("act/"+room.uid),{h:H.id,s:H.seq,k,to:to||0}).catch(()=>{});
+ $("acts").classList.add("hidden");$("rz").classList.add("hidden");
+}
+function clientMain(){
+ if(screen==="guess"){submitRemoteGuess();return}
+ if(screen==="room"||screen==="end")leaveRoom();
+}
+/* --- Bedienelemente --- */
+$("mpHost").addEventListener("click",()=>{if(!room)openRoom()});
+$("mpClose").addEventListener("click",closeRoom);
+$("mpJoin").addEventListener("submit",e=>{
+ e.preventDefault();const code=$("mpCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""),name=$("mpName").value.trim().slice(0,20);
+ if(code.length!==5||!name){mpMsg(t("mpNeedName"));return}
+ store("hhc-myname",name);joinRoom(code,name);
+});
+$("mpName").value=load("hhc-myname","");
+{const saved=load("hhc-room",null);if(saved&&saved.c&&fbReady()){saved.h?openRoom(saved.c):joinRoom(saved.c,"")}}
 /* ---------- Start ---------- */
 toSetup();
 fetch("questions/questions.json").then(r=>r.json()).then(d=>{ALL=Array.isArray(d)?d.filter(x=>x&&x.q&&Array.isArray(x.h)&&x.h.length===3&&x.a&&parseAnswer(x)):[]}).catch(()=>{ALL=[]});
