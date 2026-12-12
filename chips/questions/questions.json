@@ -1,0 +1,8476 @@
+[
+{
+"id": "geo-001",
+"lang": "de",
+"category": "geography",
+"difficulty": 1,
+"q": "Wie viele Stufen führen vom Boden bis zur Spitze des Eiffelturms?",
+"h": [
+"Mehr als 1.000.",
+"674 davon führen bis zur zweiten Etage.",
+"Die Zahl endet auf 5."
+],
+"a": "1.665",
+"n": "Besucher dürfen nur bis zur zweiten Etage steigen."
+},
+{
+"id": "geo-001",
+"lang": "en",
+"category": "geography",
+"difficulty": 1,
+"q": "How many steps lead from the ground to the top of the Eiffel Tower?",
+"h": [
+"More than 1,000.",
+"674 of them take you to the second floor.",
+"The number ends in 5."
+],
+"a": "1,665",
+"n": "Visitors can only climb as far as the second floor."
+},
+{
+"id": "geo-002",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie hoch ist der Berliner Fernsehturm (in Metern)?",
+"h": [
+"Höher als der Eiffelturm (330 m).",
+"Niedriger als 400 m.",
+"Die Quersumme ist 17."
+],
+"a": "368 m",
+"n": "Fertiggestellt 1969."
+},
+{
+"id": "geo-002",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How tall is the Berlin TV Tower (in metres)?",
+"h": [
+"Taller than the Eiffel Tower (330 m).",
+"Shorter than 400 m.",
+"Its digits add up to 17."
+],
+"a": "368 m",
+"n": "Completed in 1969."
+},
+{
+"id": "sci-001",
+"lang": "de",
+"category": "science",
+"difficulty": 1,
+"q": "Wie viele Knochen hat ein erwachsener Mensch?",
+"h": [
+"Babys haben mehr, weil manche Knochen erst später verwachsen.",
+"Hände und Füße zusammen haben über 100 davon.",
+"Zwischen 200 und 220."
+],
+"a": "206",
+"n": ""
+},
+{
+"id": "sci-001",
+"lang": "en",
+"category": "science",
+"difficulty": 1,
+"q": "How many bones does an adult human have?",
+"h": [
+"Babies have more, because some bones fuse later.",
+"Hands and feet together account for over 100 of them.",
+"Between 200 and 220."
+],
+"a": "206",
+"n": ""
+},
+{
+"id": "tech-001",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr wurde die erste SMS verschickt?",
+"h": [
+"Im 20. Jahrhundert.",
+"Nach dem Mauerfall.",
+"Im selben Jahr fanden Olympische Sommerspiele statt."
+],
+"a": "1992",
+"n": "Der Text lautete „Merry Christmas“."
+},
+{
+"id": "tech-001",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year was the first text message (SMS) sent?",
+"h": [
+"In the 20th century.",
+"After the fall of the Berlin Wall.",
+"The Summer Olympics took place that same year."
+],
+"a": "1992",
+"n": "It said “Merry Christmas”."
+},
+{
+"id": "geo-003",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie lang ist die Chinesische Mauer mit allen Abschnitten (in km)?",
+"h": [
+"Mehr als 10.000 km.",
+"Länger als der halbe Erdumfang (rund 20.000 km).",
+"Weniger als 25.000 km."
+],
+"a": "21.196 km",
+"n": "Laut chinesischer Vermessung von 2012."
+},
+{
+"id": "geo-003",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How long is the Great Wall of China including all its sections (in km)?",
+"h": [
+"More than 10,000 km.",
+"Longer than half the Earth's circumference (about 20,000 km).",
+"Less than 25,000 km."
+],
+"a": "21,196 km",
+"n": "According to China's 2012 survey."
+},
+{
+"id": "cult-001",
+"lang": "de",
+"category": "culture",
+"difficulty": 1,
+"q": "Wie viele Tasten hat ein normales Klavier?",
+"h": [
+"Weniger als 100.",
+"52 davon sind weiß.",
+"Die Zahl ist durch 11 teilbar."
+],
+"a": "88",
+"n": "52 weiße und 36 schwarze."
+},
+{
+"id": "cult-001",
+"lang": "en",
+"category": "culture",
+"difficulty": 1,
+"q": "How many keys does a standard piano have?",
+"h": [
+"Fewer than 100.",
+"52 of them are white.",
+"The number is divisible by 11."
+],
+"a": "88",
+"n": "52 white and 36 black."
+},
+{
+"id": "geo-004",
+"lang": "de",
+"category": "geography",
+"difficulty": 1,
+"q": "Wie hoch ist der Mount Everest (in Metern)?",
+"h": [
+"Über 8.000 m.",
+"Der K2, zweithöchster Berg der Welt, ist 8.611 m hoch.",
+"Die Zahl endet auf 9."
+],
+"a": "8.849 m",
+"n": "Offizielle Messung von 2020."
+},
+{
+"id": "geo-004",
+"lang": "en",
+"category": "geography",
+"difficulty": 1,
+"q": "How tall is Mount Everest (in metres)?",
+"h": [
+"Over 8,000 m.",
+"K2, the second-highest mountain, is 8,611 m.",
+"The number ends in 9."
+],
+"a": "8,849 m",
+"n": "Official measurement from 2020."
+},
+{
+"id": "hist-001",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Wie alt wurde Johann Wolfgang von Goethe?",
+"h": [
+"Älter als 70.",
+"Er wurde 1749 geboren.",
+"Er starb zwischen 1830 und 1835."
+],
+"a": "82",
+"n": "Gestorben 1832 in Weimar."
+},
+{
+"id": "hist-001",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "How old was Johann Wolfgang von Goethe when he died?",
+"h": [
+"Older than 70.",
+"He was born in 1749.",
+"He died between 1830 and 1835."
+],
+"a": "82",
+"n": "Died in Weimar in 1832."
+},
+{
+"id": "tech-002",
+"lang": "de",
+"category": "tech",
+"difficulty": 1,
+"q": "In welchem Jahr kam das erste iPhone in den Handel?",
+"h": [
+"Im 21. Jahrhundert.",
+"Zwischen 2004 und 2010.",
+"Es ist ein ungerades Jahr."
+],
+"a": "2007",
+"n": "Im Juni in den USA, im November in Deutschland."
+},
+{
+"id": "tech-002",
+"lang": "en",
+"category": "tech",
+"difficulty": 1,
+"q": "In which year did the first iPhone go on sale?",
+"h": [
+"In the 21st century.",
+"Between 2004 and 2010.",
+"It's an odd year."
+],
+"a": "2007",
+"n": "June in the US, November in Germany."
+},
+{
+"id": "sci-002",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie oft schlägt das Herz eines Erwachsenen in Ruhe ungefähr pro Tag?",
+"h": [
+"Mehr als 50.000-mal.",
+"Der Ruhepuls liegt bei etwa 70 Schlägen pro Minute.",
+"Es ist eine sechsstellige Zahl."
+],
+"a": "rund 100.000",
+"n": "70 Schläge × 1.440 Minuten ≈ 100.800."
+},
+{
+"id": "sci-002",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "Roughly how many times does an adult's heart beat at rest in one day?",
+"h": [
+"More than 50,000 times.",
+"A resting pulse is about 70 beats per minute.",
+"It's a six-digit number."
+],
+"a": "about 100,000",
+"n": "70 beats × 1,440 minutes ≈ 100,800."
+},
+{
+"id": "hist-002",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Wie viele Sitze hat der Deutsche Bundestag seit der Wahl 2025?",
+"h": [
+"Mehr als 500.",
+"Weniger als in der Wahlperiode davor (733).",
+"Die Zahl endet auf 30."
+],
+"a": "630",
+"n": "Durch die Wahlrechtsreform gedeckelt.",
+"asOf": "2025-03"
+},
+{
+"id": "hist-002",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "How many seats has the German Bundestag had since the 2025 election?",
+"h": [
+"More than 500.",
+"Fewer than in the previous term (733).",
+"The number ends in 30."
+],
+"a": "630",
+"n": "Capped by the electoral reform.",
+"asOf": "2025-03"
+},
+{
+"id": "sci-003",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie weit ist der Mond im Mittel von der Erde entfernt (in km)?",
+"h": [
+"Mehr als 100.000 km.",
+"Etwa 30 Erddurchmesser passen dazwischen.",
+"Zwischen 350.000 und 400.000 km."
+],
+"a": "384.400 km",
+"n": "Mittelwert, die Umlaufbahn ist elliptisch."
+},
+{
+"id": "sci-003",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "What is the average distance from the Earth to the Moon (in km)?",
+"h": [
+"More than 100,000 km.",
+"About 30 Earth diameters fit in between.",
+"Between 350,000 and 400,000 km."
+],
+"a": "384,400 km",
+"n": "Average value, the orbit is elliptical."
+},
+{
+"id": "geo-005",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie viele Stockwerke hat der Burj Khalifa in Dubai?",
+"h": [
+"Mehr als 100.",
+"Das Gebäude ist 828 m hoch.",
+"Zwischen 150 und 170."
+],
+"a": "163",
+"n": "Oberirdische Stockwerke."
+},
+{
+"id": "geo-005",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How many floors does the Burj Khalifa in Dubai have?",
+"h": [
+"More than 100.",
+"The building is 828 m tall.",
+"Between 150 and 170."
+],
+"a": "163",
+"n": "Floors above ground."
+},
+{
+"id": "sci-004",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viele Tage braucht der Mars für eine Runde um die Sonne?",
+"h": [
+"Länger als ein Erdjahr.",
+"Kürzer als zwei Erdjahre.",
+"Zwischen 650 und 700 Tagen."
+],
+"a": "687 Tage",
+"n": "Gerechnet in Erdtagen."
+},
+{
+"id": "sci-004",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How many days does Mars take to orbit the Sun once?",
+"h": [
+"Longer than one Earth year.",
+"Shorter than two Earth years.",
+"Between 650 and 700 days."
+],
+"a": "687 days",
+"n": "Counted in Earth days."
+},
+{
+"id": "hist-003",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Wie viele Jahre dauerte der Hundertjährige Krieg tatsächlich?",
+"h": [
+"Mehr als 100.",
+"Er begann 1337.",
+"Zwischen 110 und 120."
+],
+"a": "116 Jahre",
+"n": "1337 bis 1453."
+},
+{
+"id": "hist-003",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "How many years did the Hundred Years' War actually last?",
+"h": [
+"More than 100.",
+"It began in 1337.",
+"Between 110 and 120."
+],
+"a": "116 years",
+"n": "1337 to 1453."
+},
+{
+"id": "geo-006",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie hoch ist die Zugspitze, Deutschlands höchster Berg (in Metern)?",
+"h": [
+"Zwischen 2.500 und 3.000 m.",
+"Der Mont Blanc ist gut 1.800 m höher.",
+"Die Quersumme ist 19."
+],
+"a": "2.962 m",
+"n": ""
+},
+{
+"id": "geo-006",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How tall is the Zugspitze, Germany's highest mountain (in metres)?",
+"h": [
+"Between 2,500 and 3,000 m.",
+"Mont Blanc is a good 1,800 m taller.",
+"Its digits add up to 19."
+],
+"a": "2,962 m",
+"n": ""
+},
+{
+"id": "hist-004",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "Wie viele Menschen haben bisher den Mond betreten?",
+"h": [
+"Weniger als 20.",
+"Alle Landungen fanden zwischen 1969 und 1972 statt.",
+"Es ist eine gerade Zahl."
+],
+"a": "12",
+"n": "Sechs Apollo-Missionen mit je zwei Astronauten auf der Oberfläche."
+},
+{
+"id": "hist-004",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "How many people have walked on the Moon so far?",
+"h": [
+"Fewer than 20.",
+"All landings happened between 1969 and 1972.",
+"It's an even number."
+],
+"a": "12",
+"n": "Six Apollo missions, two astronauts each on the surface."
+},
+{
+"id": "sport-001",
+"lang": "de",
+"category": "sports",
+"difficulty": 1,
+"q": "Wie viele Tore schoss Deutschland im WM-Halbfinale 2014 gegen Brasilien?",
+"h": [
+"Mehr als 4.",
+"Zur Halbzeit stand es 5:0.",
+"Es ist eine ungerade Zahl."
+],
+"a": "7",
+"n": "Endstand 7:1."
+},
+{
+"id": "sport-001",
+"lang": "en",
+"category": "sports",
+"difficulty": 1,
+"q": "How many goals did Germany score against Brazil in the 2014 World Cup semi-final?",
+"h": [
+"More than 4.",
+"It was 5–0 at half-time.",
+"It's an odd number."
+],
+"a": "7",
+"n": "Final score 7–1."
+},
+{
+"id": "sport-002",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie lautet Usain Bolts Weltrekord über 100 m (in Sekunden)?",
+"h": [
+"Unter 10 Sekunden.",
+"Unter 9,7 Sekunden.",
+"Zwischen 9,55 und 9,60."
+],
+"a": "9,58 s",
+"n": "Aufgestellt 2009 in Berlin."
+},
+{
+"id": "sport-002",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "What is Usain Bolt's 100 m world record (in seconds)?",
+"h": [
+"Under 10 seconds.",
+"Under 9.7 seconds.",
+"Between 9.55 and 9.60."
+],
+"a": "9.58 s",
+"n": "Set in Berlin in 2009."
+},
+{
+"id": "cult-002",
+"lang": "de",
+"category": "culture",
+"difficulty": 3,
+"q": "Wie viele Saiten hat eine klassische Konzertharfe?",
+"h": [
+"Mehr als 30.",
+"Weniger als 50.",
+"Zwischen 45 und 50, und ungerade."
+],
+"a": "47",
+"n": ""
+},
+{
+"id": "cult-002",
+"lang": "en",
+"category": "culture",
+"difficulty": 3,
+"q": "How many strings does a classical concert harp have?",
+"h": [
+"More than 30.",
+"Fewer than 50.",
+"Between 45 and 50, and odd."
+],
+"a": "47",
+"n": ""
+},
+{
+"id": "hist-005",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Wie viele Staaten sind Mitglied der Vereinten Nationen?",
+"h": [
+"Mehr als 150.",
+"Weniger als 200.",
+"Die Zahl endet auf 3."
+],
+"a": "193",
+"n": "Zuletzt trat 2011 der Südsudan bei.",
+"asOf": "2011-07"
+},
+{
+"id": "hist-005",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "How many countries are members of the United Nations?",
+"h": [
+"More than 150.",
+"Fewer than 200.",
+"The number ends in 3."
+],
+"a": "193",
+"n": "South Sudan was the latest to join, in 2011.",
+"asOf": "2011-07"
+},
+{
+"id": "geo-007",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie lang ist der Erdumfang am Äquator (in km)?",
+"h": [
+"Mehr als 30.000 km.",
+"Weniger als 50.000 km.",
+"Zwischen 40.000 und 40.100 km."
+],
+"a": "40.075 km",
+"n": ""
+},
+{
+"id": "geo-007",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How long is the Earth's circumference at the equator (in km)?",
+"h": [
+"More than 30,000 km.",
+"Less than 50,000 km.",
+"Between 40,000 and 40,100 km."
+],
+"a": "40,075 km",
+"n": ""
+},
+{
+"id": "sci-005",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viele chemische Elemente umfasst das Periodensystem?",
+"h": [
+"Mehr als 100.",
+"Das schwerste heißt Oganesson.",
+"Eine gerade Zahl zwischen 110 und 120."
+],
+"a": "118",
+"n": ""
+},
+{
+"id": "sci-005",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How many chemical elements are in the periodic table?",
+"h": [
+"More than 100.",
+"The heaviest is called Oganesson.",
+"An even number between 110 and 120."
+],
+"a": "118",
+"n": ""
+},
+{
+"id": "tech-003",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr ging Wikipedia online?",
+"h": [
+"Nach 1995.",
+"Vor der Gründung von Facebook (2004).",
+"Es ist ein ungerades Jahr."
+],
+"a": "2001",
+"n": "Am 15. Januar."
+},
+{
+"id": "tech-003",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year did Wikipedia go online?",
+"h": [
+"After 1995.",
+"Before Facebook was founded (2004).",
+"It's an odd year."
+],
+"a": "2001",
+"n": "On 15 January."
+},
+{
+"id": "geo-008",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie lang ist der Rhein (in km)?",
+"h": [
+"Mehr als 1.000 km.",
+"Kürzer als die Donau (2.850 km).",
+"Zwischen 1.200 und 1.250 km, Quersumme 9."
+],
+"a": "1.233 km",
+"n": "Lange stand in Lexika 1.320 km – ein Zahlendreher."
+},
+{
+"id": "geo-008",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How long is the Rhine (in km)?",
+"h": [
+"More than 1,000 km.",
+"Shorter than the Danube (2,850 km).",
+"Between 1,200 and 1,250 km, digits add up to 9."
+],
+"a": "1,233 km",
+"n": "Encyclopaedias long said 1,320 km, a transposition error."
+},
+{
+"id": "geo-009",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie groß ist der Bodensee (in km²)?",
+"h": [
+"Mehr als 500 km².",
+"An ihm liegen Deutschland, Österreich und die Schweiz.",
+"Eine gerade Zahl zwischen 530 und 540."
+],
+"a": "536 km²",
+"n": ""
+},
+{
+"id": "geo-009",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How large is Lake Constance (in km²)?",
+"h": [
+"More than 500 km².",
+"Germany, Austria and Switzerland share its shores.",
+"An even number between 530 and 540."
+],
+"a": "536 km²",
+"n": ""
+},
+{
+"id": "geo-010",
+"lang": "de",
+"category": "geography",
+"difficulty": 1,
+"q": "Wie viele Staaten gibt es in Afrika?",
+"h": [
+"Mehr als 50.",
+"Der jüngste ist der Südsudan (2011).",
+"Eine gerade Zahl zwischen 50 und 58."
+],
+"a": "54",
+"n": "Gezählt werden die von der UN anerkannten Staaten.",
+"asOf": "2026-12"
+},
+{
+"id": "geo-010",
+"lang": "en",
+"category": "geography",
+"difficulty": 1,
+"q": "How many countries are there in Africa?",
+"h": [
+"More than 50.",
+"The newest is South Sudan (2011).",
+"An even number between 50 and 58."
+],
+"a": "54",
+"n": "Counting UN-recognised states.",
+"asOf": "2026-12"
+},
+{
+"id": "geo-011",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie lang ist der Nil (in km)?",
+"h": [
+"Mehr als 5.000 km.",
+"Der Amazonas ist mit rund 6.400 km ähnlich lang.",
+"Zwischen 6.600 und 6.700 km, ein Vielfaches von 50."
+],
+"a": "6.650 km",
+"n": "Je nach Messung ist der Amazonas länger."
+},
+{
+"id": "geo-011",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How long is the Nile (in km)?",
+"h": [
+"More than 5,000 km.",
+"The Amazon is similar, at about 6,400 km.",
+"Between 6,600 and 6,700 km, a multiple of 50."
+],
+"a": "6,650 km",
+"n": "Depending on the measurement, the Amazon is longer."
+},
+{
+"id": "geo-012",
+"lang": "de",
+"category": "geography",
+"difficulty": 3,
+"q": "Wie tief ist der Baikalsee an seiner tiefsten Stelle (in Metern)?",
+"h": [
+"Er ist der tiefste See der Welt, über 1.000 m.",
+"Zwischen 1.600 und 1.700 m.",
+"Eine gerade Zahl mit Quersumme 13."
+],
+"a": "1.642 m",
+"n": "Er enthält rund 20 % des flüssigen Süßwassers der Erde."
+},
+{
+"id": "geo-012",
+"lang": "en",
+"category": "geography",
+"difficulty": 3,
+"q": "How deep is Lake Baikal at its deepest point (in metres)?",
+"h": [
+"It's the deepest lake in the world, over 1,000 m.",
+"Between 1,600 and 1,700 m.",
+"An even number whose digits add up to 13."
+],
+"a": "1,642 m",
+"n": "It holds about 20% of the Earth's liquid fresh water."
+},
+{
+"id": "geo-013",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie groß ist die Vatikanstadt (in km²)?",
+"h": [
+"Der kleinste Staat der Welt.",
+"Weniger als 1 km².",
+"Zwischen 0,4 und 0,5 km²."
+],
+"a": "0,44 km²",
+"n": "Etwa 60 Fußballfelder."
+},
+{
+"id": "geo-013",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How large is Vatican City (in km²)?",
+"h": [
+"The smallest country in the world.",
+"Less than 1 km².",
+"Between 0.4 and 0.5 km²."
+],
+"a": "0.44 km²",
+"n": "About 60 football pitches."
+},
+{
+"id": "geo-014",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie groß ist Russland (in Millionen km²)?",
+"h": [
+"Mehr als 10 Millionen km².",
+"Kanada, das zweitgrößte Land, hat knapp 10 Millionen km².",
+"Zwischen 17 und 18 Millionen km²."
+],
+"a": "17,1 Mio. km²",
+"n": "Rund ein Neuntel der Landfläche der Erde."
+},
+{
+"id": "geo-014",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How large is Russia (in million km²)?",
+"h": [
+"More than 10 million km².",
+"Canada, the second largest country, has almost 10 million km².",
+"Between 17 and 18 million km²."
+],
+"a": "17.1 million km²",
+"n": "About one ninth of the Earth's land area."
+},
+{
+"id": "geo-015",
+"lang": "de",
+"category": "geography",
+"difficulty": 3,
+"q": "Wie hoch ist der Salto Ángel, der höchste Wasserfall der Welt (in Metern)?",
+"h": [
+"Mehr als 900 m.",
+"Er liegt in Venezuela.",
+"Zwischen 950 und 1.000 m, die Zahl endet auf 9."
+],
+"a": "979 m",
+"n": "Die größte freie Fallstrecke beträgt 807 m."
+},
+{
+"id": "geo-015",
+"lang": "en",
+"category": "geography",
+"difficulty": 3,
+"q": "How tall is Angel Falls, the world's highest waterfall (in metres)?",
+"h": [
+"More than 900 m.",
+"It is in Venezuela.",
+"Between 950 and 1,000 m, the number ends in 9."
+],
+"a": "979 m",
+"n": "The longest uninterrupted drop is 807 m."
+},
+{
+"id": "geo-016",
+"lang": "de",
+"category": "geography",
+"difficulty": 1,
+"q": "Wie viele Nachbarländer hat Deutschland?",
+"h": [
+"Mehr als 6.",
+"Österreich, die Schweiz und Frankreich gehören dazu.",
+"Eine ungerade Zahl."
+],
+"a": "9",
+"n": "Kein Land in Europa hat mehr Nachbarn als Deutschland und Russland."
+},
+{
+"id": "geo-016",
+"lang": "en",
+"category": "geography",
+"difficulty": 1,
+"q": "How many neighbouring countries does Germany have?",
+"h": [
+"More than 6.",
+"Austria, Switzerland and France are among them.",
+"An odd number."
+],
+"a": "9",
+"n": "No European country has more neighbours except Russia."
+},
+{
+"id": "geo-017",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie hoch ist der Kilimandscharo (in Metern)?",
+"h": [
+"Höchster Berg Afrikas, über 5.000 m.",
+"Zwischen 5.800 und 5.900 m.",
+"Die Quersumme ist 27."
+],
+"a": "5.895 m",
+"n": ""
+},
+{
+"id": "geo-017",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How tall is Mount Kilimanjaro (in metres)?",
+"h": [
+"Africa's highest mountain, over 5,000 m.",
+"Between 5,800 and 5,900 m.",
+"Its digits add up to 27."
+],
+"a": "5,895 m",
+"n": ""
+},
+{
+"id": "geo-018",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie hoch ist der Großglockner, Österreichs höchster Berg (in Metern)?",
+"h": [
+"Höher als die Zugspitze (2.962 m).",
+"Zwischen 3.700 und 3.800 m.",
+"Bis 3.800 m fehlen weniger als 5 m."
+],
+"a": "3.798 m",
+"n": ""
+},
+{
+"id": "geo-018",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How tall is the Grossglockner, Austria's highest mountain (in metres)?",
+"h": [
+"Taller than the Zugspitze (2,962 m).",
+"Between 3,700 and 3,800 m.",
+"It is less than 5 m short of 3,800 m."
+],
+"a": "3,798 m",
+"n": ""
+},
+{
+"id": "geo-019",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie groß ist Deutschland (in km²)?",
+"h": [
+"Mehr als 300.000 km².",
+"Frankreich ist rund 1,5-mal so groß.",
+"Zwischen 350.000 und 360.000 km²."
+],
+"a": "rund 357.600 km²",
+"n": ""
+},
+{
+"id": "geo-019",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How large is Germany (in km²)?",
+"h": [
+"More than 300,000 km².",
+"France is about 1.5 times as large.",
+"Between 350,000 and 360,000 km²."
+],
+"a": "about 357,600 km²",
+"n": ""
+},
+{
+"id": "geo-020",
+"lang": "de",
+"category": "geography",
+"difficulty": 3,
+"q": "Aus wie vielen Inseln bestehen die Malediven ungefähr?",
+"h": [
+"Mehr als 1.000.",
+"Nur rund 200 davon sind bewohnt.",
+"Zwischen 1.150 und 1.200."
+],
+"a": "rund 1.190",
+"n": "Verteilt auf 26 Atolle."
+},
+{
+"id": "geo-020",
+"lang": "en",
+"category": "geography",
+"difficulty": 3,
+"q": "Roughly how many islands make up the Maldives?",
+"h": [
+"More than 1,000.",
+"Only about 200 of them are inhabited.",
+"Between 1,150 and 1,200."
+],
+"a": "about 1,190",
+"n": "Spread across 26 atolls."
+},
+{
+"id": "geo-021",
+"lang": "de",
+"category": "geography",
+"difficulty": 3,
+"q": "Wie hoch ist der Vaalserberg, der höchste Punkt der europäischen Niederlande (in Metern)?",
+"h": [
+"Unter 500 m.",
+"Dort treffen Belgien, Deutschland und die Niederlande aufeinander.",
+"Zwischen 300 und 350 m, Quersumme 7."
+],
+"a": "322 m",
+"n": ""
+},
+{
+"id": "geo-021",
+"lang": "en",
+"category": "geography",
+"difficulty": 3,
+"q": "How high is the Vaalserberg, the highest point of the European Netherlands (in metres)?",
+"h": [
+"Under 500 m.",
+"Belgium, Germany and the Netherlands meet there.",
+"Between 300 and 350 m, digits add up to 7."
+],
+"a": "322 m",
+"n": ""
+},
+{
+"id": "geo-022",
+"lang": "de",
+"category": "geography",
+"difficulty": 3,
+"q": "Wie viele Meter unter dem Meeresspiegel liegt der tiefste Landpunkt Deutschlands?",
+"h": [
+"Weniger als 10 m.",
+"Er liegt in Schleswig-Holstein.",
+"Zwischen 3 und 4 m."
+],
+"a": "3,54 m",
+"n": "In Neuendorf-Sachsenbande in der Wilstermarsch."
+},
+{
+"id": "geo-022",
+"lang": "en",
+"category": "geography",
+"difficulty": 3,
+"q": "How many metres below sea level is Germany's lowest point on land?",
+"h": [
+"Less than 10 m.",
+"It is in Schleswig-Holstein.",
+"Between 3 and 4 m."
+],
+"a": "3.54 m",
+"n": "In Neuendorf-Sachsenbande in the Wilster Marsh."
+},
+{
+"id": "geo-023",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie groß ist die Sahara (in Millionen km²)?",
+"h": [
+"Mehr als 5 Millionen km².",
+"Fast so groß wie die USA (9,8 Mio. km²).",
+"Zwischen 9 und 9,5 Millionen km²."
+],
+"a": "rund 9,2 Mio. km²",
+"n": "Größte Trockenwüste außerhalb der Polargebiete."
+},
+{
+"id": "geo-023",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How large is the Sahara (in million km²)?",
+"h": [
+"More than 5 million km².",
+"Almost as large as the USA (9.8 million km²).",
+"Between 9 and 9.5 million km²."
+],
+"a": "about 9.2 million km²",
+"n": "The largest hot desert in the world."
+},
+{
+"id": "geo-024",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie viele EU-Staaten zahlen mit dem Euro?",
+"h": [
+"Mehr als 15.",
+"Zuletzt kamen Kroatien (2023) und Bulgarien (2026) dazu.",
+"Zwischen 19 und 23."
+],
+"a": "21",
+"n": "",
+"asOf": "2026-12"
+},
+{
+"id": "geo-024",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How many EU countries use the euro?",
+"h": [
+"More than 15.",
+"The latest to join were Croatia (2023) and Bulgaria (2026).",
+"Between 19 and 23."
+],
+"a": "21",
+"n": "",
+"asOf": "2026-12"
+},
+{
+"id": "geo-025",
+"lang": "de",
+"category": "geography",
+"difficulty": 1,
+"q": "Wie hoch ist der Kölner Dom (in Metern)?",
+"h": [
+"Über 150 m.",
+"Das Ulmer Münster ist mit 161,5 m noch höher.",
+"Eine ungerade Zahl zwischen 155 und 160."
+],
+"a": "157 m",
+"n": "Fertiggestellt 1880 nach über 600 Jahren Bauzeit."
+},
+{
+"id": "geo-025",
+"lang": "en",
+"category": "geography",
+"difficulty": 1,
+"q": "How tall is Cologne Cathedral (in metres)?",
+"h": [
+"Over 150 m.",
+"Ulm Minster is even taller at 161.5 m.",
+"An odd number between 155 and 160."
+],
+"a": "157 m",
+"n": "Completed in 1880 after more than 600 years of construction."
+},
+{
+"id": "geo-026",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie hoch ist die Freiheitsstatue samt Sockel (in Metern)?",
+"h": [
+"Mehr als 50 m.",
+"Die Figur allein misst 46 m.",
+"Eine ungerade Zahl zwischen 90 und 100."
+],
+"a": "93 m",
+"n": "Vom Boden bis zur Fackelspitze."
+},
+{
+"id": "geo-026",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How tall is the Statue of Liberty including its pedestal (in metres)?",
+"h": [
+"More than 50 m.",
+"The figure alone measures 46 m.",
+"An odd number between 90 and 100."
+],
+"a": "93 m",
+"n": "From the ground to the tip of the torch."
+},
+{
+"id": "geo-027",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie lang ist der Panamakanal (in km)?",
+"h": [
+"Weniger als 100 km.",
+"Eröffnet 1914.",
+"Zwischen 80 und 85 km."
+],
+"a": "82 km",
+"n": ""
+},
+{
+"id": "geo-027",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How long is the Panama Canal (in km)?",
+"h": [
+"Less than 100 km.",
+"Opened in 1914.",
+"Between 80 and 85 km."
+],
+"a": "82 km",
+"n": ""
+},
+{
+"id": "geo-028",
+"lang": "de",
+"category": "geography",
+"difficulty": 3,
+"q": "Wie lang ist der Suezkanal (in km)?",
+"h": [
+"Länger als der Panamakanal (82 km).",
+"Weniger als 200 km.",
+"Zwischen 190 und 196 km."
+],
+"a": "193 km",
+"n": "Eröffnet 1869."
+},
+{
+"id": "geo-028",
+"lang": "en",
+"category": "geography",
+"difficulty": 3,
+"q": "How long is the Suez Canal (in km)?",
+"h": [
+"Longer than the Panama Canal (82 km).",
+"Less than 200 km.",
+"Between 190 and 196 km."
+],
+"a": "193 km",
+"n": "Opened in 1869."
+},
+{
+"id": "geo-029",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie viele Kantone hat die Schweiz?",
+"h": [
+"Mehr als 20.",
+"Sechs davon galten früher als Halbkantone.",
+"Eine gerade Zahl zwischen 20 und 30."
+],
+"a": "26",
+"n": "Jüngster Kanton ist der Jura (1979)."
+},
+{
+"id": "geo-029",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How many cantons does Switzerland have?",
+"h": [
+"More than 20.",
+"Six of them used to be called half-cantons.",
+"An even number between 20 and 30."
+],
+"a": "26",
+"n": "The newest is Jura (1979)."
+},
+{
+"id": "geo-030",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie viele Zeitzonen hat Russland?",
+"h": [
+"Mehr als 5.",
+"Frankreich hat dank Überseegebieten 12 und liegt damit vorn.",
+"Eine ungerade Zahl zwischen 8 und 12."
+],
+"a": "11",
+"n": ""
+},
+{
+"id": "geo-030",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How many time zones does Russia have?",
+"h": [
+"More than 5.",
+"Thanks to overseas territories, France has 12 and leads the list.",
+"An odd number between 8 and 12."
+],
+"a": "11",
+"n": ""
+},
+{
+"id": "geo-031",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie groß ist Grönland (in Millionen km²)?",
+"h": [
+"Die größte Insel der Welt.",
+"Mehr als 2 Millionen km².",
+"Zwischen 2,1 und 2,2 Millionen km²."
+],
+"a": "2,17 Mio. km²",
+"n": "Rund 80 % sind von Eis bedeckt."
+},
+{
+"id": "geo-031",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How large is Greenland (in million km²)?",
+"h": [
+"The largest island in the world.",
+"More than 2 million km².",
+"Between 2.1 and 2.2 million km²."
+],
+"a": "2.17 million km²",
+"n": "About 80% is covered by ice."
+},
+{
+"id": "geo-032",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie hoch ist das Matterhorn (in Metern)?",
+"h": [
+"Über 4.000 m.",
+"Zwischen 4.400 und 4.500 m.",
+"Die Quersumme ist 23."
+],
+"a": "4.478 m",
+"n": "Erstbesteigung 1865."
+},
+{
+"id": "geo-032",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How tall is the Matterhorn (in metres)?",
+"h": [
+"Over 4,000 m.",
+"Between 4,400 and 4,500 m.",
+"Its digits add up to 23."
+],
+"a": "4,478 m",
+"n": "First climbed in 1865."
+},
+{
+"id": "geo-033",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie hoch ist der Brocken im Harz (in Metern)?",
+"h": [
+"Höchster Berg Norddeutschlands, über 1.000 m.",
+"Zwischen 1.100 und 1.200 m.",
+"Die Quersumme ist 7."
+],
+"a": "1.141 m",
+"n": ""
+},
+{
+"id": "geo-033",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How high is the Brocken in the Harz mountains (in metres)?",
+"h": [
+"Northern Germany's highest mountain, over 1,000 m.",
+"Between 1,100 and 1,200 m.",
+"Its digits add up to 7."
+],
+"a": "1,141 m",
+"n": ""
+},
+{
+"id": "geo-034",
+"lang": "de",
+"category": "geography",
+"difficulty": 3,
+"q": "Wie tief ist der Bodensee an seiner tiefsten Stelle (in Metern)?",
+"h": [
+"Mehr als 200 m.",
+"Zwischen 250 und 260 m.",
+"Eine ungerade Zahl."
+],
+"a": "251 m",
+"n": ""
+},
+{
+"id": "geo-034",
+"lang": "en",
+"category": "geography",
+"difficulty": 3,
+"q": "How deep is Lake Constance at its deepest point (in metres)?",
+"h": [
+"More than 200 m.",
+"Between 250 and 260 m.",
+"An odd number."
+],
+"a": "251 m",
+"n": ""
+},
+{
+"id": "hist-006",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "In welchem Jahr wurde die Berliner Mauer gebaut?",
+"h": [
+"Nach dem Zweiten Weltkrieg.",
+"Vor der Mondlandung.",
+"Ein ungerades Jahr zwischen 1958 und 1964."
+],
+"a": "1961",
+"n": "Baubeginn am 13. August."
+},
+{
+"id": "hist-006",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "In which year was the Berlin Wall built?",
+"h": [
+"After the Second World War.",
+"Before the Moon landing.",
+"An odd year between 1958 and 1964."
+],
+"a": "1961",
+"n": "Construction began on 13 August."
+},
+{
+"id": "hist-007",
+"lang": "de",
+"category": "history",
+"difficulty": 3,
+"q": "Wie viele Tage stand die Berliner Mauer?",
+"h": [
+"Mehr als 10.000 Tage.",
+"Sie stand gut 28 Jahre.",
+"Zwischen 10.300 und 10.330, die Zahl endet auf 5."
+],
+"a": "10.315 Tage",
+"n": "Vom 13. August 1961 bis zum 9. November 1989."
+},
+{
+"id": "hist-007",
+"lang": "en",
+"category": "history",
+"difficulty": 3,
+"q": "For how many days did the Berlin Wall stand?",
+"h": [
+"More than 10,000 days.",
+"It stood for just over 28 years.",
+"Between 10,300 and 10,330, the number ends in 5."
+],
+"a": "10,315 days",
+"n": "From 13 August 1961 to 9 November 1989."
+},
+{
+"id": "hist-008",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Wie lang war die Grenze um West-Berlin (in km)?",
+"h": [
+"Mehr als 100 km.",
+"43 km davon verliefen mitten durch die Stadt.",
+"Eine ungerade Zahl zwischen 150 und 160."
+],
+"a": "155 km",
+"n": ""
+},
+{
+"id": "hist-008",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "How long was the border around West Berlin (in km)?",
+"h": [
+"More than 100 km.",
+"43 km of it ran right through the city.",
+"An odd number between 150 and 160."
+],
+"a": "155 km",
+"n": ""
+},
+{
+"id": "hist-009",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Um welches Jahr erfand Gutenberg den Buchdruck mit beweglichen Lettern?",
+"h": [
+"Im 15. Jahrhundert.",
+"Vor Kolumbus' Amerikafahrt (1492).",
+"Zwischen 1440 und 1460."
+],
+"a": "um 1450",
+"n": "Die Gutenberg-Bibel entstand um 1454."
+},
+{
+"id": "hist-009",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "Around which year did Gutenberg invent printing with movable type?",
+"h": [
+"In the 15th century.",
+"Before Columbus sailed to America (1492).",
+"Between 1440 and 1460."
+],
+"a": "around 1450",
+"n": "The Gutenberg Bible was printed around 1454."
+},
+{
+"id": "hist-010",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "In welchem Jahr begann die Französische Revolution?",
+"h": [
+"Im 18. Jahrhundert.",
+"Nach der Unabhängigkeitserklärung der USA (1776).",
+"Das Jahr endet auf 9."
+],
+"a": "1789",
+"n": "Sturm auf die Bastille am 14. Juli."
+},
+{
+"id": "hist-010",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "In which year did the French Revolution begin?",
+"h": [
+"In the 18th century.",
+"After the US Declaration of Independence (1776).",
+"The year ends in 9."
+],
+"a": "1789",
+"n": "Storming of the Bastille on 14 July."
+},
+{
+"id": "hist-011",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Wie viele Menschen starben ungefähr beim Untergang der Titanic?",
+"h": [
+"Mehr als 1.000.",
+"Über 2.200 Menschen waren an Bord.",
+"Zwischen 1.450 und 1.550."
+],
+"a": "rund 1.500",
+"n": "Die Titanic sank im April 1912."
+},
+{
+"id": "hist-011",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "Roughly how many people died when the Titanic sank?",
+"h": [
+"More than 1,000.",
+"There were over 2,200 people on board.",
+"Between 1,450 and 1,550."
+],
+"a": "about 1,500",
+"n": "The Titanic sank in April 1912."
+},
+{
+"id": "hist-012",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "Wie viele Jahre regierte Queen Elizabeth II.?",
+"h": [
+"Mehr als 50 Jahre.",
+"Sie wurde 1952 Königin.",
+"Zwischen 65 und 75 Jahren."
+],
+"a": "70 Jahre",
+"n": "Bis zu ihrem Tod 2022."
+},
+{
+"id": "hist-012",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "For how many years did Queen Elizabeth II reign?",
+"h": [
+"More than 50 years.",
+"She became queen in 1952.",
+"Between 65 and 75 years."
+],
+"a": "70 years",
+"n": "Until her death in 2022."
+},
+{
+"id": "hist-013",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr fand die Schlacht bei Waterloo statt?",
+"h": [
+"Im 19. Jahrhundert.",
+"Nach der Völkerschlacht bei Leipzig (1813).",
+"Ein ungerades Jahr zwischen 1810 und 1820."
+],
+"a": "1815",
+"n": "Napoleons endgültige Niederlage."
+},
+{
+"id": "hist-013",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year was the Battle of Waterloo?",
+"h": [
+"In the 19th century.",
+"After the Battle of Leipzig (1813).",
+"An odd year between 1810 and 1820."
+],
+"a": "1815",
+"n": "Napoleon's final defeat."
+},
+{
+"id": "hist-014",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr veröffentlichte Martin Luther seine 95 Thesen?",
+"h": [
+"Im 16. Jahrhundert.",
+"Luther wurde 1483 geboren.",
+"Ein ungerades Jahr zwischen 1510 und 1520."
+],
+"a": "1517",
+"n": "Gilt als Beginn der Reformation."
+},
+{
+"id": "hist-014",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year did Martin Luther publish his 95 Theses?",
+"h": [
+"In the 16th century.",
+"Luther was born in 1483.",
+"An odd year between 1510 and 1520."
+],
+"a": "1517",
+"n": "Seen as the start of the Reformation."
+},
+{
+"id": "hist-015",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr endete der Dreißigjährige Krieg mit dem Westfälischen Frieden?",
+"h": [
+"Im 17. Jahrhundert.",
+"Die Verhandlungen fanden in Münster und Osnabrück statt.",
+"Ein gerades Jahr zwischen 1640 und 1650."
+],
+"a": "1648",
+"n": ""
+},
+{
+"id": "hist-015",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year did the Peace of Westphalia end the Thirty Years' War?",
+"h": [
+"In the 17th century.",
+"Negotiations took place in Münster and Osnabrück.",
+"An even year between 1640 and 1650."
+],
+"a": "1648",
+"n": ""
+},
+{
+"id": "hist-016",
+"lang": "de",
+"category": "history",
+"difficulty": 3,
+"q": "Wie hoch war die Cheops-Pyramide ursprünglich (in Metern)?",
+"h": [
+"Mehr als 100 m.",
+"Heute ist sie noch rund 139 m hoch.",
+"Zwischen 145 und 150 m."
+],
+"a": "rund 146,6 m",
+"n": "Fast 4.000 Jahre lang das höchste Bauwerk der Welt."
+},
+{
+"id": "hist-016",
+"lang": "en",
+"category": "history",
+"difficulty": 3,
+"q": "How tall was the Great Pyramid of Giza originally (in metres)?",
+"h": [
+"More than 100 m.",
+"Today it is about 139 m tall.",
+"Between 145 and 150 m."
+],
+"a": "about 146.6 m",
+"n": "The tallest building in the world for almost 4,000 years."
+},
+{
+"id": "hist-017",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr wurde Rom der Sage nach gegründet?",
+"h": [
+"Vor Christus.",
+"Zwischen 800 und 700 v. Chr.",
+"Ein ungerades Jahr zwischen 750 und 760 v. Chr."
+],
+"a": "753 v. Chr.",
+"n": "Merkspruch: „Sieben-fünf-drei, Rom schlüpft aus dem Ei.“"
+},
+{
+"id": "hist-017",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year was Rome founded, according to legend?",
+"h": [
+"Before Christ.",
+"Between 800 and 700 BC.",
+"An odd year between 750 and 760 BC."
+],
+"a": "753 BC",
+"n": ""
+},
+{
+"id": "hist-018",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr eroberten die Osmanen Konstantinopel?",
+"h": [
+"Im 15. Jahrhundert.",
+"Zwischen 1450 und 1460.",
+"Ein ungerades Jahr."
+],
+"a": "1453",
+"n": "Ende des Byzantinischen Reichs."
+},
+{
+"id": "hist-018",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year did the Ottomans conquer Constantinople?",
+"h": [
+"In the 15th century.",
+"Between 1450 and 1460.",
+"An odd year."
+],
+"a": "1453",
+"n": "The end of the Byzantine Empire."
+},
+{
+"id": "hist-019",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "In welchem Jahr trat das deutsche Grundgesetz in Kraft?",
+"h": [
+"Nach Kriegsende 1945.",
+"Vor 1955.",
+"Ein ungerades Jahr."
+],
+"a": "1949",
+"n": "Am 23. Mai."
+},
+{
+"id": "hist-019",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "In which year did Germany's Basic Law come into force?",
+"h": [
+"After the war ended in 1945.",
+"Before 1955.",
+"An odd year."
+],
+"a": "1949",
+"n": "On 23 May."
+},
+{
+"id": "hist-020",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Der wievielte Bundeskanzler ist Friedrich Merz?",
+"h": [
+"Mehr als 5.",
+"Angela Merkel war die Achte.",
+"Zwischen 9 und 12."
+],
+"a": "der 10.",
+"n": "Seit Mai 2025 im Amt.",
+"asOf": "2026-12"
+},
+{
+"id": "hist-020",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "Which number chancellor of Germany is Friedrich Merz?",
+"h": [
+"More than 5.",
+"Angela Merkel was the eighth.",
+"Between 9 and 12."
+],
+"a": "the 10th",
+"n": "In office since May 2025.",
+"asOf": "2026-12"
+},
+{
+"id": "hist-021",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Wie viele Jahre war Helmut Kohl Bundeskanzler?",
+"h": [
+"Mehr als 10 Jahre.",
+"Er wurde 1982 Kanzler.",
+"Zwischen 15 und 18 Jahren."
+],
+"a": "16 Jahre",
+"n": "Genauso lang wie Angela Merkel."
+},
+{
+"id": "hist-021",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "For how many years was Helmut Kohl chancellor of Germany?",
+"h": [
+"More than 10 years.",
+"He became chancellor in 1982.",
+"Between 15 and 18 years."
+],
+"a": "16 years",
+"n": "As long as Angela Merkel."
+},
+{
+"id": "hist-022",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Der wievielte US-Präsident ist Donald Trump in seiner zweiten Amtszeit?",
+"h": [
+"Mehr als 40.",
+"Barack Obama war der 44.",
+"Eine ungerade Zahl."
+],
+"a": "der 47.",
+"n": "In seiner ersten Amtszeit war er der 45.",
+"asOf": "2026-12"
+},
+{
+"id": "hist-022",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "Which number US president is Donald Trump in his second term?",
+"h": [
+"More than 40.",
+"Barack Obama was the 44th.",
+"An odd number."
+],
+"a": "the 47th",
+"n": "In his first term he was the 45th.",
+"asOf": "2026-12"
+},
+{
+"id": "hist-023",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr begann der Bau von Schloss Neuschwanstein?",
+"h": [
+"Im 19. Jahrhundert.",
+"Vor der Reichsgründung 1871.",
+"Ein ungerades Jahr zwischen 1865 und 1870."
+],
+"a": "1869",
+"n": "Bauherr war König Ludwig II."
+},
+{
+"id": "hist-023",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year did construction of Neuschwanstein Castle begin?",
+"h": [
+"In the 19th century.",
+"Before German unification in 1871.",
+"An odd year between 1865 and 1870."
+],
+"a": "1869",
+"n": "Commissioned by King Ludwig II."
+},
+{
+"id": "hist-024",
+"lang": "de",
+"category": "history",
+"difficulty": 3,
+"q": "In welchem Jahr wurde das Brandenburger Tor fertiggestellt?",
+"h": [
+"Im 18. Jahrhundert.",
+"Nach Beginn der Französischen Revolution (1789).",
+"Ein ungerades Jahr vor 1800."
+],
+"a": "1791",
+"n": ""
+},
+{
+"id": "hist-024",
+"lang": "en",
+"category": "history",
+"difficulty": 3,
+"q": "In which year was the Brandenburg Gate completed?",
+"h": [
+"In the 18th century.",
+"After the French Revolution began (1789).",
+"An odd year before 1800."
+],
+"a": "1791",
+"n": ""
+},
+{
+"id": "hist-025",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr verschüttete der Vesuv Pompeji?",
+"h": [
+"Im 1. Jahrhundert nach Christus.",
+"Unter Kaiser Titus.",
+"Ein ungerades Jahr zwischen 70 und 80."
+],
+"a": "79 n. Chr.",
+"n": ""
+},
+{
+"id": "hist-025",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year did Vesuvius bury Pompeii?",
+"h": [
+"In the 1st century AD.",
+"Under Emperor Titus.",
+"An odd year between 70 and 80."
+],
+"a": "AD 79",
+"n": ""
+},
+{
+"id": "hist-026",
+"lang": "de",
+"category": "history",
+"difficulty": 3,
+"q": "In welchem Jahr wurde die Magna Carta besiegelt?",
+"h": [
+"Im 13. Jahrhundert.",
+"Unter dem englischen König Johann Ohneland.",
+"Ein ungerades Jahr zwischen 1210 und 1220."
+],
+"a": "1215",
+"n": ""
+},
+{
+"id": "hist-026",
+"lang": "en",
+"category": "history",
+"difficulty": 3,
+"q": "In which year was Magna Carta sealed?",
+"h": [
+"In the 13th century.",
+"Under the English King John.",
+"An odd year between 1210 and 1220."
+],
+"a": "1215",
+"n": ""
+},
+{
+"id": "hist-027",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Wie lang war der Hadrianswall in Nordengland (in km)?",
+"h": [
+"Mehr als 100 km.",
+"Er reichte von Küste zu Küste.",
+"Eine ungerade Zahl zwischen 110 und 120."
+],
+"a": "117 km",
+"n": "Baubeginn 122 n. Chr."
+},
+{
+"id": "hist-027",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "How long was Hadrian's Wall in northern England (in km)?",
+"h": [
+"More than 100 km.",
+"It ran from coast to coast.",
+"An odd number between 110 and 120."
+],
+"a": "117 km",
+"n": "Construction began in AD 122."
+},
+{
+"id": "hist-028",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "Wie viele Zuschauer fasste das Kolosseum in Rom ungefähr?",
+"h": [
+"Mehr als 20.000.",
+"Eröffnet im Jahr 80 n. Chr.",
+"Zwischen 40.000 und 60.000."
+],
+"a": "rund 50.000",
+"n": ""
+},
+{
+"id": "hist-028",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "Roughly how many spectators did the Colosseum in Rome hold?",
+"h": [
+"More than 20,000.",
+"Opened in AD 80.",
+"Between 40,000 and 60,000."
+],
+"a": "about 50,000",
+"n": ""
+},
+{
+"id": "hist-029",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr verunglückte das Luftschiff Hindenburg?",
+"h": [
+"Zwischen den Weltkriegen.",
+"In Lakehurst in den USA.",
+"Ein ungerades Jahr zwischen 1935 und 1940."
+],
+"a": "1937",
+"n": "Danach endete die Ära der Passagier-Zeppeline."
+},
+{
+"id": "hist-029",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year did the airship Hindenburg crash?",
+"h": [
+"Between the two World Wars.",
+"In Lakehurst, USA.",
+"An odd year between 1935 and 1940."
+],
+"a": "1937",
+"n": "It ended the era of passenger airships."
+},
+{
+"id": "hist-030",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "In welchem Jahr ereignete sich die Reaktorkatastrophe von Tschernobyl?",
+"h": [
+"In den 1980er-Jahren.",
+"Vor dem Mauerfall.",
+"Ein gerades Jahr."
+],
+"a": "1986",
+"n": "Am 26. April."
+},
+{
+"id": "hist-030",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "In which year did the Chernobyl nuclear disaster happen?",
+"h": [
+"In the 1980s.",
+"Before the fall of the Berlin Wall.",
+"An even year."
+],
+"a": "1986",
+"n": "On 26 April."
+},
+{
+"id": "hist-031",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "In welchem Jahr wurde der Euro als Bargeld eingeführt?",
+"h": [
+"Im 21. Jahrhundert.",
+"Als Buchgeld gab es ihn schon drei Jahre früher.",
+"Zwischen 2000 und 2005."
+],
+"a": "2002",
+"n": "Am 1. Januar."
+},
+{
+"id": "hist-031",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "In which year were euro notes and coins introduced?",
+"h": [
+"In the 21st century.",
+"It had existed as book money three years earlier.",
+"Between 2000 and 2005."
+],
+"a": "2002",
+"n": "On 1 January."
+},
+{
+"id": "hist-032",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr wurden die Römischen Verträge unterzeichnet, der Grundstein der EU?",
+"h": [
+"Nach 1950.",
+"Vor dem Bau der Berliner Mauer (1961).",
+"Ein ungerades Jahr."
+],
+"a": "1957",
+"n": "Sechs Gründerstaaten, darunter Deutschland."
+},
+{
+"id": "hist-032",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year were the Treaties of Rome, the foundation of the EU, signed?",
+"h": [
+"After 1950.",
+"Before the Berlin Wall was built (1961).",
+"An odd year."
+],
+"a": "1957",
+"n": "Six founding states, including Germany."
+},
+{
+"id": "hist-033",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "Wie alt wurde Wolfgang Amadeus Mozart?",
+"h": [
+"Jünger als 40.",
+"Er wurde 1756 geboren.",
+"Zwischen 33 und 37."
+],
+"a": "35",
+"n": "Gestorben 1791 in Wien."
+},
+{
+"id": "hist-033",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "How old was Wolfgang Amadeus Mozart when he died?",
+"h": [
+"Younger than 40.",
+"He was born in 1756.",
+"Between 33 and 37."
+],
+"a": "35",
+"n": "Died in Vienna in 1791."
+},
+{
+"id": "hist-034",
+"lang": "de",
+"category": "history",
+"difficulty": 2,
+"q": "In welchem Jahr wurde Karl der Große zum Kaiser gekrönt?",
+"h": [
+"Im ersten Jahrtausend nach Christus.",
+"An Weihnachten in Rom.",
+"Eine runde Hunderterzahl."
+],
+"a": "800",
+"n": ""
+},
+{
+"id": "hist-034",
+"lang": "en",
+"category": "history",
+"difficulty": 2,
+"q": "In which year was Charlemagne crowned emperor?",
+"h": [
+"In the first millennium AD.",
+"On Christmas Day in Rome.",
+"A round hundred."
+],
+"a": "800",
+"n": ""
+},
+{
+"id": "hist-035",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "In welchem Jahr flog Juri Gagarin als erster Mensch ins All?",
+"h": [
+"Nach dem Start von Sputnik (1957).",
+"Vor der Mondlandung.",
+"Ein ungerades Jahr."
+],
+"a": "1961",
+"n": "Am 12. April."
+},
+{
+"id": "hist-035",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "In which year did Yuri Gagarin become the first person in space?",
+"h": [
+"After the launch of Sputnik (1957).",
+"Before the Moon landing.",
+"An odd year."
+],
+"a": "1961",
+"n": "On 12 April."
+},
+{
+"id": "hist-036",
+"lang": "de",
+"category": "history",
+"difficulty": 3,
+"q": "Wie viele Jahre war Ludwig XIV. König von Frankreich?",
+"h": [
+"Mehr als 50 Jahre.",
+"Er wurde mit vier Jahren König.",
+"Zwischen 70 und 75 Jahren."
+],
+"a": "72 Jahre",
+"n": "1643 bis 1715, Rekord unter Europas Monarchen."
+},
+{
+"id": "hist-036",
+"lang": "en",
+"category": "history",
+"difficulty": 3,
+"q": "For how many years was Louis XIV King of France?",
+"h": [
+"More than 50 years.",
+"He became king at the age of four.",
+"Between 70 and 75 years."
+],
+"a": "72 years",
+"n": "1643 to 1715, a record among European monarchs."
+},
+{
+"id": "hist-037",
+"lang": "de",
+"category": "history",
+"difficulty": 3,
+"q": "In welchem Jahr wurde Berlin erstmals urkundlich erwähnt?",
+"h": [
+"Im 13. Jahrhundert.",
+"Genauer gesagt die Schwesterstadt Cölln.",
+"Ein ungerades Jahr zwischen 1230 und 1240."
+],
+"a": "1237",
+"n": ""
+},
+{
+"id": "hist-037",
+"lang": "en",
+"category": "history",
+"difficulty": 3,
+"q": "In which year was Berlin first mentioned in a document?",
+"h": [
+"In the 13th century.",
+"Strictly speaking, its twin town Cölln.",
+"An odd year between 1230 and 1240."
+],
+"a": "1237",
+"n": ""
+},
+{
+"id": "sci-006",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie schnell ist Licht im Vakuum (in km pro Sekunde)?",
+"h": [
+"Mehr als 100.000 km/s.",
+"Von der Sonne zur Erde braucht es gut 8 Minuten.",
+"Zwischen 299.000 und 300.000 km/s."
+],
+"a": "299.792 km/s",
+"n": ""
+},
+{
+"id": "sci-006",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How fast is light in a vacuum (in km per second)?",
+"h": [
+"More than 100,000 km/s.",
+"It takes just over 8 minutes from the Sun to the Earth.",
+"Between 299,000 and 300,000 km/s."
+],
+"a": "299,792 km/s",
+"n": ""
+},
+{
+"id": "sci-007",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Bei wie viel Grad Celsius kocht Wasser auf dem Gipfel des Mount Everest?",
+"h": [
+"Unter 100 °C.",
+"Der Luftdruck beträgt dort nur etwa ein Drittel.",
+"Zwischen 65 und 75 °C."
+],
+"a": "rund 70 °C",
+"n": "Nudeln werden dort kaum gar."
+},
+{
+"id": "sci-007",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "At what temperature in Celsius does water boil on the summit of Mount Everest?",
+"h": [
+"Below 100 °C.",
+"Air pressure there is only about a third.",
+"Between 65 and 75 °C."
+],
+"a": "about 70 °C",
+"n": "Pasta barely cooks up there."
+},
+{
+"id": "sci-008",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wo liegt der absolute Nullpunkt (in Grad Celsius)?",
+"h": [
+"Unter −200 °C.",
+"Er entspricht 0 Kelvin.",
+"Zwischen −270 und −280 °C."
+],
+"a": "−273,15 °C",
+"n": "Kälter geht es physikalisch nicht."
+},
+{
+"id": "sci-008",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "Where is absolute zero (in degrees Celsius)?",
+"h": [
+"Below −200 °C.",
+"It equals 0 kelvin.",
+"Between −270 and −280 °C."
+],
+"a": "−273.15 °C",
+"n": "Nothing can be colder."
+},
+{
+"id": "sci-009",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie heiß ist die Oberfläche der Sonne (in Grad Celsius)?",
+"h": [
+"Mehr als 3.000 °C.",
+"Im Kern sind es rund 15 Millionen °C.",
+"Zwischen 5.000 und 6.000 °C."
+],
+"a": "rund 5.500 °C",
+"n": ""
+},
+{
+"id": "sci-009",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How hot is the surface of the Sun (in degrees Celsius)?",
+"h": [
+"More than 3,000 °C.",
+"The core is about 15 million °C.",
+"Between 5,000 and 6,000 °C."
+],
+"a": "about 5,500 °C",
+"n": ""
+},
+{
+"id": "sci-010",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie weit ist die Erde im Mittel von der Sonne entfernt (in Millionen km)?",
+"h": [
+"Mehr als 100 Millionen km.",
+"Das Licht braucht rund 8 Minuten und 20 Sekunden.",
+"Zwischen 145 und 155 Millionen km."
+],
+"a": "149,6 Mio. km",
+"n": "Diese Strecke heißt Astronomische Einheit."
+},
+{
+"id": "sci-010",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "What is the average distance from the Earth to the Sun (in million km)?",
+"h": [
+"More than 100 million km.",
+"Light takes about 8 minutes 20 seconds.",
+"Between 145 and 155 million km."
+],
+"a": "149.6 million km",
+"n": "This distance is called an astronomical unit."
+},
+{
+"id": "sci-011",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "In welchem Jahr wurde Pluto entdeckt?",
+"h": [
+"Im 20. Jahrhundert.",
+"Zwischen den beiden Weltkriegen.",
+"Das Jahr endet auf 0."
+],
+"a": "1930",
+"n": "2006 wurde er zum Zwergplaneten herabgestuft."
+},
+{
+"id": "sci-011",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "In which year was Pluto discovered?",
+"h": [
+"In the 20th century.",
+"Between the two World Wars.",
+"The year ends in 0."
+],
+"a": "1930",
+"n": "Demoted to dwarf planet in 2006."
+},
+{
+"id": "sci-012",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie viele Erdtage dauert eine Umdrehung der Venus um sich selbst?",
+"h": [
+"Länger als ein Venusjahr (225 Tage).",
+"Zwischen 240 und 250 Tagen.",
+"Eine ungerade Zahl."
+],
+"a": "243 Tage",
+"n": "Ein Tag auf der Venus ist länger als ihr Jahr."
+},
+{
+"id": "sci-012",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "How many Earth days does Venus take to rotate once on its axis?",
+"h": [
+"Longer than a Venus year (225 days).",
+"Between 240 and 250 days.",
+"An odd number."
+],
+"a": "243 days",
+"n": "A day on Venus is longer than its year."
+},
+{
+"id": "sci-013",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie groß ist der Durchmesser der Erde (in km)?",
+"h": [
+"Mehr als 10.000 km.",
+"Der Mond hat etwa ein Viertel davon (3.474 km).",
+"Zwischen 12.700 und 12.800 km."
+],
+"a": "12.742 km",
+"n": "Mittlerer Durchmesser."
+},
+{
+"id": "sci-013",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "What is the Earth's diameter (in km)?",
+"h": [
+"More than 10,000 km.",
+"The Moon's is about a quarter of that (3,474 km).",
+"Between 12,700 and 12,800 km."
+],
+"a": "12,742 km",
+"n": "Mean diameter."
+},
+{
+"id": "sci-014",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie viele Erdmassen hat die Sonne?",
+"h": [
+"Mehr als 100.000.",
+"Ihr Durchmesser ist 109-mal so groß wie der der Erde.",
+"Zwischen 300.000 und 350.000."
+],
+"a": "rund 333.000",
+"n": ""
+},
+{
+"id": "sci-014",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "How many Earth masses does the Sun have?",
+"h": [
+"More than 100,000.",
+"Its diameter is 109 times the Earth's.",
+"Between 300,000 and 350,000."
+],
+"a": "about 333,000",
+"n": ""
+},
+{
+"id": "sci-015",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "In welcher Höhe kreist die Internationale Raumstation ISS (in km)?",
+"h": [
+"Unter 1.000 km.",
+"Eine Erdumrundung dauert rund 90 Minuten.",
+"Zwischen 380 und 430 km."
+],
+"a": "rund 400 km",
+"n": "Die Höhe schwankt und wird regelmäßig angehoben."
+},
+{
+"id": "sci-015",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "At what altitude does the International Space Station orbit (in km)?",
+"h": [
+"Under 1,000 km.",
+"One orbit takes about 90 minutes.",
+"Between 380 and 430 km."
+],
+"a": "about 400 km",
+"n": "The altitude varies and is boosted regularly."
+},
+{
+"id": "sci-016",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie oft umrundet die ISS die Erde an einem Tag?",
+"h": [
+"Mehr als 10-mal.",
+"Eine Runde dauert gut 90 Minuten.",
+"Zwischen 14- und 18-mal."
+],
+"a": "rund 16-mal",
+"n": "Die Crew sieht täglich 16 Sonnenaufgänge."
+},
+{
+"id": "sci-016",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How many times does the ISS orbit the Earth in a day?",
+"h": [
+"More than 10 times.",
+"One orbit takes just over 90 minutes.",
+"Between 14 and 18 times."
+],
+"a": "about 16 times",
+"n": "The crew sees 16 sunrises a day."
+},
+{
+"id": "sci-017",
+"lang": "de",
+"category": "science",
+"difficulty": 1,
+"q": "Wie viele Liter Blut hat ein erwachsener Mensch ungefähr?",
+"h": [
+"Weniger als 10 Liter.",
+"Etwa 7–8 % des Körpergewichts.",
+"Zwischen 4 und 6 Litern."
+],
+"a": "rund 5 Liter",
+"n": ""
+},
+{
+"id": "sci-017",
+"lang": "en",
+"category": "science",
+"difficulty": 1,
+"q": "Roughly how many litres of blood does an adult have?",
+"h": [
+"Less than 10 litres.",
+"About 7–8% of body weight.",
+"Between 4 and 6 litres."
+],
+"a": "about 5 litres",
+"n": ""
+},
+{
+"id": "sci-018",
+"lang": "de",
+"category": "science",
+"difficulty": 1,
+"q": "Wie viele Zähne hat ein vollständiges Erwachsenengebiss?",
+"h": [
+"Mehr als 25.",
+"Das Milchgebiss hat 20.",
+"Mit Weisheitszähnen, eine gerade Zahl."
+],
+"a": "32",
+"n": ""
+},
+{
+"id": "sci-018",
+"lang": "en",
+"category": "science",
+"difficulty": 1,
+"q": "How many teeth does a full set of adult teeth have?",
+"h": [
+"More than 25.",
+"Baby teeth number 20.",
+"Including wisdom teeth, an even number."
+],
+"a": "32",
+"n": ""
+},
+{
+"id": "sci-019",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viel Prozent des Körpers eines Erwachsenen bestehen aus Wasser?",
+"h": [
+"Mehr als die Hälfte.",
+"Bei Babys ist es noch mehr.",
+"Zwischen 55 und 65 %."
+],
+"a": "rund 60 %",
+"n": ""
+},
+{
+"id": "sci-019",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "What percentage of an adult's body is water?",
+"h": [
+"More than half.",
+"In babies it is even more.",
+"Between 55 and 65%."
+],
+"a": "about 60%",
+"n": ""
+},
+{
+"id": "sci-020",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viel wiegt das Gehirn eines Erwachsenen ungefähr (in kg)?",
+"h": [
+"Mehr als 1 kg.",
+"Etwa 2 % des Körpergewichts.",
+"Zwischen 1,2 und 1,5 kg."
+],
+"a": "rund 1,4 kg",
+"n": "Es verbraucht etwa 20 % unserer Energie."
+},
+{
+"id": "sci-020",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "Roughly how much does an adult brain weigh (in kg)?",
+"h": [
+"More than 1 kg.",
+"About 2% of body weight.",
+"Between 1.2 and 1.5 kg."
+],
+"a": "about 1.4 kg",
+"n": "It uses about 20% of our energy."
+},
+{
+"id": "sci-021",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie viele Nervenzellen hat das menschliche Gehirn (in Milliarden)?",
+"h": [
+"Mehr als 10 Milliarden.",
+"Zwischen 80 und 90 Milliarden.",
+"Eine gerade Zahl."
+],
+"a": "rund 86 Milliarden",
+"n": ""
+},
+{
+"id": "sci-021",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "How many nerve cells does the human brain have (in billions)?",
+"h": [
+"More than 10 billion.",
+"Between 80 and 90 billion.",
+"An even number."
+],
+"a": "about 86 billion",
+"n": ""
+},
+{
+"id": "sci-022",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viele Haare wachsen ungefähr auf einem menschlichen Kopf?",
+"h": [
+"Mehr als 50.000.",
+"Blonde haben mehr, rund 150.000.",
+"Zwischen 90.000 und 120.000."
+],
+"a": "rund 100.000",
+"n": "Pro Tag fallen 50 bis 100 aus."
+},
+{
+"id": "sci-022",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "Roughly how many hairs grow on a human head?",
+"h": [
+"More than 50,000.",
+"Blondes have more, around 150,000.",
+"Between 90,000 and 120,000."
+],
+"a": "about 100,000",
+"n": "50 to 100 fall out every day."
+},
+{
+"id": "sci-023",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie schnell ist Schall in Luft bei 20 °C (in Metern pro Sekunde)?",
+"h": [
+"Mehr als 300 m/s.",
+"Ein Kilometer dauert rund 3 Sekunden.",
+"Zwischen 340 und 345 m/s."
+],
+"a": "343 m/s",
+"n": "Daher die Faustregel beim Gewitter."
+},
+{
+"id": "sci-023",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How fast does sound travel in air at 20 °C (in metres per second)?",
+"h": [
+"More than 300 m/s.",
+"One kilometre takes about 3 seconds.",
+"Between 340 and 345 m/s."
+],
+"a": "343 m/s",
+"n": "Hence the thunderstorm rule of thumb."
+},
+{
+"id": "sci-024",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Bei wie viel Grad Celsius schmilzt Gold?",
+"h": [
+"Mehr als 1.000 °C.",
+"Silber schmilzt bei 962 °C.",
+"Zwischen 1.050 und 1.070 °C."
+],
+"a": "1.064 °C",
+"n": ""
+},
+{
+"id": "sci-024",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "At what temperature in Celsius does gold melt?",
+"h": [
+"More than 1,000 °C.",
+"Silver melts at 962 °C.",
+"Between 1,050 and 1,070 °C."
+],
+"a": "1,064 °C",
+"n": ""
+},
+{
+"id": "sci-025",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Welche Ordnungszahl hat Gold im Periodensystem?",
+"h": [
+"Mehr als 50.",
+"Silber hat die 47.",
+"Eine ungerade Zahl zwischen 75 und 80."
+],
+"a": "79",
+"n": "Chemisches Symbol Au."
+},
+{
+"id": "sci-025",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "What is the atomic number of gold?",
+"h": [
+"More than 50.",
+"Silver is 47.",
+"An odd number between 75 and 80."
+],
+"a": "79",
+"n": "Chemical symbol Au."
+},
+{
+"id": "sci-026",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Welche Ordnungszahl hat Eisen im Periodensystem?",
+"h": [
+"Weniger als 30.",
+"Das Symbol ist Fe.",
+"Eine gerade Zahl zwischen 20 und 30."
+],
+"a": "26",
+"n": ""
+},
+{
+"id": "sci-026",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "What is the atomic number of iron?",
+"h": [
+"Less than 30.",
+"Its symbol is Fe.",
+"An even number between 20 and 30."
+],
+"a": "26",
+"n": ""
+},
+{
+"id": "sci-027",
+"lang": "de",
+"category": "science",
+"difficulty": 1,
+"q": "Wie viel Prozent Sauerstoff enthält die Luft?",
+"h": [
+"Weniger als die Hälfte.",
+"Stickstoff macht 78 % aus.",
+"Zwischen 19 und 23 %."
+],
+"a": "rund 21 %",
+"n": ""
+},
+{
+"id": "sci-027",
+"lang": "en",
+"category": "science",
+"difficulty": 1,
+"q": "What percentage of the air is oxygen?",
+"h": [
+"Less than half.",
+"Nitrogen makes up 78%.",
+"Between 19 and 23%."
+],
+"a": "about 21%",
+"n": ""
+},
+{
+"id": "sci-028",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie hoch ist der CO₂-Gehalt der Atmosphäre (in ppm)?",
+"h": [
+"Mehr als 300 ppm.",
+"Vor der Industrialisierung waren es etwa 280 ppm.",
+"Zwischen 410 und 440 ppm."
+],
+"a": "rund 425 ppm",
+"n": "Jahresmittel 2025, Tendenz steigend.",
+"asOf": "2025-12"
+},
+{
+"id": "sci-028",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "What is the CO₂ concentration of the atmosphere (in ppm)?",
+"h": [
+"More than 300 ppm.",
+"Before industrialisation it was about 280 ppm.",
+"Between 410 and 440 ppm."
+],
+"a": "about 425 ppm",
+"n": "2025 annual average, still rising.",
+"asOf": "2025-12"
+},
+{
+"id": "sci-029",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Was zeigt eine Waage auf dem Mond bei einem Menschen an, der auf der Erde 60 kg wiegt?",
+"h": [
+"Weniger als 30 kg.",
+"Die Schwerkraft beträgt etwa ein Sechstel.",
+"Zwischen 8 und 12 kg."
+],
+"a": "rund 10 kg",
+"n": "Die Masse bleibt gleich, nur die Gewichtskraft sinkt."
+},
+{
+"id": "sci-029",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "What would scales on the Moon show for a person weighing 60 kg on Earth?",
+"h": [
+"Less than 30 kg.",
+"Gravity is about one sixth.",
+"Between 8 and 12 kg."
+],
+"a": "about 10 kg",
+"n": "Mass stays the same, only weight changes."
+},
+{
+"id": "sci-030",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viele Sekunden braucht Licht vom Mond zur Erde?",
+"h": [
+"Weniger als 5 Sekunden.",
+"Der Mond ist rund 384.400 km entfernt.",
+"Zwischen 1 und 2 Sekunden."
+],
+"a": "rund 1,3 s",
+"n": ""
+},
+{
+"id": "sci-030",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How many seconds does light take from the Moon to the Earth?",
+"h": [
+"Less than 5 seconds.",
+"The Moon is about 384,400 km away.",
+"Between 1 and 2 seconds."
+],
+"a": "about 1.3 s",
+"n": ""
+},
+{
+"id": "sci-031",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie lang ist ein Lichtjahr (in Billionen km)?",
+"h": [
+"Mehr als 1 Billion km.",
+"Licht legt rund 300.000 km pro Sekunde zurück.",
+"Zwischen 9 und 10 Billionen km."
+],
+"a": "9,46 Billionen km",
+"n": "Billion im deutschen Sinn: 10¹²."
+},
+{
+"id": "sci-031",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "How long is a light year (in trillion km)?",
+"h": [
+"More than 1 trillion km.",
+"Light travels about 300,000 km per second.",
+"Between 9 and 10 trillion km."
+],
+"a": "9.46 trillion km",
+"n": "Trillion meaning 10¹²."
+},
+{
+"id": "sci-032",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viele Lichtjahre ist Proxima Centauri, der nächste Stern nach der Sonne, entfernt?",
+"h": [
+"Weniger als 10 Lichtjahre.",
+"Er gehört zum Alpha-Centauri-System.",
+"Zwischen 4 und 4,5 Lichtjahren."
+],
+"a": "4,24 Lichtjahre",
+"n": ""
+},
+{
+"id": "sci-032",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How many light years away is Proxima Centauri, the nearest star after the Sun?",
+"h": [
+"Less than 10 light years.",
+"It belongs to the Alpha Centauri system.",
+"Between 4 and 4.5 light years."
+],
+"a": "4.24 light years",
+"n": ""
+},
+{
+"id": "sci-033",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie alt ist das Universum (in Milliarden Jahren)?",
+"h": [
+"Mehr als 10 Milliarden Jahre.",
+"Die Erde ist rund 4,5 Milliarden Jahre alt.",
+"Zwischen 13,5 und 14 Milliarden Jahren."
+],
+"a": "13,8 Mrd. Jahre",
+"n": ""
+},
+{
+"id": "sci-033",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How old is the universe (in billion years)?",
+"h": [
+"More than 10 billion years.",
+"The Earth is about 4.5 billion years old.",
+"Between 13.5 and 14 billion years."
+],
+"a": "13.8 billion years",
+"n": ""
+},
+{
+"id": "sci-034",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viele Erdkugeln würden ungefähr in den Jupiter passen?",
+"h": [
+"Mehr als 1.000.",
+"Er ist der größte Planet im Sonnensystem.",
+"Zwischen 1.200 und 1.400."
+],
+"a": "rund 1.300",
+"n": ""
+},
+{
+"id": "sci-034",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "Roughly how many Earths would fit inside Jupiter?",
+"h": [
+"More than 1,000.",
+"It's the largest planet in the solar system.",
+"Between 1,200 and 1,400."
+],
+"a": "about 1,300",
+"n": ""
+},
+{
+"id": "sci-035",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viele Tage braucht der Merkur für eine Runde um die Sonne?",
+"h": [
+"Weniger als 100 Tage.",
+"Er ist der sonnennächste Planet.",
+"Eine gerade Zahl zwischen 85 und 90."
+],
+"a": "88 Tage",
+"n": ""
+},
+{
+"id": "sci-035",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How many days does Mercury take to orbit the Sun once?",
+"h": [
+"Less than 100 days.",
+"It's the planet closest to the Sun.",
+"An even number between 85 and 90."
+],
+"a": "88 days",
+"n": ""
+},
+{
+"id": "sci-036",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie viele Jahre braucht Neptun für eine Runde um die Sonne?",
+"h": [
+"Mehr als 100 Jahre.",
+"Seit seiner Entdeckung 1846 hat er sie erst einmal vollendet.",
+"Eine ungerade Zahl zwischen 160 und 170."
+],
+"a": "165 Jahre",
+"n": "Die erste volle Runde seit der Entdeckung endete 2011."
+},
+{
+"id": "sci-036",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "How many years does Neptune take to orbit the Sun once?",
+"h": [
+"More than 100 years.",
+"Since its discovery in 1846 it has completed only one orbit.",
+"An odd number between 160 and 170."
+],
+"a": "165 years",
+"n": "Its first full orbit since discovery ended in 2011."
+},
+{
+"id": "sci-037",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Alle wie viele Jahre kehrt der Halleysche Komet ungefähr zurück?",
+"h": [
+"Mehr als 50 Jahre.",
+"Zuletzt war er 1986 zu sehen.",
+"Zwischen 70 und 80 Jahren."
+],
+"a": "rund 76 Jahre",
+"n": "Nächster Besuch 2061."
+},
+{
+"id": "sci-037",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "Roughly how often does Halley's Comet return (in years)?",
+"h": [
+"More than 50 years.",
+"It was last seen in 1986.",
+"Between 70 and 80 years."
+],
+"a": "about 76 years",
+"n": "Next visit in 2061."
+},
+{
+"id": "sci-038",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie viel Prozent ihres Erbguts teilen Mensch und Schimpanse?",
+"h": [
+"Mehr als 90 %.",
+"Der Gorilla liegt nur knapp dahinter.",
+"Zwischen 98 und 99 %."
+],
+"a": "rund 98,8 %",
+"n": "Je nach Zählweise etwas weniger."
+},
+{
+"id": "sci-038",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "What percentage of their DNA do humans and chimpanzees share?",
+"h": [
+"More than 90%.",
+"Gorillas are only slightly behind.",
+"Between 98 and 99%."
+],
+"a": "about 98.8%",
+"n": "Slightly less, depending on how it's counted."
+},
+{
+"id": "sci-039",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie viele Liter Blut pumpt das Herz eines Erwachsenen am Tag?",
+"h": [
+"Mehr als 1.000 Liter.",
+"In Ruhe sind es etwa 5 Liter pro Minute.",
+"Zwischen 6.000 und 8.000 Litern."
+],
+"a": "rund 7.000 Liter",
+"n": ""
+},
+{
+"id": "sci-039",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "How many litres of blood does an adult heart pump per day?",
+"h": [
+"More than 1,000 litres.",
+"At rest it's about 5 litres per minute.",
+"Between 6,000 and 8,000 litres."
+],
+"a": "about 7,000 litres",
+"n": ""
+},
+{
+"id": "sci-040",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie schnell bewegt sich die Erde auf ihrer Bahn um die Sonne (in km pro Sekunde)?",
+"h": [
+"Mehr als 10 km/s.",
+"In einem Jahr legt sie rund 940 Millionen km zurück.",
+"Zwischen 25 und 35 km/s."
+],
+"a": "rund 30 km/s",
+"n": "Das sind über 100.000 km/h."
+},
+{
+"id": "sci-040",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "How fast does the Earth move along its orbit around the Sun (in km per second)?",
+"h": [
+"More than 10 km/s.",
+"It covers about 940 million km in a year.",
+"Between 25 and 35 km/s."
+],
+"a": "about 30 km/s",
+"n": "That's over 100,000 km/h."
+},
+{
+"id": "nat-001",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie lang kann ein Blauwal werden (in Metern)?",
+"h": [
+"Mehr als 20 m.",
+"Er ist das größte bekannte Tier aller Zeiten.",
+"Zwischen 28 und 33 m."
+],
+"a": "bis rund 30 m",
+"n": ""
+},
+{
+"id": "nat-001",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How long can a blue whale grow (in metres)?",
+"h": [
+"More than 20 m.",
+"It's the largest known animal ever.",
+"Between 28 and 33 m."
+],
+"a": "up to about 30 m",
+"n": ""
+},
+{
+"id": "nat-002",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie schnell kann ein Gepard sprinten (in km/h)?",
+"h": [
+"Schneller als 70 km/h.",
+"Er hält das Tempo nur etwa 30 Sekunden durch.",
+"Zwischen 90 und 120 km/h."
+],
+"a": "rund 100–110 km/h",
+"n": "Das schnellste Landtier."
+},
+{
+"id": "nat-002",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How fast can a cheetah sprint (in km/h)?",
+"h": [
+"Faster than 70 km/h.",
+"It can only keep it up for about 30 seconds.",
+"Between 90 and 120 km/h."
+],
+"a": "about 100–110 km/h",
+"n": "The fastest land animal."
+},
+{
+"id": "nat-003",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie viele Monate ist eine Elefantenkuh trächtig?",
+"h": [
+"Länger als ein Jahr.",
+"Die längste Tragzeit aller Landsäugetiere.",
+"Eine gerade Zahl zwischen 20 und 24."
+],
+"a": "rund 22 Monate",
+"n": ""
+},
+{
+"id": "nat-003",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How many months is an elephant pregnant?",
+"h": [
+"More than a year.",
+"The longest pregnancy of any land mammal.",
+"An even number between 20 and 24."
+],
+"a": "about 22 months",
+"n": ""
+},
+{
+"id": "nat-004",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie viele Beine hat der Tausendfüßer mit den meisten Beinen?",
+"h": [
+"Mehr als 1.000.",
+"Entdeckt 2020 in Australien, tief unter der Erde.",
+"Eine gerade Zahl zwischen 1.300 und 1.310."
+],
+"a": "1.306",
+"n": "Art: Eumillipes persephone."
+},
+{
+"id": "nat-004",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How many legs does the leggiest known millipede have?",
+"h": [
+"More than 1,000.",
+"Discovered in 2020 deep underground in Australia.",
+"An even number between 1,300 and 1,310."
+],
+"a": "1,306",
+"n": "Species: Eumillipes persephone."
+},
+{
+"id": "nat-005",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie viele Herzen hat ein Oktopus?",
+"h": [
+"Mehr als eins.",
+"Sein Blut ist blau.",
+"Weniger als 5."
+],
+"a": "3",
+"n": "Zwei pumpen Blut durch die Kiemen, eins durch den Körper."
+},
+{
+"id": "nat-005",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How many hearts does an octopus have?",
+"h": [
+"More than one.",
+"Its blood is blue.",
+"Fewer than 5."
+],
+"a": "3",
+"n": "Two pump blood through the gills, one through the body."
+},
+{
+"id": "nat-006",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie viele Stunden schläft ein Koala am Tag?",
+"h": [
+"Mehr als 12 Stunden.",
+"Seine Eukalyptus-Nahrung liefert kaum Energie.",
+"Zwischen 18 und 22 Stunden."
+],
+"a": "rund 20 Stunden",
+"n": ""
+},
+{
+"id": "nat-006",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How many hours a day does a koala sleep?",
+"h": [
+"More than 12 hours.",
+"Its eucalyptus diet provides very little energy.",
+"Between 18 and 22 hours."
+],
+"a": "about 20 hours",
+"n": ""
+},
+{
+"id": "nat-007",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie viele Halswirbel hat eine Giraffe?",
+"h": [
+"Weniger als 10.",
+"Ein einzelner Wirbel kann über 25 cm lang sein.",
+"Eine ungerade Zahl."
+],
+"a": "7",
+"n": "Genauso viele wie der Mensch."
+},
+{
+"id": "nat-007",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How many neck vertebrae does a giraffe have?",
+"h": [
+"Fewer than 10.",
+"A single vertebra can be over 25 cm long.",
+"An odd number."
+],
+"a": "7",
+"n": "The same number as humans."
+},
+{
+"id": "nat-008",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie lang ist die Zunge einer Giraffe (in cm)?",
+"h": [
+"Länger als 20 cm.",
+"Sie ist dunkel gefärbt, vermutlich als Sonnenschutz.",
+"Zwischen 40 und 55 cm."
+],
+"a": "rund 50 cm",
+"n": ""
+},
+{
+"id": "nat-008",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How long is a giraffe's tongue (in cm)?",
+"h": [
+"Longer than 20 cm.",
+"It's dark, probably as protection from the sun.",
+"Between 40 and 55 cm."
+],
+"a": "about 50 cm",
+"n": ""
+},
+{
+"id": "nat-009",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie viele Bienen leben im Sommer in einem Bienenvolk?",
+"h": [
+"Mehr als 10.000.",
+"Es gibt nur eine Königin.",
+"Zwischen 40.000 und 60.000."
+],
+"a": "rund 50.000",
+"n": "Im Winter sind es deutlich weniger."
+},
+{
+"id": "nat-009",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How many bees live in a honeybee colony in summer?",
+"h": [
+"More than 10,000.",
+"There is only one queen.",
+"Between 40,000 and 60,000."
+],
+"a": "about 50,000",
+"n": "Far fewer in winter."
+},
+{
+"id": "nat-010",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie tief taucht ein Kaiserpinguin maximal (Rekord, in Metern)?",
+"h": [
+"Mehr als 200 m.",
+"Er ist die größte Pinguinart.",
+"Zwischen 550 und 570 m."
+],
+"a": "564 m",
+"n": "Ein Tauchgang kann über 20 Minuten dauern."
+},
+{
+"id": "nat-010",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How deep can an emperor penguin dive (record, in metres)?",
+"h": [
+"More than 200 m.",
+"It's the largest penguin species.",
+"Between 550 and 570 m."
+],
+"a": "564 m",
+"n": "A dive can last over 20 minutes."
+},
+{
+"id": "nat-011",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie schwer ist ein Straußenei (in kg)?",
+"h": [
+"Mehr als 1 kg.",
+"Es entspricht etwa zwei Dutzend Hühnereiern.",
+"Zwischen 1,3 und 1,8 kg."
+],
+"a": "rund 1,5 kg",
+"n": ""
+},
+{
+"id": "nat-011",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How much does an ostrich egg weigh (in kg)?",
+"h": [
+"More than 1 kg.",
+"It's equal to about two dozen hen's eggs.",
+"Between 1.3 and 1.8 kg."
+],
+"a": "about 1.5 kg",
+"n": ""
+},
+{
+"id": "nat-012",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie viele Ameisen leben schätzungsweise auf der Erde?",
+"h": [
+"Mehr als eine Billion.",
+"Rund 2,5 Millionen pro Mensch.",
+"Zwischen 10 und 30 Billiarden."
+],
+"a": "rund 20 Billiarden",
+"n": "Schätzung einer Studie von 2022."
+},
+{
+"id": "nat-012",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How many ants are estimated to live on Earth?",
+"h": [
+"More than a trillion.",
+"About 2.5 million per person.",
+"Between 10 and 30 quadrillion."
+],
+"a": "about 20 quadrillion",
+"n": "Estimate from a 2022 study."
+},
+{
+"id": "nat-013",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie alt ist „Methusalem“, einer der ältesten bekannten Bäume?",
+"h": [
+"Mehr als 3.000 Jahre.",
+"Eine Grannen-Kiefer in Kalifornien.",
+"Zwischen 4.800 und 4.900 Jahren."
+],
+"a": "rund 4.850 Jahre",
+"n": "Der genaue Standort ist geheim.",
+"asOf": "2026-12"
+},
+{
+"id": "nat-013",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How old is “Methuselah”, one of the oldest known trees?",
+"h": [
+"More than 3,000 years.",
+"A bristlecone pine in California.",
+"Between 4,800 and 4,900 years."
+],
+"a": "about 4,850 years",
+"n": "Its exact location is kept secret.",
+"asOf": "2026-12"
+},
+{
+"id": "nat-014",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie hoch ist „Hyperion“, der höchste bekannte Baum der Welt (in Metern)?",
+"h": [
+"Mehr als 100 m.",
+"Ein Küstenmammutbaum in Kalifornien.",
+"Zwischen 112 und 118 m."
+],
+"a": "rund 116 m",
+"n": "",
+"asOf": "2026-12"
+},
+{
+"id": "nat-014",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How tall is “Hyperion”, the tallest known tree in the world (in metres)?",
+"h": [
+"More than 100 m.",
+"A coast redwood in California.",
+"Between 112 and 118 m."
+],
+"a": "about 116 m",
+"n": "",
+"asOf": "2026-12"
+},
+{
+"id": "nat-015",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie heiß wird ein Blitz (in Grad Celsius)?",
+"h": [
+"Mehr als 10.000 °C.",
+"Rund fünfmal heißer als die Sonnenoberfläche.",
+"Zwischen 25.000 und 35.000 °C."
+],
+"a": "rund 30.000 °C",
+"n": ""
+},
+{
+"id": "nat-015",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How hot does a lightning bolt get (in degrees Celsius)?",
+"h": [
+"More than 10,000 °C.",
+"About five times hotter than the Sun's surface.",
+"Between 25,000 and 35,000 °C."
+],
+"a": "about 30,000 °C",
+"n": ""
+},
+{
+"id": "nat-016",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie viele Blitze schlagen weltweit pro Sekunde ein?",
+"h": [
+"Mehr als 10.",
+"Über eine Milliarde pro Jahr.",
+"Zwischen 40 und 50."
+],
+"a": "rund 45",
+"n": ""
+},
+{
+"id": "nat-016",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How many lightning strikes occur worldwide every second?",
+"h": [
+"More than 10.",
+"Over a billion a year.",
+"Between 40 and 50."
+],
+"a": "about 45",
+"n": ""
+},
+{
+"id": "nat-017",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Was ist die tiefste je gemessene Lufttemperatur auf der Erde (in Grad Celsius)?",
+"h": [
+"Kälter als −50 °C.",
+"Gemessen 1983 in der Antarktis.",
+"Zwischen −85 und −95 °C."
+],
+"a": "−89,2 °C",
+"n": "An der Station Wostok."
+},
+{
+"id": "nat-017",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "What is the lowest air temperature ever recorded on Earth (in degrees Celsius)?",
+"h": [
+"Colder than −50 °C.",
+"Recorded in Antarctica in 1983.",
+"Between −85 and −95 °C."
+],
+"a": "−89.2 °C",
+"n": "At Vostok Station."
+},
+{
+"id": "nat-018",
+"lang": "de",
+"category": "nature",
+"difficulty": 1,
+"q": "Wie viel Prozent der Erdoberfläche sind von Wasser bedeckt?",
+"h": [
+"Mehr als die Hälfte.",
+"Der Pazifik allein bedeckt rund ein Drittel.",
+"Zwischen 69 und 73 %."
+],
+"a": "rund 71 %",
+"n": ""
+},
+{
+"id": "nat-018",
+"lang": "en",
+"category": "nature",
+"difficulty": 1,
+"q": "What percentage of the Earth's surface is covered by water?",
+"h": [
+"More than half.",
+"The Pacific alone covers about a third.",
+"Between 69 and 73%."
+],
+"a": "about 71%",
+"n": ""
+},
+{
+"id": "nat-019",
+"lang": "de",
+"category": "nature",
+"difficulty": 1,
+"q": "Wie viele Kammern hat der Magen einer Kuh?",
+"h": [
+"Mehr als eine.",
+"Pansen und Labmagen gehören dazu.",
+"Weniger als 6."
+],
+"a": "4",
+"n": "Pansen, Netzmagen, Blättermagen, Labmagen."
+},
+{
+"id": "nat-019",
+"lang": "en",
+"category": "nature",
+"difficulty": 1,
+"q": "How many chambers does a cow's stomach have?",
+"h": [
+"More than one.",
+"The rumen and abomasum are two of them.",
+"Fewer than 6."
+],
+"a": "4",
+"n": "Rumen, reticulum, omasum, abomasum."
+},
+{
+"id": "nat-020",
+"lang": "de",
+"category": "nature",
+"difficulty": 1,
+"q": "Wie viele Stunden schläft eine Hauskatze durchschnittlich am Tag?",
+"h": [
+"Mehr als 10 Stunden.",
+"Deutlich mehr als ein Hund.",
+"Zwischen 13 und 17 Stunden."
+],
+"a": "rund 15 Stunden",
+"n": ""
+},
+{
+"id": "nat-020",
+"lang": "en",
+"category": "nature",
+"difficulty": 1,
+"q": "How many hours a day does a house cat sleep on average?",
+"h": [
+"More than 10 hours.",
+"Much more than a dog.",
+"Between 13 and 17 hours."
+],
+"a": "about 15 hours",
+"n": ""
+},
+{
+"id": "nat-021",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie viele Säugetierarten sind bekannt?",
+"h": [
+"Mehr als 5.000.",
+"Fledermäuse stellen rund ein Fünftel.",
+"Zwischen 6.000 und 7.000."
+],
+"a": "rund 6.500",
+"n": "",
+"asOf": "2025-12"
+},
+{
+"id": "nat-021",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How many mammal species are known?",
+"h": [
+"More than 5,000.",
+"Bats make up about a fifth.",
+"Between 6,000 and 7,000."
+],
+"a": "about 6,500",
+"n": "",
+"asOf": "2025-12"
+},
+{
+"id": "nat-022",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie viele Vogelarten gibt es auf der Welt?",
+"h": [
+"Mehr als 5.000.",
+"Fast doppelt so viele wie Säugetierarten.",
+"Zwischen 10.000 und 12.000."
+],
+"a": "rund 11.000",
+"n": "",
+"asOf": "2025-12"
+},
+{
+"id": "nat-022",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How many bird species are there in the world?",
+"h": [
+"More than 5,000.",
+"Almost twice as many as mammal species.",
+"Between 10,000 and 12,000."
+],
+"a": "about 11,000",
+"n": "",
+"asOf": "2025-12"
+},
+{
+"id": "nat-023",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Aus wie vielen Einzelaugen besteht ein Libellenauge?",
+"h": [
+"Mehr als 10.000.",
+"Libellen sehen fast rundum.",
+"Zwischen 25.000 und 35.000."
+],
+"a": "bis zu 30.000",
+"n": ""
+},
+{
+"id": "nat-023",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How many facets make up a dragonfly's eye?",
+"h": [
+"More than 10,000.",
+"Dragonflies can see almost all the way around.",
+"Between 25,000 and 35,000."
+],
+"a": "up to 30,000",
+"n": ""
+},
+{
+"id": "nat-024",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie schwer wird ein afrikanischer Elefantenbulle (in Tonnen)?",
+"h": [
+"Mehr als 3 Tonnen.",
+"Weibchen wiegen etwa halb so viel.",
+"Zwischen 5 und 7 Tonnen."
+],
+"a": "rund 6 t",
+"n": "Das schwerste Landtier."
+},
+{
+"id": "nat-024",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How heavy is an African bull elephant (in tonnes)?",
+"h": [
+"More than 3 tonnes.",
+"Females weigh about half as much.",
+"Between 5 and 7 tonnes."
+],
+"a": "about 6 t",
+"n": "The heaviest land animal."
+},
+{
+"id": "nat-025",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie oft pro Sekunde schlagen kleine Kolibris mit den Flügeln?",
+"h": [
+"Mehr als 20-mal.",
+"Kolibris können sogar rückwärts fliegen.",
+"Zwischen 70- und 90-mal."
+],
+"a": "bis zu 80-mal",
+"n": ""
+},
+{
+"id": "nat-025",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How many times per second do small hummingbirds beat their wings?",
+"h": [
+"More than 20 times.",
+"Hummingbirds can even fly backwards.",
+"Between 70 and 90 times."
+],
+"a": "up to 80 times",
+"n": ""
+},
+{
+"id": "nat-026",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie viel Prozent Deutschlands sind von Wald bedeckt?",
+"h": [
+"Mehr als ein Fünftel.",
+"Bayern hat die größte Waldfläche.",
+"Zwischen 30 und 35 %."
+],
+"a": "rund 32 %",
+"n": ""
+},
+{
+"id": "nat-026",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "What percentage of Germany is covered by forest?",
+"h": [
+"More than a fifth.",
+"Bavaria has the largest forest area.",
+"Between 30 and 35%."
+],
+"a": "about 32%",
+"n": ""
+},
+{
+"id": "nat-027",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie viele Bäume gibt es schätzungsweise auf der Erde?",
+"h": [
+"Mehr als eine Billion.",
+"Rund 400 pro Mensch.",
+"Zwischen 2 und 4 Billionen."
+],
+"a": "rund 3 Billionen",
+"n": "Schätzung einer Studie von 2015."
+},
+{
+"id": "nat-027",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How many trees are estimated to grow on Earth?",
+"h": [
+"More than a trillion.",
+"About 400 per person.",
+"Between 2 and 4 trillion."
+],
+"a": "about 3 trillion",
+"n": "Estimate from a 2015 study."
+},
+{
+"id": "nat-028",
+"lang": "de",
+"category": "nature",
+"difficulty": 1,
+"q": "Wie viele Tage brütet eine Henne ihre Eier aus?",
+"h": [
+"Weniger als einen Monat.",
+"Wachteln brauchen gut zwei Wochen.",
+"Eine ungerade Zahl zwischen 18 und 24."
+],
+"a": "21 Tage",
+"n": ""
+},
+{
+"id": "nat-028",
+"lang": "en",
+"category": "nature",
+"difficulty": 1,
+"q": "How many days does a hen take to hatch her eggs?",
+"h": [
+"Less than a month.",
+"Quails take just over two weeks.",
+"An odd number between 18 and 24."
+],
+"a": "21 days",
+"n": ""
+},
+{
+"id": "nat-029",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie viele Tage dauert die Trächtigkeit einer Hündin?",
+"h": [
+"Weniger als drei Monate.",
+"Ungefähr neun Wochen.",
+"Eine ungerade Zahl zwischen 60 und 65."
+],
+"a": "rund 63 Tage",
+"n": ""
+},
+{
+"id": "nat-029",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How many days is a dog pregnant?",
+"h": [
+"Less than three months.",
+"About nine weeks.",
+"An odd number between 60 and 65."
+],
+"a": "about 63 days",
+"n": ""
+},
+{
+"id": "nat-030",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie alt ist die Riesenschildkröte Jonathan, das älteste bekannte Landtier?",
+"h": [
+"Älter als 150 Jahre.",
+"Sie lebt auf der Insel St. Helena.",
+"Zwischen 190 und 200 Jahren."
+],
+"a": "rund 194 Jahre",
+"n": "Geschätztes Geburtsjahr: 1832.",
+"asOf": "2026-12"
+},
+{
+"id": "nat-030",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How old is Jonathan the giant tortoise, the oldest known land animal?",
+"h": [
+"Older than 150 years.",
+"He lives on the island of St Helena.",
+"Between 190 and 200 years."
+],
+"a": "about 194 years",
+"n": "Estimated year of birth: 1832.",
+"asOf": "2026-12"
+},
+{
+"id": "geo-035",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie viele Seen gibt es in Finnland?",
+"h": [
+"Mehr als 100.000.",
+"Finnland heißt „Land der tausend Seen“ – stark untertrieben.",
+"Zwischen 180.000 und 200.000."
+],
+"a": "rund 188.000",
+"n": "Gezählt ab 5 Ar Fläche."
+},
+{
+"id": "geo-035",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How many lakes are there in Finland?",
+"h": [
+"More than 100,000.",
+"Finland is called the “land of a thousand lakes”, a big understatement.",
+"Between 180,000 and 200,000."
+],
+"a": "about 188,000",
+"n": "Counting lakes of at least 500 m²."
+},
+{
+"id": "sport-003",
+"lang": "de",
+"category": "sports",
+"difficulty": 1,
+"q": "Wie lang ist ein Marathon (in km)?",
+"h": [
+"Mehr als 40 km.",
+"Zwischen 42 und 43 km.",
+"Gemessen in Metern endet die Zahl auf 5."
+],
+"a": "42,195 km",
+"n": "Die Länge gilt offiziell seit 1921."
+},
+{
+"id": "sport-003",
+"lang": "en",
+"category": "sports",
+"difficulty": 1,
+"q": "How long is a marathon (in km)?",
+"h": [
+"More than 40 km.",
+"Between 42 and 43 km.",
+"Measured in metres, the number ends in 5."
+],
+"a": "42.195 km",
+"n": "Officially fixed in 1921."
+},
+{
+"id": "sport-004",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie lang ist ein Fußballfeld nach FIFA-Standardmaß (in Metern)?",
+"h": [
+"Mehr als 100 m.",
+"Es ist 68 m breit.",
+"Eine ungerade Zahl zwischen 100 und 110."
+],
+"a": "105 m",
+"n": ""
+},
+{
+"id": "sport-004",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How long is a football pitch by FIFA standard dimensions (in metres)?",
+"h": [
+"More than 100 m.",
+"It's 68 m wide.",
+"An odd number between 100 and 110."
+],
+"a": "105 m",
+"n": ""
+},
+{
+"id": "sport-005",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie breit ist ein Fußballtor (in Metern)?",
+"h": [
+"Mehr als 7 m.",
+"Das Maß stammt aus England: 8 Yards.",
+"Zwischen 7,30 und 7,35 m."
+],
+"a": "7,32 m",
+"n": "Gemessen zwischen den Innenkanten der Pfosten."
+},
+{
+"id": "sport-005",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How wide is a football goal (in metres)?",
+"h": [
+"More than 7 m.",
+"The measurement comes from England: 8 yards.",
+"Between 7.30 and 7.35 m."
+],
+"a": "7.32 m",
+"n": "Measured between the inside of the posts."
+},
+{
+"id": "sport-006",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie hoch ist ein Fußballtor (in Metern)?",
+"h": [
+"Mehr als 2 m.",
+"Das Maß stammt aus England: 8 Fuß.",
+"Zwischen 2,40 und 2,50 m."
+],
+"a": "2,44 m",
+"n": ""
+},
+{
+"id": "sport-006",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How high is a football goal (in metres)?",
+"h": [
+"More than 2 m.",
+"The measurement comes from England: 8 feet.",
+"Between 2.40 and 2.50 m."
+],
+"a": "2.44 m",
+"n": ""
+},
+{
+"id": "sport-007",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie hoch hängt ein Basketballkorb (in Metern)?",
+"h": [
+"Mehr als 3 m.",
+"Genau 10 Fuß.",
+"Zwischen 3,00 und 3,10 m."
+],
+"a": "3,05 m",
+"n": ""
+},
+{
+"id": "sport-007",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How high is a basketball hoop (in metres)?",
+"h": [
+"More than 3 m.",
+"Exactly 10 feet.",
+"Between 3.00 and 3.10 m."
+],
+"a": "3.05 m",
+"n": ""
+},
+{
+"id": "sport-008",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie viele Grand-Slam-Einzeltitel hat Novak Djokovic gewonnen?",
+"h": [
+"Mehr als 20.",
+"Rafael Nadal kam auf 22.",
+"Eine gerade Zahl zwischen 20 und 26."
+],
+"a": "24",
+"n": "Rekord bei den Männern.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-008",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many Grand Slam singles titles has Novak Djokovic won?",
+"h": [
+"More than 20.",
+"Rafael Nadal won 22.",
+"An even number between 20 and 26."
+],
+"a": "24",
+"n": "A men's record.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-009",
+"lang": "de",
+"category": "sports",
+"difficulty": 1,
+"q": "Wie oft wurde die deutsche Männer-Nationalmannschaft Fußball-Weltmeister?",
+"h": [
+"Mehr als zweimal.",
+"Zuletzt 2014 in Brasilien.",
+"Eine gerade Zahl."
+],
+"a": "4",
+"n": "1954, 1974, 1990, 2014.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-009",
+"lang": "en",
+"category": "sports",
+"difficulty": 1,
+"q": "How many times have Germany's men won the football World Cup?",
+"h": [
+"More than twice.",
+"Most recently in 2014 in Brazil.",
+"An even number."
+],
+"a": "4",
+"n": "1954, 1974, 1990, 2014.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-010",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie viele WM-Tore schoss Miroslav Klose?",
+"h": [
+"Mehr als 10.",
+"Damit war er von 2014 bis 2026 WM-Rekordtorschütze.",
+"Zwischen 15 und 18."
+],
+"a": "16",
+"n": "Erzielt bei vier Weltmeisterschaften. 2026 zog Kylian Mbappé vorbei."
+},
+{
+"id": "sport-010",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many World Cup goals did Miroslav Klose score?",
+"h": [
+"More than 10.",
+"That made him the World Cup's record scorer from 2014 to 2026.",
+"Between 15 and 18."
+],
+"a": "16",
+"n": "Scored across four World Cups. Kylian Mbappé overtook him in 2026."
+},
+{
+"id": "sport-011",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "In welchem Jahr startete die Fußball-Bundesliga?",
+"h": [
+"Nach dem WM-Titel 1954.",
+"In den 1960er-Jahren.",
+"Ein ungerades Jahr zwischen 1960 und 1965."
+],
+"a": "1963",
+"n": "Erster Meister war der 1. FC Köln."
+},
+{
+"id": "sport-011",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "In which year did the German Bundesliga start?",
+"h": [
+"After the 1954 World Cup win.",
+"In the 1960s.",
+"An odd year between 1960 and 1965."
+],
+"a": "1963",
+"n": "The first champions were 1. FC Köln."
+},
+{
+"id": "sport-012",
+"lang": "de",
+"category": "sports",
+"difficulty": 1,
+"q": "In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt?",
+"h": [
+"Im 19. Jahrhundert.",
+"Austragungsort war Athen.",
+"Ein gerades Jahr zwischen 1890 und 1900."
+],
+"a": "1896",
+"n": ""
+},
+{
+"id": "sport-012",
+"lang": "en",
+"category": "sports",
+"difficulty": 1,
+"q": "In which year were the first modern Olympic Games held?",
+"h": [
+"In the 19th century.",
+"They were held in Athens.",
+"An even year between 1890 and 1900."
+],
+"a": "1896",
+"n": ""
+},
+{
+"id": "sport-013",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie viele olympische Goldmedaillen gewann Michael Phelps?",
+"h": [
+"Mehr als 20.",
+"Insgesamt holte er 28 Medaillen.",
+"Eine ungerade Zahl."
+],
+"a": "23",
+"n": ""
+},
+{
+"id": "sport-013",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many Olympic gold medals did Michael Phelps win?",
+"h": [
+"More than 20.",
+"He won 28 medals in total.",
+"An odd number."
+],
+"a": "23",
+"n": ""
+},
+{
+"id": "sport-014",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie hoch ist der Weltrekord im Hochsprung der Männer (in Metern)?",
+"h": [
+"Mehr als 2,30 m.",
+"Er hält seit 1993.",
+"Zwischen 2,40 und 2,50 m."
+],
+"a": "2,45 m",
+"n": "Javier Sotomayor, Kuba.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-014",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "What is the men's high jump world record (in metres)?",
+"h": [
+"More than 2.30 m.",
+"It has stood since 1993.",
+"Between 2.40 and 2.50 m."
+],
+"a": "2.45 m",
+"n": "Javier Sotomayor, Cuba.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-015",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie weit ist der Weltrekord im Weitsprung der Männer (in Metern)?",
+"h": [
+"Mehr als 8,50 m.",
+"Er hält seit 1991.",
+"Zwischen 8,90 und 9,00 m."
+],
+"a": "8,95 m",
+"n": "Mike Powell, USA, bei der WM in Tokio.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-015",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "What is the men's long jump world record (in metres)?",
+"h": [
+"More than 8.50 m.",
+"It has stood since 1991.",
+"Between 8.90 and 9.00 m."
+],
+"a": "8.95 m",
+"n": "Mike Powell, USA, at the World Championships in Tokyo.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-016",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie viele verschiedene Züge hat Weiß beim allerersten Schachzug?",
+"h": [
+"Mehr als 10.",
+"Jeder Bauer darf ein oder zwei Felder ziehen.",
+"Zwischen 18 und 24."
+],
+"a": "20",
+"n": "16 Bauernzüge und 4 Springerzüge."
+},
+{
+"id": "sport-016",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many different moves does White have for the very first move in chess?",
+"h": [
+"More than 10.",
+"Each pawn can move one or two squares.",
+"Between 18 and 24."
+],
+"a": "20",
+"n": "16 pawn moves and 4 knight moves."
+},
+{
+"id": "sport-017",
+"lang": "de",
+"category": "sports",
+"difficulty": 1,
+"q": "Wie viele Punkte kann man mit drei Darts höchstens werfen?",
+"h": [
+"Mehr als 150.",
+"Die höchste Zahl auf der Scheibe ist die 20.",
+"Die Zahl ist durch 60 teilbar."
+],
+"a": "180",
+"n": "Dreimal Triple 20."
+},
+{
+"id": "sport-017",
+"lang": "en",
+"category": "sports",
+"difficulty": 1,
+"q": "What is the highest score possible with three darts?",
+"h": [
+"More than 150.",
+"The highest number on the board is 20.",
+"The number is divisible by 60."
+],
+"a": "180",
+"n": "Three treble 20s."
+},
+{
+"id": "sport-018",
+"lang": "de",
+"category": "sports",
+"difficulty": 1,
+"q": "Wie viele Punkte hat ein perfektes Spiel beim Bowling?",
+"h": [
+"Mehr als 200.",
+"Dafür braucht man 12 Strikes in Folge.",
+"Eine runde Zahl."
+],
+"a": "300",
+"n": ""
+},
+{
+"id": "sport-018",
+"lang": "en",
+"category": "sports",
+"difficulty": 1,
+"q": "How many points is a perfect game in ten-pin bowling?",
+"h": [
+"More than 200.",
+"It takes 12 strikes in a row.",
+"A round number."
+],
+"a": "300",
+"n": ""
+},
+{
+"id": "sport-019",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie hoch ist ein Tennisnetz in der Mitte (in cm)?",
+"h": [
+"Weniger als 1 m.",
+"An den Pfosten ist es 1,07 m hoch.",
+"Zwischen 90 und 92 cm."
+],
+"a": "91,4 cm",
+"n": "Genau 3 Fuß."
+},
+{
+"id": "sport-019",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "How high is a tennis net in the middle (in cm)?",
+"h": [
+"Less than 1 m.",
+"At the posts it's 1.07 m.",
+"Between 90 and 92 cm."
+],
+"a": "91.4 cm",
+"n": "Exactly 3 feet."
+},
+{
+"id": "sport-020",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Welchen Durchmesser hat ein Eishockey-Puck (in cm)?",
+"h": [
+"Weniger als 10 cm.",
+"Das Maß ist ein glatter Wert in Zoll.",
+"Zwischen 7,5 und 8 cm."
+],
+"a": "7,62 cm",
+"n": "Genau 3 Zoll."
+},
+{
+"id": "sport-020",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "What is the diameter of an ice hockey puck (in cm)?",
+"h": [
+"Less than 10 cm.",
+"It's a round number in inches.",
+"Between 7.5 and 8 cm."
+],
+"a": "7.62 cm",
+"n": "Exactly 3 inches."
+},
+{
+"id": "sport-021",
+"lang": "de",
+"category": "sports",
+"difficulty": 1,
+"q": "Wie viele Formel-1-WM-Titel gewann Michael Schumacher?",
+"h": [
+"Mehr als 5.",
+"Fünf davon holte er mit Ferrari.",
+"Eine ungerade Zahl unter 10."
+],
+"a": "7",
+"n": "Gleichauf mit Lewis Hamilton.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-021",
+"lang": "en",
+"category": "sports",
+"difficulty": 1,
+"q": "How many Formula 1 world titles did Michael Schumacher win?",
+"h": [
+"More than 5.",
+"Five of them came with Ferrari.",
+"An odd number under 10."
+],
+"a": "7",
+"n": "Level with Lewis Hamilton.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-022",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie viele Runden hat der Große Preis von Monaco?",
+"h": [
+"Mehr als 50.",
+"Die Strecke ist die kürzeste im Kalender.",
+"Eine gerade Zahl zwischen 75 und 80."
+],
+"a": "78",
+"n": ""
+},
+{
+"id": "sport-022",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "How many laps is the Monaco Grand Prix?",
+"h": [
+"More than 50.",
+"It's the shortest circuit on the calendar.",
+"An even number between 75 and 80."
+],
+"a": "78",
+"n": ""
+},
+{
+"id": "sport-023",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie oft wurde die deutsche Männer-Nationalmannschaft Fußball-Europameister?",
+"h": [
+"Weniger als 5-mal.",
+"Zuletzt 1996.",
+"Eine ungerade Zahl."
+],
+"a": "3",
+"n": "1972, 1980, 1996.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-023",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many times have Germany's men won the European Football Championship?",
+"h": [
+"Fewer than 5 times.",
+"Most recently in 1996.",
+"An odd number."
+],
+"a": "3",
+"n": "1972, 1980, 1996.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-024",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie lautet der Weltrekord über 400 m der Männer (in Sekunden)?",
+"h": [
+"Unter 45 Sekunden.",
+"Aufgestellt 2016 in Rio.",
+"Zwischen 43,00 und 43,10 s."
+],
+"a": "43,03 s",
+"n": "Wayde van Niekerk, Südafrika.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-024",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "What is the men's 400 m world record (in seconds)?",
+"h": [
+"Under 45 seconds.",
+"Set in Rio in 2016.",
+"Between 43.00 and 43.10 s."
+],
+"a": "43.03 s",
+"n": "Wayde van Niekerk, South Africa.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-025",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie schwer ist ein offizieller Fußball (in Gramm)?",
+"h": [
+"Weniger als 1 kg.",
+"Die Regeln erlauben eine Spanne von 40 g.",
+"Zwischen 400 und 460 g."
+],
+"a": "410–450 g",
+"n": ""
+},
+{
+"id": "sport-025",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How much does an official football weigh (in grams)?",
+"h": [
+"Less than 1 kg.",
+"The rules allow a range of 40 g.",
+"Between 400 and 460 g."
+],
+"a": "410–450 g",
+"n": ""
+},
+{
+"id": "sport-026",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie viele Bundesliga-Tore schoss Gerd Müller?",
+"h": [
+"Mehr als 300.",
+"Robert Lewandowski kam auf 312.",
+"Eine ungerade Zahl zwischen 360 und 370."
+],
+"a": "365",
+"n": "Bis heute Rekord.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-026",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many Bundesliga goals did Gerd Müller score?",
+"h": [
+"More than 300.",
+"Robert Lewandowski scored 312.",
+"An odd number between 360 and 370."
+],
+"a": "365",
+"n": "Still the record.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-027",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie viele Tore schoss Robert Lewandowski in der Bundesliga-Saison 2020/21?",
+"h": [
+"Mehr als 35.",
+"Gerd Müllers alter Rekord lag bei 40.",
+"Eine ungerade Zahl zwischen 40 und 45."
+],
+"a": "41",
+"n": ""
+},
+{
+"id": "sport-027",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many goals did Robert Lewandowski score in the 2020/21 Bundesliga season?",
+"h": [
+"More than 35.",
+"Gerd Müller's old record was 40.",
+"An odd number between 40 and 45."
+],
+"a": "41",
+"n": ""
+},
+{
+"id": "sport-028",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie lange dauerte das längste Tennismatch der Geschichte?",
+"h": [
+"Mehr als 8 Stunden.",
+"Es zog sich 2010 in Wimbledon über drei Tage.",
+"Zwischen 11 und 12 Stunden."
+],
+"a": "11 Std. 5 Min.",
+"n": "Isner gegen Mahut, der letzte Satz endete 70:68."
+},
+{
+"id": "sport-028",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "How long was the longest tennis match in history?",
+"h": [
+"More than 8 hours.",
+"It stretched over three days at Wimbledon in 2010.",
+"Between 11 and 12 hours."
+],
+"a": "11 hrs 5 mins",
+"n": "Isner vs Mahut, the final set ended 70–68."
+},
+{
+"id": "sport-029",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie weit ist der Weltrekord im Speerwurf der Männer (in Metern)?",
+"h": [
+"Unter 100 m.",
+"Er hält seit 1996.",
+"Zwischen 98 und 99 m."
+],
+"a": "98,48 m",
+"n": "Jan Železný, Tschechien.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-029",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "What is the men's javelin world record (in metres)?",
+"h": [
+"Under 100 m.",
+"It has stood since 1996.",
+"Between 98 and 99 m."
+],
+"a": "98.48 m",
+"n": "Jan Železný, Czech Republic.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-030",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie lautet Usain Bolts Weltrekord über 200 m (in Sekunden)?",
+"h": [
+"Unter 20 Sekunden.",
+"Aufgestellt in derselben Stadt wie sein 100-m-Rekord.",
+"Zwischen 19,10 und 19,20 s."
+],
+"a": "19,19 s",
+"n": "Berlin 2009.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-030",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "What is Usain Bolt's 200 m world record (in seconds)?",
+"h": [
+"Under 20 seconds.",
+"Set in the same city as his 100 m record.",
+"Between 19.10 and 19.20 s."
+],
+"a": "19.19 s",
+"n": "Berlin 2009.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-031",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie viele Punkte erzielte Wilt Chamberlain 1962 in einem einzigen NBA-Spiel?",
+"h": [
+"Mehr als 80.",
+"Kobe Bryant kam 2006 auf 81.",
+"Eine runde Zahl."
+],
+"a": "100",
+"n": "Bis heute NBA-Rekord.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-031",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many points did Wilt Chamberlain score in a single NBA game in 1962?",
+"h": [
+"More than 80.",
+"Kobe Bryant scored 81 in 2006.",
+"A round number."
+],
+"a": "100",
+"n": "Still the NBA record.",
+"asOf": "2026-12"
+},
+{
+"id": "sport-032",
+"lang": "de",
+"category": "sports",
+"difficulty": 1,
+"q": "Wie viele Mannschaften nahmen an der Fußball-WM 2026 teil?",
+"h": [
+"Mehr als 32.",
+"Erstmals in drei Ländern ausgetragen.",
+"Die Zahl ist durch 16 teilbar."
+],
+"a": "48",
+"n": "USA, Kanada und Mexiko."
+},
+{
+"id": "sport-032",
+"lang": "en",
+"category": "sports",
+"difficulty": 1,
+"q": "How many teams took part in the 2026 FIFA World Cup?",
+"h": [
+"More than 32.",
+"Held in three countries for the first time.",
+"The number is divisible by 16."
+],
+"a": "48",
+"n": "USA, Canada and Mexico."
+},
+{
+"id": "sport-033",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie viele Spiele hatte die Fußball-WM 2026?",
+"h": [
+"Mehr als 64, die Zahl bei 32 Teams.",
+"Zwischen 100 und 110.",
+"Eine gerade Zahl."
+],
+"a": "104",
+"n": ""
+},
+{
+"id": "sport-033",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many matches were played at the 2026 FIFA World Cup?",
+"h": [
+"More than 64, the number with 32 teams.",
+"Between 100 and 110.",
+"An even number."
+],
+"a": "104",
+"n": ""
+},
+{
+"id": "sport-034",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Über wie viele Runden geht ein Box-WM-Kampf bei den Profis?",
+"h": [
+"Mehr als 10.",
+"Jede Runde dauert 3 Minuten.",
+"Eine gerade Zahl unter 16."
+],
+"a": "12",
+"n": "Früher waren es 15."
+},
+{
+"id": "sport-034",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many rounds is a professional world title boxing fight?",
+"h": [
+"More than 10.",
+"Each round lasts 3 minutes.",
+"An even number under 16."
+],
+"a": "12",
+"n": "It used to be 15."
+},
+{
+"id": "sport-035",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "In welchem Jahr fand das erste Wimbledon-Turnier statt?",
+"h": [
+"Im 19. Jahrhundert.",
+"Es ist das älteste Tennisturnier der Welt.",
+"Ein ungerades Jahr zwischen 1875 und 1880."
+],
+"a": "1877",
+"n": ""
+},
+{
+"id": "sport-035",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "In which year was the first Wimbledon tournament held?",
+"h": [
+"In the 19th century.",
+"It's the oldest tennis tournament in the world.",
+"An odd year between 1875 and 1880."
+],
+"a": "1877",
+"n": ""
+},
+{
+"id": "sport-036",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie schwer ist die Kugel beim Kugelstoßen der Männer (in kg)?",
+"h": [
+"Mehr als 5 kg.",
+"Genau 16 Pfund.",
+"Zwischen 7 und 7,5 kg."
+],
+"a": "7,26 kg",
+"n": "Frauen stoßen 4 kg."
+},
+{
+"id": "sport-036",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "How heavy is the men's shot put (in kg)?",
+"h": [
+"More than 5 kg.",
+"Exactly 16 pounds.",
+"Between 7 and 7.5 kg."
+],
+"a": "7.26 kg",
+"n": "Women use 4 kg."
+},
+{
+"id": "sport-037",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Welchen Durchmesser hat ein Tischtennisball (in mm)?",
+"h": [
+"Weniger als 5 cm.",
+"Bis zum Jahr 2000 waren es 38 mm.",
+"Eine runde Zahl."
+],
+"a": "40 mm",
+"n": ""
+},
+{
+"id": "sport-037",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "What is the diameter of a table tennis ball (in mm)?",
+"h": [
+"Less than 5 cm.",
+"Until 2000 it was 38 mm.",
+"A round number."
+],
+"a": "40 mm",
+"n": ""
+},
+{
+"id": "cult-003",
+"lang": "de",
+"category": "culture",
+"difficulty": 1,
+"q": "Wie viele Sinfonien hat Ludwig van Beethoven vollendet?",
+"h": [
+"Weniger als 10.",
+"Die letzte enthält die „Ode an die Freude“.",
+"Eine ungerade Zahl."
+],
+"a": "9",
+"n": ""
+},
+{
+"id": "cult-003",
+"lang": "en",
+"category": "culture",
+"difficulty": 1,
+"q": "How many symphonies did Ludwig van Beethoven complete?",
+"h": [
+"Fewer than 10.",
+"The last one contains the “Ode to Joy”.",
+"An odd number."
+],
+"a": "9",
+"n": ""
+},
+{
+"id": "cult-004",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie hoch ist die Mona Lisa (in cm)?",
+"h": [
+"Weniger als 1 m.",
+"Sie ist 53 cm breit.",
+"Eine ungerade Zahl zwischen 75 und 80."
+],
+"a": "77 cm",
+"n": "Gemalt auf Pappelholz."
+},
+{
+"id": "cult-004",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How tall is the Mona Lisa (in cm)?",
+"h": [
+"Less than 1 m.",
+"It's 53 cm wide.",
+"An odd number between 75 and 80."
+],
+"a": "77 cm",
+"n": "Painted on poplar wood."
+},
+{
+"id": "cult-005",
+"lang": "de",
+"category": "culture",
+"difficulty": 3,
+"q": "Wie viele Sonette schrieb William Shakespeare?",
+"h": [
+"Mehr als 100.",
+"Das berühmteste ist Nummer 18.",
+"Eine gerade Zahl zwischen 150 und 160."
+],
+"a": "154",
+"n": ""
+},
+{
+"id": "cult-005",
+"lang": "en",
+"category": "culture",
+"difficulty": 3,
+"q": "How many sonnets did William Shakespeare write?",
+"h": [
+"More than 100.",
+"The most famous is number 18.",
+"An even number between 150 and 160."
+],
+"a": "154",
+"n": ""
+},
+{
+"id": "cult-006",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele Märchen enthält die letzte Ausgabe der Kinder- und Hausmärchen der Brüder Grimm?",
+"h": [
+"Mehr als 100.",
+"Die Ausgabe erschien 1857.",
+"Eine runde Zahl."
+],
+"a": "200",
+"n": "Dazu kommen 10 Kinderlegenden."
+},
+{
+"id": "cult-006",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How many tales are in the final edition of the Brothers Grimm's fairy tales?",
+"h": [
+"More than 100.",
+"The edition appeared in 1857.",
+"A round number."
+],
+"a": "200",
+"n": "Plus 10 children's legends."
+},
+{
+"id": "cult-007",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele Oscars gewann ein Film höchstens?",
+"h": [
+"Mehr als 8.",
+"Drei Filme teilen sich den Rekord, darunter „Titanic“.",
+"Eine ungerade Zahl zwischen 9 und 13."
+],
+"a": "11",
+"n": "„Ben Hur“, „Titanic“ und „Der Herr der Ringe: Die Rückkehr des Königs“.",
+"asOf": "2026-12"
+},
+{
+"id": "cult-007",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "What is the most Oscars a single film has won?",
+"h": [
+"More than 8.",
+"Three films share the record, including “Titanic”.",
+"An odd number between 9 and 13."
+],
+"a": "11",
+"n": "“Ben-Hur”, “Titanic” and “The Lord of the Rings: The Return of the King”.",
+"asOf": "2026-12"
+},
+{
+"id": "cult-008",
+"lang": "de",
+"category": "culture",
+"difficulty": 3,
+"q": "Wie viele Stellungen kann ein Zauberwürfel (3×3×3) annehmen?",
+"h": [
+"Mehr als eine Billion.",
+"Die Zahl hat 20 Stellen.",
+"Zwischen 40 und 45 Trillionen."
+],
+"a": "rund 43 Trillionen",
+"n": "Jede davon lässt sich in höchstens 20 Zügen lösen."
+},
+{
+"id": "cult-008",
+"lang": "en",
+"category": "culture",
+"difficulty": 3,
+"q": "How many positions can a Rubik's Cube (3×3×3) have?",
+"h": [
+"More than a trillion.",
+"The number has 20 digits.",
+"Between 40 and 45 quintillion."
+],
+"a": "about 43 quintillion",
+"n": "Each can be solved in at most 20 moves."
+},
+{
+"id": "cult-009",
+"lang": "de",
+"category": "culture",
+"difficulty": 1,
+"q": "Wie viele Felder hat ein klassisches Monopoly-Spielbrett?",
+"h": [
+"Mehr als 30.",
+"Darunter vier Bahnhöfe.",
+"Die Zahl ist durch 10 teilbar."
+],
+"a": "40",
+"n": ""
+},
+{
+"id": "cult-009",
+"lang": "en",
+"category": "culture",
+"difficulty": 1,
+"q": "How many spaces are on a classic Monopoly board?",
+"h": [
+"More than 30.",
+"Including four railway stations.",
+"The number is divisible by 10."
+],
+"a": "40",
+"n": ""
+},
+{
+"id": "cult-010",
+"lang": "de",
+"category": "culture",
+"difficulty": 1,
+"q": "Mit wie vielen Karten wird Skat gespielt?",
+"h": [
+"Weniger als 52.",
+"Es gibt nur Karten ab der Sieben.",
+"Die Zahl ist durch 8 teilbar."
+],
+"a": "32",
+"n": ""
+},
+{
+"id": "cult-010",
+"lang": "en",
+"category": "culture",
+"difficulty": 1,
+"q": "How many cards are used in the German card game Skat?",
+"h": [
+"Fewer than 52.",
+"Only cards from seven upwards are used.",
+"The number is divisible by 8."
+],
+"a": "32",
+"n": ""
+},
+{
+"id": "cult-011",
+"lang": "de",
+"category": "culture",
+"difficulty": 3,
+"q": "Wie viele verschiedene Pokerhände mit 5 Karten gibt es aus einem 52er-Deck?",
+"h": [
+"Mehr als eine Million.",
+"Einen Royal Flush gibt es nur viermal.",
+"Zwischen 2,5 und 2,7 Millionen."
+],
+"a": "2.598.960",
+"n": ""
+},
+{
+"id": "cult-011",
+"lang": "en",
+"category": "culture",
+"difficulty": 3,
+"q": "How many different 5-card poker hands can be dealt from a 52-card deck?",
+"h": [
+"More than a million.",
+"There are only four royal flushes.",
+"Between 2.5 and 2.7 million."
+],
+"a": "2,598,960",
+"n": ""
+},
+{
+"id": "cult-012",
+"lang": "de",
+"category": "culture",
+"difficulty": 1,
+"q": "Wie viele Augen hat ein normaler Spielwürfel insgesamt?",
+"h": [
+"Mehr als 15.",
+"Gegenüberliegende Seiten ergeben zusammen 7.",
+"Eine ungerade Zahl zwischen 18 und 24."
+],
+"a": "21",
+"n": ""
+},
+{
+"id": "cult-012",
+"lang": "en",
+"category": "culture",
+"difficulty": 1,
+"q": "How many pips does a standard die have in total?",
+"h": [
+"More than 15.",
+"Opposite sides add up to 7.",
+"An odd number between 18 and 24."
+],
+"a": "21",
+"n": ""
+},
+{
+"id": "cult-013",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie oft hat Deutschland den Eurovision Song Contest gewonnen?",
+"h": [
+"Weniger als 5-mal.",
+"Zuletzt mit Lena in Oslo.",
+"Eine gerade Zahl."
+],
+"a": "2",
+"n": "1982 Nicole, 2010 Lena.",
+"asOf": "2026-12"
+},
+{
+"id": "cult-013",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How many times has Germany won the Eurovision Song Contest?",
+"h": [
+"Fewer than 5 times.",
+"Most recently with Lena in Oslo.",
+"An even number."
+],
+"a": "2",
+"n": "1982 Nicole, 2010 Lena.",
+"asOf": "2026-12"
+},
+{
+"id": "cult-014",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "In welchem Jahr lief der erste „Tatort“?",
+"h": [
+"Nach 1965.",
+"Sonntags in der ARD.",
+"Ein gerades Jahr zwischen 1966 und 1974."
+],
+"a": "1970",
+"n": "Die Folge hieß „Taxi nach Leipzig“."
+},
+{
+"id": "cult-014",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "In which year was the first episode of the German crime series “Tatort” broadcast?",
+"h": [
+"After 1965.",
+"On Sundays on ARD.",
+"An even year between 1966 and 1974."
+],
+"a": "1970",
+"n": "The episode was called “Taxi nach Leipzig”."
+},
+{
+"id": "cult-015",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "In welchem Jahr startete „Die Simpsons“ als eigene Serie?",
+"h": [
+"Im 20. Jahrhundert.",
+"In den 1980er-Jahren.",
+"Ein ungerades Jahr."
+],
+"a": "1989",
+"n": "Im Dezember in den USA."
+},
+{
+"id": "cult-015",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "In which year did “The Simpsons” start as a series of its own?",
+"h": [
+"In the 20th century.",
+"In the 1980s.",
+"An odd year."
+],
+"a": "1989",
+"n": "In December in the US."
+},
+{
+"id": "cult-016",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele offizielle James-Bond-Filme gibt es?",
+"h": [
+"Mehr als 20.",
+"Der neueste ist „Keine Zeit zu sterben“ (2021).",
+"Zwischen 23 und 27."
+],
+"a": "25",
+"n": "Gezählt werden die Filme der Produktionsfirma Eon.",
+"asOf": "2026-12"
+},
+{
+"id": "cult-016",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How many official James Bond films are there?",
+"h": [
+"More than 20.",
+"The latest is “No Time to Die” (2021).",
+"Between 23 and 27."
+],
+"a": "25",
+"n": "Counting the films by Eon Productions.",
+"asOf": "2026-12"
+},
+{
+"id": "cult-017",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie lang ist der Film „Titanic“ von 1997 (in Minuten)?",
+"h": [
+"Mehr als 3 Stunden.",
+"Er gewann 11 Oscars.",
+"Eine gerade Zahl zwischen 190 und 200."
+],
+"a": "194 Minuten",
+"n": ""
+},
+{
+"id": "cult-017",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How long is the 1997 film “Titanic” (in minutes)?",
+"h": [
+"More than 3 hours.",
+"It won 11 Oscars.",
+"An even number between 190 and 200."
+],
+"a": "194 minutes",
+"n": ""
+},
+{
+"id": "cult-018",
+"lang": "de",
+"category": "culture",
+"difficulty": 3,
+"q": "Welche Nummer trägt Mozarts Requiem im Köchelverzeichnis?",
+"h": [
+"Mehr als 500.",
+"Es ist sein letztes Werk.",
+"Eine gerade Zahl zwischen 620 und 630."
+],
+"a": "KV 626",
+"n": "Mozart starb vor der Vollendung."
+},
+{
+"id": "cult-018",
+"lang": "en",
+"category": "culture",
+"difficulty": 3,
+"q": "What is the Köchel catalogue number of Mozart's Requiem?",
+"h": [
+"More than 500.",
+"It's his last work.",
+"An even number between 620 and 630."
+],
+"a": "K. 626",
+"n": "Mozart died before finishing it."
+},
+{
+"id": "cult-019",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele Kinder hatte Johann Sebastian Bach?",
+"h": [
+"Mehr als 10.",
+"Mit zwei Ehefrauen.",
+"Zwischen 18 und 22."
+],
+"a": "20",
+"n": "Nur zehn erreichten das Erwachsenenalter."
+},
+{
+"id": "cult-019",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How many children did Johann Sebastian Bach have?",
+"h": [
+"More than 10.",
+"With two wives.",
+"Between 18 and 22."
+],
+"a": "20",
+"n": "Only ten reached adulthood."
+},
+{
+"id": "cult-020",
+"lang": "de",
+"category": "culture",
+"difficulty": 3,
+"q": "Wie viele Stichwörter enthält der Rechtschreib-Duden (29. Auflage)?",
+"h": [
+"Mehr als 100.000.",
+"Die 28. Auflage hatte rund 148.000.",
+"Zwischen 150.000 und 155.000."
+],
+"a": "rund 151.000",
+"n": "Erschienen 2024.",
+"asOf": "2024-08"
+},
+{
+"id": "cult-020",
+"lang": "en",
+"category": "culture",
+"difficulty": 3,
+"q": "How many entries does the German Duden spelling dictionary (29th edition) contain?",
+"h": [
+"More than 100,000.",
+"The 28th edition had about 148,000.",
+"Between 150,000 and 155,000."
+],
+"a": "about 151,000",
+"n": "Published in 2024.",
+"asOf": "2024-08"
+},
+{
+"id": "cult-021",
+"lang": "de",
+"category": "culture",
+"difficulty": 1,
+"q": "Wie viele Buchstaben hat das deutsche Alphabet mit Ä, Ö, Ü und ß?",
+"h": [
+"Mehr als 26.",
+"Ohne die Sonderzeichen sind es 26.",
+"Eine gerade Zahl."
+],
+"a": "30",
+"n": ""
+},
+{
+"id": "cult-021",
+"lang": "en",
+"category": "culture",
+"difficulty": 1,
+"q": "How many letters does the German alphabet have including Ä, Ö, Ü and ß?",
+"h": [
+"More than 26.",
+"Without the special characters it's 26.",
+"An even number."
+],
+"a": "30",
+"n": ""
+},
+{
+"id": "cult-022",
+"lang": "de",
+"category": "culture",
+"difficulty": 3,
+"q": "Wie viele lebende Sprachen gibt es auf der Welt?",
+"h": [
+"Mehr als 5.000.",
+"Fast die Hälfte gilt als bedroht.",
+"Zwischen 7.000 und 7.200."
+],
+"a": "rund 7.100",
+"n": "Laut Ethnologue.",
+"asOf": "2025-12"
+},
+{
+"id": "cult-022",
+"lang": "en",
+"category": "culture",
+"difficulty": 3,
+"q": "How many living languages are there in the world?",
+"h": [
+"More than 5,000.",
+"Almost half are considered endangered.",
+"Between 7,000 and 7,200."
+],
+"a": "about 7,100",
+"n": "According to Ethnologue.",
+"asOf": "2025-12"
+},
+{
+"id": "cult-023",
+"lang": "de",
+"category": "culture",
+"difficulty": 3,
+"q": "Wie lange dauert Wagners „Ring des Nibelungen“ insgesamt?",
+"h": [
+"Mehr als 10 Stunden.",
+"Er besteht aus vier Opern.",
+"Zwischen 14 und 16 Stunden."
+],
+"a": "rund 15 Stunden",
+"n": "Aufgeführt an vier Abenden."
+},
+{
+"id": "cult-023",
+"lang": "en",
+"category": "culture",
+"difficulty": 3,
+"q": "How long is Wagner's “Ring of the Nibelung” in total?",
+"h": [
+"More than 10 hours.",
+"It consists of four operas.",
+"Between 14 and 16 hours."
+],
+"a": "about 15 hours",
+"n": "Performed over four evenings."
+},
+{
+"id": "cult-024",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "In welchem Jahr fand das erste Oktoberfest statt?",
+"h": [
+"Im 19. Jahrhundert.",
+"Anlass war die Hochzeit von Kronprinz Ludwig.",
+"Zwischen 1805 und 1815."
+],
+"a": "1810",
+"n": ""
+},
+{
+"id": "cult-024",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "In which year was the first Oktoberfest held?",
+"h": [
+"In the 19th century.",
+"It celebrated the wedding of Crown Prince Ludwig.",
+"Between 1805 and 1815."
+],
+"a": "1810",
+"n": ""
+},
+{
+"id": "cult-025",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "In welchem Jahr zeigten die Brüder Lumière erstmals öffentlich Filme gegen Eintritt?",
+"h": [
+"Im 19. Jahrhundert.",
+"In einem Pariser Café.",
+"Ein ungerades Jahr zwischen 1890 und 1900."
+],
+"a": "1895",
+"n": "Gilt als Geburtsstunde des Kinos."
+},
+{
+"id": "cult-025",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "In which year did the Lumière brothers first show films to a paying audience?",
+"h": [
+"In the 19th century.",
+"In a Paris café.",
+"An odd year between 1890 and 1900."
+],
+"a": "1895",
+"n": "Seen as the birth of cinema."
+},
+{
+"id": "cult-026",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele Folgen hat die Serie „Friends“?",
+"h": [
+"Mehr als 200.",
+"Sie lief zehn Staffeln lang.",
+"Eine gerade Zahl zwischen 230 und 240."
+],
+"a": "236",
+"n": ""
+},
+{
+"id": "cult-026",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How many episodes does the series “Friends” have?",
+"h": [
+"More than 200.",
+"It ran for ten seasons.",
+"An even number between 230 and 240."
+],
+"a": "236",
+"n": ""
+},
+{
+"id": "cult-027",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele Folgen hat „Game of Thrones“?",
+"h": [
+"Weniger als 100.",
+"Die Serie hat acht Staffeln.",
+"Eine ungerade Zahl zwischen 70 und 75."
+],
+"a": "73",
+"n": ""
+},
+{
+"id": "cult-027",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How many episodes does “Game of Thrones” have?",
+"h": [
+"Fewer than 100.",
+"The series has eight seasons.",
+"An odd number between 70 and 75."
+],
+"a": "73",
+"n": ""
+},
+{
+"id": "cult-028",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie hoch ist Michelangelos David (in Metern)?",
+"h": [
+"Mehr als 4 m.",
+"Gehauen aus einem einzigen Marmorblock.",
+"Zwischen 5 und 5,5 m."
+],
+"a": "5,17 m",
+"n": "Ohne Sockel."
+},
+{
+"id": "cult-028",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How tall is Michelangelo's David (in metres)?",
+"h": [
+"More than 4 m.",
+"Carved from a single block of marble.",
+"Between 5 and 5.5 m."
+],
+"a": "5.17 m",
+"n": "Without the pedestal."
+},
+{
+"id": "cult-029",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele Jahre malte Michelangelo an der Decke der Sixtinischen Kapelle?",
+"h": [
+"Weniger als 10 Jahre.",
+"Er begann 1508.",
+"Eine gerade Zahl."
+],
+"a": "4 Jahre",
+"n": ""
+},
+{
+"id": "cult-029",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "For how many years did Michelangelo paint the Sistine Chapel ceiling?",
+"h": [
+"Less than 10 years.",
+"He started in 1508.",
+"An even number."
+],
+"a": "4 years",
+"n": ""
+},
+{
+"id": "cult-030",
+"lang": "de",
+"category": "culture",
+"difficulty": 1,
+"q": "Wie viele Zeilen hat ein klassisches Sonett?",
+"h": [
+"Mehr als 10.",
+"Es besteht aus vier Strophen.",
+"Eine gerade Zahl zwischen 12 und 16."
+],
+"a": "14",
+"n": "Zwei Vierzeiler und zwei Dreizeiler."
+},
+{
+"id": "cult-030",
+"lang": "en",
+"category": "culture",
+"difficulty": 1,
+"q": "How many lines does a classic sonnet have?",
+"h": [
+"More than 10.",
+"It has four stanzas.",
+"An even number between 12 and 16."
+],
+"a": "14",
+"n": "Two quatrains and two tercets."
+},
+{
+"id": "cult-031",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele Silben hat ein klassisches Haiku?",
+"h": [
+"Weniger als 20.",
+"Verteilt auf drei Zeilen.",
+"Eine ungerade Zahl."
+],
+"a": "17",
+"n": "5, 7, 5."
+},
+{
+"id": "cult-031",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How many syllables does a classic haiku have?",
+"h": [
+"Fewer than 20.",
+"Spread over three lines.",
+"An odd number."
+],
+"a": "17",
+"n": "5, 7, 5."
+},
+{
+"id": "cult-032",
+"lang": "de",
+"category": "culture",
+"difficulty": 3,
+"q": "Wie viele Jahre lief das Musical „Cats“ ursprünglich im Londoner West End?",
+"h": [
+"Mehr als 10 Jahre.",
+"Premiere war 1981.",
+"Zwischen 20 und 22 Jahren."
+],
+"a": "21 Jahre",
+"n": ""
+},
+{
+"id": "cult-032",
+"lang": "en",
+"category": "culture",
+"difficulty": 3,
+"q": "For how many years did the musical “Cats” originally run in London's West End?",
+"h": [
+"More than 10 years.",
+"It premiered in 1981.",
+"Between 20 and 22 years."
+],
+"a": "21 years",
+"n": ""
+},
+{
+"id": "life-001",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele Minuten hat ein Jahr (ohne Schaltjahr)?",
+"h": [
+"Mehr als 500.000.",
+"Ein Tag hat 1.440 Minuten.",
+"Zwischen 520.000 und 530.000."
+],
+"a": "525.600",
+"n": "Bekannt aus dem Musical „Rent“."
+},
+{
+"id": "life-001",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How many minutes are there in a (non-leap) year?",
+"h": [
+"More than 500,000.",
+"A day has 1,440 minutes.",
+"Between 520,000 and 530,000."
+],
+"a": "525,600",
+"n": "Famous from the musical “Rent”."
+},
+{
+"id": "life-002",
+"lang": "de",
+"category": "everyday",
+"difficulty": 1,
+"q": "Wie viele Sekunden hat ein Tag?",
+"h": [
+"Mehr als 50.000.",
+"Eine Stunde hat 3.600 Sekunden.",
+"Zwischen 85.000 und 90.000."
+],
+"a": "86.400",
+"n": ""
+},
+{
+"id": "life-002",
+"lang": "en",
+"category": "everyday",
+"difficulty": 1,
+"q": "How many seconds are there in a day?",
+"h": [
+"More than 50,000.",
+"An hour has 3,600 seconds.",
+"Between 85,000 and 90,000."
+],
+"a": "86,400",
+"n": ""
+},
+{
+"id": "life-003",
+"lang": "de",
+"category": "everyday",
+"difficulty": 1,
+"q": "Was kostet ein Standardbrief in Deutschland seit Januar 2027 (in Euro)?",
+"h": [
+"Mehr als 1 €.",
+"2026 waren es noch 0,95 €.",
+"Zwischen 1,10 € und 1,20 €."
+],
+"a": "1,15 €",
+"n": "Die größte Portoerhöhung bisher.",
+"asOf": "2027-01"
+},
+{
+"id": "life-003",
+"lang": "en",
+"category": "everyday",
+"difficulty": 1,
+"q": "How much does it cost to send a standard letter in Germany since January 2027 (in euros)?",
+"h": [
+"More than €1.",
+"In 2026 it was €0.95.",
+"Between €1.10 and €1.20."
+],
+"a": "€1.15",
+"n": "The biggest postage increase so far.",
+"asOf": "2027-01"
+},
+{
+"id": "life-004",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele Kilokalorien hat 1 Gramm Fett?",
+"h": [
+"Weniger als 20 kcal.",
+"Kohlenhydrate haben 4 kcal pro Gramm.",
+"Eine ungerade Zahl unter 12."
+],
+"a": "9 kcal",
+"n": ""
+},
+{
+"id": "life-004",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How many kilocalories are in 1 gram of fat?",
+"h": [
+"Less than 20 kcal.",
+"Carbohydrates have 4 kcal per gram.",
+"An odd number under 12."
+],
+"a": "9 kcal",
+"n": ""
+},
+{
+"id": "life-005",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viel wiegt eine 1-Euro-Münze (in Gramm)?",
+"h": [
+"Weniger als 10 g.",
+"Die 2-Euro-Münze wiegt 8,5 g.",
+"Zwischen 7 und 8 g."
+],
+"a": "7,5 g",
+"n": ""
+},
+{
+"id": "life-005",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How much does a 1-euro coin weigh (in grams)?",
+"h": [
+"Less than 10 g.",
+"The 2-euro coin weighs 8.5 g.",
+"Between 7 and 8 g."
+],
+"a": "7.5 g",
+"n": ""
+},
+{
+"id": "life-006",
+"lang": "de",
+"category": "everyday",
+"difficulty": 3,
+"q": "Welchen Durchmesser hat eine 2-Euro-Münze (in mm)?",
+"h": [
+"Mehr als 2 cm.",
+"Sie ist die größte Euro-Münze.",
+"Zwischen 25 und 26 mm."
+],
+"a": "25,75 mm",
+"n": ""
+},
+{
+"id": "life-006",
+"lang": "en",
+"category": "everyday",
+"difficulty": 3,
+"q": "What is the diameter of a 2-euro coin (in mm)?",
+"h": [
+"More than 2 cm.",
+"It's the largest euro coin.",
+"Between 25 and 26 mm."
+],
+"a": "25.75 mm",
+"n": ""
+},
+{
+"id": "life-007",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie lang ist ein DIN-A4-Blatt (in mm)?",
+"h": [
+"Weniger als 30 cm.",
+"Es ist 210 mm breit.",
+"Eine ungerade Zahl zwischen 290 und 300."
+],
+"a": "297 mm",
+"n": ""
+},
+{
+"id": "life-007",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How long is a sheet of A4 paper (in mm)?",
+"h": [
+"Less than 30 cm.",
+"It's 210 mm wide.",
+"An odd number between 290 and 300."
+],
+"a": "297 mm",
+"n": ""
+},
+{
+"id": "life-008",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie groß ist ein DIN-A0-Blatt (in Quadratmetern)?",
+"h": [
+"Weniger als 2 m².",
+"Ein A4-Blatt ist ein Sechzehntel davon.",
+"Eine glatte Zahl."
+],
+"a": "1 m²",
+"n": "Alle DIN-Formate leiten sich davon ab."
+},
+{
+"id": "life-008",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How large is a sheet of A0 paper (in square metres)?",
+"h": [
+"Less than 2 m².",
+"An A4 sheet is one sixteenth of it.",
+"A whole number."
+],
+"a": "1 m²",
+"n": "All A-series sizes derive from it."
+},
+{
+"id": "life-009",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viel wiegt ein Blatt normales Druckerpapier (DIN A4, in Gramm)?",
+"h": [
+"Weniger als 10 g.",
+"Standardpapier wiegt 80 g pro Quadratmeter.",
+"Zwischen 4 und 6 g."
+],
+"a": "rund 5 g",
+"n": ""
+},
+{
+"id": "life-009",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How much does a sheet of standard A4 printer paper weigh (in grams)?",
+"h": [
+"Less than 10 g.",
+"Standard paper weighs 80 g per square metre.",
+"Between 4 and 6 g."
+],
+"a": "about 5 g",
+"n": ""
+},
+{
+"id": "life-010",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele Freitage, die auf den 13. fallen, kann ein Jahr höchstens haben?",
+"h": [
+"Weniger als 5.",
+"Mindestens einen gibt es in jedem Jahr.",
+"Eine ungerade Zahl."
+],
+"a": "3",
+"n": ""
+},
+{
+"id": "life-010",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "What is the maximum number of Friday the 13ths in a year?",
+"h": [
+"Fewer than 5.",
+"Every year has at least one.",
+"An odd number."
+],
+"a": "3",
+"n": ""
+},
+{
+"id": "life-011",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele Kalenderwochen kann ein Jahr höchstens haben?",
+"h": [
+"Mehr als 50.",
+"Meistens sind es 52.",
+"Eine ungerade Zahl."
+],
+"a": "53",
+"n": "Nach ISO-Zählung."
+},
+{
+"id": "life-011",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "What is the maximum number of calendar weeks in a year?",
+"h": [
+"More than 50.",
+"Usually there are 52.",
+"An odd number."
+],
+"a": "53",
+"n": "By ISO week numbering."
+},
+{
+"id": "life-012",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele bundesweit einheitliche gesetzliche Feiertage gibt es in Deutschland?",
+"h": [
+"Weniger als 15.",
+"Neujahr und der Tag der Deutschen Einheit gehören dazu.",
+"Eine ungerade Zahl zwischen 7 und 11."
+],
+"a": "9",
+"n": "Dazu kommen Feiertage der Länder.",
+"asOf": "2026-12"
+},
+{
+"id": "life-012",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How many nationwide public holidays are there in Germany?",
+"h": [
+"Fewer than 15.",
+"New Year's Day and German Unity Day are among them.",
+"An odd number between 7 and 11."
+],
+"a": "9",
+"n": "States add their own holidays.",
+"asOf": "2026-12"
+},
+{
+"id": "life-013",
+"lang": "de",
+"category": "everyday",
+"difficulty": 1,
+"q": "Welche Ländervorwahl hat Deutschland?",
+"h": [
+"Weniger als 50.",
+"Österreich hat die 43.",
+"Zwischen 45 und 50."
+],
+"a": "+49",
+"n": ""
+},
+{
+"id": "life-013",
+"lang": "en",
+"category": "everyday",
+"difficulty": 1,
+"q": "What is Germany's international dialling code?",
+"h": [
+"Less than 50.",
+"Austria's is 43.",
+"Between 45 and 50."
+],
+"a": "+49",
+"n": ""
+},
+{
+"id": "life-014",
+"lang": "de",
+"category": "everyday",
+"difficulty": 3,
+"q": "Auf wie viele Arten lassen sich sechs LEGO-Steine (2×4, gleiche Farbe) kombinieren?",
+"h": [
+"Mehr als 100 Millionen.",
+"Mathematiker berechneten es 2005 per Computer.",
+"Zwischen 900 Millionen und einer Milliarde."
+],
+"a": "915.103.765",
+"n": ""
+},
+{
+"id": "life-014",
+"lang": "en",
+"category": "everyday",
+"difficulty": 3,
+"q": "In how many ways can six LEGO bricks (2×4, same colour) be combined?",
+"h": [
+"More than 100 million.",
+"Mathematicians computed it in 2005.",
+"Between 900 million and a billion."
+],
+"a": "915,103,765",
+"n": ""
+},
+{
+"id": "life-015",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele Liter Wasser passen ungefähr in eine volle Badewanne?",
+"h": [
+"Mehr als 100 Liter.",
+"Eine Dusche braucht etwa ein Drittel davon.",
+"Zwischen 120 und 180 Litern."
+],
+"a": "rund 150 Liter",
+"n": ""
+},
+{
+"id": "life-015",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "Roughly how many litres of water does a full bathtub hold?",
+"h": [
+"More than 100 litres.",
+"A shower uses about a third of that.",
+"Between 120 and 180 litres."
+],
+"a": "about 150 litres",
+"n": ""
+},
+{
+"id": "life-016",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele Liter Wasser verbraucht ein Mensch in Deutschland pro Tag im Haushalt?",
+"h": [
+"Mehr als 100 Liter.",
+"Etwa ein Viertel geht für die Toilettenspülung drauf.",
+"Zwischen 120 und 130 Litern."
+],
+"a": "rund 125 Liter",
+"n": "",
+"asOf": "2025-12"
+},
+{
+"id": "life-016",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How many litres of water does a person in Germany use at home per day?",
+"h": [
+"More than 100 litres.",
+"About a quarter goes on flushing the toilet.",
+"Between 120 and 130 litres."
+],
+"a": "about 125 litres",
+"n": "",
+"asOf": "2025-12"
+},
+{
+"id": "life-017",
+"lang": "de",
+"category": "everyday",
+"difficulty": 3,
+"q": "In welchem Jahr ging die erste elektrische Verkehrsampel in Betrieb?",
+"h": [
+"Im 20. Jahrhundert.",
+"In Cleveland, USA.",
+"Ein gerades Jahr zwischen 1910 und 1920."
+],
+"a": "1914",
+"n": "Berlin folgte 1924 am Potsdamer Platz."
+},
+{
+"id": "life-017",
+"lang": "en",
+"category": "everyday",
+"difficulty": 3,
+"q": "In which year did the first electric traffic light go into operation?",
+"h": [
+"In the 20th century.",
+"In Cleveland, USA.",
+"An even year between 1910 and 1920."
+],
+"a": "1914",
+"n": "Berlin followed in 1924 at Potsdamer Platz."
+},
+{
+"id": "life-018",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie lang ist das deutsche Autobahnnetz (in km)?",
+"h": [
+"Mehr als 10.000 km.",
+"Eines der dichtesten Netze der Welt.",
+"Zwischen 13.000 und 13.500 km."
+],
+"a": "rund 13.200 km",
+"n": "",
+"asOf": "2025-01"
+},
+{
+"id": "life-018",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How long is Germany's motorway network (in km)?",
+"h": [
+"More than 10,000 km.",
+"One of the densest networks in the world.",
+"Between 13,000 and 13,500 km."
+],
+"a": "about 13,200 km",
+"n": "",
+"asOf": "2025-01"
+},
+{
+"id": "life-019",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele Pkw sind in Deutschland zugelassen (in Millionen)?",
+"h": [
+"Mehr als 40 Millionen.",
+"Mehr als einer für jeden zweiten Einwohner.",
+"Zwischen 48 und 50 Millionen."
+],
+"a": "rund 49 Mio.",
+"n": "",
+"asOf": "2025-01"
+},
+{
+"id": "life-019",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How many cars are registered in Germany (in millions)?",
+"h": [
+"More than 40 million.",
+"More than one for every second resident.",
+"Between 48 and 50 million."
+],
+"a": "about 49 million",
+"n": "",
+"asOf": "2025-01"
+},
+{
+"id": "life-020",
+"lang": "de",
+"category": "everyday",
+"difficulty": 3,
+"q": "Wie breit ist eine Bankkarte im Scheckkartenformat (in mm)?",
+"h": [
+"Weniger als 10 cm.",
+"Sie ist 54 mm hoch.",
+"Zwischen 85 und 86 mm."
+],
+"a": "85,6 mm",
+"n": "Der Personalausweis hat dasselbe Format."
+},
+{
+"id": "life-020",
+"lang": "en",
+"category": "everyday",
+"difficulty": 3,
+"q": "How wide is a standard bank card (in mm)?",
+"h": [
+"Less than 10 cm.",
+"It's 54 mm tall.",
+"Between 85 and 86 mm."
+],
+"a": "85.6 mm",
+"n": "ID cards use the same size."
+},
+{
+"id": "life-021",
+"lang": "de",
+"category": "everyday",
+"difficulty": 3,
+"q": "Wie viele Zacken hat ein Kronkorken?",
+"h": [
+"Mehr als 15.",
+"Nicht 20, wie viele vermuten.",
+"Eine ungerade Zahl zwischen 19 und 25."
+],
+"a": "21",
+"n": "Damit sitzt er am besten auf der Flasche."
+},
+{
+"id": "life-021",
+"lang": "en",
+"category": "everyday",
+"difficulty": 3,
+"q": "How many teeth does a bottle cap have?",
+"h": [
+"More than 15.",
+"Not 20, as many guess.",
+"An odd number between 19 and 25."
+],
+"a": "21",
+"n": "That number grips the bottle best."
+},
+{
+"id": "life-022",
+"lang": "de",
+"category": "everyday",
+"difficulty": 3,
+"q": "Wie viele Kaffeebohnen braucht man ungefähr für einen Espresso?",
+"h": [
+"Mehr als 20.",
+"Ein Espresso braucht etwa 7 g Kaffee.",
+"Zwischen 40 und 60."
+],
+"a": "rund 50",
+"n": ""
+},
+{
+"id": "life-022",
+"lang": "en",
+"category": "everyday",
+"difficulty": 3,
+"q": "Roughly how many coffee beans does one espresso take?",
+"h": [
+"More than 20.",
+"An espresso needs about 7 g of coffee.",
+"Between 40 and 60."
+],
+"a": "about 50",
+"n": ""
+},
+{
+"id": "life-023",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "In welchem Jahr wurden in Deutschland die fünfstelligen Postleitzahlen eingeführt?",
+"h": [
+"Nach der Wiedervereinigung.",
+"Zwischen 1990 und 1995.",
+"Ein ungerades Jahr."
+],
+"a": "1993",
+"n": "Am 1. Juli."
+},
+{
+"id": "life-023",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "In which year did Germany introduce five-digit postcodes?",
+"h": [
+"After reunification.",
+"Between 1990 and 1995.",
+"An odd year."
+],
+"a": "1993",
+"n": "On 1 July."
+},
+{
+"id": "life-024",
+"lang": "de",
+"category": "everyday",
+"difficulty": 3,
+"q": "Wie viele Brotsorten sind im deutschen Brotregister verzeichnet?",
+"h": [
+"Mehr als 1.000.",
+"Die deutsche Brotkultur ist immaterielles UNESCO-Kulturerbe.",
+"Zwischen 3.000 und 3.500."
+],
+"a": "über 3.000",
+"n": "",
+"asOf": "2025-12"
+},
+{
+"id": "life-024",
+"lang": "en",
+"category": "everyday",
+"difficulty": 3,
+"q": "How many types of bread are listed in the German bread register?",
+"h": [
+"More than 1,000.",
+"German bread culture is UNESCO intangible cultural heritage.",
+"Between 3,000 and 3,500."
+],
+"a": "over 3,000",
+"n": "",
+"asOf": "2025-12"
+},
+{
+"id": "geo-036",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie viele Stufen hat die Spanische Treppe in Rom?",
+"h": [
+"Mehr als 100.",
+"Sie wurde in den 1720er-Jahren gebaut.",
+"Zwischen 130 und 140, ungerade."
+],
+"a": "135",
+"n": ""
+},
+{
+"id": "geo-036",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How many steps does the Spanish Steps in Rome have?",
+"h": [
+"More than 100.",
+"They were built in the 1720s.",
+"Between 130 and 140, and odd."
+],
+"a": "135",
+"n": ""
+},
+{
+"id": "tech-004",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr meldete Carl Benz seinen Motorwagen zum Patent an?",
+"h": [
+"Im 19. Jahrhundert.",
+"Nach der Reichsgründung 1871.",
+"Zwischen 1884 und 1888."
+],
+"a": "1886",
+"n": "Gilt als Geburtsjahr des Automobils."
+},
+{
+"id": "tech-004",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year did Carl Benz patent his motor car?",
+"h": [
+"In the 19th century.",
+"After German unification in 1871.",
+"Between 1884 and 1888."
+],
+"a": "1886",
+"n": "Seen as the birth of the automobile."
+},
+{
+"id": "tech-005",
+"lang": "de",
+"category": "tech",
+"difficulty": 3,
+"q": "Wie schnell fuhr der erste Benz Patent-Motorwagen höchstens (in km/h)?",
+"h": [
+"Langsamer als 30 km/h.",
+"Der Motor hatte weniger als 1 PS.",
+"Zwischen 14 und 18 km/h."
+],
+"a": "16 km/h",
+"n": ""
+},
+{
+"id": "tech-005",
+"lang": "en",
+"category": "tech",
+"difficulty": 3,
+"q": "What was the top speed of the first Benz Patent Motor Car (in km/h)?",
+"h": [
+"Slower than 30 km/h.",
+"The engine had less than 1 hp.",
+"Between 14 and 18 km/h."
+],
+"a": "16 km/h",
+"n": ""
+},
+{
+"id": "tech-006",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr stellte Konrad Zuse den Z3 vor, den ersten funktionsfähigen Digitalrechner?",
+"h": [
+"Während des Zweiten Weltkriegs.",
+"In Berlin.",
+"Ein ungerades Jahr zwischen 1937 und 1945."
+],
+"a": "1941",
+"n": ""
+},
+{
+"id": "tech-006",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year did Konrad Zuse present the Z3, the first working digital computer?",
+"h": [
+"During the Second World War.",
+"In Berlin.",
+"An odd year between 1937 and 1945."
+],
+"a": "1941",
+"n": ""
+},
+{
+"id": "tech-007",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr ging die erste Website online?",
+"h": [
+"Nach dem Mauerfall.",
+"Vor 1995.",
+"Ein ungerades Jahr."
+],
+"a": "1991",
+"n": "Erstellt von Tim Berners-Lee am CERN."
+},
+{
+"id": "tech-007",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year did the first website go online?",
+"h": [
+"After the fall of the Berlin Wall.",
+"Before 1995.",
+"An odd year."
+],
+"a": "1991",
+"n": "Created by Tim Berners-Lee at CERN."
+},
+{
+"id": "tech-008",
+"lang": "de",
+"category": "tech",
+"difficulty": 1,
+"q": "In welchem Jahr wurde Google gegründet?",
+"h": [
+"Im 20. Jahrhundert.",
+"Vor dem Start von Wikipedia (2001).",
+"Ein gerades Jahr."
+],
+"a": "1998",
+"n": "In einer Garage in Kalifornien."
+},
+{
+"id": "tech-008",
+"lang": "en",
+"category": "tech",
+"difficulty": 1,
+"q": "In which year was Google founded?",
+"h": [
+"In the 20th century.",
+"Before Wikipedia launched (2001).",
+"An even year."
+],
+"a": "1998",
+"n": "In a garage in California."
+},
+{
+"id": "tech-009",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr wurde die erste E-Mail verschickt?",
+"h": [
+"Vor 1980.",
+"Ihr Absender führte das @-Zeichen ein.",
+"Ein ungerades Jahr zwischen 1968 und 1974."
+],
+"a": "1971",
+"n": "Ray Tomlinson im ARPANET."
+},
+{
+"id": "tech-009",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year was the first email sent?",
+"h": [
+"Before 1980.",
+"Its sender introduced the @ sign.",
+"An odd year between 1968 and 1974."
+],
+"a": "1971",
+"n": "Ray Tomlinson on ARPANET."
+},
+{
+"id": "tech-010",
+"lang": "de",
+"category": "tech",
+"difficulty": 3,
+"q": "Wie viele Tasten hat eine deutsche Standard-PC-Tastatur?",
+"h": [
+"Mehr als 100.",
+"Mit Ziffernblock.",
+"Eine ungerade Zahl zwischen 100 und 110."
+],
+"a": "105",
+"n": "Die US-Variante hat eine Taste weniger."
+},
+{
+"id": "tech-010",
+"lang": "en",
+"category": "tech",
+"difficulty": 3,
+"q": "How many keys does a standard German PC keyboard have?",
+"h": [
+"More than 100.",
+"Including the number pad.",
+"An odd number between 100 and 110."
+],
+"a": "105",
+"n": "The US layout has one key fewer."
+},
+{
+"id": "tech-011",
+"lang": "de",
+"category": "tech",
+"difficulty": 3,
+"q": "Wie viele IPv4-Adressen gibt es insgesamt?",
+"h": [
+"Mehr als eine Milliarde.",
+"Eine Adresse besteht aus 32 Bit.",
+"Zwischen 4 und 4,5 Milliarden."
+],
+"a": "rund 4,3 Mrd.",
+"n": "Genau 2³², deshalb wurde IPv6 nötig."
+},
+{
+"id": "tech-011",
+"lang": "en",
+"category": "tech",
+"difficulty": 3,
+"q": "How many IPv4 addresses are there in total?",
+"h": [
+"More than a billion.",
+"An address is 32 bits long.",
+"Between 4 and 4.5 billion."
+],
+"a": "about 4.3 billion",
+"n": "Exactly 2³², which is why IPv6 was needed."
+},
+{
+"id": "tech-012",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "Wie viele Zeichen durfte ein Tweet ursprünglich haben?",
+"h": [
+"Weniger als 200.",
+"Eine SMS hat 160 Zeichen.",
+"Die Zahl ist durch 20 teilbar."
+],
+"a": "140",
+"n": "2017 wurde auf 280 verdoppelt."
+},
+{
+"id": "tech-012",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "How many characters could a tweet originally have?",
+"h": [
+"Fewer than 200.",
+"A text message has 160 characters.",
+"The number is divisible by 20."
+],
+"a": "140",
+"n": "Doubled to 280 in 2017."
+},
+{
+"id": "tech-013",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "Wie viele Pixel hat ein Full-HD-Bildschirm?",
+"h": [
+"Mehr als eine Million.",
+"Er misst 1.920 × 1.080 Pixel.",
+"Zwischen 2 und 2,1 Millionen."
+],
+"a": "2.073.600",
+"n": ""
+},
+{
+"id": "tech-013",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "How many pixels does a Full HD screen have?",
+"h": [
+"More than a million.",
+"It measures 1,920 × 1,080 pixels.",
+"Between 2 and 2.1 million."
+],
+"a": "2,073,600",
+"n": ""
+},
+{
+"id": "tech-014",
+"lang": "de",
+"category": "tech",
+"difficulty": 3,
+"q": "Wie viel Arbeitsspeicher hatte der Bordcomputer der Apollo-Mondlandung (in Kilobyte)?",
+"h": [
+"Weniger als 100 KB.",
+"Er hatte 2.048 Speicherwörter.",
+"Zwischen 2 und 8 KB."
+],
+"a": "rund 4 KB",
+"n": "Ein heutiges Smartphone hat millionenfach mehr."
+},
+{
+"id": "tech-014",
+"lang": "en",
+"category": "tech",
+"difficulty": 3,
+"q": "How much RAM did the Apollo Moon landing guidance computer have (in kilobytes)?",
+"h": [
+"Less than 100 KB.",
+"It had 2,048 memory words.",
+"Between 2 and 8 KB."
+],
+"a": "about 4 KB",
+"n": "A modern smartphone has millions of times more."
+},
+{
+"id": "tech-015",
+"lang": "de",
+"category": "tech",
+"difficulty": 3,
+"q": "Wie schwer war das erste käufliche Handy, das Motorola DynaTAC 8000X (in Gramm)?",
+"h": [
+"Mehr als 500 g.",
+"Es kam 1983 auf den Markt.",
+"Zwischen 750 und 850 g."
+],
+"a": "rund 800 g",
+"n": "Spitzname: „Knochen“."
+},
+{
+"id": "tech-015",
+"lang": "en",
+"category": "tech",
+"difficulty": 3,
+"q": "How heavy was the first commercial mobile phone, the Motorola DynaTAC 8000X (in grams)?",
+"h": [
+"More than 500 g.",
+"It went on sale in 1983.",
+"Between 750 and 850 g."
+],
+"a": "about 800 g",
+"n": "Nicknamed “the brick”."
+},
+{
+"id": "tech-016",
+"lang": "de",
+"category": "tech",
+"difficulty": 1,
+"q": "In welchem Jahr wurde das erste YouTube-Video hochgeladen?",
+"h": [
+"Im 21. Jahrhundert.",
+"Es heißt „Me at the zoo“.",
+"Ein ungerades Jahr."
+],
+"a": "2005",
+"n": ""
+},
+{
+"id": "tech-016",
+"lang": "en",
+"category": "tech",
+"difficulty": 1,
+"q": "In which year was the first YouTube video uploaded?",
+"h": [
+"In the 21st century.",
+"It's called “Me at the zoo”.",
+"An odd year."
+],
+"a": "2005",
+"n": ""
+},
+{
+"id": "tech-017",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "Wie schnell fährt der ICE in Deutschland höchstens im Regelbetrieb (in km/h)?",
+"h": [
+"Schneller als 250 km/h.",
+"Der Rekord liegt bei 406,9 km/h (1988).",
+"Eine runde Zahl."
+],
+"a": "300 km/h",
+"n": "Zum Beispiel zwischen Köln und Frankfurt."
+},
+{
+"id": "tech-017",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "What is the top operating speed of the ICE in Germany (in km/h)?",
+"h": [
+"Faster than 250 km/h.",
+"The record is 406.9 km/h (1988).",
+"A round number."
+],
+"a": "300 km/h",
+"n": "For example between Cologne and Frankfurt."
+},
+{
+"id": "tech-018",
+"lang": "de",
+"category": "tech",
+"difficulty": 3,
+"q": "Wie lautet der Geschwindigkeitsweltrekord für Züge auf Schienen (in km/h)?",
+"h": [
+"Schneller als 500 km/h.",
+"Aufgestellt 2007 in Frankreich.",
+"Zwischen 570 und 580 km/h."
+],
+"a": "574,8 km/h",
+"n": "Ein umgebauter TGV.",
+"asOf": "2026-12"
+},
+{
+"id": "tech-018",
+"lang": "en",
+"category": "tech",
+"difficulty": 3,
+"q": "What is the speed record for trains on rails (in km/h)?",
+"h": [
+"Faster than 500 km/h.",
+"Set in France in 2007.",
+"Between 570 and 580 km/h."
+],
+"a": "574.8 km/h",
+"n": "A modified TGV.",
+"asOf": "2026-12"
+},
+{
+"id": "tech-019",
+"lang": "de",
+"category": "tech",
+"difficulty": 3,
+"q": "Wie schnell flog die Concorde im Reiseflug (in km/h)?",
+"h": [
+"Schneller als 1.500 km/h.",
+"Gut doppelte Schallgeschwindigkeit.",
+"Zwischen 2.100 und 2.250 km/h."
+],
+"a": "rund 2.180 km/h",
+"n": "Außer Dienst seit 2003."
+},
+{
+"id": "tech-019",
+"lang": "en",
+"category": "tech",
+"difficulty": 3,
+"q": "How fast did Concorde cruise (in km/h)?",
+"h": [
+"Faster than 1,500 km/h.",
+"Just over twice the speed of sound.",
+"Between 2,100 and 2,250 km/h."
+],
+"a": "about 2,180 km/h",
+"n": "Retired in 2003."
+},
+{
+"id": "tech-020",
+"lang": "de",
+"category": "tech",
+"difficulty": 3,
+"q": "Für wie viele Passagiere ist der Airbus A380 maximal zugelassen?",
+"h": [
+"Mehr als 500.",
+"Airlines bauen meist rund 500 Sitze ein.",
+"Eine ungerade Zahl zwischen 850 und 860."
+],
+"a": "853",
+"n": ""
+},
+{
+"id": "tech-020",
+"lang": "en",
+"category": "tech",
+"difficulty": 3,
+"q": "What is the maximum certified passenger capacity of the Airbus A380?",
+"h": [
+"More than 500.",
+"Airlines usually fit about 500 seats.",
+"An odd number between 850 and 860."
+],
+"a": "853",
+"n": ""
+},
+{
+"id": "tech-021",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr hatte die Boeing 747 ihren Erstflug?",
+"h": [
+"In den 1960er-Jahren.",
+"Ihr Spitzname ist „Jumbo-Jet“.",
+"Ein ungerades Jahr zwischen 1965 und 1971."
+],
+"a": "1969",
+"n": "Im selben Jahr wie die Mondlandung."
+},
+{
+"id": "tech-021",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year did the Boeing 747 first fly?",
+"h": [
+"In the 1960s.",
+"It's nicknamed the “Jumbo Jet”.",
+"An odd year between 1965 and 1971."
+],
+"a": "1969",
+"n": "The same year as the Moon landing."
+},
+{
+"id": "tech-022",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "Wie viele Sekunden dauerte der erste Motorflug der Brüder Wright?",
+"h": [
+"Weniger als eine Minute.",
+"Sie flogen dabei 37 m weit.",
+"Eine gerade Zahl zwischen 10 und 16."
+],
+"a": "12 Sekunden",
+"n": "Am 17. Dezember 1903."
+},
+{
+"id": "tech-022",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "How many seconds did the Wright brothers' first powered flight last?",
+"h": [
+"Less than a minute.",
+"They covered 37 m.",
+"An even number between 10 and 16."
+],
+"a": "12 seconds",
+"n": "On 17 December 1903."
+},
+{
+"id": "tech-023",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr erhielt Alexander Graham Bell das Patent auf das Telefon?",
+"h": [
+"Im 19. Jahrhundert.",
+"Nach der Reichsgründung 1871.",
+"Ein gerades Jahr zwischen 1871 und 1879."
+],
+"a": "1876",
+"n": ""
+},
+{
+"id": "tech-023",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year did Alexander Graham Bell receive the telephone patent?",
+"h": [
+"In the 19th century.",
+"After German unification in 1871.",
+"An even year between 1871 and 1879."
+],
+"a": "1876",
+"n": ""
+},
+{
+"id": "tech-024",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr stellte Thomas Edison seine Glühbirne vor?",
+"h": [
+"Im 19. Jahrhundert.",
+"Nach dem Telefonpatent (1876).",
+"Ein ungerades Jahr."
+],
+"a": "1879",
+"n": ""
+},
+{
+"id": "tech-024",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year did Thomas Edison present his light bulb?",
+"h": [
+"In the 19th century.",
+"After the telephone patent (1876).",
+"An odd year."
+],
+"a": "1879",
+"n": ""
+},
+{
+"id": "tech-025",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr startete das Farbfernsehen in Deutschland?",
+"h": [
+"In den 1960er-Jahren.",
+"Der Startknopf wurde auf der Funkausstellung in Berlin gedrückt.",
+"Ein ungerades Jahr."
+],
+"a": "1967",
+"n": "Willy Brandt drückte den Knopf."
+},
+{
+"id": "tech-025",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year did colour television start in Germany?",
+"h": [
+"In the 1960s.",
+"It was launched at the Berlin radio exhibition.",
+"An odd year."
+],
+"a": "1967",
+"n": "Willy Brandt pressed the button."
+},
+{
+"id": "tech-026",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "Wie viele Bitcoins kann es maximal geben (in Millionen)?",
+"h": [
+"Mehr als 10 Millionen.",
+"Das Limit steht seit 2009 im Code.",
+"Eine ungerade Zahl zwischen 19 und 23."
+],
+"a": "21 Mio.",
+"n": ""
+},
+{
+"id": "tech-026",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "What is the maximum number of bitcoins that can ever exist (in millions)?",
+"h": [
+"More than 10 million.",
+"The limit has been in the code since 2009.",
+"An odd number between 19 and 23."
+],
+"a": "21 million",
+"n": ""
+},
+{
+"id": "tech-027",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "Wie viele Menschen nutzen weltweit das Internet (in Milliarden)?",
+"h": [
+"Mehr als 4 Milliarden.",
+"Rund drei Viertel der Menschheit.",
+"Zwischen 5,5 und 6,5 Milliarden."
+],
+"a": "rund 6 Mrd.",
+"n": "Schätzung der ITU.",
+"asOf": "2025-11"
+},
+{
+"id": "tech-027",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "How many people use the internet worldwide (in billions)?",
+"h": [
+"More than 4 billion.",
+"About three quarters of humanity.",
+"Between 5.5 and 6.5 billion."
+],
+"a": "about 6 billion",
+"n": "ITU estimate.",
+"asOf": "2025-11"
+},
+{
+"id": "tech-028",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "In welchem Jahr wurde das erste Handy-Telefonat geführt?",
+"h": [
+"In den 1970er-Jahren.",
+"Martin Cooper von Motorola rief die Konkurrenz an.",
+"Ein ungerades Jahr."
+],
+"a": "1973",
+"n": "In New York."
+},
+{
+"id": "tech-028",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "In which year was the first mobile phone call made?",
+"h": [
+"In the 1970s.",
+"Martin Cooper of Motorola called a rival company.",
+"An odd year."
+],
+"a": "1973",
+"n": "In New York."
+},
+{
+"id": "tech-029",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "Wie viele Megabyte passen auf eine Standard-CD?",
+"h": [
+"Weniger als 1 GB.",
+"Das reicht für 80 Minuten Musik.",
+"Ein Vielfaches von 100 zwischen 600 und 800."
+],
+"a": "700 MB",
+"n": ""
+},
+{
+"id": "tech-029",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "How many megabytes fit on a standard CD?",
+"h": [
+"Less than 1 GB.",
+"That's enough for 80 minutes of music.",
+"A multiple of 100 between 600 and 800."
+],
+"a": "700 MB",
+"n": ""
+},
+{
+"id": "tech-030",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "Wie viele Megabyte fasste eine 3,5-Zoll-Diskette?",
+"h": [
+"Weniger als 2 MB.",
+"Heute noch als Speichern-Symbol bekannt.",
+"Zwischen 1,4 und 1,5 MB."
+],
+"a": "1,44 MB",
+"n": ""
+},
+{
+"id": "tech-030",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "How many megabytes did a 3.5-inch floppy disk hold?",
+"h": [
+"Less than 2 MB.",
+"Still known today as the save icon.",
+"Between 1.4 and 1.5 MB."
+],
+"a": "1.44 MB",
+"n": ""
+},
+{
+"id": "tech-031",
+"lang": "de",
+"category": "tech",
+"difficulty": 3,
+"q": "In welchem Jahr erhielt James Watt sein erstes Patent für die verbesserte Dampfmaschine?",
+"h": [
+"Im 18. Jahrhundert.",
+"Zwischen 1760 und 1770.",
+"Ein ungerades Jahr."
+],
+"a": "1769",
+"n": ""
+},
+{
+"id": "tech-031",
+"lang": "en",
+"category": "tech",
+"difficulty": 3,
+"q": "In which year did James Watt receive his first patent for the improved steam engine?",
+"h": [
+"In the 18th century.",
+"Between 1760 and 1770.",
+"An odd year."
+],
+"a": "1769",
+"n": ""
+},
+{
+"id": "tech-032",
+"lang": "de",
+"category": "tech",
+"difficulty": 1,
+"q": "In welchem Jahr fuhr die erste Eisenbahn in Deutschland?",
+"h": [
+"Im 19. Jahrhundert.",
+"Die Lok hieß „Adler“.",
+"Ein ungerades Jahr zwischen 1830 und 1840."
+],
+"a": "1835",
+"n": "Von Nürnberg nach Fürth."
+},
+{
+"id": "tech-032",
+"lang": "en",
+"category": "tech",
+"difficulty": 1,
+"q": "In which year did the first railway run in Germany?",
+"h": [
+"In the 19th century.",
+"The locomotive was called “Adler”.",
+"An odd year between 1830 and 1840."
+],
+"a": "1835",
+"n": "From Nuremberg to Fürth."
+},
+{
+"id": "tech-033",
+"lang": "de",
+"category": "tech",
+"difficulty": 2,
+"q": "Wie lang war die erste deutsche Eisenbahnstrecke von Nürnberg nach Fürth (in km)?",
+"h": [
+"Weniger als 10 km.",
+"Sie hieß Ludwigsbahn.",
+"Zwischen 5 und 7 km."
+],
+"a": "rund 6 km",
+"n": ""
+},
+{
+"id": "tech-033",
+"lang": "en",
+"category": "tech",
+"difficulty": 2,
+"q": "How long was Germany's first railway line from Nuremberg to Fürth (in km)?",
+"h": [
+"Less than 10 km.",
+"It was called the Ludwigsbahn.",
+"Between 5 and 7 km."
+],
+"a": "about 6 km",
+"n": ""
+},
+{
+"id": "life-025",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele Sekunden hat eine Woche?",
+"h": [
+"Mehr als 500.000.",
+"Ein Tag hat 86.400 Sekunden.",
+"Zwischen 600.000 und 610.000."
+],
+"a": "604.800",
+"n": ""
+},
+{
+"id": "life-025",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How many seconds are there in a week?",
+"h": [
+"More than 500,000.",
+"A day has 86,400 seconds.",
+"Between 600,000 and 610,000."
+],
+"a": "604,800",
+"n": ""
+},
+{
+"id": "life-026",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viele Tage dauern eine Million Sekunden?",
+"h": [
+"Weniger als ein Monat.",
+"Ein Tag hat 86.400 Sekunden.",
+"Zwischen 11 und 12 Tagen."
+],
+"a": "rund 11,6 Tage",
+"n": ""
+},
+{
+"id": "life-026",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How many days do a million seconds last?",
+"h": [
+"Less than a month.",
+"A day has 86,400 seconds.",
+"Between 11 and 12 days."
+],
+"a": "about 11.6 days",
+"n": ""
+},
+{
+"id": "life-027",
+"lang": "de",
+"category": "everyday",
+"difficulty": 3,
+"q": "Wie alt ist man nach einer Milliarde Sekunden (in Jahren)?",
+"h": [
+"Älter als 20 Jahre.",
+"Ein Jahr hat rund 31,5 Millionen Sekunden.",
+"Zwischen 31 und 32 Jahren."
+],
+"a": "rund 31,7 Jahre",
+"n": ""
+},
+{
+"id": "life-027",
+"lang": "en",
+"category": "everyday",
+"difficulty": 3,
+"q": "How old are you after a billion seconds (in years)?",
+"h": [
+"Older than 20 years.",
+"A year has about 31.5 million seconds.",
+"Between 31 and 32 years."
+],
+"a": "about 31.7 years",
+"n": ""
+},
+{
+"id": "life-028",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie viel Koffein enthält eine Tasse Filterkaffee (in mg)?",
+"h": [
+"Weniger als 200 mg.",
+"Ein Espresso hat etwa 60–80 mg.",
+"Zwischen 80 und 100 mg."
+],
+"a": "rund 90 mg",
+"n": "Je nach Stärke deutlich mehr oder weniger."
+},
+{
+"id": "life-028",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How much caffeine is in a cup of filter coffee (in mg)?",
+"h": [
+"Less than 200 mg.",
+"An espresso has about 60–80 mg.",
+"Between 80 and 100 mg."
+],
+"a": "about 90 mg",
+"n": "Varies a lot with strength."
+},
+{
+"id": "life-029",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie schwer ist ein Hühnerei der Größe M (in Gramm)?",
+"h": [
+"Weniger als 100 g.",
+"Größe L beginnt bei 63 g.",
+"Zwischen 50 und 65 g."
+],
+"a": "53–63 g",
+"n": ""
+},
+{
+"id": "life-029",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How much does a medium-sized hen's egg weigh in the EU (in grams)?",
+"h": [
+"Less than 100 g.",
+"Large starts at 63 g.",
+"Between 50 and 65 g."
+],
+"a": "53–63 g",
+"n": ""
+},
+{
+"id": "life-030",
+"lang": "de",
+"category": "everyday",
+"difficulty": 2,
+"q": "Wie vielen Stück Würfelzucker entspricht der Zucker in einer 0,33-l-Dose Cola?",
+"h": [
+"Mehr als 5.",
+"Ein Stück Würfelzucker wiegt etwa 3 g.",
+"Zwischen 10 und 14."
+],
+"a": "rund 12",
+"n": "Rund 35 g Zucker."
+},
+{
+"id": "life-030",
+"lang": "en",
+"category": "everyday",
+"difficulty": 2,
+"q": "How many sugar cubes does the sugar in a 330 ml can of cola equal?",
+"h": [
+"More than 5.",
+"A sugar cube weighs about 3 g.",
+"Between 10 and 14."
+],
+"a": "about 12",
+"n": "About 35 g of sugar."
+},
+{
+"id": "sport-038",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Aus wie vielen Flächen besteht ein klassischer Fußball?",
+"h": [
+"Mehr als 20.",
+"Er besteht aus Fünf- und Sechsecken.",
+"Eine gerade Zahl zwischen 28 und 36."
+],
+"a": "32",
+"n": "12 Fünfecke und 20 Sechsecke."
+},
+{
+"id": "sport-038",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How many panels does a classic football have?",
+"h": [
+"More than 20.",
+"It's made of pentagons and hexagons.",
+"An even number between 28 and 36."
+],
+"a": "32",
+"n": "12 pentagons and 20 hexagons."
+},
+{
+"id": "sport-039",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Welchen Durchmesser hat ein Golfloch (in mm)?",
+"h": [
+"Weniger als 15 cm.",
+"Das Maß ist 4,25 Zoll.",
+"Zwischen 105 und 110 mm."
+],
+"a": "108 mm",
+"n": ""
+},
+{
+"id": "sport-039",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "What is the diameter of a golf hole (in mm)?",
+"h": [
+"Less than 15 cm.",
+"It's 4.25 inches.",
+"Between 105 and 110 mm."
+],
+"a": "108 mm",
+"n": ""
+},
+{
+"id": "sport-040",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "In welchem Jahr fand die erste Tour de France statt?",
+"h": [
+"Im 20. Jahrhundert.",
+"Vor dem Ersten Weltkrieg.",
+"Ein ungerades Jahr zwischen 1901 und 1909."
+],
+"a": "1903",
+"n": ""
+},
+{
+"id": "sport-040",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "In which year was the first Tour de France held?",
+"h": [
+"In the 20th century.",
+"Before the First World War.",
+"An odd year between 1901 and 1909."
+],
+"a": "1903",
+"n": ""
+},
+{
+"id": "sport-041",
+"lang": "de",
+"category": "sports",
+"difficulty": 2,
+"q": "Wie breit ist ein Handballtor (in Metern)?",
+"h": [
+"Weniger als 5 m.",
+"Es ist 2 m hoch.",
+"Eine ganze Zahl."
+],
+"a": "3 m",
+"n": ""
+},
+{
+"id": "sport-041",
+"lang": "en",
+"category": "sports",
+"difficulty": 2,
+"q": "How wide is a handball goal (in metres)?",
+"h": [
+"Less than 5 m.",
+"It's 2 m high.",
+"A whole number."
+],
+"a": "3 m",
+"n": ""
+},
+{
+"id": "sport-042",
+"lang": "de",
+"category": "sports",
+"difficulty": 3,
+"q": "Wie hoch hängt das Volleyballnetz bei den Männern (in Metern)?",
+"h": [
+"Mehr als 2 m.",
+"Bei den Frauen sind es 2,24 m.",
+"Zwischen 2,40 und 2,45 m."
+],
+"a": "2,43 m",
+"n": ""
+},
+{
+"id": "sport-042",
+"lang": "en",
+"category": "sports",
+"difficulty": 3,
+"q": "How high is the men's volleyball net (in metres)?",
+"h": [
+"More than 2 m.",
+"For women it's 2.24 m.",
+"Between 2.40 and 2.45 m."
+],
+"a": "2.43 m",
+"n": ""
+},
+{
+"id": "cult-033",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "In welchem Jahr wurde Mozarts „Zauberflöte“ uraufgeführt?",
+"h": [
+"Im 18. Jahrhundert.",
+"In Wien.",
+"Ein ungerades Jahr zwischen 1785 und 1795."
+],
+"a": "1791",
+"n": "Im Todesjahr Mozarts."
+},
+{
+"id": "cult-033",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "In which year did Mozart's “The Magic Flute” premiere?",
+"h": [
+"In the 18th century.",
+"In Vienna.",
+"An odd year between 1785 and 1795."
+],
+"a": "1791",
+"n": "The year Mozart died."
+},
+{
+"id": "cult-034",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele Schnittpunkte hat ein Go-Brett in Standardgröße?",
+"h": [
+"Mehr als 300.",
+"Es hat 19 Linien in jede Richtung.",
+"Zwischen 350 und 370."
+],
+"a": "361",
+"n": ""
+},
+{
+"id": "cult-034",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How many intersections does a standard Go board have?",
+"h": [
+"More than 300.",
+"It has 19 lines in each direction.",
+"Between 350 and 370."
+],
+"a": "361",
+"n": ""
+},
+{
+"id": "cult-035",
+"lang": "de",
+"category": "culture",
+"difficulty": 2,
+"q": "Wie viele Karten hat ein klassisches UNO-Spiel?",
+"h": [
+"Mehr als 100.",
+"Es gibt vier Farben.",
+"Eine gerade Zahl zwischen 100 und 110."
+],
+"a": "108",
+"n": ""
+},
+{
+"id": "cult-035",
+"lang": "en",
+"category": "culture",
+"difficulty": 2,
+"q": "How many cards are in a classic UNO deck?",
+"h": [
+"More than 100.",
+"There are four colours.",
+"An even number between 100 and 110."
+],
+"a": "108",
+"n": ""
+},
+{
+"id": "cult-036",
+"lang": "de",
+"category": "culture",
+"difficulty": 1,
+"q": "Wie viele Strophen hat das „Lied der Deutschen“?",
+"h": [
+"Weniger als 5.",
+"Nur eine davon ist Nationalhymne.",
+"Eine ungerade Zahl."
+],
+"a": "3",
+"n": "Gesungen wird die dritte Strophe."
+},
+{
+"id": "cult-036",
+"lang": "en",
+"category": "culture",
+"difficulty": 1,
+"q": "How many verses does the “Song of the Germans” have?",
+"h": [
+"Fewer than 5.",
+"Only one of them is the national anthem.",
+"An odd number."
+],
+"a": "3",
+"n": "The third verse is sung."
+},
+{
+"id": "geo-037",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie groß ist das Kaspische Meer (in km²)?",
+"h": [
+"Es ist der größte See der Welt.",
+"Größer als Deutschland (rund 357.600 km²).",
+"Zwischen 360.000 und 380.000 km²."
+],
+"a": "rund 371.000 km²",
+"n": ""
+},
+{
+"id": "geo-037",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How large is the Caspian Sea (in km²)?",
+"h": [
+"It's the largest lake in the world.",
+"Larger than Germany (about 357,600 km²).",
+"Between 360,000 and 380,000 km²."
+],
+"a": "about 371,000 km²",
+"n": ""
+},
+{
+"id": "geo-038",
+"lang": "de",
+"category": "geography",
+"difficulty": 3,
+"q": "Aus wie vielen Inseln besteht Indonesien ungefähr?",
+"h": [
+"Mehr als 10.000.",
+"Es ist der größte Inselstaat der Welt.",
+"Zwischen 16.000 und 18.000."
+],
+"a": "rund 17.000",
+"n": "Je nach Zählung schwankt die Zahl."
+},
+{
+"id": "geo-038",
+"lang": "en",
+"category": "geography",
+"difficulty": 3,
+"q": "Roughly how many islands make up Indonesia?",
+"h": [
+"More than 10,000.",
+"It's the largest island country in the world.",
+"Between 16,000 and 18,000."
+],
+"a": "about 17,000",
+"n": "The number varies with how they're counted."
+},
+{
+"id": "geo-039",
+"lang": "de",
+"category": "geography",
+"difficulty": 3,
+"q": "Wie hoch ist der Aconcagua, der höchste Berg Amerikas (in Metern)?",
+"h": [
+"Zwischen 6.900 und 7.000 m.",
+"Er liegt in Argentinien.",
+"Zwischen 6.940 und 6.980 m, Quersumme 22."
+],
+"a": "6.961 m",
+"n": ""
+},
+{
+"id": "geo-039",
+"lang": "en",
+"category": "geography",
+"difficulty": 3,
+"q": "How tall is Aconcagua, the highest mountain in the Americas (in metres)?",
+"h": [
+"Between 6,900 and 7,000 m.",
+"It's in Argentina.",
+"Between 6,940 and 6,980 m, digits add up to 22."
+],
+"a": "6,961 m",
+"n": ""
+},
+{
+"id": "geo-040",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie lang ist die Elbe (in km)?",
+"h": [
+"Mehr als 1.000 km.",
+"Sie entspringt in Tschechien.",
+"Zwischen 1.090 und 1.100 km."
+],
+"a": "1.094 km",
+"n": ""
+},
+{
+"id": "geo-040",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How long is the Elbe (in km)?",
+"h": [
+"More than 1,000 km.",
+"Its source is in the Czech Republic.",
+"Between 1,090 and 1,100 km."
+],
+"a": "1,094 km",
+"n": ""
+},
+{
+"id": "geo-041",
+"lang": "de",
+"category": "geography",
+"difficulty": 2,
+"q": "Wie lang ist die Hauptspannweite der Golden Gate Bridge (in Metern)?",
+"h": [
+"Mehr als 1.000 m.",
+"Eröffnet 1937.",
+"Zwischen 1.250 und 1.300 m, endet auf 0."
+],
+"a": "1.280 m",
+"n": "Bei der Eröffnung die längste der Welt."
+},
+{
+"id": "geo-041",
+"lang": "en",
+"category": "geography",
+"difficulty": 2,
+"q": "How long is the main span of the Golden Gate Bridge (in metres)?",
+"h": [
+"More than 1,000 m.",
+"Opened in 1937.",
+"Between 1,250 and 1,300 m, ending in 0."
+],
+"a": "1,280 m",
+"n": "The longest in the world when it opened."
+},
+{
+"id": "hist-038",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "Wie viele Jahre bestand die DDR?",
+"h": [
+"Mehr als 30 Jahre.",
+"Gegründet 1949.",
+"Eine ungerade Zahl zwischen 38 und 44."
+],
+"a": "41 Jahre",
+"n": "Bis zur Wiedervereinigung 1990."
+},
+{
+"id": "hist-038",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "For how many years did East Germany (GDR) exist?",
+"h": [
+"More than 30 years.",
+"Founded in 1949.",
+"An odd number between 38 and 44."
+],
+"a": "41 years",
+"n": "Until reunification in 1990."
+},
+{
+"id": "hist-039",
+"lang": "de",
+"category": "history",
+"difficulty": 3,
+"q": "Der wievielte Papst ist Leo XIV.?",
+"h": [
+"Mehr als 200.",
+"Er ist seit 2025 im Amt.",
+"Zwischen 260 und 270."
+],
+"a": "der 267.",
+"n": "Nach offizieller Zählung des Vatikans.",
+"asOf": "2026-12"
+},
+{
+"id": "hist-039",
+"lang": "en",
+"category": "history",
+"difficulty": 3,
+"q": "Which number pope is Leo XIV?",
+"h": [
+"More than 200.",
+"He has been in office since 2025.",
+"Between 260 and 270."
+],
+"a": "the 267th",
+"n": "By the Vatican's official count.",
+"asOf": "2026-12"
+},
+{
+"id": "hist-040",
+"lang": "de",
+"category": "history",
+"difficulty": 1,
+"q": "In welchem Jahr erklärten die USA ihre Unabhängigkeit?",
+"h": [
+"Im 18. Jahrhundert.",
+"Vor der Französischen Revolution.",
+"Zwischen 1774 und 1778."
+],
+"a": "1776",
+"n": "Am 4. Juli."
+},
+{
+"id": "hist-040",
+"lang": "en",
+"category": "history",
+"difficulty": 1,
+"q": "In which year did the USA declare independence?",
+"h": [
+"In the 18th century.",
+"Before the French Revolution.",
+"Between 1774 and 1778."
+],
+"a": "1776",
+"n": "On 4 July."
+},
+{
+"id": "hist-041",
+"lang": "de",
+"category": "history",
+"difficulty": 3,
+"q": "Wie viele Jahre dauerte es vom Baubeginn bis zur Fertigstellung des Kölner Doms?",
+"h": [
+"Mehr als 500 Jahre.",
+"Baubeginn war 1248.",
+"Eine gerade Zahl zwischen 630 und 640."
+],
+"a": "632 Jahre",
+"n": "Fast 300 Jahre ruhte der Bau."
+},
+{
+"id": "hist-041",
+"lang": "en",
+"category": "history",
+"difficulty": 3,
+"q": "How many years did Cologne Cathedral take from start to completion?",
+"h": [
+"More than 500 years.",
+"Construction began in 1248.",
+"An even number between 630 and 640."
+],
+"a": "632 years",
+"n": "Work stopped for almost 300 years."
+},
+{
+"id": "nat-031",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie viele Monate ist eine Stute trächtig?",
+"h": [
+"Weniger als ein Jahr.",
+"Länger als ein Mensch.",
+"Zwischen 10 und 12 Monaten."
+],
+"a": "rund 11 Monate",
+"n": ""
+},
+{
+"id": "nat-031",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How many months is a mare pregnant?",
+"h": [
+"Less than a year.",
+"Longer than a human.",
+"Between 10 and 12 months."
+],
+"a": "about 11 months",
+"n": ""
+},
+{
+"id": "nat-032",
+"lang": "de",
+"category": "nature",
+"difficulty": 2,
+"q": "Wie viele Stacheln hat ein Igel?",
+"h": [
+"Mehr als 1.000.",
+"Jeder Stachel wird etwa ein Jahr alt.",
+"Zwischen 6.000 und 8.000."
+],
+"a": "rund 7.000",
+"n": ""
+},
+{
+"id": "nat-032",
+"lang": "en",
+"category": "nature",
+"difficulty": 2,
+"q": "How many spines does a hedgehog have?",
+"h": [
+"More than 1,000.",
+"Each spine lasts about a year.",
+"Between 6,000 and 8,000."
+],
+"a": "about 7,000",
+"n": ""
+},
+{
+"id": "nat-033",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie groß ist ein Riesenkänguru bei der Geburt (in cm)?",
+"h": [
+"Kleiner als 10 cm.",
+"Es wiegt weniger als 1 Gramm.",
+"Zwischen 1 und 3 cm."
+],
+"a": "rund 2 cm",
+"n": "Danach krabbelt es selbst in den Beutel."
+},
+{
+"id": "nat-033",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How big is a kangaroo at birth (in cm)?",
+"h": [
+"Smaller than 10 cm.",
+"It weighs less than 1 gram.",
+"Between 1 and 3 cm."
+],
+"a": "about 2 cm",
+"n": "It then crawls into the pouch by itself."
+},
+{
+"id": "nat-034",
+"lang": "de",
+"category": "nature",
+"difficulty": 3,
+"q": "Wie viele Eier legt eine Bienenkönigin im Sommer pro Tag?",
+"h": [
+"Mehr als 500.",
+"Zusammen wiegen sie mehr als sie selbst.",
+"Zwischen 1.500 und 2.500."
+],
+"a": "bis zu 2.000",
+"n": ""
+},
+{
+"id": "nat-034",
+"lang": "en",
+"category": "nature",
+"difficulty": 3,
+"q": "How many eggs does a queen bee lay per day in summer?",
+"h": [
+"More than 500.",
+"Together they weigh more than she does.",
+"Between 1,500 and 2,500."
+],
+"a": "up to 2,000",
+"n": ""
+},
+{
+"id": "sci-041",
+"lang": "de",
+"category": "science",
+"difficulty": 3,
+"q": "Wie lang ist die DNA in einer einzigen menschlichen Zelle, ausgestreckt (in Metern)?",
+"h": [
+"Länger als 1 m.",
+"Trotzdem passt sie in den Zellkern.",
+"Zwischen 1,8 und 2,2 m."
+],
+"a": "rund 2 m",
+"n": ""
+},
+{
+"id": "sci-041",
+"lang": "en",
+"category": "science",
+"difficulty": 3,
+"q": "How long is the DNA in a single human cell, stretched out (in metres)?",
+"h": [
+"Longer than 1 m.",
+"Yet it fits inside the nucleus.",
+"Between 1.8 and 2.2 m."
+],
+"a": "about 2 m",
+"n": ""
+},
+{
+"id": "sci-042",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Bei wie viel Grad Fahrenheit kocht Wasser auf Meereshöhe?",
+"h": [
+"Mehr als 200 °F.",
+"Der Gefrierpunkt liegt bei 32 °F.",
+"Eine gerade Zahl zwischen 205 und 215."
+],
+"a": "212 °F",
+"n": ""
+},
+{
+"id": "sci-042",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "At how many degrees Fahrenheit does water boil at sea level?",
+"h": [
+"More than 200 °F.",
+"Its freezing point is 32 °F.",
+"An even number between 205 and 215."
+],
+"a": "212 °F",
+"n": ""
+},
+{
+"id": "sci-043",
+"lang": "de",
+"category": "science",
+"difficulty": 2,
+"q": "Wie viele Liter Luft fasst die Lunge eines Erwachsenen insgesamt?",
+"h": [
+"Weniger als 10 Liter.",
+"Pro ruhigem Atemzug sind es etwa 0,5 Liter.",
+"Zwischen 5 und 7 Litern."
+],
+"a": "rund 6 Liter",
+"n": ""
+},
+{
+"id": "sci-043",
+"lang": "en",
+"category": "science",
+"difficulty": 2,
+"q": "How many litres of air can an adult's lungs hold in total?",
+"h": [
+"Less than 10 litres.",
+"A calm breath is about 0.5 litres.",
+"Between 5 and 7 litres."
+],
+"a": "about 6 litres",
+"n": ""
+}
+]
