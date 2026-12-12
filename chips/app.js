@@ -66,8 +66,15 @@ const sfx=(()=>{
   return true;
  }
  /* Ton erst nach der ersten Berührung freischalten (Browser-Regel) */
- ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{if(soundOn)init()},{capture:true,passive:true}));
- const ok=()=>soundOn&&init()&&ctx.state==="running";
+ /* iPhone/Safari: nur touchend/click/keydown zählen als Freigabe, dazu einmal einen stillen Ton abspielen */
+ let unlocked=false;
+ function unlock(){
+  if(!soundOn||!init())return;
+  if(!unlocked){try{const b=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start(0);unlocked=true}catch(e){}}
+ }
+ ["touchend","click","keydown","pointerup"].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ctx&&ctx.state!=="running")unlocked=false});
+ const ok=()=>soundOn&&init();
  function tone(f,t0,dur,type,vol,f2){
   const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t0);
   if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
