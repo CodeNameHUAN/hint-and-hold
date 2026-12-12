@@ -1,6 +1,8 @@
 (()=>{
 "use strict";
 /* Hint & Hold · Spielgeld-Version: die App zählt Chips, Blinds und Pot, Schätzungen werden verdeckt eingetippt. */
+/* ---------- Spielwährung: Name und Zeichen an einer Stelle ---------- */
+const CUR={sym:"Ħ",de:"Holds",en:"Holds"};
 /* ---------- Texte DE/EN ---------- */
 const T={
  en:{intro:"Poker without cards: everyone types a secret guess into the phone, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.",
@@ -21,7 +23,10 @@ const T={
   roundDone:r=>r===4?"Betting done · reveal the answer":`Betting round ${r} done`,
   showdown:"Showdown",wins:(n,c)=>`${n} wins ${c}`,split:"Pot split",foldWin:n=>`Everyone else folded · ${n} takes the pot`,
   folded:"folded",broke:n=>`${n} is out of chips`,off2:"off by",exact:"spot on!",
-  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`},
+  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coinInfo:()=>`Your bank pays the starting chips of the first person in the list, and the final stack goes back in. Free top-up to ${chips(COIN.DAY)} every day, nothing to buy.`,noCoins:()=>`Not enough ${CUR.en} for this starting stack. Your bank fills up again tomorrow!`,coinAd:n=>`Watch a short clip: +${n} ${CUR.sym}`,packs:"Question packs",
+  bankRule:()=>`Bank: every day you get ${chips(COIN.DAY)} ${CUR.en} (${CUR.sym}) for free. Your starting chips come out of your bank, your final stack goes back in. ${CUR.en} have no money value and can never be bought.`,
+  kickRule:"Cheating? In room mode, the phones at the table can vote a player off. The majority of the other phones decides, and that player's chips are gone.",
+  lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`},
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
   rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Der Dealer liest die Frage vor. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Die zwei Spieler links vom Dealer zahlen automatisch Small und Big Blind.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat oder die Fragen ausgehen.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy deckt die Tipps auf."],
@@ -40,7 +45,10 @@ const T={
   roundDone:r=>r===4?"Setzen beendet · Antwort aufdecken":`Setzrunde ${r} beendet`,
   showdown:"Showdown",wins:(n,c)=>`${n} gewinnt ${c}`,split:"Pot wird geteilt",foldWin:n=>`Alle anderen sind ausgestiegen · ${n} gewinnt den Pot`,
   folded:"ausgestiegen",broke:n=>`${n} hat keine Chips mehr`,off2:"daneben um",exact:"genau richtig!",
-  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`}
+  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coinInfo:()=>`Deine Bank zahlt die Startchips für den ersten Menschen in der Liste, der Endstand geht zurück. Jeden Tag gratis aufgefüllt auf ${chips(COIN.DAY)}, kaufen kann man nichts.`,noCoins:()=>`Nicht genug ${CUR.de} für diese Startchips. Morgen füllt sich deine Bank wieder auf!`,coinAd:n=>`Kurzen Clip ansehen: +${n} ${CUR.sym}`,packs:"Fragenpakete",
+  bankRule:()=>`Bank: Jeden Tag gibt es ${chips(COIN.DAY)} ${CUR.de} (${CUR.sym}) geschenkt. Die Startchips kommen aus deiner Bank, dein Endstand geht wieder hinein. ${CUR.de} haben keinen Geldwert und können nie gekauft werden.`,
+  kickRule:"Schummelt jemand? Im Raum-Modus können die Handys am Tisch einen Spieler rauswerfen. Die Mehrheit der anderen Handys entscheidet, seine Chips sind dann weg.",
+  lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`}
 };
 
 /* ---------- Native Funktionen (Capacitor), mit Web-Fallback ---------- */
@@ -182,7 +190,7 @@ const isBot=i=>!!(players[i]&&players[i].b);
 const isRemote=i=>!!(players[i]&&players[i].r); /* r: Spieler auf eigenem Handy (Raum-Modus) */
 const storeP=()=>store("hhc-players",players.filter(p=>!p.r));
 const pColor=i=>COLORS[i%COLORS.length];
-function pool(){const p=ALL.filter(x=>x.lang===lang);return p.length?p:ALL}
+function pool(){const sel=ALL.filter(x=>packSel.includes(x.pack)),src=sel.length?sel:ALL,p=src.filter(x=>x.lang===lang);return p.length?p:src}
 const fmt=n=>n.toLocaleString(lang==="de"?"de-DE":"en-US",{maximumFractionDigits:3,useGrouping:Math.abs(n)>=10000});
 const chips=n=>n.toLocaleString(lang==="de"?"de-DE":"en-US");
 
@@ -224,8 +232,8 @@ function applyLang(){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);if(typeof v==="string")el.textContent=v});
  document.querySelectorAll("[data-i18n-lv]").forEach(el=>el.textContent=t("lv")[+el.dataset.i18nLv]);
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
- $("rulesList").innerHTML=t("rulesList").map(r=>`<li>${esc(r)}</li>`).join("");
- $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());
+ $("rulesList").innerHTML=[...t("rulesList"),t("bankRule")(),t("kickRule")].map(r=>`<li>${esc(r)}</li>`).join("");
+ $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());renderCoins();renderPacks();
  seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("chipsSeg",String(startChips));seg("soundSeg",soundOn?"1":"0");seg("musicSeg",musicOn?"1":"0");
 }
 function seg(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
@@ -247,7 +255,7 @@ function renderTimer(){
 
 /* ---------- Bildschirme ---------- */
 function renderPlayers(){
- $("players").innerHTML=players.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
+ $("players").innerHTML=players.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.k?` <i class="tag red">${esc(t("out"))}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
 }
 function show(s){
  screen=s;
@@ -387,7 +395,7 @@ function botAct(i){
 }
 
 /* ---------- Spieltisch ---------- */
-function renderTable(){soundDiff();
+function renderTable(){soundDiff();renderKick();
  if(!H){$("table").innerHTML="";return}
  const tag=i=>(i===dealer?`<i class="tag">D</i>`:"")+(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"");
  $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
@@ -467,7 +475,7 @@ function submitGuess(){
 }
 function open(i){const s=$("s"+i);s.classList.add("open");setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"center"}),120)}
 function endGame(){
- stopTimer();awake.off();started=false;show("end");
+ stopTimer();awake.off();cashOut();started=false;show("end");
  const rank=players.map((_,i)=>i).sort((a,b)=>G.stack[b]-G.stack[a]);
  $("winner").textContent=t("winner")(pName(rank[0]));
  $("ranking").innerHTML=rank.map(i=>`<li><i class="c" style="--c:${pColor(i)}"></i><span class="nm">${esc(pName(i))}</span><b>${chips(G.stack[i])}</b></li>`).join("");
@@ -481,10 +489,15 @@ function nextQuestion(){
 function newGame(){
  if(players.length<2){bar(t("need2"),t("start"));$("nameIn").focus();return}
  if(!players.some(p=>!p.b)){bar(t("needHuman"),t("start"));$("nameIn").focus();return}
+ const poor=players.filter(p=>p.r&&remoteSnap[p.r]&&typeof remoteSnap[p.r].c==="number"&&remoteSnap[p.r].c<startChips).map(p=>p.n);
+ if(poor.length){bar(t("lowCoins")(poor.join(", ")),t("start"));return}
+ const own=players.findIndex(p=>!p.b&&!p.r);
+ if(own>=0&&!coinPay(startChips)){bar(t("noCoins")(),t("start"));renderCoins();return}
  Q=pool();order=shuffle(Q.map((_,i)=>i));qi=0;dealer=Math.max(0,players.findIndex(p=>!p.b));started=true;
- G={stack:players.map(()=>startChips)};H=null;awake.on();toHand();
+ G={id:Date.now(),stack:players.map(()=>startChips),own,paid:own>=0};H=null;awake.on();toHand();
 }
-const invalidate=()=>{started=false;order=[];H=null};
+function cashOut(){if(G&&G.paid&&!client()){G.paid=false;coinAdd(G.stack[G.own]||0)}} /* Endstand des eigenen Spielers zurück in die Bank */
+const invalidate=()=>{if(started)cashOut();started=false;order=[];H=null};
 
 /* ---------- Ereignisse ---------- */
 $("mainBtn").addEventListener("click",()=>{
@@ -532,7 +545,7 @@ $("botSeg").addEventListener("click",e=>{
 });
 $("players").addEventListener("click",e=>{
  const b=e.target.closest("button[data-i]");if(!b)return;
- players.splice(+b.dataset.i,1);storeP();invalidate();renderPlayers();bar("",t("start"));
+ invalidate();players.splice(+b.dataset.i,1);storeP();renderPlayers();bar("",t("start"));
 });
 $("langSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.dataset.v===lang)return;
@@ -561,7 +574,7 @@ if(native&&P.App)P.App.addListener("backButton",()=>{if(client())return;if(scree
    Gastgeber-Handy rechnet alles (Chips, Bots, Reihenfolge) und veröffentlicht unter rooms/CODE/pub einen
    Spielstand ohne Geheimnisse. Mitspieler schreiben nur ihre Schätzung (guess, erst ab Showdown lesbar)
    und ihre Aktion (act, nur für den Gastgeber lesbar). Regeln: database.rules.json im Repo. */
-let room=null,myGuess={h:0,v:null},fbP=null,pubQ=false,remoteSnap={},lastPub=null,lastHid=0,guessHid=0;
+let myGame=null,room=null,myGuess={h:0,v:null},fbP=null,pubQ=false,remoteSnap={},lastPub=null,lastHid=0,guessHid=0;
 function client(){return !!(room&&!room.host)}
 const emu=/[?&]emu\b/.test(location.search);
 function fbReady(){return emu||!!window.HH_FIREBASE}
@@ -592,7 +605,7 @@ async function openRoom(code){
  mpMsg(t("mpConn"));
  try{
   const c=await fb();
-  room={host:true,F:c.F,db:c.db,uid:c.uid,code:code||"",unsub:[]};
+  room={host:true,F:c.F,db:c.db,uid:c.uid,code:code||"",unsub:[],kv:{},banned:{}};
   if(code){const h=await c.F.get(R("host"));if(h.val()!==c.uid)throw 0}
   else for(let k=0;;k++){room.code=newCode();
    try{await c.F.set(R(),{host:c.uid,t:c.F.serverTimestamp()});break}catch(e){if(k>4)throw e}}
@@ -600,6 +613,7 @@ async function openRoom(code){
   room.unsub.push(c.F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}schedulePub()}));
   room.unsub.push(c.F.onValue(R("in"),s=>{room.ins=s.val()||{};if(H&&H.stage==="wait")afterGuesses()}));
   room.unsub.push(c.F.onValue(R("act"),s=>onActs(s.val()||{})));
+  room.unsub.push(c.F.onValue(R("kick"),s=>{room.kv=s.val()||{};kickCheck()}));
   mpMsg("");renderMp();schedulePub();
  }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":t("mpErr"));renderMp()}
 }
@@ -611,11 +625,12 @@ function closeRoom(){
 }
 function syncRemote(){ /* beigetretene Handys in die Spielerliste übernehmen (nur zwischen den Spielen) */
  if(!room||!room.host||started){if(!room)players=players.filter(p=>!p.r);return}
- const before=players.length;
- players=players.filter(p=>!p.r||remoteSnap[p.r]);
- Object.keys(remoteSnap).forEach(u=>{const n=String(remoteSnap[u].n||"").slice(0,20);const p=players.find(x=>x.r===u);
-  if(p)p.n=n;else if(players.length<8)players.push({n,b:0,r:u})});
- if(players.length!==before)invalidate();
+ const ban=room.banned||{};
+ const next=players.filter(p=>!p.r||remoteSnap[p.r]&&!ban[p.r]).map(p=>({...p}));
+ Object.keys(remoteSnap).forEach(u=>{if(ban[u])return;const n=String(remoteSnap[u].n||"").slice(0,20);const p=next.find(x=>x.r===u);
+  if(p)p.n=n;else if(next.length<8)next.push({n,b:0,r:u})});
+ if(next.length!==players.length||next.some((p,i)=>p.r!==players[i].r))invalidate();
+ players=next;
 }
 function schedulePub(){if(!room||!room.host||pubQ)return;pubQ=true;Promise.resolve().then(()=>{pubQ=false;pubNow()})}
 function pubNow(){
@@ -632,10 +647,11 @@ function pubNow(){
   P.H={};keep.forEach(k=>P.H[k]=H[k]);
   P.wait=H.stage==="wait"?missingGuess():[];
  }
+ P.gid=G&&started?G.id:0;P.sc=startChips;P.kick=kickTally();P.banned=Object.keys(room.banned||{});
  const js=JSON.stringify(P);if(js===lastPub)return;lastPub=js;
  room.F.set(R("pub"),JSON.parse(js)).catch(()=>{});
 }
-function missingGuess(){const ins=(room&&room.ins)||{};return H.inHand.filter(i=>isRemote(i)&&ins[players[i].r]!==H.id)}
+function missingGuess(){const ins=(room&&room.ins)||{};return H.inHand.filter(i=>isRemote(i)&&!H.folded[i]&&ins[players[i].r]!==H.id)}
 function afterGuesses(){
  if(!room||!room.host){startRound(1);return}
  if(missingGuess().length){H.stage="wait";show("play");renderPlay();return}
@@ -654,6 +670,53 @@ async function revealGuesses(){
   await Promise.all(H.inHand.filter(isRemote).map(i=>room.F.get(R("guess/"+players[i].r)).then(s=>{const v=s.val();if(v&&v.h===H.id)H.guess[i]=v.v}).catch(()=>{})));
  }catch(e){}
 }
+/* --- Rauswerfen per Abstimmung (gegen Schummeln) ---
+   Jedes Handy hat eine Stimme (Gastgeber-Handy eingeschlossen). Rauswerfen kann man nur Spieler mit eigenem Handy.
+   Nötig ist die Mehrheit der übrigen Handys im Spiel. Stimmen liegen unter rooms/CODE/kick/UID = Ziel-UID. */
+function kickTally(){
+ if(!room||!room.host||!G||!started)return {};
+ const phones=players.filter((p,i)=>p.r&&!room.banned[p.r]&&G.stack[i]>0||p.r&&H&&inH(i)&&!H.folded[i]).map(p=>p.r);
+ const out={};
+ phones.forEach(tg=>{const voters=["host",...phones.filter(u=>u!==tg)];
+  const votes=voters.filter(v=>(v==="host"?room.myKick:room.kv[v])===tg).length;
+  out[tg]=[votes,Math.floor(voters.length/2)+1]});
+ return out;
+}
+function kickCheck(){
+ const tl=kickTally();
+ const tg=Object.keys(tl).find(u=>tl[u][0]>=tl[u][1]);
+ if(tg)kickOut(tg);else{renderKick();schedulePub()}
+}
+function kickOut(uid){
+ const i=players.findIndex(p=>p.r===uid);room.banned[uid]=1;if(room.myKick===uid)room.myKick=null;
+ room.F.remove(R("players/"+uid)).catch(()=>{});
+ if(i<0)return;
+ const note=t("kickedNote")(pName(i));
+ if(H&&inH(i)&&!H.folded[i]&&H.stage!=="done"){
+  if(H.stage==="bet"&&H.turn===i){act("fold")}
+  else{H.folded[i]=true;H.need=H.need.filter(x=>x!==i);
+   if(H.inHand.filter(live).length===1&&H.stage!=="intro")foldWin();
+   else if(H.stage==="wait")afterGuesses()}
+ }
+ G.stack[i]=0;players[i].k=1;if(H)H.note=H.note?H.note+" · "+note:note;
+ if(H&&screen==="play")renderPlay();schedulePub();
+}
+function renderKick(){
+ const box=$("kickBox");
+ const P=room&&room.host?{kick:kickTally(),players}:lastPub;
+ const mine=room?(room.host?room.myKick:room.myKick):null;
+ const list=room&&started&&P&&P.kick?Object.keys(P.kick).filter(u=>u!==room.uid):[];
+ box.classList.toggle("hidden",!list.length||screen!=="play");if(!list.length)return;
+ const nm=u=>{const p=arr(P.players).find(x=>x&&x.r===u);return p?p.n:"?"};
+ $("kickList").innerHTML=list.map(u=>`<button type="button" data-u="${esc(u)}" aria-pressed="${mine===u}">${esc(t("kickBtn")(nm(u),P.kick[u][0],P.kick[u][1]))}</button>`).join("");
+}
+$("kickList").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-u]");if(!b||!room)return;const u=b.dataset.u;
+ room.myKick=room.myKick===u?null:u;haptic.tap();
+ if(room.host)kickCheck();
+ else{const r=R("kick/"+room.uid);(room.myKick?room.F.set(r,room.myKick):room.F.remove(r)).catch(()=>{});renderKick()}
+});
+function clientCash(){if(myGame){const s=myGame.s;myGame=null;coinAdd(s)}}
 /* --- Mitspieler --- */
 async function joinRoom(code,name){
  mpMsg(t("mpConn"));
@@ -662,7 +725,7 @@ async function joinRoom(code,name){
   room={host:false,F:c.F,db:c.db,uid:c.uid,code,me:-1,unsub:[]};
   const h=await c.F.get(R("host"));
   if(!h.exists()){room=null;store("hhc-room",null);mpMsg(t("mpNoRoom"));return}
-  if(name)await c.F.set(R("players/"+c.uid),{n:name});
+  if(name)await c.F.set(R("players/"+c.uid),{n:name,c:(coinFresh(),coins.c)});room.name=name||load("hhc-myname","");
   store("hhc-room",{c:code});
   const g=await c.F.get(R("guess/"+c.uid)).catch(()=>null);if(g&&g.val())myGuess=g.val();
   room.unsub.push(c.F.onValue(R("pub"),s=>{if(room&&!room.host)onPub(s.val())}));
@@ -671,6 +734,7 @@ async function joinRoom(code,name){
  }catch(e){room=null;mpMsg(t("mpErr"))}
 }
 function leaveRoom(msg){
+ clientCash();
  if(room){room.unsub.forEach(u=>u());if(room.F&&!msg)room.F.remove(R("players/"+room.uid)).catch(()=>{})}
  room=null;store("hhc-room",null);lastHid=0;H=null;G=null;started=false;awake.off();
  players=load("hhc-players",[]);toSetup();mpMsg(msg||"");
@@ -678,8 +742,14 @@ function leaveRoom(msg){
 function arr(x){return Array.isArray(x)?x:x?Object.assign([],x):[]}
 function onPub(P){
  lastPub=P;
+ if(P&&arr(P.banned).includes(room.uid)){myGame=null;leaveRoom(t("kicked"));return}
  const me=P?arr(P.players).findIndex(p=>p&&p.r===room.uid):-1;
  room.me=me;
+ if(P&&me>=0&&P.gid&&P.stage!=="setup"){ /* eigene Bank: Startchips einzahlen, Stand merken */
+  if(!myGame||myGame.g!==P.gid){clientCash();coinPay(P.sc||startChips,true);myGame={g:P.gid,s:P.sc||startChips}}
+  const st=arr(P.stack)[me];if(typeof st==="number")myGame.s=st;
+  if(P.stage==="end")clientCash();
+ }else if(!P||P.stage==="setup"&&!P.gid)clientCash(); /* Gastgeber hat das Spiel beendet oder verworfen */
  if(!P||P.stage==="setup"||P.stage==="end"&&me<0||me<0){roomScreen(P,me);return}
  players=arr(P.players);G={stack:arr(P.stack)};dealer=P.dealer;phase=P.phase||0;
  if(P.stage==="end"){started=false;show("end");
@@ -756,7 +826,69 @@ $("mpJoin").addEventListener("submit",e=>{
 });
 $("mpName").value=load("hhc-myname","");
 {const saved=load("hhc-room",null);if(saved&&saved.c&&fbReady()){saved.h?openRoom(saved.c):joinRoom(saved.c,"")}}
+/* ---------- Bank: Tageskontingent, gratis, niemals kaufbar ----------
+   Jeden Tag (UTC) wird auf DAY aufgefüllt. Startchips kommen aus der Bank, der Endstand geht zurück.
+   Gespeichert lokal und, sobald online, pro anonymem Firebase-Konto unter users/UID/coins (Regeln: database.rules.json).
+   Später: freiwilliger Werbeclip (AdMob Rewarded, nur in der Store-App), wenn die Bank fast leer ist: +AD. Bis dahin AD_ON=false. */
+const COIN={DAY:2500,AD:1000,AD_ON:false,MIN:500};
+const today=()=>Math.floor(Date.now()/864e5);
+let coins=load("hhc-coins",null),coinDb=null;
+function coinFresh(){
+ if(!coins||typeof coins.c!=="number"||typeof coins.d!=="number")coins={c:COIN.DAY,d:today()};
+ else if(coins.d<today())coins={c:Math.max(coins.c,COIN.DAY),d:today()};
+ store("hhc-coins",coins);
+}
+function coinPush(retry){
+ if(coinDb)coinDb.F.set(coinDb.ref,{c:coins.c,d:coins.d,t:coinDb.F.serverTimestamp()}).catch(()=>{if(!retry)setTimeout(()=>coinPush(1),11000)}); /* Regeln: Gutschrift erst 10 s nach der letzten Änderung */
+ if(client()&&room.name)room.F.set(R("players/"+room.uid),{n:room.name,c:coins.c}).catch(()=>{}); /* Gastgeber sieht, ob die Bank reicht */
+}
+function coinSync(){
+ if(!fbReady())return;
+ fb().then(c=>{const ref=c.F.ref(c.db,"users/"+c.uid+"/coins");
+  return c.F.get(ref).then(s=>{const v=s.val();coinDb={F:c.F,ref};
+   if(v&&typeof v.c==="number"&&typeof v.d==="number"){coins={c:v.c,d:v.d};const d=coins.d;coinFresh();if(coins.d!==d)coinPush()}
+   else{coinFresh();coinPush()}
+   renderCoins()})}).catch(()=>{}); /* offline oder Regeln noch alt: lokal weiterspielen */
+}
+function coinPay(n,force){coinFresh();if(coins.c<n&&!force)return false;coins.c=Math.max(0,coins.c-n);store("hhc-coins",coins);coinPush();renderCoins();return true}
+function coinAdd(n){if(!(n>0))return;coinFresh();coins.c+=n;store("hhc-coins",coins);coinPush();renderCoins()}
+function renderCoins(){
+ coinFresh();const low=coins.c<Math.min(startChips,COIN.MIN)||coins.c<startChips;
+ $("coinSym").textContent=CUR.sym;$("coinName").textContent=CUR[lang];
+ $("coinN").textContent=chips(coins.c);
+ $("coinInfo").textContent=low?t("noCoins")():t("coinInfo")();
+ $("coinAd").textContent=t("coinAd")(chips(COIN.AD));
+ $("coinAd").classList.toggle("hidden",!(COIN.AD_ON&&coins.c<COIN.MIN&&native&&P.AdMob));
+}
+/* Platzhalter für später: Werbeclip nur auf Wunsch, Belohnung erst nach dem ganzen Clip */
+$("coinAd").addEventListener("click",()=>{
+ if(!(COIN.AD_ON&&native&&P.AdMob))return;
+ P.AdMob.showRewardVideoAd().then(()=>coinAdd(COIN.AD)).catch(()=>{});
+});
+/* ---------- Fragenpakete ----------
+   questions/packs.json listet die Pakete. free:true = für alle, sonst nur wenn freigeschaltet (hhc-packs,
+   später per In-App-Kauf mit product-ID). Ausgewählte Pakete: hhc-packsel. Auswahl erscheint erst ab 2 Paketen. */
+let PACKS=[],packSel=load("hhc-packsel",[]);
+const owned=()=>{const o=load("hhc-packs",[]);return PACKS.filter(p=>p.free||(Array.isArray(o)&&o.includes(p.id)))};
+const validQ=x=>x&&x.q&&Array.isArray(x.h)&&x.h.length===3&&x.a&&parseAnswer(x);
+function loadPacks(){
+ fetch("questions/packs.json").then(r=>r.json()).catch(()=>[{id:"basis",free:true,file:"questions.json"}]).then(list=>{
+  PACKS=Array.isArray(list)?list.filter(p=>p&&p.id&&p.file):[];
+  const mine=owned();
+  if(!Array.isArray(packSel)||!packSel.some(id=>mine.some(p=>p.id===id)))packSel=mine.map(p=>p.id);
+  return Promise.all(mine.map(p=>fetch("questions/"+p.file).then(r=>r.json()).then(d=>(Array.isArray(d)?d:[]).filter(validQ).map(x=>(x.pack=p.id,x))).catch(()=>[])));
+ }).then(parts=>{ALL=[].concat(...parts);renderPacks()}).catch(()=>{ALL=[]});
+}
+function renderPacks(){
+ const mine=owned();$("packBox").classList.toggle("hidden",mine.length<2);if(mine.length<2)return;
+ $("packSeg").innerHTML=mine.map(p=>`<button data-v="${esc(p.id)}" aria-pressed="${packSel.includes(p.id)}">${esc((p.name&&p.name[lang])||p.id)}</button>`).join("");
+}
+$("packSeg").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const id=b.dataset.v;
+ const next=packSel.includes(id)?packSel.filter(x=>x!==id):[...packSel,id];if(!next.length)return;
+ packSel=next;store("hhc-packsel",packSel);invalidate();renderPacks();bar("",t("start"));
+});
 /* ---------- Start ---------- */
 toSetup();
-fetch("questions/questions.json").then(r=>r.json()).then(d=>{ALL=Array.isArray(d)?d.filter(x=>x&&x.q&&Array.isArray(x.h)&&x.h.length===3&&x.a&&parseAnswer(x)):[]}).catch(()=>{ALL=[]});
+loadPacks();coinSync();
 })();
