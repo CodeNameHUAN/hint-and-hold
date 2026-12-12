@@ -6,7 +6,7 @@ const T={
  en:{intro:"Poker without cards: everyone types a secret guess into the phone, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.",
   playersLabel:"Players in seating order (at least 2)",addBot:"Add a bot",lv:["","Rookie","Regular","Pro"],botThinks:n=>`${n} is thinking…`,needHuman:"Add at least one human player",next:"Next question",namePh:"Enter a name",add:"Add",rules:"Rules",
   rulesList:["Everyone starts with the same stack of play chips. They have no real value and can't be bought.","The dealer reads the question aloud. Then the phone goes round: everyone types their guess in secret.","The two players left of the dealer post the small and big blind automatically.","Betting round, then hint 1. Betting round, hint 2. Betting round, hint 3. Final betting round.","On your turn: fold, call (or check) or raise. The app keeps track of who has to act.","Showdown: the closest guess among the players still in wins the pot, ties split it. Out of chips means out of the game.","Bots play along on their own: rookies guess roughly, pros quite accurately, and every bot bluffs now and then.","The game ends when one player has all the chips, no human has chips left, or the questions run out.","Several phones: open a room, the others join with the code. Everyone types their guess and bets on their own phone, the host phone reveals the hints."],
-  langLabel:"Language",timerLabel:"Timer per betting round",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
+  langLabel:"Language",soundLabel:"Sound",on:"On",timerLabel:"Timer per betting round",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
   playMoney:"Play money only. No real money, nothing to buy, nothing to win.",dealer:"Dealer",question:"The question",
   endTitle:"Game over",endText:"Final standings:",skip:"Skip question",menu:"Edit players",
   start:"Start game",resume:"Resume game",newGame:"New game",need2:"Add at least 2 players",qCount:(i,n)=>`Question ${i} of ${n}`,
@@ -25,7 +25,7 @@ const T={
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
   rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Der Dealer liest die Frage vor. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Die zwei Spieler links vom Dealer zahlen automatisch Small und Big Blind.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat oder die Fragen ausgehen.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy deckt die Tipps auf."],
-  langLabel:"Sprache",timerLabel:"Timer pro Setzrunde",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
+  langLabel:"Sprache",soundLabel:"Ton",on:"An",timerLabel:"Timer pro Setzrunde",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
   playMoney:"Nur Spielgeld. Kein echtes Geld, nichts zu kaufen, nichts zu gewinnen.",dealer:"Dealer",question:"Die Frage",
   endTitle:"Spiel vorbei",endText:"Endstand:",skip:"Frage überspringen",menu:"Spieler bearbeiten",
   start:"Spiel starten",resume:"Weiterspielen",newGame:"Neues Spiel",need2:"Mindestens 2 Spieler eintragen",qCount:(i,n)=>`Frage ${i} von ${n}`,
@@ -48,10 +48,64 @@ const P=(window.Capacitor&&window.Capacitor.Plugins)||{};
 const native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const haptic={
  tap(){native&&P.Haptics?P.Haptics.impact({style:"LIGHT"}).catch(()=>{}):navigator.vibrate&&navigator.vibrate(15)},
- reveal(){native&&P.Haptics?P.Haptics.impact({style:"MEDIUM"}).catch(()=>{}):navigator.vibrate&&navigator.vibrate(30)},
- answer(){native&&P.Haptics?P.Haptics.notification({type:"SUCCESS"}).catch(()=>{}):navigator.vibrate&&navigator.vibrate([40,60,80])},
+ reveal(){sfx.flip();native&&P.Haptics?P.Haptics.impact({style:"MEDIUM"}).catch(()=>{}):navigator.vibrate&&navigator.vibrate(30)},
+ answer(){sfx.answer();native&&P.Haptics?P.Haptics.notification({type:"SUCCESS"}).catch(()=>{}):navigator.vibrate&&navigator.vibrate([40,60,80])},
  alarm(){native&&P.Haptics?P.Haptics.notification({type:"WARNING"}).catch(()=>{}):navigator.vibrate&&navigator.vibrate([200,100,200])}
 };
+/* ---------- Sounds (Web Audio, selbst erzeugt, keine Dateien) ---------- */
+let soundOn=(()=>{try{const v=JSON.parse(localStorage.getItem("hhc-sound"));return v==null?true:!!v}catch(e){return true}})();
+const sfx=(()=>{
+ let ctx=null,noise=null,out=null;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ function init(){
+  if(!AC)return false;
+  if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination);
+   noise=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(ctx.state==="suspended")ctx.resume().catch(()=>{});
+  return true;
+ }
+ /* Ton erst nach der ersten Berührung freischalten (Browser-Regel) */
+ ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{if(soundOn)init()},{capture:true,passive:true}));
+ const ok=()=>soundOn&&init()&&ctx.state==="running";
+ function tone(f,t0,dur,type,vol,f2){
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t0);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dur+.02);
+ }
+ function hiss(t0,dur,type,f,vol,f2,q){
+  const n=ctx.createBufferSource(),b=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=noise;
+  b.type=type;b.frequency.setValueAtTime(f,t0);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t0+dur);b.Q.value=q||1;
+  g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  n.connect(b);b.connect(g);g.connect(out);n.start(t0,Math.random()*.3);n.stop(t0+dur+.02);
+ }
+ const clack=(t0,v)=>{hiss(t0,.035,"bandpass",2600+Math.random()*1400,.9*v,0,2.5);tone(3200+Math.random()*900,t0,.05,"sine",.12*v)};
+ const now=()=>ctx.currentTime+.01;
+ return{
+  chips(n){if(!ok())return;const t0=now();n=Math.max(2,Math.min(n||3,8));for(let i=0;i<n;i++)clack(t0+i*(.045+Math.random()*.02),1-i*.06)},
+  allin(){if(!ok())return;const t0=now();for(let i=0;i<12;i++)clack(t0+i*.04+Math.random()*.015,1-i*.04);tone(90,t0,.35,"sine",.5,55)},
+  fold(){if(!ok())return;hiss(now(),.22,"bandpass",2400,.5,500,.8)},
+  flip(){if(!ok())return;const t0=now();hiss(t0,.12,"highpass",1500,.45,4000);hiss(t0+.1,.03,"bandpass",1800,.7,0,3)},
+  answer(){if(!ok())return;const t0=now();hiss(t0,.12,"highpass",1500,.4,4000);tone(659,t0+.08,.5,"triangle",.3);tone(988,t0+.2,.7,"triangle",.28)},
+  win(){if(!ok())return;const t0=now();[523,659,784,1047].forEach((f,i)=>tone(f,t0+i*.11,i===3?.9:.3,"triangle",.28));for(let i=0;i<8;i++)clack(t0+.5+i*.05,.8-i*.06)},
+  turn(){if(!ok())return;const t0=now();tone(880,t0,.35,"sine",.3);tone(1320,t0+.14,.5,"sine",.26)},
+  tick(){if(!ok())return;tone(1000,now(),.04,"square",.08)},
+  alarm(){if(!ok())return;const t0=now();[0,.22,.44].forEach(d=>tone(660,t0+d,.16,"square",.12))},
+  lock(){if(!ok())return;const t0=now();tone(180,t0,.12,"sine",.4,120);hiss(t0,.03,"bandpass",1200,.5,0,2)}
+ };
+})();
+let snd=null; /* letzter Tischzustand, um Änderungen hörbar zu machen */
+function soundDiff(){
+ if(!H||!G){snd=null;return}
+ const cur={id:H.id!=null?H.id:qi,pot:H.inHand.reduce((s,i)=>s+(H.total[i]||0),0),fold:H.inHand.filter(i=>H.folded[i]).length,
+  allin:H.inHand.filter(i=>H.allin[i]&&G.stack[i]===0).length,stage:H.stage};
+ const p=snd;snd=cur;
+ if(!p||p.id!==cur.id){return}
+ if(cur.stage==="done"&&p.stage!=="done"){sfx.win();return}
+ if(cur.allin>p.allin)sfx.allin();
+ else if(cur.pot>p.pot)sfx.chips(2+Math.round(Math.log2(1+(cur.pot-p.pot)/BB())));
+ else if(cur.fold>p.fold)sfx.fold();
+}
 let wakeLock=null;
 const awake={
  on(){if(native&&P.KeepAwake){P.KeepAwake.keepAwake().catch(()=>{});return}
@@ -125,7 +179,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
  $("rulesList").innerHTML=t("rulesList").map(r=>`<li>${esc(r)}</li>`).join("");
  $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());
- seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("chipsSeg",String(startChips));
+ seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("chipsSeg",String(startChips));seg("soundSeg",soundOn?"1":"0");
 }
 function seg(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
 
@@ -134,7 +188,7 @@ function stopTimer(){clearInterval(tmId);tmId=null;$("phase").classList.remove("
 function startTimer(){
  stopTimer();if(!timerSec)return;
  tmLeft=timerSec;renderTimer();
- tmId=setInterval(()=>{tmLeft--;renderTimer();if(tmLeft<=0){clearInterval(tmId);tmId=null;haptic.alarm()}},1000);
+ tmId=setInterval(()=>{tmLeft--;renderTimer();if(tmLeft>0&&tmLeft<=5)sfx.tick();if(tmLeft<=0){clearInterval(tmId);tmId=null;sfx.alarm();haptic.alarm()}},1000);
 }
 function renderTimer(){
  const el=$("phase"),base=el.dataset.base||"";
@@ -286,7 +340,7 @@ function botAct(i){
 }
 
 /* ---------- Spieltisch ---------- */
-function renderTable(){
+function renderTable(){soundDiff();
  if(!H){$("table").innerHTML="";return}
  const tag=i=>(i===dealer?`<i class="tag">D</i>`:"")+(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"");
  $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
@@ -360,7 +414,7 @@ function toGuess(){
 function submitGuess(){
  const v=parseGuess($("gIn").value);
  if(v==null){$("gPrev").textContent=t("enterNumber");$("gIn").focus();return}
- H.guess[H.order[H.gi]]=v;$("gIn").value="";$("gIn").blur();haptic.tap();H.gi++;
+ H.guess[H.order[H.gi]]=v;$("gIn").value="";$("gIn").blur();sfx.lock();haptic.tap();H.gi++;
  if(H.gi<H.order.length){guessHand();return}
  show("play");afterGuesses();
 }
@@ -436,6 +490,10 @@ $("players").addEventListener("click",e=>{
 $("langSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.dataset.v===lang)return;
  lang=b.dataset.v;store("tp-lang",lang);invalidate();toSetup();
+});
+$("soundSeg").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ soundOn=b.dataset.v==="1";store("hhc-sound",soundOn);seg("soundSeg",soundOn?"1":"0");if(soundOn)setTimeout(()=>sfx.chips(3),30);
 });
 $("timerSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
@@ -597,7 +655,7 @@ function onPub(P){
  renderTable();
  if(H.stage==="done")renderResult();else $("result").classList.add("hidden");
  if(H.stage==="bet"&&H.turn===me){
-  if(!wasTurn){haptic.alarm();raising=false}
+  if(!wasTurn){sfx.turn();haptic.alarm();raising=false}
   const toCall=H.cur-H.bet[me],st=G.stack[me];
   bar(`${t("turn")(pName(me))} · ${t("round")(phase+1)}`,"");
   $("callBtn").textContent=toCall<=0?t("check"):toCall>=st?`${t("allin")} ${chips(st)}`:t("call")(chips(toCall));
@@ -624,7 +682,7 @@ function toGuessRemote(P){
 async function submitRemoteGuess(){
  const v=parseGuess($("gIn").value);
  if(v==null){$("gPrev").textContent=t("enterNumber");$("gIn").focus();return}
- const h=H.id;$("gIn").blur();haptic.tap();
+ const h=H.id;$("gIn").blur();sfx.lock();haptic.tap();
  try{await room.F.set(R("guess/"+room.uid),{h,v});await room.F.set(R("in/"+room.uid),h);myGuess={h,v};onPub(lastPub)}
  catch(e){$("gPrev").textContent=t("mpErr")}
 }
