@@ -12,7 +12,8 @@ Live (GitHub Pages, deployt automatisch aus `main`):
 2. Zwei Spieler zahlen automatisch Small und Big Blind, die Plätze wandern mit jeder Frage weiter.
 3. Setzrunde → Tipp 1 → Setzrunde → Tipp 2 → Setzrunde → Tipp 3 → letzte Setzrunde → Antwort. Sobald alle gehandelt haben, deckt die App nach 1,5 s den nächsten Tipp bzw. die Antwort automatisch auf.
 4. Aussteigen, mitgehen/schieben oder erhöhen wie beim Poker. Nächste Schätzung gewinnt den Pot, bei Gleichstand wird geteilt.
-5. Im Raum hat jeder Zug ein Zeitlimit (eingestellter Timer, ohne Einstellung 30 s). Läuft es ab, schiebt die App, oder steigt aus, wenn etwas zu zahlen ist.
+5. Rundenzahl vor dem Start wählbar (5/10/15/20/∞, Standard 10, gemerkt in `hhc-rounds`); eine Runde = eine Frage. Nach der letzten Runde: Endstand mit Sieger (bei gleichem Stand „Gleichstand“), die Chips gehen zurück in die Bank. Im Raum stellt der Gastgeber ein, die Gäste sehen die Einstellung.
+6. Im Raum hat jeder Zug ein Zeitlimit (eingestellter Timer, ohne Einstellung 30 s). Läuft es ab, schiebt die App, oder steigt aus, wenn etwas zu zahlen ist.
 
 In der Spieleabend-Version (`/abend/`) bleibt es bei der Papierregel: Ein Dealer liest die Frage vor und deckt die Tipps auf, Blinds links vom Dealer.
 
@@ -42,7 +43,7 @@ JSON-Array, DE und EN in einer Datei. Pro Eintrag: `id` (Kategorie-Kürzel + Num
 - Platzhalter für einen freiwilligen Werbeclip (+1.000 unter 500 Holds), ausgeschaltet (`COIN.AD_ON=false`). Gedacht für AdMob Rewarded in der Store-App, nie als Pop-up.
 
 ## Raum-Modus und Firebase (nur Online-Version)
-- Mehrere Handys: Gastgeber eröffnet einen Raum mit 5-stelligem Code, die anderen treten bei. Das Gastgeber-Handy rechnet alles und veröffentlicht einen Spielstand ohne Geheimnisse unter `rooms/CODE/pub` (dazu `tl`: Zeitlimit des aktuellen Zugs in Sekunden). Das Gastgeber-Handy deckt die Tipps automatisch auf und setzt bei abgelaufener Zeit Schieben bzw. Aussteigen. Mitspieler schreiben nur ihre Schätzung (`guess`, erst ab Showdown lesbar), ihre Aktion (`act`) und Stimmen zum Rauswerfen (`kick`, Mehrheit der übrigen Handys).
+- Mehrere Handys: Gastgeber eröffnet einen Raum mit 5-stelligem Code, die anderen treten bei. Das Gastgeber-Handy rechnet alles und veröffentlicht einen Spielstand ohne Geheimnisse unter `rooms/CODE/pub` (dazu `tl`: Zeitlimit des aktuellen Zugs in Sekunden, `rn`: eingestellte Rundenzahl, 0 = unbegrenzt). Das Gastgeber-Handy deckt die Tipps automatisch auf und setzt bei abgelaufener Zeit Schieben bzw. Aussteigen. Mitspieler schreiben nur ihre Schätzung (`guess`, erst ab Showdown lesbar), ihre Aktion (`act`) und Stimmen zum Rauswerfen (`kick`, Mehrheit der übrigen Handys).
 - Backend: Firebase Realtime Database (europe-west1) + anonyme Anmeldung, kein Analytics. `firebase-config.js` enthält die Web-Config; sie ist öffentlich und nicht geheim, geschützt wird alles durch `database.rules.json`.
 - Regeln werden **nicht automatisch** deployt: nach einer Änderung an `database.rules.json` muss der Inhalt in der Firebase-Konsole unter Realtime Database → Regeln eingefügt werden. Im PR darauf hinweisen.
 - `fb.js` ist ein esbuild-Bundle von `firebase` 12 (app, auth, database), damit nichts von fremden CDNs geladen wird.
