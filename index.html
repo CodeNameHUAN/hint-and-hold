@@ -10,6 +10,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="H&amp;H Chips">
 <meta name="theme-color" content="#0a4229">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hint &amp; Hold">
+<meta property="og:description" content="Poker ohne Karten: schätzen, setzen, bluffen. Poker without cards: guess, bet, bluff.">
+<meta property="og:image" content="https://hint-and-hold.vercel.app/icons/icon-512.png">
 <style>
 @font-face{font-family:"Alfa Slab One";font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
@@ -124,7 +128,7 @@ button:disabled{opacity:.4;cursor:default}
 #result{margin-top:14px;background:rgba(0,0,0,.25);border-radius:14px;padding:12px 14px}
 #result .label{color:var(--gold)}
 .rnote{margin:0 0 8px;font-weight:600}
-.rrow{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 0;border-top:1px solid rgba(247,241,227,.12)}
+.rrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 0;border-top:1px solid rgba(247,241,227,.12)}
 .rrow .gv{font-weight:800;text-align:right}
 .rrow small{grid-column:2;color:var(--soft)}
 .rrow b{grid-column:3;text-align:right;color:var(--gold)}
@@ -152,8 +156,34 @@ button:disabled{opacity:.4;cursor:default}
 .kick p{color:var(--soft);font-size:14px;margin:8px 0}.kick .seg{justify-content:flex-start}
 .coins small{flex:1 1 16em;font-size:13px}.coins .ghost{padding:0;color:var(--gold)}
 
+/* Avatare, Auswahl, Einladen */
+.av{flex:none;width:32px;height:32px;display:block}.av.sm{width:26px;height:26px}
+.av .bg{fill:var(--c);stroke:#f7f1e3;stroke-width:2}.av .f{fill:#f7f1e3}.av .e{fill:#1d1a16}
+.av .es{fill:none;stroke:#1d1a16;stroke-width:1.5;stroke-linecap:round}
+.av .k{fill:#1d1a16;stroke:#f7f1e3;stroke-width:1;stroke-linejoin:round}.av .g{fill:#e8b84a;stroke:#1d1a16;stroke-width:.8;stroke-linejoin:round}
+.avb{flex:none;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;background:transparent;border-radius:50%;margin-left:-8px;font-style:normal}
+button.avb .av{width:36px;height:36px}
+.avpick{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:16px}
+.avbox{background:var(--rail);border-radius:18px;padding:16px;width:min(100%,360px);display:grid;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.avbox .label{color:var(--gold);margin:0}
+.avgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.avgrid button{min-height:56px;padding:0;display:grid;place-items:center;background:rgba(247,241,227,.1);border-radius:12px}
+.avgrid .av{width:42px;height:42px}
+.avcols{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.avcols button{min-height:48px;padding:0;display:grid;place-items:center;background:rgba(247,241,227,.1);border-radius:12px}
+.avcols i{width:28px;height:28px;border-radius:50%;background:var(--c);border:3px solid var(--card)}
+.avgrid button[aria-pressed="true"],.avcols button[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:-1px;background:rgba(232,184,74,.2)}
+.avcols button:disabled{opacity:.3}
+.avrow{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14px}
+.avrow .avb{margin-left:-6px}
+.codebtn{display:block;width:100%;background:transparent;border:0;border-radius:12px;min-height:56px;padding:2px 10px;cursor:pointer}
+.mp small,.hintc{color:var(--soft);font-size:13px;text-align:center}
+.share{background:var(--gold);color:var(--ink);font-weight:800;padding:0 22px;min-height:48px}
+.mp .share{width:100%}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);font-weight:800;border-radius:99px;padding:8px 18px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;transition:opacity .25s;max-width:calc(100% - 32px);text-align:center}
+.toast:empty{opacity:0}
 @keyframes spin{from{transform:rotate(-200deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.flip{transition:none}.bigchip{animation:none}}
+@media (prefers-reduced-motion:reduce){.flip,.toast{transition:none}.bigchip{animation:none}}
 </style>
 </head>
 <body>
@@ -175,11 +205,14 @@ button:disabled{opacity:.4;cursor:default}
       <div id="mpIdle" style="display:grid;gap:10px">
         <p><span data-i18n="mpInfo"></span> <a href="datenschutz.html" style="color:var(--gold)">Datenschutz / Privacy</a></p>
         <button class="host" id="mpHost" type="button" data-i18n="mpHost">Open room</button>
+        <div class="avrow"><button type="button" class="avb" id="mpAv" data-i18n-al="avMine"></button><span data-i18n="avMine">Your avatar and colour</span></div>
         <form class="add" id="mpJoin"><input id="mpCode" maxlength="5" placeholder="Code" data-i18n-ph="mpCodePh" autocomplete="off" autocapitalize="characters" aria-label="Code"><input id="mpName" maxlength="20" placeholder="Your name" data-i18n-ph="mpNamePh" autocomplete="off" aria-label="Name"><button type="submit" data-i18n="mpJoin">Join</button></form>
       </div>
       <div id="mpOn" class="hidden" style="display:grid;gap:8px">
-        <div class="code" id="mpCodeShow"></div>
+        <button type="button" class="code codebtn" id="mpCodeShow"></button>
+        <small data-i18n="tapCopy"></small>
         <p data-i18n="mpHostInfo"></p>
+        <button class="share" id="mpShare" type="button" data-i18n="share">Share</button>
         <button class="ghost" id="mpClose" type="button" data-i18n="mpClose">Close room</button>
       </div>
       <p id="mpMsg" aria-live="polite"></p>
@@ -199,7 +232,7 @@ button:disabled{opacity:.4;cursor:default}
       <div class="opt"><span id="chipsLabel">Starting chips</span><div class="seg" id="chipsSeg"><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button></div></div>
     </div>
     <p class="money" data-i18n="playMoney">Play money only.</p>
-    <p class="money" style="opacity:.6">Version 12</p>
+    <p class="money" style="opacity:.6">Version 13</p>
   </section>
 
   <section id="hand" class="hand hidden">
@@ -227,7 +260,8 @@ button:disabled{opacity:.4;cursor:default}
   </section>
 
   <section id="room" class="hand hidden">
-    <div><div class="label" style="color:var(--soft)" data-i18n="mpRoom">Room</div><div id="roomCode"></div></div>
+    <div><div class="label" style="color:var(--soft)" data-i18n="mpRoom">Room</div><button type="button" class="codebtn" id="roomCode"></button><small class="hintc" data-i18n="tapCopy"></small></div>
+    <button class="share" id="roomShare" type="button" data-i18n="share">Share</button>
     <p id="roomText"></p>
     <p id="roomRounds" style="margin:0;color:var(--soft)"></p>
     <p id="roomCats" style="margin:0;color:var(--soft)"></p>
@@ -253,6 +287,16 @@ button:disabled{opacity:.4;cursor:default}
     <div class="row"><button class="ghost hidden" id="skipBtn" data-i18n="skip">Skip question</button><button class="ghost hidden" id="peekBtn" data-i18n="peek">Hold to see my guess</button><button class="ghost hidden" id="menuBtn" data-i18n="menu">Edit players</button></div>
   </div>
 </div>
+
+<div class="avpick hidden" id="avPick" role="dialog" aria-modal="true" aria-labelledby="avTitle">
+  <div class="avbox">
+    <div class="label" id="avTitle" data-i18n="avTitle">Avatar and colour</div>
+    <div class="avgrid" id="avGrid"></div>
+    <div class="avcols" id="avCols"></div>
+    <button class="main" id="avDone" type="button" data-i18n="done">Done</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="firebase-config.js"></script>
 <script src="app.js"></script>

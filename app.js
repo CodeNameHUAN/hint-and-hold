@@ -25,7 +25,9 @@ const T={
   endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coinInfo:()=>`Your bank pays the starting chips of the first person in the list, and the final stack goes back in. Free top-up to ${chips(COIN.DAY)} every day, nothing to buy.`,noCoins:()=>`Not enough ${CUR.en} for this starting stack. Your bank fills up again tomorrow!`,coinAd:n=>`Watch a short clip: +${n} ${CUR.sym}`,packs:"Question packs",
   bankRule:()=>`Bank: every day you get ${chips(COIN.DAY)} ${CUR.en} (${CUR.sym}) for free. Your starting chips come out of your bank, your final stack goes back in. ${CUR.en} have no money value and can never be bought.`,
   kickRule:"Cheating? In room mode, the phones at the table can vote a player off. The majority of the other phones decides, and that player's chips are gone.",
-  lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`},
+  lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`,
+  copied:"Copied",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
+  avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"]},
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
   rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Die Frage steht für alle sichtbar auf dem Bildschirm. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Zwei Spieler zahlen automatisch Small und Big Blind, die Plätze wandern mit jeder Frage weiter.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde. Sobald alle gehandelt haben, deckt die App den nächsten Tipp automatisch auf.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat, die gewählte Rundenzahl gespielt ist oder die Fragen ausgehen. Eine Runde ist eine Frage.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy rechnet und deckt die Tipps auf.","Im Raum hat jeder Zug ein Zeitlimit (30 s, wenn der Timer aus ist). Läuft es ab, schiebt die App für dich, oder steigt aus, wenn du zahlen müsstest.","Vor dem Spiel kannst du Fragenkategorien wählen (Standard: alle). Im Raum wählt der Gastgeber, die anderen sehen die Auswahl."],
@@ -46,7 +48,9 @@ const T={
   endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coinInfo:()=>`Deine Bank zahlt die Startchips für den ersten Menschen in der Liste, der Endstand geht zurück. Jeden Tag gratis aufgefüllt auf ${chips(COIN.DAY)}, kaufen kann man nichts.`,noCoins:()=>`Nicht genug ${CUR.de} für diese Startchips. Morgen füllt sich deine Bank wieder auf!`,coinAd:n=>`Kurzen Clip ansehen: +${n} ${CUR.sym}`,packs:"Fragenpakete",
   bankRule:()=>`Bank: Jeden Tag gibt es ${chips(COIN.DAY)} ${CUR.de} (${CUR.sym}) geschenkt. Die Startchips kommen aus deiner Bank, dein Endstand geht wieder hinein. ${CUR.de} haben keinen Geldwert und können nie gekauft werden.`,
   kickRule:"Schummelt jemand? Im Raum-Modus können die Handys am Tisch einen Spieler rauswerfen. Die Mehrheit der anderen Handys entscheidet, seine Chips sind dann weg.",
-  lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`}
+  lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`,
+  copied:"Kopiert",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
+  avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"]}
 };
 
 /* ---------- Native Funktionen (Capacitor), mit Web-Fallback ---------- */
@@ -168,7 +172,7 @@ const awake={
 };
 
 /* ---------- Zustand ---------- */
-const COLORS=["#d4312c","#1f5fbf","#2b2b2b","#7b3fa0","#c77a12","#138a8a","#b8336a","#4d7a1f"];
+const COLORS=["#d4312c","#2f6fd6","#8a4fb5","#12898a","#d0457f","#4f9a2a","#6b7480","#a8651f"]; /* rot, blau, lila, türkis, pink, grün, grau, braun: auf dem Filz gut unterscheidbar (Reihenfolge = Namen in T.cols) */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -189,7 +193,39 @@ const pName=i=>players[i]?players[i].n:"";
 const isBot=i=>!!(players[i]&&players[i].b);
 const isRemote=i=>!!(players[i]&&players[i].r); /* r: Spieler auf eigenem Handy (Raum-Modus) */
 const storeP=()=>store("hhc-players",players.filter(p=>!p.r));
-const pColor=i=>COLORS[i%COLORS.length];
+/* ---------- Avatare und Farben ----------
+   Eigene kleine SVG-Figuren (0-9 Menschen, 10-12 Bots je Stufe) in der Spielerfarbe. p.a = Avatar, p.f = Farbe (Index in COLORS);
+   fehlt eine Angabe (alte gespeicherte Spieler, Bots), vergibt look() automatisch den nächsten freien Wert. */
+const AVN=10,okN=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
+const AV_BASE='<path class="f" d="M10 33c0-6 4.5-8.5 10-8.5s10 2.5 10 8.5z"/><circle class="f" cx="20" cy="16.5" r="7.5"/>',
+ AV_EYES='<circle class="e" cx="17" cy="16" r="1.2"/><circle class="e" cx="23" cy="16" r="1.2"/>';
+const AVS=[
+ AV_BASE+AV_EYES+'<path class="e" d="M16.5 20.2h7v1.3h-7z"/>', /* 0 Pokerface */
+ AV_BASE+'<path class="k" d="M12.5 13.5h15v3.4c0 1.7-1.2 2.4-2.6 2.4h-2.3c-1.2 0-2-.8-2.2-2.2h-1.8c-.2 1.4-1 2.2-2.2 2.2h-2.3c-1.4 0-2.6-.7-2.6-2.4z"/><path class="es" d="M17 21.6q3 2 6 0"/>', /* 1 Sonnenbrille */
+ AV_BASE+AV_EYES+'<path class="g" d="M13.5 12.5c0-4.5 2-7 6.5-7s6.5 2.5 6.5 7z"/><path class="g" d="M8.5 13c4 2.4 19 2.4 23 0-.8 2.6-5 3.8-11.500 3.800S9.300 15.600 8.500 13z"/><path class="es" d="M17 21.4q3 2 6 0"/>', /* 2 Cowboy */
+ AV_BASE+AV_EYES+'<rect class="k" x="14" y="3.500" width="12" height="9" rx="1"/><rect class="k" x="11" y="11.500" width="18" height="2.600" rx="1.300"/><path class="e" d="M15.500 20.500c1.500-1.300 3-1.300 4.500 0 1.500-1.300 3-1.300 4.500 0-1.500 2-3 2-4.500.8-1.500 1.200-3 1.200-4.500-.8z"/>', /* 3 Zylinder */
+ AV_BASE+AV_EYES+'<path class="g" d="M12.300 14c.6-4.500 3.600-6.500 7.700-6.500s7.100 2 7.700 6.500z"/><path class="g" d="M19 13.300h11.500c0 1.800-2 2.800-5.200 2.800H19z"/><path class="es" d="M17 21.4q3 2 6 0"/>', /* 4 Schirmmütze */
+ AV_BASE+AV_EYES+'<path class="g" d="M12.500 11.800l1.200-6.300 3.800 3.600 2.500-4.600 2.500 4.600 3.800-3.600 1.200 6.300z"/><path class="es" d="M17 21.400q3 2 6 0"/>', /* 5 Krone */
+ '<path class="f" d="M10 33c0-6 4.500-8.500 10-8.500s10 2.500 10 8.500z"/><path class="f" d="M12 13.500L12.800 4.500 19 9h2l6.200-4.500.8 9z"/><circle class="f" cx="20" cy="17" r="7.500"/><circle class="e" cx="17" cy="16" r="1.200"/><circle class="e" cx="23" cy="16" r="1.200"/><path class="e" d="M18 19.800h4l-2 2.400z"/>', /* 6 Fuchs */
+ '<rect class="f" x="11" y="5.500" width="18" height="27" rx="2.500"/><path class="e" d="M20 10.500c-4.500 3.800-6.500 6.200-6.500 8.500a3 3 0 0 0 5.200 2c-.2 2.200-.8 3.200-1.800 4.500h6.200c-1-1.300-1.600-2.300-1.800-4.500a3 3 0 0 0 5.200-2c0-2.300-2-4.700-6.500-8.500z"/>', /* 7 Pik-Ass */
+ '<g class="f"><rect x="10" y="24.500" width="20" height="6.500" rx="3.200"/><rect x="10" y="17.500" width="20" height="6.500" rx="3.200"/><rect x="10" y="10.500" width="20" height="6.500" rx="3.200"/></g><path class="es" d="M14 27.800h2.500M18.800 27.800h2.500M23.500 27.800H26M14 20.800h2.500M18.800 20.800h2.500M23.500 20.800H26M14 13.800h2.500M18.800 13.800h2.500M23.500 13.800H26"/>', /* 8 Chipstapel */
+ '<rect class="f" x="9.500" y="9.500" width="21" height="21" rx="5"/><circle class="e" cx="14.500" cy="14.500" r="1.800"/><circle class="e" cx="25.500" cy="14.500" r="1.800"/><circle class="e" cx="20" cy="20" r="1.800"/><circle class="e" cx="14.500" cy="25.500" r="1.800"/><circle class="e" cx="25.500" cy="25.500" r="1.800"/>', /* 9 Würfel */
+ '<path class="es" d="M20 12.500V7.500"/><circle class="e" cx="20" cy="6.500" r="2"/><circle class="f" cx="20" cy="21" r="10"/><circle class="e" cx="16.300" cy="20" r="2.100"/><circle class="e" cx="23.700" cy="20" r="2.100"/><path class="es" d="M16.500 25.500q3.500 2 7 0"/>', /* 10 Bot Anfänger: rund, eine Antenne */
+ '<path class="es" d="M15.500 12.500L13.500 7.500M24.500 12.500L26.500 7.500"/><circle class="e" cx="13.300" cy="7" r="1.800"/><circle class="e" cx="26.700" cy="7" r="1.800"/><rect class="f" x="10.500" y="12" width="19" height="17" rx="4.500"/><rect class="e" x="14.500" y="17.500" width="4" height="4" rx=".8"/><rect class="e" x="21.500" y="17.500" width="4" height="4" rx=".8"/><path class="es" d="M15.500 25.500h9"/>', /* 11 Bot Mittel: eckig, zwei Antennen */
+ '<path class="g" d="M13.500 12.500l1.500-5 5 3.500 5-3.500 1.500 5z"/><rect class="f" x="10.500" y="12" width="19" height="17" rx="4.500"/><rect class="k" x="12.500" y="16.500" width="15" height="6.500" rx="3.200"/><circle class="g" cx="17" cy="19.700" r="1.700"/><circle class="g" cx="23" cy="19.700" r="1.700"/><path class="es" d="M16 26.200h8"/>' /* 12 Bot Profi: Visier und Krone */
+];
+/* look: je Platz [Avatar, Farbe]. Bots: fester Avatar je Stufe. Doppelte Farben bekommt nur der erste, die anderen rücken auf die nächste freie. */
+function look(L){
+ L=L||players;const ua=new Set(),seen=new Set();
+ L.forEach(p=>{if(!p.b&&okN(p.a,AVN))ua.add(p.a)});
+ const fa=[...Array(AVN).keys()].filter(x=>!ua.has(x)),fx=L.map(p=>{if(!okN(p.f,COLORS.length)||seen.has(p.f))return -1;seen.add(p.f);return p.f}),
+  ff=[...Array(COLORS.length).keys()].filter(x=>!seen.has(x));let ia=0,ic=0;
+ return L.map((p,i)=>[p.b?9+(+p.b||1):okN(p.a,AVN)?p.a:fa.length?fa[ia++%fa.length]:i%AVN,fx[i]>=0?fx[i]:ff.length?ff[ic++%ff.length]:i%COLORS.length]);
+}
+const avHtml=(a,f,cls)=>`<svg class="av${cls?" "+cls:""}" viewBox="0 0 40 40" style="--c:${COLORS[f]}" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18.500"/>${AVS[a]}</svg>`;
+const avOf=(i,cls,L)=>{const k=look(L)[i]||[0,0];return avHtml(k[0],k[1],cls)};
+const pColor=i=>COLORS[(look()[i]||[0,i%COLORS.length])[1]];
+const myLook=()=>{let v=load("hhc-myav",null);if(!(v&&okN(v.a,AVN)&&okN(v.f,COLORS.length))){v={a:Math.floor(Math.random()*AVN),f:Math.floor(Math.random()*COLORS.length)};store("hhc-myav",v)}return v}; /* eigener Avatar fürs Handy im Raum, beim ersten Mal zufällig, danach gemerkt */
 function pool(){ /* Fragen: Paket-Auswahl, dazu der Kategorien-Filter (catSel leer = alle) */
  const sel=ALL.filter(x=>packSel.includes(x.pack)),s0=sel.length?sel:ALL,cf=catSel.length?s0.filter(x=>catSel.includes(x.category)):s0,src=cf.length?cf:s0,p=src.filter(x=>x.lang===lang);return p.length?p:src}
 const fmt=n=>n.toLocaleString(lang==="de"?"de-DE":"en-US",{maximumFractionDigits:3,useGrouping:Math.abs(n)>=10000});
@@ -233,6 +269,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);if(typeof v==="string")el.textContent=v});
  document.querySelectorAll("[data-i18n-lv]").forEach(el=>el.textContent=t("lv")[+el.dataset.i18nLv]);
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+ document.querySelectorAll("[data-i18n-al]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.i18nAl)));
  $("rulesList").innerHTML=[...t("rulesList"),t("bankRule")(),t("kickRule")].map(r=>`<li>${esc(r)}</li>`).join("");
  $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());renderCoins();renderPacks();renderCats();
  seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("roundsSeg",String(rounds));seg("chipsSeg",String(startChips));seg("soundSeg",soundOn?"1":"0");seg("musicSeg",musicOn?"1":"0");
@@ -265,7 +302,7 @@ function renderTimer(){
 
 /* ---------- Bildschirme ---------- */
 function renderPlayers(){
- $("players").innerHTML=players.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.k?` <i class="tag red">${esc(t("out"))}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
+ $("players").innerHTML=players.map((p,i)=>`<div class="pl">${p.b||p.r?`<i class="avb">${avOf(i)}</i>`:`<button type="button" class="avb" data-av="${i}" aria-label="${esc(t("avBtn")(p.n))}">${avOf(i)}</button>`}<span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.k?` <i class="tag red">${esc(t("out"))}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
 }
 function show(s){
  screen=s;
@@ -421,13 +458,13 @@ function renderTable(){soundDiff();renderKick();
  if(!H){$("table").innerHTML="";return}
  const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"");
  $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
-  H.inHand.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.folded[i]?" out":""}"><i class="c" style="--c:${pColor(i)}"></i><span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
+  H.inHand.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.folded[i]?" out":""}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
 }
 function renderResult(){
  const rows=[...H.inHand].sort((a,b)=>(H.folded[a]-H.folded[b])||(dist(H.guess[a])-dist(H.guess[b])));
  $("result").innerHTML=`<div class="label">${t("showdown")}</div><p class="rnote">${esc(H.note)}</p>`+rows.map(i=>{
   const d=dist(H.guess[i]),g=H.guess[i];
-  return `<div class="rrow${H.folded[i]?" out":""}${H.won&&H.won[i]?" win":""}"><i class="c" style="--c:${pColor(i)}"></i><span class="nm">${esc(pName(i))}</span>`+
+  return `<div class="rrow${H.folded[i]?" out":""}${H.won&&H.won[i]?" win":""}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>`+
   `<span class="gv">${esc(showVal(g))}</span><small>${H.folded[i]?t("folded"):d===0?t("exact"):isFinite(d)?esc(t("off2")+" "+fmt(d)):""}</small>`+
   `<b>${H.won&&H.won[i]?"+"+chips(H.won[i]):""}</b></div>`}).join("");
  $("result").classList.remove("hidden");
@@ -505,7 +542,7 @@ function endGame(){
 function endView(){ /* Endstand und Sieger (am Gastgeber- und am Gast-Handy gleich); bei gleichem Stand: Gleichstand statt Sieger */
  const sk=i=>G.stack[i]||0,rank=players.map((_,i)=>i).sort((a,b)=>sk(b)-sk(a)),top=rank.filter(i=>sk(i)===sk(rank[0]));
  $("winner").textContent=top.length>1?t("tie")(top.map(pName).join(", ")):t("winner")(pName(rank[0]));
- $("ranking").innerHTML=rank.map(i=>`<li><i class="c" style="--c:${pColor(i)}"></i><span class="nm">${esc(pName(i))}</span><b>${chips(sk(i))}</b></li>`).join("");
+ $("ranking").innerHTML=rank.map(i=>`<li>${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span><b>${chips(sk(i))}</b></li>`).join("");
 }
 function nextQuestion(){
  qi++;
@@ -624,6 +661,7 @@ function renderMp(){
  const on=!!(room&&room.host);
  $("mpIdle").classList.toggle("hidden",on);$("mpOn").classList.toggle("hidden",!on);
  if(on)$("mpCodeShow").textContent=room.code;
+ {const v=myLook();$("mpAv").innerHTML=avHtml(v.a,v.f)}
 }
 /* --- Gastgeber --- */
 async function openRoom(code){
@@ -653,7 +691,8 @@ function syncRemote(){ /* beigetretene Handys in die Spielerliste übernehmen (n
  const ban=room.banned||{};
  const next=players.filter(p=>!p.r||remoteSnap[p.r]&&!ban[p.r]).map(p=>({...p}));
  Object.keys(remoteSnap).forEach(u=>{if(ban[u])return;const n=String(remoteSnap[u].n||"").slice(0,20);const p=next.find(x=>x.r===u);
-  if(p)p.n=n;else if(next.length<8)next.push({n,b:0,r:u})});
+  const o=remoteSnap[u],l=okN(o.a,AVN)&&okN(o.f,COLORS.length)?{a:o.a,f:o.f}:{};
+  if(p){p.n=n;p.a=l.a;p.f=l.f}else if(next.length<8)next.push({n,b:0,r:u,...l})});
  if(next.length!==players.length||next.some((p,i)=>p.r!==players[i].r))invalidate();
  players=next;
 }
@@ -661,7 +700,7 @@ function schedulePub(){if(!room||!room.host||pubQ)return;pubQ=true;Promise.resol
 function pubNow(){
  if(!room||!room.host)return;
  const st=screen==="setup"||!started&&screen!=="end"?"setup":screen==="end"?"end":H?H.stage:"setup";
- const P={stage:st,lang,players:players.map(p=>({n:p.n,b:p.b||0,r:p.r||""})),stack:G?G.stack:[],dealer,phase,ph:$("phase").dataset.base||""}; /* nur der Grundtext, ohne Timer-Sekunden und nie die Vorschau der eigenen Schätzung */
+ const P={stage:st,lang,players:players.map(p=>({n:p.n,b:p.b||0,r:p.r||"",a:p.a,f:p.f})),stack:G?G.stack:[],dealer,phase,ph:$("phase").dataset.base||""}; /* nur der Grundtext, ohne Timer-Sekunden und nie die Vorschau der eigenen Schätzung */
  if(H&&st!=="setup"&&st!=="end"){
   const q=Q[order[qi]],done=H.stage==="done",open=[0,1,2,3].filter(i=>{const e=$("s"+i);return e&&e.classList.contains("open")&&(i<3||done)});
   P.hid=H.id;P.seq=H.seq;P.qi=qi;P.qn=roundTotal();P.open=open;P.tl=H.stage==="bet"?tmSec:0; /* tl: Zeitlimit des aktuellen Zugs in Sekunden (0 = keins) */
@@ -750,7 +789,7 @@ async function joinRoom(code,name){
   room={host:false,F:c.F,db:c.db,uid:c.uid,code,me:-1,unsub:[]};
   const h=await c.F.get(R("host"));
   if(!h.exists()){room=null;store("hhc-room",null);mpMsg(t("mpNoRoom"));return}
-  if(name)await c.F.set(R("players/"+c.uid),{n:name,c:(coinFresh(),coins.c)});room.name=name||load("hhc-myname","");
+  if(name)await c.F.set(R("players/"+c.uid),{n:name,c:(coinFresh(),coins.c),...myLook()});room.name=name||load("hhc-myname","");
   store("hhc-room",{c:code});
   const g=await c.F.get(R("guess/"+c.uid)).catch(()=>null);if(g&&g.val())myGuess=g.val();
   room.unsub.push(c.F.onValue(R("pub"),s=>{if(room&&!room.host)onPub(s.val())}));
@@ -815,7 +854,8 @@ function roomScreen(P,me){
  $("roomRounds").textContent=P&&typeof P.rn==="number"?t("roundsShow")(P.rn):""; /* Einstellung des Gastgebers */
  $("roomCats").textContent=P&&typeof P.rn==="number"?t("roomCats")(catShow(arr(P.cs))):"";
  const ps=P?arr(P.players):[];
- $("roomPlayers").innerHTML=ps.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:""}${p.r===room.uid?" ✓":""}</span></div>`).join("");
+ const lk=look(ps);
+ $("roomPlayers").innerHTML=ps.map((p,i)=>`<div class="pl">${p.r===room.uid?`<button type="button" class="avb" data-me="1" aria-label="${esc(t("avMine"))}">${avHtml(lk[i][0],lk[i][1])}</button>`:`<i class="avb">${avHtml(lk[i][0],lk[i][1])}</i>`}<span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:""}${p.r===room.uid?" ✓":""}</span></div>`).join("");
  bar("",t("mpLeave"));
 }
 function toGuessRemote(P){
@@ -841,6 +881,63 @@ function clientMain(){
  if(screen==="guess"){submitRemoteGuess();return}
  if(screen==="room"||screen==="end")leaveRoom();
 }
+/* --- Einladen: Code kopieren, Teilen, Link ?room=CODE --- */
+let toastT=null;
+function toast(m){const el=$("toast");el.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},1800)}
+function copyText(s){ /* Zwischenablage-API, sonst verstecktes Textfeld + execCommand; true = kopiert */
+ const old=()=>{const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;font-size:16px";
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok};
+ if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext)return navigator.clipboard.writeText(s).then(()=>true,()=>old());
+ return Promise.resolve(old());
+}
+function roomUrl(c){ /* aktuelle Adresse ohne Query und Hash; in der Store-App (kein http) die Web-Adresse */
+ const base=/^https?:$/.test(location.protocol)?location.href.split(/[?#]/)[0]:"https://hint-and-hold.vercel.app/";
+ return base+"?room="+c;
+}
+const shareRoom=()=>{if(!room)return;const c=room.code,url=roomUrl(c);haptic.tap();
+ const fallback=()=>copyText(url).then(ok=>toast(t(ok?"linkCopied":"copyFail")));
+ if(!navigator.share)return fallback();
+ return navigator.share({title:t("shareTitle"),text:t("shareText")(c),url}).catch(e=>{if(!(e&&e.name==="AbortError"))return fallback()}); /* Abbruch durch den Nutzer: still */
+};
+const copyCode=()=>{if(room)copyText(room.code).then(ok=>toast(t(ok?"copied":"copyFail")))};
+$("mpCodeShow").addEventListener("click",copyCode);$("roomCode").addEventListener("click",copyCode);
+$("mpShare").addEventListener("click",shareRoom);$("roomShare").addEventListener("click",shareRoom);
+const CODERE=new RegExp("^["+CODECH+"]{5}$");
+function takeRoomParam(){ /* ?room= aus der Adresse lesen und entfernen (andere Parameter wie ?emu bleiben); null = keiner, "" = ungültig */
+ const parts=location.search.slice(1).split("&").filter(Boolean),isR=x=>/^room(=|$)/i.test(x),hit=parts.find(isR);
+ if(hit==null)return null;
+ try{const rest=parts.filter(x=>!isR(x)).join("&");history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash)}catch(e){}
+ let v="";try{v=decodeURIComponent((hit.split("=")[1]||"").replace(/\+/g," "))}catch(e){}
+ v=v.trim().toUpperCase();return CODERE.test(v)?v:"";
+}
+/* --- Avatar und Farbe wählen (kleines Fenster) --- */
+let pk=null;
+function pickOpen(cur,taken,on){pk={a:cur[0],f:cur[1],taken,on};pickDraw();$("avPick").classList.remove("hidden");$("avDone").focus()}
+function pickDraw(){
+ $("avGrid").innerHTML=Array.from({length:AVN},(_,a)=>`<button type="button" data-a="${a}" aria-pressed="${pk.a===a}" aria-label="${esc(t("avs")[a])}">${avHtml(a,pk.f)}</button>`).join("");
+ $("avCols").innerHTML=COLORS.map((c,f)=>`<button type="button" data-f="${f}" aria-pressed="${pk.f===f}" aria-label="${esc(t("cols")[f])}"${pk.taken.includes(f)&&pk.f!==f?" disabled":""} style="--c:${c}"><i></i></button>`).join("");
+}
+function pickClose(){pk=null;$("avPick").classList.add("hidden")}
+$("avPick").addEventListener("click",e=>{
+ if(e.target===$("avPick")){pickClose();return}
+ const b=e.target.closest("button[data-a],button[data-f]");if(!b||!pk)return;
+ if(b.dataset.a!=null)pk.a=+b.dataset.a;else pk.f=+b.dataset.f;
+ haptic.tap();pk.on(pk.a,pk.f);if(pk)pickDraw();
+});
+$("avDone").addEventListener("click",pickClose);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pk)pickClose()});
+$("players").addEventListener("click",e=>{ /* Setup: Avatar eines Menschen am eigenen Handy */
+ const b=e.target.closest("button[data-av]");if(!b)return;const i=+b.dataset.av,p=players[i];if(!p)return;
+ pickOpen(look()[i],players.filter((q,j)=>j!==i&&okN(q.f,COLORS.length)).map(q=>q.f),(a,f)=>{
+  const q=players[i];if(!q||q.n!==p.n)return;q.a=a;q.f=f;storeP();renderPlayers();schedulePub()});
+});
+$("mpAv").addEventListener("click",()=>{const v=myLook();pickOpen([v.a,v.f],[],(a,f)=>{store("hhc-myav",{a,f});renderMp()})});
+$("roomPlayers").addEventListener("click",e=>{ /* Raum-Wartebildschirm: eigener Avatar, geht sofort an Gastgeber und alle */
+ if(!e.target.closest("button[data-me]")||!room||room.host)return;
+ const ps=lastPub?arr(lastPub.players):[],me=ps.findIndex(p=>p&&p.r===room.uid);if(me<0)return;
+ pickOpen(look(ps)[me],ps.filter((p,j)=>j!==me&&okN(p.f,COLORS.length)).map(p=>p.f),(a,f)=>{
+  store("hhc-myav",{a,f});room.F.set(R("players/"+room.uid),{n:room.name||load("hhc-myname","")||"?",c:(coinFresh(),coins.c),a,f}).catch(()=>{})});
+});
 /* --- Bedienelemente --- */
 $("mpHost").addEventListener("click",()=>{if(!room)openRoom()});
 $("mpClose").addEventListener("click",closeRoom);
@@ -850,7 +947,12 @@ $("mpJoin").addEventListener("submit",e=>{
  store("hhc-myname",name);joinRoom(code,name);
 });
 $("mpName").value=load("hhc-myname","");
-{const saved=load("hhc-room",null);if(saved&&saved.c&&fbReady()){saved.h?openRoom(saved.c):joinRoom(saved.c,"")}}
+{const link=takeRoomParam(),saved=load("hhc-room",null),back=!!(saved&&saved.c&&fbReady());
+ if(back&&(!link||saved.h||saved.c===link))saved.h?openRoom(saved.c):joinRoom(saved.c,""); /* Wiederverbinden; ein eigener offener Raum geht dem Link vor */
+ else if(link===""&&fbReady())mpMsg(t("mpBadLink")); /* ungültiger Link: Meldung, normaler Start */
+ else if(link&&fbReady()){const nm=load("hhc-myname","");
+  if(nm)joinRoom(link,nm); /* gespeicherter Name: gleich beitreten (nicht vorhandener Raum: Meldung „Kein Raum…“) */
+  else{$("mpCode").value=link;mpMsg(t("mpLinkName")(link));setTimeout(()=>{$("mpBox").scrollIntoView({block:"center"});$("mpName").focus()},80)}}}
 /* ---------- Bank: Tageskontingent, gratis, niemals kaufbar ----------
    Jeden Tag (UTC) wird auf DAY aufgefüllt. Startchips kommen aus der Bank, der Endstand geht zurück.
    Gespeichert lokal und, sobald online, pro anonymem Firebase-Konto unter users/UID/coins (Regeln: database.rules.json).
@@ -865,7 +967,7 @@ function coinFresh(){
 }
 function coinPush(retry){
  if(coinDb)coinDb.F.set(coinDb.ref,{c:coins.c,d:coins.d,t:coinDb.F.serverTimestamp()}).catch(()=>{if(!retry)setTimeout(()=>coinPush(1),11000)}); /* Regeln: Gutschrift erst 10 s nach der letzten Änderung */
- if(client()&&room.name)room.F.set(R("players/"+room.uid),{n:room.name,c:coins.c}).catch(()=>{}); /* Gastgeber sieht, ob die Bank reicht */
+ if(client()&&room.name)room.F.set(R("players/"+room.uid),{n:room.name,c:coins.c,...myLook()}).catch(()=>{}); /* Gastgeber sieht, ob die Bank reicht */
 }
 function coinSync(){
  if(!fbReady())return;

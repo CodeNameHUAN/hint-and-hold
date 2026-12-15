@@ -14,7 +14,8 @@ Live (GitHub Pages, deployt automatisch aus `main`):
 4. Aussteigen, mitgehen/schieben oder erhöhen wie beim Poker. Nächste Schätzung gewinnt den Pot, bei Gleichstand wird geteilt.
 5. Rundenzahl vor dem Start wählbar (5/10/15/20/∞, Standard 10, gemerkt in `hhc-rounds`); eine Runde = eine Frage. Nach der letzten Runde: Endstand mit Sieger (bei gleichem Stand „Gleichstand“), die Chips gehen zurück in die Bank. Im Raum stellt der Gastgeber ein, die Gäste sehen die Einstellung.
 6. Im Raum hat jeder Zug ein Zeitlimit (eingestellter Timer, ohne Einstellung 30 s). Läuft es ab, schiebt die App, oder steigt aus, wenn etwas zu zahlen ist.
-7. Fragenkategorien vor dem Start wählbar (Mehrfachauswahl, Standard „Alle“, gemerkt in `hhc-cats`; leer = alle). Der Filter wirkt zusätzlich zur Paket-Auswahl. Unter der Auswahl steht, wie viele Fragen sie enthält; reicht das nicht für die Rundenzahl, steht das dort ehrlich. Im Raum wählt der Gastgeber, die Gäste sehen die Auswahl.
+7. Einladen: Raum-Code per Tipp kopierbar, „Teilen“-Knopf (Web Share, sonst Link kopieren) mit Link `?room=CODE`, der direkt in den Raum führt (Code streng geprüft, `?room=` wird danach aus der Adresse genommen). Avatare und Farben: 10 eigene SVG-Figuren, 3 feste Bot-Avatare (je Stufe), 8 Farben; Wahl je Mensch im Setup (gemerkt als Felder `a`/`f` in `hhc-players`), am eigenen Handy in `hhc-myav`, im Raum in `rooms/CODE/players/UID` (`a` 0–9, `f` 0–7) und über `pub` an alle.
+8. Fragenkategorien vor dem Start wählbar (Mehrfachauswahl, Standard „Alle“, gemerkt in `hhc-cats`; leer = alle). Der Filter wirkt zusätzlich zur Paket-Auswahl. Unter der Auswahl steht, wie viele Fragen sie enthält; reicht das nicht für die Rundenzahl, steht das dort ehrlich. Im Raum wählt der Gastgeber, die Gäste sehen die Auswahl.
 
 In der Spieleabend-Version (`/abend/`) bleibt es bei der Papierregel: Ein Dealer liest die Frage vor und deckt die Tipps auf, Blinds links vom Dealer.
 
