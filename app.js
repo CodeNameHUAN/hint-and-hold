@@ -778,7 +778,7 @@ function onPub(P){
  }else if(!P||P.stage==="setup"&&!P.gid)clientCash(); /* Gastgeber hat das Spiel beendet oder verworfen */
  if(!P||P.stage==="setup"||P.stage==="end"&&me<0||me<0){roomScreen(P,me);return}
  players=arr(P.players);G={stack:arr(P.stack)};dealer=P.dealer;phase=P.phase||0;
- if(P.stage==="end"){started=false;show("end");endView();
+ if(P.stage==="end"){stopTimer();started=false;show("end");endView();
   H=null;bar("",t("mpLeave"));return}
  const h=P.H||{},wasTurn=H&&H.turn===me&&H.stage==="bet",oldSeq=H&&H.seq;
  H={id:P.hid,seq:P.seq,inHand:arr(h.inHand),folded:h.folded||{},allin:h.allin||{},bet:arr(h.bet),total:arr(h.total),cur:h.cur||0,minR:h.minR||BB(),turn:h.turn==null?-1:h.turn,sb:h.sb,bb:h.bb,stage:h.stage,note:h.note||"",
@@ -809,7 +809,7 @@ function onPub(P){
  bar(txt,"");
 }
 function roomScreen(P,me){
- show("room");H=null;started=false;
+ stopTimer();show("room");H=null;started=false;
  $("roomCode").textContent=room.code;
  $("roomText").textContent=P&&P.stage!=="setup"&&me<0?t("mpRunning"):t("mpWait");
  $("roomRounds").textContent=P&&typeof P.rn==="number"?t("roundsShow")(P.rn):""; /* Einstellung des Gastgebers */
