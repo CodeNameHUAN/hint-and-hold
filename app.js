@@ -7,11 +7,11 @@ const CUR={sym:"Ħ",de:"Holds",en:"Holds"};
 const T={
  en:{intro:"Poker without cards: everyone types a secret guess into the phone, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.",
   playersLabel:"Players in seating order (at least 2)",addBot:"Add a bot",lv:["","Rookie","Regular","Pro"],botThinks:n=>`${n} is thinking…`,needHuman:"Add at least one human player",next:"Next question",namePh:"Enter a name",add:"Add",rules:"Rules",
-  rulesList:["Everyone starts with the same stack of play chips. They have no real value and can't be bought.","The question is on everyone's screen. Then the phone goes round: everyone types their guess in secret.","Two players post the small and big blind automatically; the seats move on with every question.","Betting round, then hint 1. Betting round, hint 2. Betting round, hint 3. Final betting round. As soon as everyone has acted, the app reveals the next hint by itself.","On your turn: fold, call (or check) or raise. The app keeps track of who has to act.","Showdown: the closest guess among the players still in wins the pot, ties split it. Out of chips means out of the game.","Bots play along on their own: rookies guess roughly, pros quite accurately, and every bot bluffs now and then.","The game ends when one player has all the chips, no human has chips left, the chosen number of rounds is played, or the questions run out. One round is one question.","Several phones: open a room, the others join with the code. Everyone types their guess and bets on their own phone, the host phone does the counting and reveals the hints.","In a room every turn has a time limit (30 s if the timer is off). When it runs out, the app checks for you, or folds if you would have to pay."],
+  rulesList:["Everyone starts with the same stack of play chips. They have no real value and can't be bought.","The question is on everyone's screen. Then the phone goes round: everyone types their guess in secret.","Two players post the small and big blind automatically; the seats move on with every question.","Betting round, then hint 1. Betting round, hint 2. Betting round, hint 3. Final betting round. As soon as everyone has acted, the app reveals the next hint by itself.","On your turn: fold, call (or check) or raise. The app keeps track of who has to act.","Showdown: the closest guess among the players still in wins the pot, ties split it. Out of chips means out of the game.","Bots play along on their own: rookies guess roughly, pros quite accurately, and every bot bluffs now and then.","The game ends when one player has all the chips, no human has chips left, the chosen number of rounds is played, or the questions run out. One round is one question.","Several phones: open a room, the others join with the code. Everyone types their guess and bets on their own phone, the host phone does the counting and reveals the hints.","In a room every turn has a time limit (30 s if the timer is off). When it runs out, the app checks for you, or folds if you would have to pay.","Before the game you can pick question categories (default: all). In a room the host chooses and the others see the choice."],
   langLabel:"Language",soundLabel:"Sound",musicLabel:"Jazz music",on:"On",timerLabel:"Timer per turn",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
   playMoney:"Play money only. No real money, nothing to buy, nothing to win.",question:"The question",
   endTitle:"Game over",endText:"Final standings:",skip:"Skip question",menu:"Edit players",
-  start:"Start game",resume:"Resume game",newGame:"New game",need2:"Add at least 2 players",qCount:(i,n)=>n?`Round ${i}/${n}`:`Round ${i}`,roundsLabel:"Rounds",roundsShow:n=>n?`Rounds: ${n}`:"Rounds: no limit",tie:n=>`Tie: ${n}`,
+  start:"Start game",resume:"Resume game",newGame:"New game",need2:"Add at least 2 players",qCount:(i,n)=>n?`Round ${i}/${n}`:`Round ${i}`,roundsLabel:"Rounds",roundsShow:n=>n?`Rounds: ${n}`:"Rounds: no limit",catsLabel:"Question categories",catAll:"All",cats:{geography:"Geography",history:"History",science:"Science",nature:"Nature",tech:"Tech",sports:"Sports",culture:"Culture",everyday:"Everyday"},catCount:n=>`${n} questions in this selection`,catFew:n=>`Only ${n} questions in this selection: the game ends after ${n} rounds.`,roomCats:s=>`Categories: ${s}`,tie:n=>`Tie: ${n}`,
   passTo:n=>`Pass the phone to ${n}`,hint:"Hint",answer:"Answer",
   guessIntro:"Read the question, then guess in secret",enterGuesses:"Guess in secret",
   guessText:"Only you may look now. Type your guess in secret.",iAm:n=>`I'm ${n}`,guessOf:(i,n)=>`Secret guess ${i} of ${n}`,
@@ -28,11 +28,11 @@ const T={
   lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`},
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
-  rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Die Frage steht für alle sichtbar auf dem Bildschirm. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Zwei Spieler zahlen automatisch Small und Big Blind, die Plätze wandern mit jeder Frage weiter.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde. Sobald alle gehandelt haben, deckt die App den nächsten Tipp automatisch auf.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat, die gewählte Rundenzahl gespielt ist oder die Fragen ausgehen. Eine Runde ist eine Frage.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy rechnet und deckt die Tipps auf.","Im Raum hat jeder Zug ein Zeitlimit (30 s, wenn der Timer aus ist). Läuft es ab, schiebt die App für dich, oder steigt aus, wenn du zahlen müsstest."],
+  rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Die Frage steht für alle sichtbar auf dem Bildschirm. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Zwei Spieler zahlen automatisch Small und Big Blind, die Plätze wandern mit jeder Frage weiter.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde. Sobald alle gehandelt haben, deckt die App den nächsten Tipp automatisch auf.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat, die gewählte Rundenzahl gespielt ist oder die Fragen ausgehen. Eine Runde ist eine Frage.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy rechnet und deckt die Tipps auf.","Im Raum hat jeder Zug ein Zeitlimit (30 s, wenn der Timer aus ist). Läuft es ab, schiebt die App für dich, oder steigt aus, wenn du zahlen müsstest.","Vor dem Spiel kannst du Fragenkategorien wählen (Standard: alle). Im Raum wählt der Gastgeber, die anderen sehen die Auswahl."],
   langLabel:"Sprache",soundLabel:"Ton",musicLabel:"Jazz-Musik",on:"An",timerLabel:"Timer pro Zug",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
   playMoney:"Nur Spielgeld. Kein echtes Geld, nichts zu kaufen, nichts zu gewinnen.",question:"Die Frage",
   endTitle:"Spiel vorbei",endText:"Endstand:",skip:"Frage überspringen",menu:"Spieler bearbeiten",
-  start:"Spiel starten",resume:"Weiterspielen",newGame:"Neues Spiel",need2:"Mindestens 2 Spieler eintragen",qCount:(i,n)=>n?`Runde ${i}/${n}`:`Runde ${i}`,roundsLabel:"Runden",roundsShow:n=>n?`Runden: ${n}`:"Runden: unbegrenzt",tie:n=>`Gleichstand: ${n}`,
+  start:"Spiel starten",resume:"Weiterspielen",newGame:"Neues Spiel",need2:"Mindestens 2 Spieler eintragen",qCount:(i,n)=>n?`Runde ${i}/${n}`:`Runde ${i}`,roundsLabel:"Runden",roundsShow:n=>n?`Runden: ${n}`:"Runden: unbegrenzt",catsLabel:"Fragenkategorien",catAll:"Alle",cats:{geography:"Geografie",history:"Geschichte",science:"Wissenschaft",nature:"Natur",tech:"Technik",sports:"Sport",culture:"Kultur",everyday:"Alltag"},catCount:n=>`${n} Fragen in dieser Auswahl`,catFew:n=>`Nur ${n} Fragen in dieser Auswahl: Das Spiel endet nach ${n} Runden.`,roomCats:s=>`Kategorien: ${s}`,tie:n=>`Gleichstand: ${n}`,
   passTo:n=>`Gib das Handy an ${n}`,hint:"Tipp",answer:"Antwort",
   guessIntro:"Frage lesen, dann verdeckt schätzen",enterGuesses:"Verdeckt schätzen",
   guessText:"Jetzt darf nur du schauen. Tippe deine Schätzung verdeckt ein.",iAm:n=>`Ich bin ${n}`,guessOf:(i,n)=>`Verdeckte Schätzung ${i} von ${n}`,
@@ -178,6 +178,7 @@ players=players.map(p=>typeof p==="string"?{n:p,b:0}:p).filter(p=>p&&p.n); /* b:
 let lang=load("tp-lang",(navigator.language||"en").toLowerCase().startsWith("de")?"de":"en");
 let timerSec=load("hhc-timer",0),startChips=load("hhc-chips",1000);
 let rounds=load("hhc-rounds",10);if(![0,5,10,15,20].includes(rounds))rounds=10; /* Runden bis Spielende, 0 = unbegrenzt; eine Runde = eine Frage */
+let catSel=load("hhc-cats",[]);if(!Array.isArray(catSel))catSel=[]; /* gewählte Fragenkategorien, leer = alle */
 let ALL=[],Q=[],order=[],qi=0,dealer=0,phase=0,screen="setup",started=false; /* Bewusst einfach: dealer heißt weiter so (auch im Raum-Spielstand), meint nur den Startplatz der Blinds */
 let G=null,H=null,raiseTo=0,raising=false,peeking=false;
 let tmLeft=0,tmId=null,tmSec=0,autoT=null;
@@ -189,7 +190,8 @@ const isBot=i=>!!(players[i]&&players[i].b);
 const isRemote=i=>!!(players[i]&&players[i].r); /* r: Spieler auf eigenem Handy (Raum-Modus) */
 const storeP=()=>store("hhc-players",players.filter(p=>!p.r));
 const pColor=i=>COLORS[i%COLORS.length];
-function pool(){const sel=ALL.filter(x=>packSel.includes(x.pack)),src=sel.length?sel:ALL,p=src.filter(x=>x.lang===lang);return p.length?p:src}
+function pool(){ /* Fragen: Paket-Auswahl, dazu der Kategorien-Filter (catSel leer = alle) */
+ const sel=ALL.filter(x=>packSel.includes(x.pack)),s0=sel.length?sel:ALL,cf=catSel.length?s0.filter(x=>catSel.includes(x.category)):s0,src=cf.length?cf:s0,p=src.filter(x=>x.lang===lang);return p.length?p:src}
 const fmt=n=>n.toLocaleString(lang==="de"?"de-DE":"en-US",{maximumFractionDigits:3,useGrouping:Math.abs(n)>=10000});
 const chips=n=>n.toLocaleString(lang==="de"?"de-DE":"en-US");
 
@@ -232,7 +234,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n-lv]").forEach(el=>el.textContent=t("lv")[+el.dataset.i18nLv]);
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
  $("rulesList").innerHTML=[...t("rulesList"),t("bankRule")(),t("kickRule")].map(r=>`<li>${esc(r)}</li>`).join("");
- $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());renderCoins();renderPacks();
+ $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());renderCoins();renderPacks();renderCats();
  seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("roundsSeg",String(rounds));seg("chipsSeg",String(startChips));seg("soundSeg",soundOn?"1":"0");seg("musicSeg",musicOn?"1":"0");
 }
 function seg(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
@@ -584,7 +586,7 @@ $("timerSeg").addEventListener("click",e=>{
 });
 $("roundsSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- rounds=+b.dataset.v;store("hhc-rounds",rounds);seg("roundsSeg",String(rounds));schedulePub(); /* gilt auch mitten im Spiel; Gäste im Raum sehen sie über rn */
+ rounds=+b.dataset.v;store("hhc-rounds",rounds);seg("roundsSeg",String(rounds));renderCats();schedulePub(); /* gilt auch mitten im Spiel; Gäste im Raum sehen sie über rn */
 });
 $("chipsSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||+b.dataset.v===startChips)return;
@@ -670,7 +672,7 @@ function pubNow(){
   P.H={};keep.forEach(k=>P.H[k]=H[k]);
   P.wait=H.stage==="wait"?missingGuess():[];
  }
- P.gid=G&&started?G.id:0;P.sc=startChips;P.rn=rounds;P.kick=kickTally();P.banned=Object.keys(room.banned||{});
+ P.gid=G&&started?G.id:0;P.sc=startChips;P.rn=rounds;P.cs=catSel;P.kick=kickTally();P.banned=Object.keys(room.banned||{});
  const js=JSON.stringify(P);if(js===lastPub)return;lastPub=js;
  room.F.set(R("pub"),JSON.parse(js)).catch(()=>{});
 }
@@ -811,6 +813,7 @@ function roomScreen(P,me){
  $("roomCode").textContent=room.code;
  $("roomText").textContent=P&&P.stage!=="setup"&&me<0?t("mpRunning"):t("mpWait");
  $("roomRounds").textContent=P&&typeof P.rn==="number"?t("roundsShow")(P.rn):""; /* Einstellung des Gastgebers */
+ $("roomCats").textContent=P&&typeof P.rn==="number"?t("roomCats")(catShow(arr(P.cs))):"";
  const ps=P?arr(P.players):[];
  $("roomPlayers").innerHTML=ps.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:""}${p.r===room.uid?" ✓":""}</span></div>`).join("");
  bar("",t("mpLeave"));
@@ -899,8 +902,31 @@ function loadPacks(){
   const mine=owned();
   if(!Array.isArray(packSel)||!packSel.some(id=>mine.some(p=>p.id===id)))packSel=mine.map(p=>p.id);
   return Promise.all(mine.map(p=>fetch("questions/"+p.file).then(r=>r.json()).then(d=>(Array.isArray(d)?d:[]).filter(validQ).map(x=>(x.pack=p.id,x))).catch(()=>[])));
- }).then(parts=>{ALL=[].concat(...parts);renderPacks()}).catch(()=>{ALL=[]});
+ }).then(parts=>{ALL=[].concat(...parts);
+  const ids=catIds();catSel=catSel.filter(c=>ids.includes(c));if(catSel.length>=ids.length)catSel=[]; /* gespeicherte Wahl bereinigen */
+  renderPacks();renderCats()}).catch(()=>{ALL=[]});
 }
+/* ---------- Fragenkategorien ----------
+   Feld category in den Fragen. hhc-cats = gewählte Kategorien, leer = alle (Standard). Wirkt zusätzlich zur Paket-Auswahl.
+   Bei „Alle“ wählt der erste Tipp genau eine Kategorie, danach schaltet jeder Tipp um; leer geht nicht. Im Raum veröffentlicht der Gastgeber die Wahl (cs). */
+const CATORDER=["geography","history","science","nature","tech","sports","culture","everyday"];
+function catIds(){const p=[...new Set(ALL.map(x=>x.category).filter(Boolean))];return[...CATORDER.filter(c=>p.includes(c)),...p.filter(c=>!CATORDER.includes(c)).sort()]}
+const catName=c=>(t("cats")||{})[c]||c;
+const catShow=a=>a.length?[...a].sort((x,y)=>CATORDER.indexOf(x)-CATORDER.indexOf(y)).map(catName).join(", "):t("catAll");
+function renderCats(){
+ const ids=catIds(),box=$("catBox");box.classList.toggle("hidden",ids.length<2);if(ids.length<2)return;
+ $("catSeg").innerHTML=`<button data-v="" aria-pressed="${!catSel.length}">${esc(t("catAll"))}</button>`+ids.map(c=>`<button data-v="${esc(c)}" aria-pressed="${catSel.includes(c)}">${esc(catName(c))}</button>`).join("");
+ const n=pool().length,few=rounds>0&&n<rounds;
+ $("catInfo").textContent=few?t("catFew")(n):t("catCount")(n);$("catInfo").classList.toggle("few",few);
+}
+$("catSeg").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const id=b.dataset.v,ids=catIds();let next;
+ if(!id)next=[];
+ else if(!catSel.length)next=[id];
+ else{next=catSel.includes(id)?catSel.filter(x=>x!==id):[...catSel,id];if(!next.length)return;if(next.length>=ids.length)next=[]}
+ if(JSON.stringify(next)===JSON.stringify(catSel))return;
+ catSel=next;store("hhc-cats",catSel);invalidate();renderCats();bar("",t("start"));schedulePub();
+});
 function renderPacks(){
  const mine=owned();$("packBox").classList.toggle("hidden",mine.length<2);if(mine.length<2)return;
  $("packSeg").innerHTML=mine.map(p=>`<button data-v="${esc(p.id)}" aria-pressed="${packSel.includes(p.id)}">${esc((p.name&&p.name[lang])||p.id)}</button>`).join("");
@@ -908,7 +934,7 @@ function renderPacks(){
 $("packSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const id=b.dataset.v;
  const next=packSel.includes(id)?packSel.filter(x=>x!==id):[...packSel,id];if(!next.length)return;
- packSel=next;store("hhc-packsel",packSel);invalidate();renderPacks();bar("",t("start"));
+ packSel=next;store("hhc-packsel",packSel);invalidate();renderPacks();renderCats();bar("",t("start"));
 });
 /* ---------- Start ---------- */
 toSetup();
