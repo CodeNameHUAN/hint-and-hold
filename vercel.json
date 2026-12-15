@@ -1,3 +1,7 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/chips/", "destination": "/", "permanent": false },
+    { "source": "/chips/index.html", "destination": "/", "permanent": false }
+  ]
 }
