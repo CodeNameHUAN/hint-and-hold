@@ -7,18 +7,21 @@ Live (GitHub Pages, deployt automatisch aus `main`):
 - Spieleabend-Version: https://codenamehuan.github.io/hint-and-hold/abend/ bzw. https://hint-and-hold.vercel.app/abend/
 - `/chips/` (alte Adresse der Online-Version) leitet auf `/` weiter.
 
-## Regeln in Kürze
-1. Der Dealer liest die Frage vor, alle schätzen verdeckt (auf Papier oder in der App).
-2. Small und Big Blind links vom Dealer.
-3. Setzrunde → Tipp 1 → Setzrunde → Tipp 2 → Setzrunde → Tipp 3 → letzte Setzrunde → Antwort.
+## Regeln in Kürze (Online-Version)
+1. Die Frage steht für alle sichtbar auf dem Bildschirm, alle schätzen verdeckt in der App. Es gibt keinen Dealer.
+2. Zwei Spieler zahlen automatisch Small und Big Blind, die Plätze wandern mit jeder Frage weiter.
+3. Setzrunde → Tipp 1 → Setzrunde → Tipp 2 → Setzrunde → Tipp 3 → letzte Setzrunde → Antwort. Sobald alle gehandelt haben, deckt die App nach 1,5 s den nächsten Tipp bzw. die Antwort automatisch auf.
 4. Aussteigen, mitgehen/schieben oder erhöhen wie beim Poker. Nächste Schätzung gewinnt den Pot, bei Gleichstand wird geteilt.
+5. Im Raum hat jeder Zug ein Zeitlimit (eingestellter Timer, ohne Einstellung 30 s). Läuft es ab, schiebt die App, oder steigt aus, wenn etwas zu zahlen ist.
+
+In der Spieleabend-Version (`/abend/`) bleibt es bei der Papierregel: Ein Dealer liest die Frage vor und deckt die Tipps auf, Blinds links vom Dealer.
 
 ## Aufbau
 Reines HTML/CSS/JS ohne Build-Schritt und ohne Bundler. Jede Version ist eine eigenständige PWA mit eigenem Service Worker.
 
 | Pfad | Inhalt |
 |---|---|
-| `/` (Root) | **Online-/Spielgeld-Version.** App zählt Chips, Blinds und Pot, verdeckte Schätzungen, Bots (Anfänger/Mittel/Profi), Timer, Sounds und Jazz-Musik (Web Audio, alles im Gerät erzeugt), Raum-Modus, Bank mit Holds, Fragenpakete. Fast alles in `app.js`. |
+| `/` (Root) | **Online-/Spielgeld-Version.** App zählt Chips, Blinds und Pot, verdeckte Schätzungen, Bots (Anfänger/Mittel/Profi), automatisches Aufdecken der Tipps, Timer pro Zug, Sounds und Jazz-Musik (Web Audio, alles im Gerät erzeugt), Raum-Modus, Bank mit Holds, Fragenpakete. Fast alles in `app.js`. |
 | `/abend/` | **Spieleabend-Version.** Nur Fragen und Tipps aufdecken, Chips liegen echt auf dem Tisch. Wird für Spieleabende genutzt: **nicht ändern**, außer ausdrücklich gewünscht. |
 | `/chips/` | Nur Weiterleitung auf `/` und ein Service Worker, der den alten SW unter `/chips/` abmeldet. |
 | `questions/`, `abend/questions/` | Fragenkataloge (je 300 Fragen DE+EN). |
@@ -39,7 +42,7 @@ JSON-Array, DE und EN in einer Datei. Pro Eintrag: `id` (Kategorie-Kürzel + Num
 - Platzhalter für einen freiwilligen Werbeclip (+1.000 unter 500 Holds), ausgeschaltet (`COIN.AD_ON=false`). Gedacht für AdMob Rewarded in der Store-App, nie als Pop-up.
 
 ## Raum-Modus und Firebase (nur Online-Version)
-- Mehrere Handys: Gastgeber eröffnet einen Raum mit 5-stelligem Code, die anderen treten bei. Das Gastgeber-Handy rechnet alles und veröffentlicht einen Spielstand ohne Geheimnisse unter `rooms/CODE/pub`. Mitspieler schreiben nur ihre Schätzung (`guess`, erst ab Showdown lesbar), ihre Aktion (`act`) und Stimmen zum Rauswerfen (`kick`, Mehrheit der übrigen Handys).
+- Mehrere Handys: Gastgeber eröffnet einen Raum mit 5-stelligem Code, die anderen treten bei. Das Gastgeber-Handy rechnet alles und veröffentlicht einen Spielstand ohne Geheimnisse unter `rooms/CODE/pub` (dazu `tl`: Zeitlimit des aktuellen Zugs in Sekunden). Das Gastgeber-Handy deckt die Tipps automatisch auf und setzt bei abgelaufener Zeit Schieben bzw. Aussteigen. Mitspieler schreiben nur ihre Schätzung (`guess`, erst ab Showdown lesbar), ihre Aktion (`act`) und Stimmen zum Rauswerfen (`kick`, Mehrheit der übrigen Handys).
 - Backend: Firebase Realtime Database (europe-west1) + anonyme Anmeldung, kein Analytics. `firebase-config.js` enthält die Web-Config; sie ist öffentlich und nicht geheim, geschützt wird alles durch `database.rules.json`.
 - Regeln werden **nicht automatisch** deployt: nach einer Änderung an `database.rules.json` muss der Inhalt in der Firebase-Konsole unter Realtime Database → Regeln eingefügt werden. Im PR darauf hinweisen.
 - `fb.js` ist ein esbuild-Bundle von `firebase` 12 (app, auth, database), damit nichts von fremden CDNs geladen wird.
