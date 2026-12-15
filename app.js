@@ -366,15 +366,16 @@ function botGuess(lv,q){
  else{const d=Math.max(0,2-Math.floor(Math.log10(Math.abs(g)||1)));g=Math.round(g*10**d)/10**d}
  return Math.max(0,g);
 }
-function botStrength(i){ /* Wie gut fühlt sich der Bot? Je mehr Tipps offen, desto genauer weiß er es */
+const SURE0=[0,.2,.14,.07]; /* ab welchem relativen Fehler sich ein Bot unsicher fühlt: Profi merkt kleine Fehler, Anfänger kaum */
+function botStrength(i){ /* Wie gut fühlt sich der Bot? Je mehr Tipps offen, desto genauer weiß er es.
+ sure = Sicherheit bei der eigenen Schätzung (steuert Aussteigen), win = Gewinnchance gegen alle Gegner (steuert Erhöhen) */
  const k=i+"-"+phase;if(H.botP[k]!=null)return H.botP[k];
  const lv=players[i].b,a=H.ans,truth=Math.max(Math.abs((a.lo+a.hi)/2),1e-9);
  const e=dist(H.guess[i])/truth;
  const felt=e*Math.exp(gauss()*[.9,.6,.35,.15][phase]*(lv===1?1.4:1));
- let s=1/(1+Math.pow(felt/.12,1.4));
- if(lv===1)s=Math.min(1,Math.max(0,s+(Math.random()-.5)*.4));
+ const wob=(Math.random()-.5)*.4,f=x=>{const s=1/(1+Math.pow(felt/x,1.4));return lv===1?Math.min(1,Math.max(0,s+wob)):s};
  const opp=H.inHand.filter(x=>live(x)&&x!==i).length;
- return H.botP[k]=Math.pow(s,.6*Math.max(1,opp));
+ return H.botP[k]={sure:f(SURE0[lv]),win:Math.pow(f(.12),.6*Math.max(1,opp))};
 }
 let botTimer=null;
 function botTurn(){
@@ -382,16 +383,19 @@ function botTurn(){
  botTimer=setTimeout(()=>{if(!H||H.stage!=="bet"||H.turn!==me)return;botAct(me)},700+Math.random()*700);
 }
 function botAct(i){
- const lv=players[i].b,p=botStrength(i),toCall=H.cur-H.bet[i],st=G.stack[i],pt=pot();
- const odds=toCall>0?toCall/(pt+toCall):0;
- const bluff=Math.random()<[0,.1,.08,.06][lv];
+ const lv=players[i].b,{sure,win:p}=botStrength(i),toCall=H.cur-H.bet[i],st=G.stack[i],pt=pot();
+ const bluff=Math.random()<[0,.04,.06,phase>0&&sure<.5?.13:.09][lv]; /* Profi blufft gezielt, wenn er sich unsicher fühlt */
  const{min,max}=raiseBounds();
  const raiseAmt=f=>{const x=H.cur+Math.max(H.minR,Math.round(pt*f/BB())*BB());return Math.max(min,Math.min(max,x))};
  const canRaise=st>toCall;
  if(canRaise&&(p>.72||bluff)&&Math.random()<(lv===3?.8:.65)){act("raise",raiseAmt(p>.9&&Math.random()<.3?1.5:.5+Math.random()*.5));return}
  if(toCall<=0){if(canRaise&&p>.5&&Math.random()<.35){act("raise",raiseAmt(.5));return}act("call");return}
- const margin=[0,-.05,.03,.08][lv];
- if(p>=odds+margin||(lv===1&&Math.random()<.2))act("call");else act("fold");
+ /* Aussteigen: vor dem ersten Tipp weiß ein Bot nichts, da zählt nur der Einsatz im Verhältnis zum Stack.
+    Ab Tipp 1 steigt die Neigung mit jedem Tipp und mit der Unsicherheit; Anfänger geht meist mit, Profi steigt gezielt aus. */
+ const risk=toCall/st,odds=toCall/(pt+toCall);
+ const foldP=phase===0?Math.max(0,risk-.3)*[0,.12,1,1.6][lv]
+  :[0,[.1,.14,.17],[.2,.4,.55],[.4,.75,1]][lv][phase-1]*Math.pow(1-sure,[0,.5,1.6,2.2][lv])*(.5+Math.min(1,odds*2.5));
+ if(Math.random()<Math.min(.9,foldP))act("fold");else act("call");
 }
 
 /* ---------- Spieltisch ---------- */
