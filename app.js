@@ -40,7 +40,7 @@ const T={
   dlyYour:"Your guess",dlyNoCmp:"The comparison is not available right now.",
   chStep:(i,n)=>`Question ${i} of ${n}`,chLv:["easy","medium","hard"],chPts:n=>n===1?"+1 point":`+${n} points`,chExact:"Spot on!",chSoFar:n=>`So far: ${n} of 500 points`,
   chNext:"Next question",chSee:"See your result",chTotal:"Your points today",chOf:"of 500",chBetter:p=>`You did better than ${p}% of the others.`,
-  chFirst:"You’re the first one here today – check back later.",chUnsent:"Your points haven’t reached the server yet.",chRetry:"Send again",chNextDay:"A new challenge tomorrow.",chList:"Your five answers",
+  chFirst:"You’re the first one here today – check back later.",chStreak:n=>`Streak: ${n} ${n===1?"day":"days"}`,chStreakBonus:n=>`Streak bonus +${chips(n)} ${CUR.sym}`,chUnsent:"Your points haven’t reached the server yet.",chRetry:"Send again",chNextDay:"A new challenge tomorrow.",chList:"Your five answers",
   tutBtn:"Tutorial",tutNext:"Next",tutDone:"Done",tutExit:"Skip tutorial",tutFinish:"Finish tutorial",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
   tutQ:{q:"How many bones does an adult human have?",h:["Babies are born with more bones than adults have: many of them fuse later.","Both hands and both feet together already add up to over 100.","It is more than 200, but fewer than 210."],a:"206",n:"Newborns have even more."},
   tut:{q:"Welcome! A practice round without Holds: you are “Mia”. The answer is always a number: you guess it in a moment, in secret. Tap “Guess in secret” below.",
@@ -84,7 +84,7 @@ const T={
   dlyYour:"Deine Schätzung",dlyNoCmp:"Der Vergleich klappt gerade nicht.",
   chStep:(i,n)=>`Frage ${i} von ${n}`,chLv:["leicht","mittel","schwer"],chPts:n=>n===1?"+1 Punkt":`+${n} Punkte`,chExact:"Genau richtig!",chSoFar:n=>`Bisher: ${n} von 500 Punkten`,
   chNext:"Nächste Frage",chSee:"Zum Ergebnis",chTotal:"Deine Punkte heute",chOf:"von 500",chBetter:p=>`Du warst besser als ${p} % der anderen.`,
-  chFirst:"Du bist heute als Erstes dabei – schau später nochmal rein.",chUnsent:"Deine Punkte sind noch nicht beim Server angekommen.",chRetry:"Nochmal senden",chNextDay:"Morgen gibt es eine neue Challenge.",chList:"Deine fünf Antworten",
+  chFirst:"Du bist heute als Erstes dabei – schau später nochmal rein.",chStreak:n=>`Serie: ${n} ${n===1?"Tag":"Tage"}`,chStreakBonus:n=>`Serien-Bonus +${chips(n)} ${CUR.sym}`,chUnsent:"Deine Punkte sind noch nicht beim Server angekommen.",chRetry:"Nochmal senden",chNextDay:"Morgen gibt es eine neue Challenge.",chList:"Deine fünf Antworten",
   tutBtn:"Tutorial",tutNext:"Weiter",tutDone:"Fertig",tutExit:"Tutorial überspringen",tutFinish:"Tutorial beenden",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
   tutQ:{q:"Wie viele Knochen hat ein erwachsener Mensch?",h:["Babys werden mit mehr Knochen geboren als Erwachsene haben: Viele wachsen später zusammen.","Beide Hände und beide Füße zusammen bringen es schon auf über 100.","Es sind mehr als 200, aber weniger als 210."],a:"206",n:"Neugeborene haben sogar noch mehr."},
   tut:{q:"Willkommen! Eine Übungsrunde ohne Holds, du bist „Mia“. Die Antwort ist immer eine Zahl: Gleich schätzt du sie, ganz im Geheimen. Tippe unten auf „Verdeckt schätzen“.",
@@ -1525,7 +1525,7 @@ $("mpName").value=load("hhc-myname","");
    Gespeichert lokal und, sobald online, pro anonymem Firebase-Konto unter users/UID/coins (Regeln: database.rules.json).
    Freiwilliger Clip bei knapper Bank: +AD. Store-App mit AdMob: echter Rewarded-Clip; Web/PWA: Platzhalter-Fenster mit Countdown (AD_SEC), Gutschrift erst nach vollem Ablauf,
    höchstens AD_MAX je UTC-Tag (hhc-ads). Holds sind nie kaufbar. */
-const COIN={DAY:2500,AD:1000,AD_ON:true,MIN:500,AD_SEC:15,AD_MAX:3};
+const COIN={DAY:2500,AD:1000,AD_ON:true,MIN:500,AD_SEC:15,AD_MAX:3,STREAK:100,STREAK_MAX:500}; /* STREAK: Serien-Bonus der Challenge, je weiterem Tag in Folge +STREAK, höchstens STREAK_MAX */
 const today=()=>Math.floor(Date.now()/864e5);
 let coins=load("hhc-coins",null),coinDb=null,coinP=null; /* coinP: erfüllt, sobald der Bank-Abgleich mit Firebase durch ist (oder gescheitert) */
 function coinFresh(){
@@ -1710,7 +1710,7 @@ const chalFmt=(v,a)=>(a&&a.neg?"−":"")+fmt(v)+(a&&a.unit?" "+a.unit:"");
 function chalSync(){ /* Startknopf: heute fertig = abgehakt; im Raum ausgeblendet (keine const hier: läuft schon beim ersten toSetup) */
  const c=chalGet(dlyToday()),done=c.p.length>=5||typeof c.s==="number";
  $("dlyBtn").classList.toggle("done",done);$("dlyBtn").classList.toggle("hidden",!!room);
- $("dlyBtnT").innerHTML=esc(t("dlyBtn"))+(done?` <small>· ${esc(t("dlyDone"))}</small>`:"");
+ const st=chalStreak();$("dlyBtnT").innerHTML=esc(t("dlyBtn"))+(done?` <small>· ${esc(t("dlyDone"))}</small>`:"")+(st?`<small class="dstk">${esc(t("chStreak")(st))}</small>`:"");
 }
 function chalMsg(m){$("dMsg").textContent=m||""}
 function chalOpen(){
@@ -1773,7 +1773,29 @@ function chalCmp(run,again){
 }
 /* Übergabe für Serie und Bonus (Teil C2): kommt an, sobald die Punkte s eines Tages d beim Server sind (frisch gesendet oder beim Öffnen gefunden).
    Kann je Tag mehrfach kommen (Neuladen, zweiter Tab, erneutes Öffnen): dort je Tag nur einmal zählen und gutschreiben. */
-function chalFinished(d,s){}
+function chalStreak(){ /* aktuelle Serie für die Anzeige: heute oder gestern gezählt, sonst keine */
+ const g=load("hhc-streak",null);return g&&typeof g.n==="number"&&typeof g.d==="number"&&g.n>=1&&g.d>=dlyToday()-1&&g.d<=dlyToday()?g.n:0;
+}
+/* Serie und Bonus: hhc-streak {d: letzter gezählter Tag, n: Länge, b: Tag der letzten Gutschrift, a: Betrag dieser Gutschrift}. Bewusst einfach: lokal je Gerät (die anonyme Kennung
+   gehört ohnehin zum Gerät; aus Firebase lesen brächte nichts und bräuchte bis zu n Abfragen). Ein ausgelassener Tag setzt auf 1 zurück.
+   Im Bank-Lock: Zählung und Gutschrift laufen in einem Zug; der Marker b steht vor coinAdd, coinAdd selbst speichert sofort lokal (die 10-s-Regel fängt coinPush mit Wiederholungen ab). */
+function chalFinished(d,s){
+ if(d!==dlyToday())return; /* nur der heutige Tag zählt (die Regeln erlauben auch nur heute) */
+ bankLock(()=>{
+  const g=load("hhc-streak",null)||{},ok=typeof g.d==="number"&&typeof g.n==="number";
+  let n=ok?g.n:0,b=typeof g.b==="number"?g.b:0,a=typeof g.a==="number"?g.a:0;
+  if(!ok||g.d<d){n=ok&&g.d===d-1?n+1:1;store("hhc-streak",{d,n,b,a})} /* je Tag nur einmal zählen */
+  else if(g.d>d)return; /* Uhr zurückgestellt: nichts tun */
+  if(b<d){const amt=n>=2?Math.min(COIN.STREAK_MAX,(n-1)*COIN.STREAK):0;
+   b=d;a=amt;store("hhc-streak",{d,n,b,a}); /* Marker vor dem Gutschreiben: nie doppelt */
+   if(amt>0){coinAdd(amt);sfx.chips(3)}}
+  chalStreakShow();
+ });
+}
+function chalStreakShow(){ /* Zeile im Ergebnis und Startknopf nachführen (das Ergebnis kann schon vor der Zählung gezeichnet sein) */
+ chalSync();const el=$("dStreak"),g=load("hhc-streak",null),n=chalStreak();if(!el)return;
+ el.innerHTML=n?`<span>${esc(t("chStreak")(n))}</span>`+(g&&g.b===dlyToday()&&g.a>0?`<b>${esc(t("chStreakBonus")(g.a))}</b>`:""):"";
+}
 function chalRender(again,r){ /* Gesamtpunkte, die fünf Antworten, Vergleich: Anteil der anderen mit weniger Punkten, Gleichstand zählt halb */
  const c=chalGet(chal.d),el=$("dRes");let cmp;
  if(r.unsent)cmp=t("chUnsent")+" "+fbErrMsg(r.err);
@@ -1782,9 +1804,9 @@ function chalRender(again,r){ /* Gesamtpunkte, die fünf Antworten, Vergleich: A
   cmp=o.length?t("chBetter")(Math.round(100*(o.filter(x=>x<c.s).length+o.filter(x=>x===c.s).length/2)/o.length)):t("chFirst")}
  const qs=chal.qs,rows=qs&&c.p.length===qs.length&&c.g.length===qs.length?`<p class="dnote">${esc(t("chList"))}</p><ol class="clist">`+
   qs.map((q,i)=>`<li><em>${esc(q.q)}</em><span>${esc(q.a)} · ${esc(t("dlyYour"))}: ${esc(chalFmt(c.g[i],parseAnswer(q)))}</span><b>${c.p[i]}</b></li>`).join("")+"</ol>":"";
- el.innerHTML=`<div class="dans"><span>${esc(t("chTotal"))}</span><b>${c.s} <small>${esc(t("chOf"))}</small></b></div><p class="dbig">${esc(cmp)}</p>`+
+ el.innerHTML=`<div class="dans"><span>${esc(t("chTotal"))}</span><b>${c.s} <small>${esc(t("chOf"))}</small></b></div><p class="dbig">${esc(cmp)}</p><p class="dstreak" id="dStreak"></p>`+
   (r.unsent?`<button type="button" class="ghost" id="dRetry">${esc(t("chRetry"))}</button>`:"")+rows+`<p class="dnote">${esc(t("chNextDay"))}</p>`;
- el.classList.remove("hidden");el.classList.toggle("fresh",!again);if(!again)haptic.reveal();
+ el.classList.remove("hidden");el.classList.toggle("fresh",!again);if(!again)haptic.reveal();chalStreakShow();
 }
 function dlyBonus(){ /* offener Bonus? Einmal je geschätztem Tag; „zu früh“ (Bank-Regel 10 s) oder offline: in 11 s erneut, höchstens TRY-mal je Laden */
  clearTimeout(dlyBT);
