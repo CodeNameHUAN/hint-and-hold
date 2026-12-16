@@ -234,7 +234,7 @@ button.avb .av{width:36px;height:36px}
 .coins .cn b.up{display:inline-block;animation:coinUp .9s ease-out}
 @keyframes coinUp{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.fxchip,.fxring,.fxsp{display:none}.potline b.grow,.potline b.grow::before,.rrow.fresh,.slot.pop::after,.coins .cn b.up{animation:none}}
-/* Schnell-Reaktionen: Knopf über der Leiste unten, Auswahl, kleine Animation über dem Spieler (alles selbst gezeichnet) */
+/* Emotes: Knopf über der Leiste unten, Auswahl, große Animation der Figur über dem Spieler (alles selbst gezeichnet) */
 .bar .in{position:relative}
 .av .w{fill:#fff;stroke:#1d1a16;stroke-width:.8}.av .r{fill:#d4312c}
 .rxbtn{position:absolute;right:0;bottom:calc(100% + 6px);width:48px;min-height:48px;height:48px;padding:0;border-radius:50%;background:var(--card);box-shadow:0 3px 0 #b9ad95,0 6px 14px rgba(0,0,0,.35);display:grid;place-items:center}
@@ -243,31 +243,50 @@ button.avb .av{width:36px;height:36px}
 .rxbar{position:absolute;left:0;right:0;bottom:calc(100% + 62px);background:var(--rail);border-radius:16px;padding:8px;display:grid;gap:6px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
 .rxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .rxgrid button{min-height:52px;padding:4px 6px;display:flex;align-items:center;gap:6px;background:rgba(247,241,227,.1);color:var(--card);font-size:12px;font-weight:800;line-height:1.15;text-align:left;border-radius:12px}
-.rxgrid button:disabled{opacity:.35}.rxgrid .av{width:38px;height:38px}
+.rxgrid button:disabled{opacity:.35}.rxgrid .mas{flex:none;width:40px;height:40px}
 .rxmute{min-height:44px;background:rgba(0,0,0,.28);color:var(--soft);font-size:14px;font-weight:600}
 .rxb{position:fixed;z-index:35;pointer-events:none;transform:translate(-50%,-100%)}.rxb.dn{transform:translate(-50%,0)}
 .rxb .in{display:grid;justify-items:center;gap:2px;animation:rxLife 2.2s ease both}
-.rxb .av{width:64px;height:64px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.rxb .mas{width:88px;height:88px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
 .rxb .lb{background:var(--card);color:var(--ink);font-size:12px;font-weight:800;border-radius:99px;padding:0 9px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 @keyframes rxLife{0%{opacity:0;transform:translateY(8px) scale(.85)}12%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
 @keyframes rxFade{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
-.rxh{transform-origin:20px 20px}.rxpush{transform:translateX(5px)}
-.rxc{transform-origin:20px 25px;transform:translate(var(--x),var(--y)) rotate(var(--r))}
-.rxc.c1{--x:-9px;--y:-3px;--r:-38deg}.rxc.c2{--x:9px;--y:-3px;--r:38deg}.rxc.c3{--x:0;--y:-8px;--r:6deg}
-.rxo{transform-origin:14.5px 18px}.rxo.o2{transform-origin:25.5px 18px}
-.rxf1{transform-origin:16.5px 28px;transform:rotate(-14deg)}.rxf2{transform-origin:23.5px 28px;transform:rotate(14deg)}.rxsp{transform-origin:31px 10.5px}
-.rxb .rxh{animation:rxStare 1.8s ease-in-out both}.rxb .rxscan{animation:rxScan 1.8s ease-in-out both}
-.rxb .rxpush{animation:rxPush 1s cubic-bezier(.3,0,.2,1) both}.rxb .rxdrop{animation:rxDrop .7s cubic-bezier(.3,1.5,.5,1) both}
-.rxb .rxc{animation:rxToss .9s ease-out both}.rxb .rxo{animation:rxRoll 1.3s ease-in-out both}
-.rxb .rxf1,.rxb .rxf2{animation:rxFan .8s ease-out both}.rxb .rxsp{animation:rxTw 1.1s ease-in-out .5s 2 both}
-@keyframes rxStare{0%{transform:scale(.9)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
-@keyframes rxScan{0%,100%{transform:none}30%{transform:translateX(2px)}65%{transform:translateX(-2px)}}
-@keyframes rxPush{from{transform:translateX(-8px)}}
-@keyframes rxDrop{from{transform:translateY(-16px);opacity:0}}
-@keyframes rxToss{from{transform:none}}
-@keyframes rxRoll{from{transform:rotate(0)}to{transform:rotate(720deg)}}
-@keyframes rxFan{from{transform:none}}
-@keyframes rxTw{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+/* Emote-Figur „Holdi“ (eigene Zeichnung): Körper in der Spielerfarbe, cremefarbener Rand wie bei den Avataren; nur transform und opacity werden animiert */
+.mas{display:block;overflow:visible}.mas .mb{fill:var(--c);stroke:#1d1a16;stroke-width:2.500;stroke-linejoin:round}.mas .mhalo{fill:none;stroke:#f7f1e3;stroke-width:7}
+.mas .msh{fill:rgba(0,0,0,.28)}.mas .mao{fill:none;stroke:#1d1a16;stroke-width:9;stroke-linecap:round}.mas .ma{fill:none;stroke:var(--c);stroke-width:5.500;stroke-linecap:round}
+.mas .mbl{fill:rgba(255,255,255,.2)}.mas .mck{fill:#ff9a8a;opacity:.55}.mas .ml{fill:none;stroke:#1d1a16;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+.mas .mbr{fill:none;stroke:#1d1a16;stroke-width:3.600;stroke-linecap:round}.mas .mtl{fill:none;stroke:#1d1a16;stroke-width:1.300}
+.mas .mw{fill:#fff;stroke:#1d1a16;stroke-width:1.600}.mas .mp{fill:#1d1a16}.mas .mhl{fill:#fff}.mas .mm{fill:#1d1a16;stroke:#1d1a16;stroke-width:1.500;stroke-linejoin:round}.mas .mt{fill:#e0605a}
+.mas .mred{fill:#d4312c;stroke:#1d1a16;stroke-width:2.500;opacity:.7}.mas .mst circle{fill:#f7f1e3;stroke:#1d1a16;stroke-width:1}.mas .mtd{fill:#6fc3ff;stroke:#1d1a16;stroke-width:.8}
+.mas .mgl{fill:#e8b84a;stroke:#1d1a16;stroke-width:1.200;stroke-linejoin:round}
+.mas .cf{transform-box:fill-box;transform-origin:center;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.mas .mst,.mas .mth,.mas .mex,.mas .mgl{transform-box:fill-box;transform-origin:center bottom}.mas .mgl{transform-origin:center}
+.rxb .mfig{transform-origin:40px 70px}
+.rxb .m0{animation:mLaugh 2s ease-in-out both}.rxb .m1{animation:mShake 1.8s linear both}.rxb .m2{animation:mSob 2s ease-in-out both}
+.rxb .m3{animation:mPop 1.2s ease-out both}.rxb .m4{animation:mJump 1.8s ease-out both}.rxb .m5{animation:mShock 1.6s ease-out both}
+.rxb .mred{animation:mRed 1.8s ease both}.rxb .mst{animation:mSteam .9s ease-out .35s 2 both}
+.rxb .mtr{animation:mTear .8s ease-in .2s 2 both}.rxb .mtr.t2{animation-delay:.6s}
+.rxb .mth{animation:mThumb .5s cubic-bezier(.3,1.6,.5,1) .15s both}.rxb .m3 .mgl{animation:mTw .9s ease-in-out .4s 2 both}
+.rxb .cf{animation:mConf 1.6s cubic-bezier(.2,.8,.4,1) .15s both}.rxb .mex{animation:mEx .5s cubic-bezier(.3,1.6,.5,1) .1s both}
+@keyframes mLaugh{0%{transform:scale(.4)}12%{transform:scale(1.08)}18%,38%,58%,78%,100%{transform:none}28%{transform:translateY(-7px) rotate(-7deg)}48%{transform:translateY(-7px) rotate(7deg)}68%{transform:translateY(-5px) rotate(-5deg)}}
+@keyframes mShake{0%{transform:scale(.4)}10%{transform:scale(1.06)}14%,22%,30%,38%,46%,54%,62%{transform:translateX(-2.500px)}18%,26%,34%,42%,50%,58%,66%{transform:translateX(2.500px)}72%,100%{transform:none}}
+@keyframes mRed{0%,12%{opacity:0}45%,100%{opacity:.7}}
+@keyframes mSteam{0%{opacity:0;transform:translateY(6px) scale(.4)}40%{opacity:1}100%{opacity:0;transform:translateY(-12px) scale(1.2)}}
+@keyframes mSob{0%{transform:scale(.4)}12%{transform:scale(1.05)}22%,42%,62%{transform:scale(1.04,.95)}32%,52%,72%{transform:scale(.98,1.03)}82%,100%{transform:none}}
+@keyframes mTear{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+@keyframes mPop{0%{transform:scale(.3)}30%{transform:scale(1.15)}48%{transform:scale(.95)}62%,100%{transform:none}}
+@keyframes mThumb{from{transform:translateY(10px) rotate(-25deg);opacity:0}}
+@keyframes mTw{0%,100%{transform:scale(0);opacity:0}50%{transform:scale(1.3);opacity:1}}
+@keyframes mJump{0%{transform:scale(.4)}12%{transform:none}24%{transform:translateY(-14px)}36%{transform:scale(1.06,.92)}48%{transform:translateY(-12px)}60%{transform:scale(1.04,.95)}70%,100%{transform:none}}
+@keyframes mConf{0%{opacity:0;transform:scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes mShock{0%{transform:scale(.4)}10%{transform:translateY(-12px) scale(1.14)}22%{transform:translateY(3px) scale(.9)}34%{transform:none}40%,52%,64%{transform:translateX(-1.500px)}46%,58%,70%{transform:translateX(1.500px)}76%,100%{transform:none}}
+@keyframes mEx{from{transform:scale(0);opacity:0}}
+/* Mitspieler stummschalten: Liste in der Emote-Leiste und kleines Fenster beim Tipp auf einen Platz */
+.rxpm{display:grid;gap:4px}.rxpm>b{font-size:12px;color:var(--soft);font-weight:700;padding:0 4px}.rxpm>div{display:flex;flex-wrap:wrap;gap:6px}
+.rxpm button,.rxpmw button{min-height:44px;padding:4px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(247,241,227,.1);color:var(--card);font-size:13px;font-weight:700;border-radius:12px}
+.rxpm button[aria-pressed="true"]{background:rgba(212,49,44,.45)}.rxpm svg{width:18px;height:18px;flex:none;pointer-events:none}
+.rxpmw{position:fixed;z-index:36;width:250px;box-sizing:border-box;background:var(--rail);border-radius:14px;padding:10px;display:grid;gap:6px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.rxpmw b{font-size:14px;color:var(--card);padding:0 4px}.rxpmw button.x{background:rgba(0,0,0,.28);color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.rxb .in{animation:rxFade 2.2s ease both}.rxb svg *{animation:none!important}}
 /* Tutorial: Erklärblase (selbst gezeichnet, nimmt keine Klicks außerhalb von sich) und Hervorhebung des Ziels */
 .tutbub{position:fixed;z-index:36;left:12px;top:8px;background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:14px;padding:10px 14px 12px;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:15px;line-height:1.35;animation:tutIn .25s ease both}
@@ -433,6 +452,7 @@ button.avb .av{width:36px;height:36px}
   </div>
 </div>
 
+<div class="rxpmw hidden" id="rxPm" role="dialog" aria-labelledby="rxPmT"></div>
 <div class="avpick hidden" id="avPick" role="dialog" aria-modal="true" aria-labelledby="avTitle">
   <div class="avbox">
     <div class="label" id="avTitle" data-i18n="avTitle">Avatar and colour</div>
