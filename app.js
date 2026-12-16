@@ -25,7 +25,7 @@ const T={
   roundDone:r=>r===4?"Betting done · answer coming up":`Betting round ${r} done · hint ${r} coming up`,
   showdown:"Showdown",wins:(n,c)=>`${n} wins ${c}`,split:"Pot split",foldWin:n=>`Everyone else folded · ${n} takes the pot`,
   folded:"folded",broke:n=>`${n} is out of chips`,off2:"off by",exact:"spot on!",
-  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",offline:"offline",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coinInfo:()=>`Your bank pays the starting chips of the first person in the list, and the final stack goes back in. Free top-up to ${chips(COIN.DAY)} every day, nothing to buy.`,noCoins:()=>`Not enough ${CUR.en} for this starting stack. Your bank fills up again tomorrow!`,coinAd:n=>`Watch a short clip: +${n} ${CUR.sym}`,packs:"Question packs",
+  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",offline:"offline",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coinInfo:()=>`Your bank pays the starting chips of the first person in the list, and the final stack goes back in. Free top-up to ${chips(COIN.DAY)} every day, nothing to buy.`,noCoins:()=>`Not enough ${CUR.en} for this starting stack. Your bank fills up again tomorrow!`,coinAd:n=>`Watch a video → +${n} ${CUR.sym}`,adLimit:"No more videos today – back tomorrow",adTitle:"Video placeholder",adText:"A short ad video will play here later. This is only a placeholder: nothing is loaded and nothing is sent.",adLeft:n=>`${n} s to go`,adLive:n=>`Placeholder video, reward in ${n} seconds`,adDone:n=>`Done! +${n} ${CUR.sym} are in your bank.`,adClose:"Close",adOk:"Done",adBusy:"A video is already running in another window. Try again in a moment.",adNote:"Close early and you get nothing.",packs:"Question packs",
   bankRule:()=>`Bank: every day you get ${chips(COIN.DAY)} ${CUR.en} (${CUR.sym}) for free. Your starting chips come out of your bank, your final stack goes back in. ${CUR.en} have no money value and can never be bought.`,
   kickRule:"Cheating? In room mode, the phones at the table can vote a player off. The majority of the other phones decides, and that player's chips are gone.",
   lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`,
@@ -65,7 +65,7 @@ const T={
   roundDone:r=>r===4?"Setzen beendet · Antwort kommt":`Setzrunde ${r} beendet · Tipp ${r} kommt`,
   showdown:"Showdown",wins:(n,c)=>`${n} gewinnt ${c}`,split:"Pot wird geteilt",foldWin:n=>`Alle anderen sind ausgestiegen · ${n} gewinnt den Pot`,
   folded:"ausgestiegen",broke:n=>`${n} hat keine Chips mehr`,off2:"daneben um",exact:"genau richtig!",
-  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",offline:"offline",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coinInfo:()=>`Deine Bank zahlt die Startchips für den ersten Menschen in der Liste, der Endstand geht zurück. Jeden Tag gratis aufgefüllt auf ${chips(COIN.DAY)}, kaufen kann man nichts.`,noCoins:()=>`Nicht genug ${CUR.de} für diese Startchips. Morgen füllt sich deine Bank wieder auf!`,coinAd:n=>`Kurzen Clip ansehen: +${n} ${CUR.sym}`,packs:"Fragenpakete",
+  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",offline:"offline",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coinInfo:()=>`Deine Bank zahlt die Startchips für den ersten Menschen in der Liste, der Endstand geht zurück. Jeden Tag gratis aufgefüllt auf ${chips(COIN.DAY)}, kaufen kann man nichts.`,noCoins:()=>`Nicht genug ${CUR.de} für diese Startchips. Morgen füllt sich deine Bank wieder auf!`,coinAd:n=>`Video ansehen → +${n} ${CUR.sym}`,adLimit:"Heute keine Videos mehr – morgen wieder",adTitle:"Video-Platzhalter",adText:"Hier läuft später ein kurzes Werbevideo. Das hier ist nur ein Platzhalter: Es wird nichts geladen und nichts gesendet.",adLeft:n=>`Noch ${n} s`,adLive:n=>`Platzhalter-Video, Belohnung in ${n} Sekunden`,adDone:n=>`Fertig! +${n} ${CUR.sym} sind in deiner Bank.`,adClose:"Schließen",adOk:"Fertig",adBusy:"In einem anderen Fenster läuft schon ein Video. Gleich nochmal versuchen.",adNote:"Wer vorher schließt, bekommt nichts.",packs:"Fragenpakete",
   bankRule:()=>`Bank: Jeden Tag gibt es ${chips(COIN.DAY)} ${CUR.de} (${CUR.sym}) geschenkt. Die Startchips kommen aus deiner Bank, dein Endstand geht wieder hinein. ${CUR.de} haben keinen Geldwert und können nie gekauft werden.`,
   kickRule:"Schummelt jemand? Im Raum-Modus können die Handys am Tisch einen Spieler rauswerfen. Die Mehrheit der anderen Handys entscheidet, seine Chips sind dann weg.",
   lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`,
@@ -385,7 +385,7 @@ function renderPlayers(){
  $("players").innerHTML=players.map((p,i)=>`<div class="pl">${p.b||p.r?`<i class="avb">${avOf(i)}</i>`:`<button type="button" class="avb" data-av="${i}" aria-label="${esc(t("avBtn")(p.n))}">${avOf(i)}</button>`}<span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.k?` <i class="tag red">${esc(t("out"))}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>${offSeat(i)?` <i class="tag off">${esc(t("offline"))}</i>`:""}`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
 }
 function show(s){
- screen=s;rxUpdate();
+ screen=s;rxUpdate();if(s!=="setup")adClose(); /* Werbe-Fenster blockiert nie eine Hand oder den Raum */
  for(const id of ["setup","hand","guess","play","end","room","daily"])$(id).classList.toggle("hidden",id!==s);
  window.scrollTo(0,0);
 }
@@ -1327,8 +1327,9 @@ $("mpName").value=load("hhc-myname","");
 /* ---------- Bank: Tageskontingent, gratis, niemals kaufbar ----------
    Jeden Tag (UTC) wird auf DAY aufgefüllt. Startchips kommen aus der Bank, der Endstand geht zurück.
    Gespeichert lokal und, sobald online, pro anonymem Firebase-Konto unter users/UID/coins (Regeln: database.rules.json).
-   Später: freiwilliger Werbeclip (AdMob Rewarded, nur in der Store-App), wenn die Bank fast leer ist: +AD. Bis dahin AD_ON=false. */
-const COIN={DAY:2500,AD:1000,AD_ON:false,MIN:500};
+   Freiwilliger Clip bei knapper Bank: +AD. Store-App mit AdMob: echter Rewarded-Clip; Web/PWA: Platzhalter-Fenster mit Countdown (AD_SEC), Gutschrift erst nach vollem Ablauf,
+   höchstens AD_MAX je UTC-Tag (hhc-ads). Holds sind nie kaufbar. */
+const COIN={DAY:2500,AD:1000,AD_ON:true,MIN:500,AD_SEC:15,AD_MAX:3};
 const today=()=>Math.floor(Date.now()/864e5);
 let coins=load("hhc-coins",null),coinDb=null,coinP=null; /* coinP: erfüllt, sobald der Bank-Abgleich mit Firebase durch ist (oder gescheitert) */
 function coinFresh(){
@@ -1336,8 +1337,10 @@ function coinFresh(){
  else if(coins.d<today())coins={c:Math.max(coins.c,COIN.DAY),d:today()};
  store("hhc-coins",coins);
 }
+let coinRT=0;
 function coinPush(retry){
- if(coinDb)coinDb.F.set(coinDb.ref,{c:coins.c,d:coins.d,t:coinDb.F.serverTimestamp()}).catch(()=>{if(!retry)setTimeout(()=>coinPush(1),11000)}); /* Regeln: Gutschrift erst 10 s nach der letzten Änderung */
+ clearTimeout(coinRT); /* jeder Aufruf schickt den ganzen aktuellen Stand: ein älterer Wiederholversuch ist überholt */
+ if(coinDb)coinDb.F.set(coinDb.ref,{c:coins.c,d:coins.d,t:coinDb.F.serverTimestamp()}).catch(()=>{if((retry||0)<3)coinRT=setTimeout(()=>coinPush((retry||0)+1),11000)}); /* Regeln: Gutschrift erst 10 s nach der letzten Änderung; bis zu 3 Wiederholungen */
  if(client()&&room.name)room.F.set(R("players/"+room.uid),{n:room.name,c:coins.c,...myLook()}).catch(()=>{}); /* Gastgeber sieht, ob die Bank reicht */
 }
 function coinSync(){
@@ -1368,14 +1371,47 @@ function renderCoins(){
  $("coinSym").textContent=CUR.sym;$("coinName").textContent=CUR[lang];
  coinNum();
  $("coinInfo").textContent=low?t("noCoins")():t("coinInfo")();
- $("coinAd").textContent=t("coinAd")(chips(COIN.AD));
- $("coinAd").classList.toggle("hidden",!(COIN.AD_ON&&coins.c<COIN.MIN&&native&&P.AdMob));
+ const lim=adLeft()<=0;
+ $("coinAd").classList.toggle("hidden",!(COIN.AD_ON&&low&&!tut));
+ $("coinAd").disabled=lim;$("coinAd").textContent=lim?t("adLimit"):t("coinAd")(chips(COIN.AD)); /* Tageslimit erreicht: Knopf grau mit Hinweis */
 }
-/* Platzhalter für später: Werbeclip nur auf Wunsch, Belohnung erst nach dem ganzen Clip */
-$("coinAd").addEventListener("click",()=>{
- if(!(COIN.AD_ON&&native&&P.AdMob))return;
- P.AdMob.showRewardVideoAd().then(()=>coinAdd(COIN.AD)).catch(()=>{});
-});
+/* Werbeclip nur auf Wunsch, Belohnung erst nach dem ganzen Clip. hhc-ads {d:UTC-Tag, n:Anzahl heute}; hhc-adrun = laufender Platzhalter (Tab-übergreifend, nie zwei gleichzeitig).
+   Gutschrift in adClaim: Limit und Marker werden frisch gelesen, der Marker vor dem Buchen gelöscht, das Fenster merkt sich „bezahlt“ – so nie doppelt (Doppelklick, zwei Tabs, Neuladen = Countdown weg).
+   Die Bank-Regel (Gutschrift 10 s nach der letzten Änderung) fängt coinPush ab: bis zu 3 Wiederholungen alle 11 s. var statt let: show() ruft adClose schon beim Start. */
+var adS=null,adBusy=false;
+function adLeft(){const a=load("hhc-ads",null);return COIN.AD_MAX-(a&&a.d===today()&&typeof a.n==="number"?a.n:0)}
+function adClaim(id){ /* id: Marker des Platzhalters; bei AdMob leer */
+ if(id&&load("hhc-adrun",null)!==id)return false;
+ if(adLeft()<=0)return false;
+ store("hhc-adrun",null);const a=load("hhc-ads",null),n=a&&a.d===today()&&typeof a.n==="number"?a.n:0;
+ store("hhc-ads",{d:today(),n:n+1});coinAdd(COIN.AD);return true;
+}
+function adClose(){
+ if(!adS)return;const s=adS;adS=null;clearInterval(s.iv);if(load("hhc-adrun",null)===s.id)store("hhc-adrun",null);
+ $("adWin").classList.add("hidden");$("adLive").textContent="";
+ if(screen==="setup"){const b=$("coinAd");if(!b.classList.contains("hidden")&&!b.disabled)b.focus()}
+}
+function adOpen(){
+ if(!(COIN.AD_ON&&adLeft()>0)||adS||adBusy)return;
+ if(native&&P.AdMob){adBusy=true;P.AdMob.showRewardVideoAd().then(()=>adClaim()).catch(()=>{}).then(()=>{adBusy=false});return}
+ const run=load("hhc-adrun",null);if(run&&typeof run==="string"&&+run.split("-")[0]>Date.now()){toast(t("adBusy"),2600);return}
+ const end=Date.now()+COIN.AD_SEC*1000,id=end+"-"+Math.random().toString(36).slice(2,8);
+ store("hhc-adrun",id);adS={id,end,done:false,t0:Date.now()};
+ $("adWin").classList.remove("hidden");$("adWin").classList.remove("fin");$("adClose").textContent=t("adClose");$("adFill").style.width="0";$("adClose").focus();
+ $("adLive").textContent=t("adLive")(COIN.AD_SEC);adTick();adS.iv=setInterval(adTick,250);
+}
+function adTick(){
+ const s=adS;if(!s||s.done)return;const ms=s.end-Date.now();
+ if(ms<=0){s.done=true;clearInterval(s.iv);const ok=adClaim(s.id);
+  $("adWin").classList.add("fin");$("adClose").textContent=t("adOk");$("adFill").style.width="100%";$("adLeft").textContent=ok?t("adDone")(chips(COIN.AD)):"";
+  $("adLive").textContent=ok?t("adDone")(chips(COIN.AD)):"";if(ok)sfx.chips(3);return}
+ $("adFill").style.width=Math.round((1-ms/(COIN.AD_SEC*1000))*100)+"%";$("adLeft").textContent=t("adLeft")(Math.ceil(ms/1000));
+}
+$("coinAd").addEventListener("click",adOpen);
+$("adClose").addEventListener("click",adClose);
+$("adWin").addEventListener("mousedown",e=>{if(!e.target.closest("button"))e.preventDefault()}); /* Fokus bleibt im Fenster (auch beim zweiten Tipp eines Doppeltipps auf Hintergrund oder Text) */
+$("adWin").addEventListener("click",e=>{if(e.target!==$("adWin")||!adS)return;if(Date.now()-adS.t0>700)adClose();else $("adClose").focus()}); /* Doppeltipp auf den Knopf: der zweite Tipp landet auf dem Hintergrund und soll das Fenster nicht gleich schließen */
+document.addEventListener("keydown",e=>{if(!adS)return;if(e.key==="Escape")adClose();else if(e.key==="Tab"){e.preventDefault();$("adClose").focus()}}); /* ein einziger Knopf im Fenster: Tab bleibt dort */
 /* ---------- Frage des Tages ----------
    Für alle dieselbe Frage: Tag = UTC-Tagesnummer (wie d in der Bank), Frage aus dem Grundpaket (nur ids mit DE und EN, sortiert) mit fester
    Schrittweite, die zur Anzahl teilerfremd ist: eine Frage kommt erst wieder, wenn alle dran waren. Kommen Fragen dazu, verschiebt sich die Folge (Bewusst einfach).
