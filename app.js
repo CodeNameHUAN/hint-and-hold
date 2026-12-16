@@ -26,7 +26,7 @@ const T={
   bankRule:()=>`Bank: every day you get ${chips(COIN.DAY)} ${CUR.en} (${CUR.sym}) for free. Your starting chips come out of your bank, your final stack goes back in. ${CUR.en} have no money value and can never be bought.`,
   kickRule:"Cheating? In room mode, the phones at the table can vote a player off. The majority of the other phones decides, and that player's chips are gone.",
   lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`,
-  copied:"Copied",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
+  copied:"Copied",hostMe:"The host is gone. Your phone runs the game now.",hostNew:n=>`The host is gone. ${n} runs the game now.`,hostOther:"Another phone ran the game while you were away. You keep playing at your seat.",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
   avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"]},
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
@@ -49,7 +49,7 @@ const T={
   bankRule:()=>`Bank: Jeden Tag gibt es ${chips(COIN.DAY)} ${CUR.de} (${CUR.sym}) geschenkt. Die Startchips kommen aus deiner Bank, dein Endstand geht wieder hinein. ${CUR.de} haben keinen Geldwert und können nie gekauft werden.`,
   kickRule:"Schummelt jemand? Im Raum-Modus können die Handys am Tisch einen Spieler rauswerfen. Die Mehrheit der anderen Handys entscheidet, seine Chips sind dann weg.",
   lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`,
-  copied:"Kopiert",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
+  copied:"Kopiert",hostMe:"Der Gastgeber ist weg. Dein Handy rechnet jetzt das Spiel.",hostNew:n=>`Der Gastgeber ist weg. ${n} rechnet jetzt das Spiel.`,hostOther:"Ein anderes Handy hat übernommen, während du weg warst. Du spielst auf deinem Platz weiter.",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
   avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"]}
 };
 
@@ -530,13 +530,13 @@ function toGuess(){
 function submitGuess(){
  const v=parseGuess($("gIn").value);
  if(v==null){$("gPrev").textContent=t("enterNumber");$("gIn").focus();return}
- H.guess[H.order[H.gi]]=v;$("gIn").value="";$("gIn").blur();sfx.lock();haptic.tap();H.gi++;
+ H.guess[H.order[H.gi]]=v;if(room&&room.host&&G&&H.order[H.gi]===G.own){const h=H.id;room.F.set(R("guess/"+room.uid),{h,v}).then(()=>room&&room.F.set(R("in/"+room.uid),h)).catch(()=>{})} /* eigener Platz: wie ein Gast hinterlegen, damit ein neuer Gastgeber sie beim Showdown lesen kann */$("gIn").value="";$("gIn").blur();sfx.lock();haptic.tap();H.gi++;
  if(H.gi<H.order.length){guessHand();return}
  show("play");afterGuesses();
 }
 function open(i){const s=$("s"+i);s.classList.add("open");setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"center"}),120)}
 function endGame(){
- stopTimer();awake.off();cashOut();started=false;show("end");
+ stopTimer();awake.off();if(!(room&&room.host&&room.conn===false))cashOut();started=false;show("end");
  endView();bar("",t("newGame"));
 }
 function endView(){ /* Endstand und Sieger (am Gastgeber- und am Gast-Handy gleich); bei gleichem Stand: Gleichstand statt Sieger */
@@ -670,16 +670,16 @@ async function openRoom(code){
   const c=await fb();
   if(code)await packsP; /* Wiederverbinden: Fragen müssen da sein, um den gemerkten Spielstand herzustellen */
   room={host:true,F:c.F,db:c.db,uid:c.uid,code:code||"",unsub:[],kv:{},banned:{}};
-  if(code){const h=await c.F.get(R("host"));if(h.val()!==c.uid)throw 0}
+  if(code){const h=await c.F.get(R("host"));if(!h.exists())throw 0;
+   if(h.val()!==c.uid){ /* ein anderes Handy hat übernommen: als Mitspieler zurück, gemerkter Stand wird zum Gast-Spiel (Startchips nicht noch einmal) */
+    room=null;const s=load("hhc-game",null),ok=s&&s.c===code&&s.G&&s.G.own>=0&&Array.isArray(s.players)&&s.players[s.G.own];
+    if(ok&&s.G.paid)store("hhc-mygame",{c:code,g:s.G.id,s:s.G.stack[s.G.own]||0});store("hhc-game",null);
+    toast(t("hostOther"),4000);joinRoom(code,ok?s.players[s.G.own].n:load("hhc-myname","")||"?");return}}
   else for(let k=0;;k++){room.code=newCode();
    try{await c.F.set(R(),{host:c.uid,t:c.F.serverTimestamp()});break}catch(e){if(k>4)throw e}}
   store("hhc-room",{c:room.code,h:1});
   if(code)restoreGame(code);else store("hhc-game",null);
-  presence();
-  room.unsub.push(c.F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}schedulePub()}));
-  room.unsub.push(c.F.onValue(R("in"),s=>{room.ins=s.val()||{};if(H&&H.stage==="wait")afterGuesses()}));
-  room.unsub.push(c.F.onValue(R("act"),s=>onActs(s.val()||{})));
-  room.unsub.push(c.F.onValue(R("kick"),s=>{room.kv=s.val()||{};kickCheck()}));
+  presence();hostListen();
   mpMsg("");renderMp();schedulePub();
  }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":t("mpErr"));
   if(code){const s=load("hhc-game",null);store("hhc-game",null);if(s&&s.c===code&&s.G&&s.G.paid)coinAdd(s.G.stack[s.G.own]||0)} /* Raum weg: letzter eigener Stand zurück in die Bank, normaler Start */
@@ -696,9 +696,12 @@ function restoreGame(code){
  if(!q.length||q.some(x=>!x)||!q[s.order[s.qi]]){if(s.G.paid)coinAdd(s.G.stack[s.G.own]||0);store("hhc-game",null);return} /* Fragen fehlen: Stand zurück in die Bank */
  Q=q;order=s.order;qi=s.qi;dealer=s.dealer;phase=s.phase||0;players=s.players;G=s.G;H=s.H;startChips=s.sc;rounds=s.rn;room.banned=s.ban||{};started=true;
  if(!H){toSetup();return} /* zwischen zwei Fragen: Weiterspielen wie gewohnt */
+ resumeHand();
+}
+function resumeHand(open){ /* laufende Hand am Gastgeber-Handy wieder aufnehmen (nach Neuladen oder Übernahme); open: offene Felder, sonst nach phase */
  const qq=Q[order[qi]];show("play");awake.on();
  $("qCount").innerHTML=esc(t("qCount")(qi+1,roundTotal())).replace(/(\d+)/g,"<b>$1</b>");$("qText").textContent=qq.q;$("result").classList.add("hidden");
- buildSlots(qq);for(let i=0;i<Math.min(phase,4);i++)$("s"+i).classList.add("open");
+ buildSlots(qq);(open||[0,1,2,3].slice(0,Math.min(phase,4))).forEach(i=>{const e=$("s"+i);if(e)e.classList.add("open")});
  if(H.stage==="bet"){startTimer();renderPlay()}
  else if(H.stage==="reveal"){renderPlay();autoReveal()}
  else if(H.stage==="busy"&&H.revealed){H.revealed=false;finishHand()}
@@ -707,11 +710,12 @@ function restoreGame(code){
 }
 /* --- Anwesenheit: rooms/CODE/on/UID = true solange verbunden; bricht die Verbindung ab, setzt der Server false (onDisconnect).
    Alle Handys lesen on; abwesend heißt false seit mehr als GRACE ms. Das Gastgeber-Handy handelt dann für den Spieler. --- */
-const GRACE=5000;
+const GRACE=5000,HGRACE=20000; /* HGRACE: so lange darf der Gastgeber weg sein, dann übernimmt ein anderes Handy */
 function presence(){
- const r=room,ref=R("on/"+r.uid);r.on={};r.offAt={};
+ const r=room,ref=R("on/"+r.uid);r.on=r.on||{};r.offAt=r.offAt||{}; /* nach einer Übernahme bleibt bekannt, wer seit wann weg ist */
  r.unsub.push(r.F.onValue(r.F.ref(r.db,".info/connected"),s=>{r.conn=s.val()===true;
-  if(r.conn)r.F.onDisconnect(ref).set(false).then(()=>r.F.set(ref,true)).catch(()=>{})}));
+  if(r.conn)r.F.onDisconnect(ref).set(false).then(()=>r.F.set(ref,true)).catch(()=>{});
+  if(r.conn&&r.host&&G&&G.paid&&!started)r.F.get(R("host")).then(h=>{if(room===r&&r.host&&h.val()===r.uid)cashOut()}).catch(()=>{})})); /* ohne Verbindung beendetes Spiel: erst jetzt gutschreiben, wenn ich noch Gastgeber bin */
  r.unsub.push(r.F.onValue(R("on"),s=>{if(room===r)onPresence(s.val())}));
 }
 function presenceOff(){ /* Raum verlassen: kein false mehr vom Server, eigener Eintrag false (Raum weg: Regeln lehnen ab, egal) */
@@ -719,14 +723,15 @@ function presenceOff(){ /* Raum verlassen: kein false mehr vom Server, eigener E
 }
 function onPresence(v){
  const r=room,now=Date.now();r.on=v||{};
- Object.keys(r.on).forEach(u=>{if(r.on[u]===false){if(!r.offAt[u]){r.offAt[u]=now;setTimeout(awayTick,GRACE+100)}}else delete r.offAt[u]});
+ Object.keys(r.on).forEach(u=>{if(r.on[u]===false){if(!r.offAt[u]){r.offAt[u]=now;setTimeout(awayTick,GRACE+100);if(u===r.hostUid&&!r.host)setTimeout(awayTick,HGRACE+100)}}else delete r.offAt[u]});
  if(r.on[r.uid]===false&&r.conn)r.F.set(R("on/"+r.uid),true).catch(()=>{}); /* eigener Eintrag false, obwohl verbunden (alter Tab zu, später verarbeiteter Abbruch): wieder true */
  awayTick();
 }
 function away(u){const r=room;return !!(r&&u&&r.on&&r.on[u]===false&&r.offAt[u]&&Date.now()-r.offAt[u]>=GRACE)}
-function offSeat(i){const p=players[i];if(!room||!p||p.b)return false;return p.r?away(p.r):!room.host&&away(room.hostUid)} /* Plätze ohne r gehören zum Gastgeber-Handy */
+function offSeat(i){const p=players[i];if(!room||!p||p.b)return false;if(p.x)return true;return p.r?away(p.r):!room.host&&away(room.hostUid)} /* Plätze ohne r gehören zum Gastgeber-Handy; x: verwaister Platz nach einem Gastgeber-Wechsel */
 function awayTick(){
  if(!room)return;
+ if(client()&&room.on&&room.hostUid&&room.on[room.hostUid]===false&&room.offAt[room.hostUid]&&Date.now()-room.offAt[room.hostUid]>=HGRACE)takeOver();
  if(room.host&&H&&started){
   if(H.stage==="bet"&&isRemote(H.turn)&&offSeat(H.turn)){timeOut();return} /* wie abgelaufene Zeit: Schieben, sonst Aussteigen */
   if(H.stage==="wait"){afterGuesses();return}
@@ -738,6 +743,83 @@ function closeRoom(){
  r.unsub.forEach(u=>u());r.F.onDisconnect(R("on/"+r.uid)).cancel().catch(()=>{});r.F.remove(R()).catch(()=>{});
  room=null;store("hhc-room",null);remoteSnap={};
  players=players.filter(p=>!p.r);invalidate();renderPlayers();renderMp();bar("",t("start"));
+}
+/* --- Gastgeber-Wechsel: ist der Gastgeber länger als HGRACE weg, übernimmt der anwesende Mensch mit dem kleinsten Platz.
+   Die Regel für rooms/CODE/host erlaubt das nur, wenn der alte Gastgeber laut on abwesend ist, der neue Wert die eigene UID ist und
+   der Übernehmende Mitglied (players/UID) und anwesend ist; jede zweite Übernahme scheitert dann (neuer Gastgeber ist anwesend).
+   Bewusst einfach: set statt Transaktion (fb.js hat keine), die Regel prüft wie ein Vergleichen-und-Setzen.
+   Der neue Gastgeber baut den Stand aus pub; die übrigen Fragen mischt er neu (pub nennt nie die kommenden). --- */
+function hostListen(){
+ const r=room,F=r.F;
+ r.unsub.push(F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}schedulePub()}));
+ r.unsub.push(F.onValue(R("in"),s=>{r.ins=s.val()||{};if(H&&H.stage==="wait")afterGuesses()}));
+ r.unsub.push(F.onValue(R("act"),s=>onActs(s.val()||{})));
+ r.unsub.push(F.onValue(R("kick"),s=>{r.kv=s.val()||{};kickCheck()}));
+ r.unsub.push(F.onValue(R("host"),s=>{if(room===r&&r.host&&s.exists()&&s.val()!==r.uid)demote()})); /* ich war zu lange weg, ein anderes Handy hat übernommen */
+}
+async function takeOver(){
+ const r=room,P=lastPub;if(!r||r.host||r.taking||!r.conn||!r.on||r.on[r.uid]!==true||!P)return;
+ const ban=arr(P.banned),ps=arr(P.players),i=ps.findIndex(p=>p&&p.r&&!p.x&&p.r!==r.hostUid&&!ban.includes(p.r)&&r.on[p.r]===true);
+ if(i<0||ps[i].r!==r.uid)return; /* genau einer: der anwesende Mensch mit dem kleinsten Platz */
+ r.taking=true;const old=r.hostUid;let ins={};
+ try{await r.F.set(R("host"),r.uid);ins=(await r.F.get(R("in"))).val()||{};await packsP}catch(e){if(room===r&&!r.host)r.taking=false;return}
+ if(room===r&&!r.host)becomeHost(lastPub||P,old,ins);
+}
+function becomeHost(P,old,ins){
+ const r=room,code=r.code,ps=arr(P.players),me=ps.findIndex(p=>p&&p.r===r.uid),ho=typeof P.ho==="number"?P.ho:ps.findIndex(p=>p&&!p.b&&!p.r);
+ r.unsub.forEach(u=>u());r.unsub=[];r.host=true;r.taking=false;r.hostUid=r.uid;r.ins=ins;r.kv={};r.banned={};arr(P.banned).forEach(u=>r.banned[u]=1);
+ store("hhc-room",{c:code,h:1});stopTimer();clearTimeout(autoT);
+ players=ps.map((p,i)=>{p=p||{};const q={n:String(p.n||"?").slice(0,20),b:p.b||0};if(okN(p.a,AVN))q.a=p.a;if(okN(p.f,COLORS.length))q.f=p.f;
+  if(i===me||q.b)return q;
+  if(p.r&&!p.x)q.r=p.r;else if(i===ho&&old)q.r=old;else{q.r="~"+i;q.x=1} /* alter Gastgeber auf seinem Platz; weitere Menschen an seinem Handy: verwaist, setzen aus */
+  return q});
+ if(typeof P.rn==="number")rounds=P.rn;if(P.sc)startChips=P.sc;catSel=arr(P.cs);dealer=P.dealer||0;phase=P.phase||0;
+ const live=!!P.gid&&P.stage!=="end";
+ bankLock(()=>{
+  const g=load("hhc-mygame",null),mine=!!(g&&g.c===code&&live&&g.g===P.gid&&me>=0);store("hhc-mygame",null);myGame=null;
+  if(g&&!mine){const st=arr(P.stack)[me],v=g.c===code&&P.stage==="end"&&me>=0&&typeof st==="number"?st:g.s;if(v>0)coinAdd(v)} /* Rest eines anderen oder beendeten Spiels: zurück in die Bank */
+  G=live?{id:P.gid,stack:players.map((_,i)=>+arr(P.stack)[i]||0),own:me,paid:mine}:null; /* Startchips hat dieses Handy schon als Gast bezahlt: Endstand später genau einmal über cashOut */
+  started=live;H=null;
+  if(live)try{takeGame(P,me,ins)}catch(e){console.error("takeGame",e)}else{order=[];toSetup()}
+ }).then(()=>{if(room!==r)return;presence();hostListen();renderMp();schedulePub();toast(t("hostMe"),4000)});
+}
+function takeGame(P,me,ins){ /* laufendes Spiel aus pub übernehmen */
+ const key=x=>x.id+"|"+x.lang,by={};ALL.forEach(x=>by[key(x)]=x);
+ const qd=arr(P.qd),cs=arr(P.cs),seen=new Set(qd);
+ let rest=shuffle(ALL.filter(x=>x.lang===P.lang&&(!cs.length||cs.includes(x.category))&&!seen.has(key(x))));
+ if(!rest.length)rest=shuffle(ALL.filter(x=>!seen.has(key(x))));
+ const cur=qd.length?by[qd[qd.length-1]]:P.q&&ALL.find(x=>x.q===P.q.q),past=[];
+ for(let k=0;k<(qd.length?qd.length-1:P.qi||0);k++)past.push(by[qd[k]]||rest.pop()); /* gespielte Fragen, die hier fehlen: Platzhalter (kommen nicht mehr dran) */
+ const pq=past.filter(Boolean);Q=[...pq,cur||rest.pop(),...rest].filter(Boolean);order=Q.map((_,i)=>i);qi=pq.length;
+ const h=P.H||{},inHand=arr(h.inHand).map(Number),back=()=>{if(h.stage!=="done")inHand.forEach(i=>G.stack[i]+=+arr(h.total)[i]||0);H=null}; /* back: Einsätze der Hand zurück */
+ if(P.stage==="setup"||!h.stage){H=null;toSetup();return}
+ if(!Q[qi]){back();endGame();return} /* keine Fragen da: Spiel endet, Chips zurück in die Banken */
+ if(!cur){const d=h.stage==="done";back();if(d)nextQuestion();else toPlay();return} /* aktuelle Frage fehlt hier: neue Hand mit anderer Frage */
+ const obj=x=>{const o={};Object.keys(x||{}).forEach(k=>{if(x[k]!=null&&x[k]!==false)o[k]=x[k]});return o},bet={},total={};
+ inHand.forEach(i=>{bet[i]=+arr(h.bet)[i]||0;total[i]=+arr(h.total)[i]||0});
+ H={id:P.hid,seq:P.seq||0,inHand,folded:obj(h.folded),allin:obj(h.allin),bet,total,guess:obj(h.guess),cur:h.cur||0,minR:h.minR||BB(),need:arr(h.need).map(Number),
+  turn:h.turn==null?-1:h.turn,stage:h.stage,gi:0,won:h.won?obj(h.won):null,note:h.note||"",order:[],ans:h.ans||parseAnswer(cur),botP:{},sb:h.sb,bb:h.bb};
+ if(H.stage!=="done"){
+  const pre=H.stage==="intro"||H.stage==="wait";
+  if(me>=0&&myGuess.h===H.id)H.guess[me]=myGuess.v;
+  inHand.forEach(i=>{if(isBot(i))H.guess[i]=botGuess(players[i].b,cur); /* Bots schätzen neu, ihre Zahl kannte nur das alte Handy */
+   else if(i===me){if(!H.folded[i]&&myGuess.h!==H.id){if(pre)H.order=[me];else H.folded[i]=true}}
+   else if(!pre&&!H.folded[i]&&ins[players[i].r]!==H.id)H.folded[i]=true}); /* ohne hinterlegte Schätzung kein Showdown möglich: setzt diese Hand aus */
+  if(pre)H.stage="intro";
+  if(H.stage==="bet"){if(!H.need.length)H.need=inHand.filter(canAct);H.need=H.need.filter(canAct);if(!H.need.includes(H.turn))H.turn=H.need.length?nextSeat(H.turn,x=>H.need.includes(x)):-1;if(H.turn<0)H.stage="reveal"}
+  if(H.stage==="busy")H.revealed=inHand.some(i=>total[i]>0); /* nach den Blinds: Showdown lief gerade, sonst warteten wir auf Schätzungen */
+ }
+ const one=H.stage!=="done"&&H.stage!=="intro"&&H.inHand.filter(live).length<2;if(one)H.stage="reveal";
+ resumeHand(arr(P.open));
+ if(one){clearTimeout(autoT);foldWin()}
+ else if(H.stage==="intro"&&!H.order.length)afterGuesses();
+}
+function demote(){ /* ein anderes Handy rechnet jetzt: eigener Platz und Chips bleiben, Bank wie bei einem Gast (Startchips nicht noch einmal) */
+ const r=room,code=r.code,own=!!(G&&G.paid&&G.own>=0&&players[G.own]),nm=own?players[G.own].n:load("hhc-myname","")||"?";
+ r.unsub.forEach(u=>u());stopTimer();clearTimeout(autoT);
+ if(own)store("hhc-mygame",{c:code,g:G.id,s:G.stack[G.own]||0});if(G)G.paid=false;store("hhc-game",null);
+ room=null;H=null;G=null;started=false;remoteSnap={};players=load("hhc-players",[]);
+ toast(t("hostOther"),4000);joinRoom(code,nm);
 }
 function syncRemote(){ /* beigetretene Handys in die Spielerliste übernehmen (nur zwischen den Spielen) */
  if(!room||!room.host||started){if(!room)players=players.filter(p=>!p.r);return}
@@ -753,18 +835,18 @@ function schedulePub(){if(!room||!room.host||pubQ)return;pubQ=true;Promise.resol
 function pubNow(){
  if(!room||!room.host)return;
  const st=screen==="setup"||!started&&screen!=="end"?"setup":screen==="end"?"end":H?H.stage:"setup";
- const P={stage:st,lang,players:players.map(p=>({n:p.n,b:p.b||0,r:p.r||"",a:p.a,f:p.f})),stack:G?G.stack:[],dealer,phase,ph:$("phase").dataset.base||""}; /* nur der Grundtext, ohne Timer-Sekunden und nie die Vorschau der eigenen Schätzung */
+ const P={stage:st,lang,players:players.map(p=>({n:p.n,b:p.b||0,r:p.r||"",a:p.a,f:p.f,x:p.x?1:undefined})),stack:G?G.stack:[],dealer,phase,ph:$("phase").dataset.base||""}; /* nur der Grundtext, ohne Timer-Sekunden und nie die Vorschau der eigenen Schätzung */
  if(H&&st!=="setup"&&st!=="end"){
   const q=Q[order[qi]],done=H.stage==="done",open=[0,1,2,3].filter(i=>{const e=$("s"+i);return e&&e.classList.contains("open")&&(i<3||done)});
   P.hid=H.id;P.seq=H.seq;P.qi=qi;P.qn=roundTotal();P.open=open;P.tl=H.stage==="bet"?tmSec:0; /* tl: Zeitlimit des aktuellen Zugs in Sekunden (0 = keins) */
   P.q={q:q.q,h:q.h.map((h,i)=>open.includes(i)?h:""),a:done?q.a:"",n:done?(q.n||""):""};
   P.unit=H.ans?H.ans.unit:"";P.neg=!!(H.ans&&H.ans.neg);
-  const keep=["inHand","folded","allin","bet","total","cur","minR","turn","sb","bb","stage","note"];
+  const keep=["inHand","folded","allin","bet","total","cur","minR","turn","sb","bb","stage","note","need"];
   if(done)keep.push("won","guess","ans");
   P.H={};keep.forEach(k=>P.H[k]=H[k]);
   P.wait=H.stage==="wait"?missingGuess():[];
  }
- P.gid=G&&started?G.id:0;P.sc=startChips;P.rn=rounds;P.cs=catSel;P.kick=kickTally();P.banned=Object.keys(room.banned||{});
+ P.gid=G&&started?G.id:0;if(G&&started){P.ho=G.own;P.qd=order.slice(0,qi+1).map(k=>Q[k]?Q[k].id+"|"+Q[k].lang:"")} /* für einen Gastgeber-Wechsel: nur gespielte Fragen samt der aktuellen */P.sc=startChips;P.rn=rounds;P.cs=catSel;P.kick=kickTally();P.banned=Object.keys(room.banned||{});
  saveGame();const js=JSON.stringify(P);if(js===lastPub)return;lastPub=js;
  room.F.set(R("pub"),JSON.parse(js)).catch(()=>{});
 }
@@ -794,7 +876,7 @@ async function revealGuesses(){
    Nötig ist die Mehrheit der übrigen Handys im Spiel. Stimmen liegen unter rooms/CODE/kick/UID = Ziel-UID. */
 function kickTally(){
  if(!room||!room.host||!G||!started)return {};
- const phones=players.filter((p,i)=>p.r&&!room.banned[p.r]&&G.stack[i]>0||p.r&&H&&inH(i)&&!H.folded[i]).map(p=>p.r);
+ const phones=players.filter((p,i)=>p.r&&!p.x&&!room.banned[p.r]&&G.stack[i]>0||p.r&&H&&inH(i)&&!H.folded[i]).map(p=>p.r);
  const out={};
  phones.forEach(tg=>{const voters=["host",...phones.filter(u=>u!==tg)];
   const votes=voters.filter(v=>(v==="host"?room.myKick:room.kv[v])===tg).length;
@@ -864,7 +946,8 @@ async function joinRoom(code,name){
   store("hhc-room",{c:code});presence();
   const g=await c.F.get(R("guess/"+c.uid)).catch(()=>null);if(g&&g.val())myGuess=g.val();
   room.unsub.push(c.F.onValue(R("pub"),s=>{if(room&&!room.host)onPub(s.val())}));
-  room.unsub.push(c.F.onValue(R("host"),s=>{if(room&&!room.host&&!s.exists())leaveRoom(t("mpClosed"))}));
+  room.unsub.push(c.F.onValue(R("host"),s=>{if(!room||room.host)return;if(!s.exists()){leaveRoom(t("mpClosed"));return}
+   const u=s.val();if(u===room.hostUid)return;room.hostUid=u;if(u!==room.uid){room.taking=false;const p=arr(lastPub&&lastPub.players).find(x=>x&&x.r===u);toast(t("hostNew")(p?p.n:"?"),4000)}}));
   mpMsg("");awake.on();onPub(null);
  }catch(e){room=null;mpMsg(t("mpErr"))}
 }
@@ -949,7 +1032,7 @@ function clientMain(){
 }
 /* --- Einladen: Code kopieren, Teilen, Link ?room=CODE --- */
 let toastT=null;
-function toast(m){const el=$("toast");el.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},1800)}
+function toast(m,ms){const el=$("toast");el.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},ms||1800)}
 function copyText(s){ /* Zwischenablage-API, sonst verstecktes Textfeld + execCommand; true = kopiert */
  const old=()=>{const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;font-size:16px";
   document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok};
