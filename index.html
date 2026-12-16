@@ -210,7 +210,7 @@ button.avb .av{width:36px;height:36px}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);font-weight:800;border-radius:99px;padding:8px 18px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;transition:opacity .25s;max-width:calc(100% - 32px);text-align:center}
 .toast:empty{opacity:0}
 @keyframes spin{from{transform:rotate(-200deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.toast{transition:none}.bigchip{animation:none}.slot.flipping .flip{animation:cardFade .3s ease both}.slot.flipping .front::after{animation:none}} /* Bewegung reduziert: keine Drehung, kein Glanz, nur kurzes Einblenden */
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.bigchip{animation:none}.slot.flipping .flip{animation:none}.slot.flipping .front{animation:cardFade .3s ease both}.slot.flipping .front::after{animation:none}} /* Bewegung reduziert: keine Drehung, kein Glanz, nur die Vorderseite blendet kurz ein; Deckkraft auf .flip oder .slot rechnet das 3D flach und zeigt die gespiegelte Rückseite */
 /* Paket C: Effekte, nur Transform und Opacity, kurz, ohne Klicks zu fangen */
 .fxchip{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--red);border:3px dashed var(--card);box-shadow:0 2px 4px rgba(0,0,0,.4);pointer-events:none;z-index:45;opacity:0;will-change:transform,opacity}
 .fxring{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid var(--gold);pointer-events:none;z-index:45;opacity:0;will-change:transform,opacity}

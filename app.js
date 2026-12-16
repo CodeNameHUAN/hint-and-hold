@@ -1538,7 +1538,7 @@ function dlyOpen(){
    return dlyLim(c.F.get(dlyRef(c.uid))).then(s=>{if(run!==dlyRun)return;const o=s.val();
     if(o&&typeof o.v==="number"){dlyKeep(o.v);dlyResult(run,true);return} /* schon geschätzt (anderer Tab) */
     dlyMsg("");dlyInput()})})
-  .catch(e=>{if(run!==dlyRun)return;const g=load("hhc-daily",null);if(g&&g.d===d)dlyResult(run,true);else dlyMsg(fbErrMsg(e))}); /* offline: wer schon geschätzt hat, sieht sein Ergebnis ohne Vergleich */
+  .catch(e=>{if(run!==dlyRun)return;const g=load("hhc-daily",null);if(g&&g.d===d){dly.cerr=e;dlyResult(run,true)}else dlyMsg(fbErrMsg(e))}); /* offline/Fehler: wer schon geschätzt hat, sieht sein Ergebnis ohne Vergleich, mit der echten Ursache */
  });
 }
 function dlyInput(){
@@ -1562,7 +1562,7 @@ function dlyKeep(v){ /* Schätzung merken, Serie: gestern auch geschätzt = +1, 
 }
 function dlyResult(run,again){
  $("dForm").classList.add("hidden");dlyMsg("");bar("",t("cancel"));
- (dly.uid&&!fbOffline()?dlyLim(dly.F.get(dlyRef())).then(s=>s.val()||{}):Promise.reject(new Error("offline"))).then(l=>l,e=>{if(dly)dly.cerr=e;return null}).then(l=>{if(run===dlyRun)dlyRender(l,again)});
+ (dly.uid&&!fbOffline()?dlyLim(dly.F.get(dlyRef())).then(s=>s.val()||{}):Promise.reject(!dly.uid&&dly.cerr||new Error("offline"))).then(l=>l,e=>{if(dly)dly.cerr=e;return null}).then(l=>{if(run===dlyRun)dlyRender(l,again)});
 }
 function dlyRender(list,again){ /* Anteil der anderen Schätzungen des Tages, die weiter weg lagen (gleich weit zählt nicht) */
  const a=dly.ans,q=dly.q,g=load("hhc-daily",null);if(!g||!q)return;
