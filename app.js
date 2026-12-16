@@ -14,6 +14,7 @@ const T={
   langLabel:"Language",soundLabel:"Sound",musicLabel:"Jazz music",musicVolLabel:"Music volume",on:"On",timerLabel:"Timer per turn",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
   playMoney:"Play money only. No real money, nothing to buy, nothing to win.",question:"The question",
   endTitle:"Game over",endText:"Final standings:",skip:"Skip question",menu:"Edit players",
+  lvBtn:"Leave game",lvTitle:"Leave the game?",lvMid:(x,f,z)=>`You leave this hand. Chips you have already bet stay in the pot. Of your remaining ${x}, 10 % (${f}) is kept as an exit fee and ${z} go back to the bank.`,lvMid0:"You leave this hand. Chips you have already bet stay in the pot. You have nothing left, so there is no fee.",lvFree:x=>`Your ${x} go back to the bank in full.`,lvFree0:"You have nothing left, so there is nothing to pay back and no fee.",lvYes:"Leave game",lvNo:"Keep playing",lvDone:z=>z?`Game left. ${z} back in your bank.`:"Game left.",lvChanged:"The situation changed – please read it again.",
   start:"Start game",resume:"Resume game",newGame:"New game",need2:"Add at least 2 players",qCount:(i,n)=>n?`Round ${i}/${n}`:`Round ${i}`,roundsLabel:"Rounds",roundsShow:n=>n?`Rounds: ${n}`:"Rounds: no limit",catsLabel:"Question categories",catAll:"All",cats:{geography:"Geography",history:"History",science:"Science",nature:"Nature",tech:"Tech",sports:"Sports",culture:"Culture",everyday:"Everyday"},catCount:n=>`${n} questions in this selection`,catFew:n=>`Only ${n} questions in this selection: the game ends after ${n} rounds.`,roomCats:s=>`Categories: ${s}`,tie:n=>`Tie: ${n}`,
   passTo:n=>`Pass the phone to ${n}`,hint:"Hint",answer:"Answer",
   guessIntro:"Read the question, then guess in secret",enterGuesses:"Guess in secret",
@@ -55,6 +56,7 @@ const T={
   langLabel:"Sprache",soundLabel:"Ton",musicLabel:"Jazz-Musik",musicVolLabel:"Musik-Lautstärke",on:"An",timerLabel:"Timer pro Zug",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
   playMoney:"Nur Spielgeld. Kein echtes Geld, nichts zu kaufen, nichts zu gewinnen.",question:"Die Frage",
   endTitle:"Spiel vorbei",endText:"Endstand:",skip:"Frage überspringen",menu:"Spieler bearbeiten",
+  lvBtn:"Spiel verlassen",lvTitle:"Spiel verlassen?",lvMid:(x,f,z)=>`Du steigst aus dieser Hand aus. Gesetzte Chips bleiben im Pot. Von deinen übrigen ${x} gehen 10 % (${f}) als Abbruchgebühr ab, ${z} kommen zurück in die Bank.`,lvMid0:"Du steigst aus dieser Hand aus. Gesetzte Chips bleiben im Pot. Du hast nichts mehr übrig, deshalb fällt keine Gebühr an.",lvFree:x=>`Deine ${x} kommen vollständig zurück in die Bank.`,lvFree0:"Du hast nichts mehr übrig, deshalb gibt es nichts zurückzubuchen und keine Gebühr.",lvYes:"Spiel verlassen",lvNo:"Weiterspielen",lvDone:z=>z?`Spiel verlassen. ${z} zurück in der Bank.`:"Spiel verlassen.",lvChanged:"Der Stand hat sich geändert – bitte noch einmal lesen.",
   start:"Spiel starten",resume:"Weiterspielen",newGame:"Neues Spiel",need2:"Mindestens 2 Spieler eintragen",qCount:(i,n)=>n?`Runde ${i}/${n}`:`Runde ${i}`,roundsLabel:"Runden",roundsShow:n=>n?`Runden: ${n}`:"Runden: unbegrenzt",catsLabel:"Fragenkategorien",catAll:"Alle",cats:{geography:"Geografie",history:"Geschichte",science:"Wissenschaft",nature:"Natur",tech:"Technik",sports:"Sport",culture:"Kultur",everyday:"Alltag"},catCount:n=>`${n} Fragen in dieser Auswahl`,catFew:n=>`Nur ${n} Fragen in dieser Auswahl: Das Spiel endet nach ${n} Runden.`,roomCats:s=>`Kategorien: ${s}`,tie:n=>`Gleichstand: ${n}`,
   passTo:n=>`Gib das Handy an ${n}`,hint:"Tipp",answer:"Antwort",
   guessIntro:"Frage lesen, dann verdeckt schätzen",enterGuesses:"Verdeckt schätzen",
@@ -393,7 +395,7 @@ function renderPlayers(){
  $("players").innerHTML=players.map((p,i)=>`<div class="pl">${p.b||p.r?`<i class="avb">${avOf(i)}</i>`:`<button type="button" class="avb" data-av="${i}" aria-label="${esc(t("avBtn")(p.n))}">${avOf(i)}</button>`}<span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.k?` <i class="tag red">${esc(t("out"))}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>${offSeat(i)?` <i class="tag off">${esc(t("offline"))}</i>`:""}`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
 }
 function show(s){
- screen=s;rxUpdate();fbClose();if(s!=="setup")adClose(); /* Fenster (Werbung, Frage melden) blockieren nie eine Hand oder den Raum */
+ screen=s;rxUpdate();fbClose();if(s!=="play")leaveClose();if(s!=="setup")adClose(); /* Fenster (Werbung, Frage melden) blockieren nie eine Hand oder den Raum */
  for(const id of ["setup","hand","guess","play","end","room","daily"])$(id).classList.toggle("hidden",id!==s);
  window.scrollTo(0,0);
 }
@@ -409,6 +411,7 @@ function bar(phaseText,btnText,warn){
  $("menuBtn").classList.toggle("hidden",client()||!!tut||!(screen==="play"&&H&&H.stage==="intro"));
  $("peekBtn").classList.toggle("hidden",!betting);
  $("tutExit").classList.toggle("hidden",!tut);
+ $("lvBtn").classList.toggle("hidden",!leaveOk());leaveRefresh();
  renderTimer();schedulePub();tutSync();
 }
 function toSetup(){stopTimer();clearTimeout(autoT);if(H&&H.stage!=="done"&&G){H.inHand.forEach(i=>G.stack[i]+=H.total[i]||0);H=null} /* abgebrochene Runde: Einsätze zurück */
@@ -449,9 +452,9 @@ function startRound(r){
  if(!H.need.length){roundDone();return}
  H.stage="bet";H.turn=first;H.seq++;startTimer();renderPlay();
 }
-function act(kind,to){
+function act(kind,to,seat){ /* seat nur beim Aussteigen außer der Reihe (Spiel verlassen); sonst ist der Spieler am Zug dran */
  if(client()){sendAct(kind,to);return}
- const i=H.turn;if(i<0)return;H.seq++;
+ const i=seat==null?H.turn:seat;if(i<0)return;H.seq++;
  if(kind==="fold")H.folded[i]=true;
  else if(kind==="call")pay(i,H.cur-H.bet[i]);
  else{pay(i,to-H.bet[i]);const nb=H.bet[i];
@@ -460,7 +463,8 @@ function act(kind,to){
  raising=false;haptic.tap();
  if(H.inHand.filter(live).length===1){foldWin();return}
  if(!H.need.length){roundDone();return}
- H.turn=nextSeat(i,x=>H.need.includes(x));startTimer();renderPlay();
+ if(i===H.turn){H.turn=nextSeat(i,x=>H.need.includes(x));startTimer()}
+ renderPlay();
 }
 function roundDone(){stopTimer();H.turn=-1;H.stage="reveal";renderPlay();autoReveal()}
 function autoReveal(){ /* alle haben gehandelt: nach kurzer Pause nächsten Tipp aufdecken bzw. Antwort zeigen */
@@ -695,6 +699,52 @@ function newGame(){
 }
 function cashOut(){if(client())return;store("hhc-game",null);if(G&&G.paid){G.paid=false;coinAdd(G.stack[G.own]||0)}} /* Endstand des eigenen Spielers zurück in die Bank; gemerkter Raum-Spielstand weg */
 const invalidate=()=>{if(started)cashOut();if(!client())store("hhc-game",null);started=false;order=[];H=null};
+/* ---------- Spiel verlassen ----------
+   Bausteine (der Raum nutzt dieselben): leaveFee(x) Gebühr, leaveInfo() Stand jetzt {own,x,mid,fee,z}, leaveAsk(opener,onOk) Bestätigungsfenster (onOk(info) läuft höchstens einmal),
+   leaveCash(info) Gutschrift über cashOut, leaveGame(info) Solo-Ablauf, Knopf #lvBtn (leaveOk), Fenster #lvWin, Aussteigen außer der Reihe: act("fold",0,platz).
+   „Zwischen zwei Händen“ = keine Hand offen, Tipps noch nicht angesehen (stage intro, noch nichts gesetzt) oder Hand abgerechnet (stage done). Alles andere = mitten in der Hand. */
+const leaveFee=x=>x>0?Math.ceil(x/10):0; /* 10 % aufgerundet, ganzzahlig gerechnet (x*0,1 ergibt bei 30 sonst 4); bei 0 keine Gebühr */
+const hold=n=>chips(n)+" "+CUR.sym;
+const leaveOk=()=>!room&&!tut&&started&&!!G&&G.own>=0&&!!G.paid&&screen==="play"&&!!H;
+function leaveInfo(){
+ const own=G?G.own:-1,x=own>=0?Math.max(0,G.stack[own]||0):0,mid=!!H&&H.stage!=="intro"&&H.stage!=="done",fee=mid?leaveFee(x):0;
+ return{own,x,mid,fee,z:x-fee}}
+function leaveCash(info){ /* Gebühr vom eigenen Stand abziehen, den Rest über den normalen Weg der Endabrechnung genau einmal in die Bank (G.paid verhindert ein zweites Mal) */
+ if(!G||!G.paid||info.own<0)return;G.stack[info.own]=info.z;cashOut()}
+var lvS=null,lvGuard=0;
+function leaveText(i){$("lvText").textContent=i.mid?(i.x>0?t("lvMid")(hold(i.x),hold(i.fee),hold(i.z)):t("lvMid0")):(i.x>0?t("lvFree")(hold(i.x)):t("lvFree0"))}
+function leaveAsk(opener,onOk){
+ if(lvS)return;const i=leaveInfo();lvS={op:opener,ok:onOk,key:i.mid+"|"+i.x};
+ leaveText(i);$("lvWin").classList.remove("hidden");$("lvNo").focus();
+}
+function leaveRefresh(){ /* Bots spielen hinter dem Fenster weiter: Text immer auf dem aktuellen Stand, Fenster zu, wenn Verlassen nicht mehr geht */
+ if(!lvS)return;if(!leaveOk()){leaveClose();return}
+ const i=leaveInfo();lvS.key=i.mid+"|"+i.x;leaveText(i)}
+function leaveClose(){
+ if(!lvS)return;const op=lvS.op;lvS=null;$("lvWin").classList.add("hidden");
+ if(op&&document.contains(op)&&!op.classList.contains("hidden"))op.focus();
+}
+function leaveConfirm(){
+ const s=lvS;if(!s)return;const i=leaveInfo();
+ if(!leaveOk()){leaveClose();return}
+ if(s.key!==i.mid+"|"+i.x){s.key=i.mid+"|"+i.x;leaveText(i);toast(t("lvChanged"),2600);return} /* Stand hat sich geändert: erst neu lesen */
+ lvGuard=Date.now()+700;leaveClose();s.ok(i); /* Schutz: ein zweiter Tipp eines Doppeltipps landet nicht auf dem Bildschirm dahinter */
+}
+function leaveGame(info){ /* Solo: mitten in der Hand zuerst aussteigen (normaler Fold-Weg, Pot bleibt), dann Rest in die Bank, zurück zum Start */
+ if(!leaveOk())return;
+ if(info.mid&&H.inHand.includes(info.own)&&!H.folded[info.own])act("fold",0,info.own);
+ stopTimer();clearTimeout(autoT);clearTimeout(botTimer);peeking=false;raising=false;
+ leaveCash(info);started=false;order=[];H=null;awake.off();
+ toSetup();toast(t("lvDone")(info.z>0?hold(info.z):""),3000);
+}
+$("lvBtn").addEventListener("click",e=>leaveAsk(e.currentTarget,leaveGame));
+$("lvYes").addEventListener("click",leaveConfirm);
+$("lvNo").addEventListener("click",leaveClose);
+$("lvWin").addEventListener("mousedown",e=>{if(!e.target.closest("button"))e.preventDefault()});
+$("lvWin").addEventListener("click",e=>{if(e.target===$("lvWin"))leaveClose()});
+document.addEventListener("click",e=>{if(Date.now()<lvGuard){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener("keydown",e=>{if(!lvS)return;if(e.key==="Escape"){e.preventDefault();leaveClose()}else if(e.key==="Tab"){ /* Fokus bleibt im Fenster (zwei Knöpfe) */
+ const f=[$("lvNo"),$("lvYes")],a=document.activeElement;if(e.shiftKey&&a===f[0]){e.preventDefault();f[1].focus()}else if(!e.shiftKey&&a!==f[0]){e.preventDefault();f[0].focus()}}});
 
 /* ---------- Tutorial ----------
    Übungsrunde gegen zwei Bots mit Erklärblasen. Läuft auf dem normalen Spieltisch, aber mit eigenem Zustand: der normale Stand (Spieler, Spiel, Fragen,
@@ -1408,14 +1458,17 @@ function coinFresh(){
 let coinRT=0;
 function coinPush(retry){
  clearTimeout(coinRT); /* jeder Aufruf schickt den ganzen aktuellen Stand: ein älterer Wiederholversuch ist überholt */
- if(coinDb)coinDb.F.set(coinDb.ref,{c:coins.c,d:coins.d,t:coinDb.F.serverTimestamp()}).catch(()=>{if((retry||0)<3)coinRT=setTimeout(()=>coinPush((retry||0)+1),11000)}); /* Regeln: Gutschrift erst 10 s nach der letzten Änderung; bis zu 3 Wiederholungen */
+ coins=load("hhc-coins",coins); /* immer der gespeicherte Stand (ein zweiter Tab kann ihn geändert haben): ein Wiederholversuch senkt den Server-Stand nie auf einen alten Wert */
+ const mk={c:coins.c,d:coins.d};store("hhc-cpend",mk); /* bis der Server den Stand bestätigt hat, gilt er bei Neuladen weiter (coinSync): sonst ginge eine Gutschrift in den ersten 10 s verloren */
+ if(coinDb)coinDb.F.set(coinDb.ref,{c:coins.c,d:coins.d,t:coinDb.F.serverTimestamp()}).then(()=>{const p=load("hhc-cpend",null);if(p&&p.c===mk.c&&p.d===mk.d)store("hhc-cpend",null)}).catch(()=>{if((retry||0)<3)coinRT=setTimeout(()=>coinPush((retry||0)+1),11000)}); /* Regeln: Gutschrift erst 10 s nach der letzten Änderung; bis zu 3 Wiederholungen */
  if(client()&&room.name)room.F.set(R("players/"+room.uid),{n:room.name,c:coins.c,...myLook()}).catch(()=>{}); /* Gastgeber sieht, ob die Bank reicht */
 }
 function coinSync(){
  if(!fbReady())return;
  coinP=fb().then(c=>{const ref=c.F.ref(c.db,"users/"+c.uid+"/coins");
   return c.F.get(ref).then(s=>{const v=s.val();coinDb={F:c.F,ref};
-   if(v&&typeof v.c==="number"&&typeof v.d==="number"){coins={c:v.c,d:v.d};const d=coins.d;coinFresh();if(coins.d!==d)coinPush()}
+   if(v&&typeof v.c==="number"&&typeof v.d==="number"){const pe=load("hhc-cpend",null),up=!!pe&&pe.d===v.d&&typeof pe.c==="number"&&pe.c>v.c; /* eine noch nicht angekommene Gutschrift gilt weiter */
+    coins=up?{c:pe.c,d:pe.d}:{c:v.c,d:v.d};coinFresh();if(up||coins.d!==v.d)coinPush()}
    else{coinFresh();coinPush()}
    renderCoins()})}).catch(()=>{}); /* offline oder Regeln noch alt: lokal weiterspielen */
 }
