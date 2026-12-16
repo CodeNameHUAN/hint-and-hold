@@ -34,11 +34,13 @@ const T={
   copied:"Copied",hostMe:"The host is gone. Your phone runs the game now.",hostNew:n=>`The host is gone. ${n} runs the game now.`,hostOther:"Another phone ran the game while you were away. You keep playing at your seat.",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
   rxTitle:"Quick reactions",rxBtn:"Send a reaction",rxOnBtn:"Reactions are off. Tap to turn on",rxs:["Poker face","All in!","Shades bluff","Cards away","Eye roll","Nice hand"],rxOff:"Reactions off",rxOnT:"Reactions on",rxOffT:"Reactions off",
   avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"],
-  dlyBtn:"Question of the day",dlyDone:"done today",dlyInfo:"One guess a day, the same question for everyone. Afterwards you see how close you were compared to the others.",
-  dlySend:"Send guess",dlyLoad:"Loading the question …",dlyNoFb:"This version of the app is not connected to a server, so there is no question of the day here.",
+  dlyBtn:"Challenge of the day",dlyDone:"done today",dlyInfo:"Five questions, the same for everyone, from easy to hard. One guess each, no hints – the closer, the more points.",
+  dlySend:"Send guess",dlyLoad:"Loading the challenge …",dlyNoFb:"This version of the app is not connected to a server, so there is no challenge of the day here.",
   fbeOff:"No internet connection – please try again in a moment.",fbeDenied:"The server isn’t allowing this right now. That’s not your fault – please try again later.",fbeOther:"That didn’t work. Please try again in a moment.",dlyErr:"That didn’t work. Please try again in a moment.",dlyBad:"Please type a number.",
-  dlyYour:"Your guess",dlyBetter:p=>`You were closer than ${p}% of the others.`,dlyFew:n=>n?`Only ${n} other${n===1?"":"s"} guessed so far today, too few to compare. Check back later!`:"You are the first today! Check back later to see how the others did.",
-  dlyNoCmp:"The comparison is not available right now.",dlyStreak:n=>n===1?"Streak: 1 day":`Streak: ${n} days in a row`,dlyBonus:n=>`+${n} ${CUR.sym} bonus`,dlyBonusWait:n=>`+${n} ${CUR.sym} bonus on its way`,dlyNext:"A new question tomorrow.",
+  dlyYour:"Your guess",dlyNoCmp:"The comparison is not available right now.",
+  chStep:(i,n)=>`Question ${i} of ${n}`,chLv:["easy","medium","hard"],chPts:n=>n===1?"+1 point":`+${n} points`,chExact:"Spot on!",chSoFar:n=>`So far: ${n} of 500 points`,
+  chNext:"Next question",chSee:"See your result",chTotal:"Your points today",chOf:"of 500",chBetter:p=>`You did better than ${p}% of the others.`,
+  chFirst:"You’re the first one here today – check back later.",chUnsent:"Your points haven’t reached the server yet.",chRetry:"Send again",chNextDay:"A new challenge tomorrow.",chList:"Your five answers",
   tutBtn:"Tutorial",tutNext:"Next",tutDone:"Done",tutExit:"Skip tutorial",tutFinish:"Finish tutorial",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
   tutQ:{q:"How many bones does an adult human have?",h:["Babies are born with more bones than adults have: many of them fuse later.","Both hands and both feet together already add up to over 100.","It is more than 200, but fewer than 210."],a:"206",n:"Newborns have even more."},
   tut:{q:"Welcome! A practice round without Holds: you are “Mia”. The answer is always a number: you guess it in a moment, in secret. Tap “Guess in secret” below.",
@@ -76,11 +78,13 @@ const T={
   copied:"Kopiert",hostMe:"Der Gastgeber ist weg. Dein Handy rechnet jetzt das Spiel.",hostNew:n=>`Der Gastgeber ist weg. ${n} rechnet jetzt das Spiel.`,hostOther:"Ein anderes Handy hat übernommen, während du weg warst. Du spielst auf deinem Platz weiter.",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
   rxTitle:"Schnell-Reaktionen",rxBtn:"Reaktion senden",rxOnBtn:"Reaktionen sind aus. Zum Einschalten tippen",rxs:["Pokerface","All-in!","Sonnenbrille","Karten weg","Augenrollen","Nice Hand"],rxOff:"Reaktionen aus",rxOnT:"Reaktionen an",rxOffT:"Reaktionen aus",
   avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"],
-  dlyBtn:"Frage des Tages",dlyDone:"heute erledigt",dlyInfo:"Eine Schätzung pro Tag, für alle dieselbe Frage. Danach siehst du, wie nah du im Vergleich zu den anderen lagst.",
-  dlySend:"Schätzung abschicken",dlyLoad:"Frage wird geladen …",dlyNoFb:"Diese Fassung der App ist mit keinem Server verbunden, deshalb gibt es hier keine Frage des Tages.",
+  dlyBtn:"Challenge des Tages",dlyDone:"heute erledigt",dlyInfo:"Fünf Fragen, für alle gleich, von leicht bis schwer. Je eine Schätzung ohne Tipps – je näher, desto mehr Punkte.",
+  dlySend:"Schätzung abschicken",dlyLoad:"Challenge wird geladen …",dlyNoFb:"Diese Fassung der App ist mit keinem Server verbunden, deshalb gibt es hier keine Challenge des Tages.",
   fbeOff:"Keine Internetverbindung – versuch es gleich nochmal.",fbeDenied:"Der Server lässt das gerade nicht zu. Das liegt nicht an dir – bitte später nochmal.",fbeOther:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyErr:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyBad:"Bitte eine Zahl eingeben.",
-  dlyYour:"Deine Schätzung",dlyBetter:p=>`Du lagst näher als ${p} % der anderen.`,dlyFew:n=>n?`Erst ${n===1?"eine andere Person hat":n+" andere haben"} heute geschätzt, zu wenige für einen Vergleich. Schau später noch mal vorbei!`:"Du bist heute die oder der Erste! Schau später noch mal, wie die anderen liegen.",
-  dlyNoCmp:"Der Vergleich klappt gerade nicht.",dlyStreak:n=>n===1?"Serie: 1 Tag":`Serie: ${n} Tage in Folge`,dlyBonus:n=>`+${n} ${CUR.sym} Bonus`,dlyBonusWait:n=>`+${n} ${CUR.sym} Bonus folgt`,dlyNext:"Morgen gibt es eine neue Frage.",
+  dlyYour:"Deine Schätzung",dlyNoCmp:"Der Vergleich klappt gerade nicht.",
+  chStep:(i,n)=>`Frage ${i} von ${n}`,chLv:["leicht","mittel","schwer"],chPts:n=>n===1?"+1 Punkt":`+${n} Punkte`,chExact:"Genau richtig!",chSoFar:n=>`Bisher: ${n} von 500 Punkten`,
+  chNext:"Nächste Frage",chSee:"Zum Ergebnis",chTotal:"Deine Punkte heute",chOf:"von 500",chBetter:p=>`Du warst besser als ${p} % der anderen.`,
+  chFirst:"Du bist heute als Erstes dabei – schau später nochmal rein.",chUnsent:"Deine Punkte sind noch nicht beim Server angekommen.",chRetry:"Nochmal senden",chNextDay:"Morgen gibt es eine neue Challenge.",chList:"Deine fünf Antworten",
   tutBtn:"Tutorial",tutNext:"Weiter",tutDone:"Fertig",tutExit:"Tutorial überspringen",tutFinish:"Tutorial beenden",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
   tutQ:{q:"Wie viele Knochen hat ein erwachsener Mensch?",h:["Babys werden mit mehr Knochen geboren als Erwachsene haben: Viele wachsen später zusammen.","Beide Hände und beide Füße zusammen bringen es schon auf über 100.","Es sind mehr als 200, aber weniger als 210."],a:"206",n:"Neugeborene haben sogar noch mehr."},
   tut:{q:"Willkommen! Eine Übungsrunde ohne Holds, du bist „Mia“. Die Antwort ist immer eine Zahl: Gleich schätzt du sie, ganz im Geheimen. Tippe unten auf „Verdeckt schätzen“.",
@@ -822,7 +826,7 @@ if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(tut)tu
 /* ---------- Ereignisse ---------- */
 $("mainBtn").addEventListener("click",()=>{
  if(tut&&screen==="play"&&H&&H.stage==="done"){tutEnd();return}
- if(screen==="daily"){dlyMain();return}
+ if(screen==="daily"){chalMain();return}
  if(client()){clientMain();return}
  if(!ALL.length&&!tut)return;
  if(screen==="setup"){haptic.tap();if(started&&order.length){awake.on();toPlay()}else newGame();return}
@@ -934,7 +938,7 @@ const CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const newCode=()=>Array.from({length:5},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("");
 function mpMsg(m){$("mpMsg").textContent=m||""}
 function renderMp(){
- $("mpBox").classList.toggle("hidden",!fbReady());$("tutBtn").classList.toggle("hidden",!!room);dlySync(); /* Tutorial nicht mitten im Raum */
+ $("mpBox").classList.toggle("hidden",!fbReady());$("tutBtn").classList.toggle("hidden",!!room);chalSync(); /* Tutorial nicht mitten im Raum */
  const on=!!(room&&room.host);
  $("mpIdle").classList.toggle("hidden",on);$("mpOn").classList.toggle("hidden",!on);
  if(on)$("mpCodeShow").textContent=room.code;
@@ -1660,86 +1664,127 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("keydown",e=>{if(!fbS)return;if(e.key==="Escape")fbClose();else if(e.key==="Tab"){ /* Fokus bleibt im Fenster */
  const f=[...$("fbWin").querySelectorAll("button:not(:disabled),textarea")],a=document.activeElement;
  if(!f.length)return;if(e.shiftKey&&a===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()}}});
-/* ---------- Frage des Tages ----------
-   Für alle dieselbe Frage: Tag = UTC-Tagesnummer (wie d in der Bank), Frage aus dem Grundpaket (nur ids mit DE und EN, sortiert) mit fester
-   Schrittweite, die zur Anzahl teilerfremd ist: eine Frage kommt erst wieder, wenn alle dran waren. Kommen Fragen dazu, verschiebt sich die Folge (Bewusst einfach).
-   Eine Schätzung je Tag und Nutzer unter daily/TAG/UID = {v, t}; Regeln: nur einmal, nur heute, Tagesliste erst lesbar mit eigener Schätzung.
-   Lokal: hhc-daily {d: Tag, v: Schätzung, s: Serie in Tagen}, hhc-dailyb = letzter Tag mit gezahltem Bonus. Bonus über users/UID/coins unter der
-   Bank-Sperre (zweiter Tab wartet); der Merker steht vor dem Schreiben und wird bei Fehler zurückgenommen: eher einmal verloren als doppelt.
-   Geschrieben wird ein fester Stand (nicht +100 auf den Server-Stand), ein verspätet ankommender Schreibvorgang zählt deshalb nicht doppelt. */
-const DLY={BONUS:100,MIN:5,MAX:1e12,TRY:6};
-let dly=null,dlyRun=0,dlyBT=0,dlyTry=0;
-function dlyToday(){return Math.floor(Date.now()/864e5)} /* Funktion statt const: dlySync kann schon vor dem Bank-Abschnitt laufen */
+/* ---------- Challenge des Tages ----------
+   Fünf Fragen je Tag, für alle gleich: Tag = UTC-Tagesnummer (wie d in der Bank), Schwierigkeit 1, 2, 2, 3, 3. Je Stufe die ids des Grundpakets mit DE
+   und EN (sortiert) in fester Folge: Platz (Tag × Fragen der Stufe je Tag + j) × s mod n, s teilerfremd zu n. Eine Frage kommt erst wieder, wenn alle ihrer
+   Stufe dran waren (Stand #20: Stufe 1 nach 47 Tagen, 2 nach 86, 3 nach 40). Kommen Fragen dazu, verschiebt sich die Folge (Bewusst einfach).
+   Kategorienfilter gelten hier nicht. Je Frage eine Schätzung ohne Tipps, Punkte nach Nähe (chalPts), Summe 0–500 einmal je Tag und Nutzer unter
+   challenge/TAG/UID = {s, t}; Regeln: nur einmal, nur heute, Tagesliste erst lesbar mit eigenem Eintrag.
+   Lokal: hhc-chal {d: Tag, g: Schätzungen, p: Punkte je Frage, s: Summe (wenn fertig), w: 1 = beim Server angekommen}. Jede Schätzung steht lokal,
+   bevor die Antwort erscheint: Neuladen macht bei der nächsten offenen Frage weiter, eine gesehene Antwort lässt sich nicht neu schätzen.
+   Bewusst einfach: wer die Website-Daten löscht, bekommt eine neue anonyme Kennung und könnte neu spielen; ein angefangener Tag verfällt um 0 Uhr UTC.
+   Alte Frage des Tages: daily/TAG/UID und hhc-daily/hhc-dailyb bleiben unverändert; dlyBonus zahlt nur einen noch offenen alten Bonus aus
+   (Bank-Sperre, Merker vor dem Schreiben, fester Stand statt +100: eher einmal verloren als doppelt). */
+const DLY={BONUS:100,TRY:6},CH={LV:[1,2,2,3,3],K:2};
+let dlyBT=0,dlyTry=0,chal=null,chalRun=0;
+function dlyToday(){return Math.floor(Date.now()/864e5)} /* Funktion statt const: chalSync kann schon vor dem Bank-Abschnitt laufen */
 const dlyLim=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),8000))]); /* offline bleibt ein Firebase-Aufruf sonst hängen */
-const dlyRef=k=>dly.F.ref(dly.db,"daily/"+dly.d+(k?"/"+k:""));
-function dlyQ(d){
- const b=ALL.filter(x=>x.pack==="basis"),ids=[...new Set(b.map(x=>x.id))].filter(id=>b.some(x=>x.id===id&&x.lang==="de")&&b.some(x=>x.id===id&&x.lang==="en")).sort();
- const n=ids.length;if(!n)return null;
- const gcd=(a,c)=>c?gcd(c,a%c):a;let s=Math.max(1,Math.floor(n*.618));while(gcd(s,n)!==1)s++;
- const id=ids[(d*s)%n];return b.find(x=>x.id===id&&x.lang===lang)||null;
+const chalRef=k=>chal.F.ref(chal.db,"challenge/"+chal.d+(k?"/"+k:""));
+function chalQs(d){ /* die fünf Fragen des Tages, in der Sprache des Spielers */
+ const b=ALL.filter(x=>x.pack==="basis"),gcd=(a,c)=>c?gcd(c,a%c):a,out=[];
+ const both=id=>b.some(x=>x.id===id&&x.lang==="de")&&b.some(x=>x.id===id&&x.lang==="en");
+ for(const lv of new Set(CH.LV)){
+  const ids=[...new Set(b.filter(x=>x.difficulty===lv).map(x=>x.id))].filter(both).sort(),n=ids.length,c=CH.LV.filter(x=>x===lv).length;
+  if(n<c)return null;
+  let s=Math.max(1,Math.floor(n*.618));while(gcd(s,n)!==1)s++;
+  for(let j=0;j<c;j++)out.push(ids[((d*c+j)*s)%n]);
+ }
+ const qs=out.map(id=>b.find(x=>x.id===id&&x.lang===lang));return qs.every(Boolean)?qs:null;
 }
-function dlySync(){ /* Startknopf: heute erledigt = abgehakt; im Raum ausgeblendet */
- const g=load("hhc-daily",null),done=!!(g&&g.d===dlyToday());
+/* Punkte nach Nähe (0–100): f = Abstand zur Antwort (innerhalb einer Antwort-Spanne 0) geteilt durch die Breite des Zahlenbereichs p der Frage;
+   reicht p über mehrere Zehnerpotenzen (p[0] > 0, p[1]/p[0] ≥ 20), im logarithmischen Maß: f = |ln(Schätzung/Antwort)| / ln(p[1]/p[0]).
+   Punkte = 100 × (1 − K × f), K = 2: eine halbe Bereichsbreite daneben = 0. Genau richtig = 100, sonst höchstens 99. Ohne p: f = relativer Fehler.
+   Beispiel Eiffelturm (1.665 Stufen, p 200–5.000, log): 1.500 → 94, 1.000 → 68, 500 → 25. */
+function chalPts(q,a,v){
+ if(!a||v==null||!isFinite(v))return 0;if(a.neg)v=Math.abs(v); /* negative Antworten werden als Betrag geschätzt (Minus steht davor) */
+ const x=v<a.lo?a.lo:v>a.hi?a.hi:v;if(x===v)return 100;
+ const p=Array.isArray(q.p)&&q.p.length===2&&q.p[1]>q.p[0]?q.p:null;let f;
+ if(p&&p[0]>0&&p[1]/p[0]>=20&&x>0)f=v>0?Math.abs(Math.log(v/x))/Math.log(p[1]/p[0]):1;
+ else if(p)f=Math.abs(v-x)/(p[1]-p[0]);
+ else f=Math.abs(v-x)/Math.max(Math.abs(x),1);
+ return Math.max(0,Math.min(99,Math.round(100*(1-CH.K*f))));
+}
+function chalGet(d){const c=load("hhc-chal",null);return c&&c.d===d&&Array.isArray(c.g)&&Array.isArray(c.p)?c:{d,g:[],p:[],w:0}}
+const chalSum=c=>typeof c.s==="number"?c.s:c.p.reduce((s,x)=>s+x,0);
+const chalFmt=(v,a)=>(a&&a.neg?"−":"")+fmt(v)+(a&&a.unit?" "+a.unit:"");
+function chalSync(){ /* Startknopf: heute fertig = abgehakt; im Raum ausgeblendet (keine const hier: läuft schon beim ersten toSetup) */
+ const c=chalGet(dlyToday()),done=c.p.length>=5||typeof c.s==="number";
  $("dlyBtn").classList.toggle("done",done);$("dlyBtn").classList.toggle("hidden",!!room);
  $("dlyBtnT").innerHTML=esc(t("dlyBtn"))+(done?` <small>· ${esc(t("dlyDone"))}</small>`:"");
 }
-function dlyMsg(m){$("dMsg").textContent=m||""}
-function dlyOpen(){
+function chalMsg(m){$("dMsg").textContent=m||""}
+function chalOpen(){
  if(room||tut)return;
- const run=++dlyRun,d=dlyToday();dly={d,q:null,ans:null,uid:null,busy:false};
- show("daily");$("dQ").textContent="";$("dForm").classList.add("hidden");$("dRes").classList.add("hidden");$("dRes").innerHTML="";bar("",t("cancel"));
- if(!fbReady()){dlyMsg(t("dlyNoFb"));return}
- dlyMsg(t("dlyLoad"));
+ const run=++chalRun,d=dlyToday();chal={d,qs:null,uid:null,busy:false,rev:false,i:-1};
+ show("daily");$("dQ").textContent="";$("dStep").textContent="";$("dForm").classList.add("hidden");$("dRes").classList.add("hidden");$("dRes").innerHTML="";bar("",t("cancel"));
+ if(!fbReady()){chalMsg(t("dlyNoFb"));return}
+ chalMsg(t("dlyLoad"));
  (packsP||Promise.resolve()).then(()=>{
-  if(run!==dlyRun)return;const q=dlyQ(d);if(!q){dlyMsg(t("dlyErr"));return}
-  dly.q=q;dly.ans=parseAnswer(q);$("dQ").textContent=q.q;
-  return dlyLim(fb()).then(c=>{if(run!==dlyRun)return;dly.F=c.F;dly.db=c.db;dly.uid=c.uid;
+  if(run!==chalRun)return;const qs=chalQs(d);if(!qs){chalMsg(t("dlyErr"));return}
+  chal.qs=qs;
+  return dlyLim(fb()).then(c=>{if(run!==chalRun)return;chal.F=c.F;chal.db=c.db;chal.uid=c.uid;
    if(fbOffline())throw new Error("offline"); /* sofort melden statt 8 s warten */
-   return dlyLim(c.F.get(dlyRef(c.uid))).then(s=>{if(run!==dlyRun)return;const o=s.val();
-    if(o&&typeof o.v==="number"){dlyKeep(o.v);dlyResult(run,true);return} /* schon geschätzt (anderer Tab) */
-    dlyMsg("");dlyInput()})})
-  .catch(e=>{if(run!==dlyRun)return;const g=load("hhc-daily",null);if(g&&g.d===d){dly.cerr=e;dlyResult(run,true)}else dlyMsg(fbErrMsg(e))}); /* offline/Fehler: wer schon geschätzt hat, sieht sein Ergebnis ohne Vergleich, mit der echten Ursache */
+   return dlyLim(c.F.get(chalRef(c.uid))).then(s=>{if(run!==chalRun)return;const o=s.val();chalMsg("");
+    if(o&&typeof o.s==="number"){chalKeep(o.s);chalFinal(run,true);return} /* heute schon eingetragen (anderer Tab, Neuladen nach dem Senden) */
+    chalStep()})})
+  .catch(e=>{if(run!==chalRun)return;const c=chalGet(d);if(c.p.length>=5||typeof c.s==="number"){chal.cerr=e;chalMsg("");chalFinal(run,true)}else chalMsg(fbErrMsg(e))}); /* offline/Fehler: wer fertig ist, sieht sein Ergebnis */
  });
 }
-function dlyInput(){
- const a=dly.ans;$("dForm").classList.remove("hidden");
- $("dUnit").textContent=a?a.unit:"";$("dNeg").classList.toggle("hidden",!(a&&a.neg));$("dIn").value="";$("dPrev").textContent="";
+function chalKeep(s){const c=chalGet(chal.d);c.s=s;c.w=1;store("hhc-chal",c)} /* Stand des Servers gilt */
+function chalStep(){ /* nächste offene Frage; alle beantwortet: Ergebnis */
+ const c=chalGet(chal.d),i=c.p.length;chal.rev=false;chal.i=i;
+ if(i>=chal.qs.length||typeof c.s==="number"){chalFinal(chalRun,false);return}
+ const q=chal.qs[i],a=parseAnswer(q);chal.ans=a;
+ $("dStep").textContent=t("chStep")(i+1,chal.qs.length)+" · "+t("chLv")[Math.min(2,Math.max(0,(q.difficulty||1)-1))];
+ $("dQ").textContent=q.q;$("dRes").classList.add("hidden");$("dRes").innerHTML="";
+ $("dForm").classList.remove("hidden");$("dUnit").textContent=a?a.unit:"";$("dNeg").classList.toggle("hidden",!(a&&a.neg));$("dIn").value="";$("dPrev").textContent="";
  bar("",t("dlySend"));setTimeout(()=>$("dIn").focus(),50);
 }
-const dlyFmt=v=>{const a=dly.ans;return(a&&a.neg?"−":"")+fmt(v)+(a&&a.unit?" "+a.unit:"")};
-function dlySend(){
- if(!dly||dly.busy||!dly.uid)return;const run=dlyRun,v=parseGuess($("dIn").value),ref=dlyRef(dly.uid);
- if(v==null||Math.abs(v)>DLY.MAX){$("dPrev").textContent=t("dlyBad");return}
- if(fbOffline()){$("dPrev").textContent=t("fbeOff");return} /* offline würde der Schreibvorgang nur warten und später doch gehen */
- dly.busy=true;$("mainBtn").disabled=true;
- dlyLim(dly.F.set(ref,{v,t:dly.F.serverTimestamp()})).then(()=>v,e0=>dlyLim(dly.F.get(ref)).then(s=>{const o=s.val();if(o&&typeof o.v==="number")return o.v;throw e0},()=>{throw e0})) /* abgelehnt: vielleicht schon aus einem anderen Tab geschätzt; sonst bleibt der ursprüngliche Fehler */
-  .then(val=>{if(run!==dlyRun)return;dlyKeep(val);haptic.answer();dlyResult(run,false)},e=>{if(run===dlyRun)$("dPrev").textContent=fbErrMsg(e)})
-  .then(()=>{$("mainBtn").disabled=false;if(dly)dly.busy=false});
-}
-function dlyKeep(v){ /* Schätzung merken, Serie: gestern auch geschätzt = +1, sonst 1 */
- const p=load("hhc-daily",null),d=dly.d;if(p&&p.d===d)return;
- store("hhc-daily",{d,v,s:p&&p.d===d-1&&p.s>0?p.s+1:1});
-}
-function dlyResult(run,again){
- $("dForm").classList.add("hidden");dlyMsg("");bar("",t("cancel"));
- (dly.uid&&!fbOffline()?dlyLim(dly.F.get(dlyRef())).then(s=>s.val()||{}):Promise.reject(!dly.uid&&dly.cerr||new Error("offline"))).then(l=>l,e=>{if(dly)dly.cerr=e;return null}).then(l=>{if(run===dlyRun)dlyRender(l,again)});
-}
-function dlyRender(list,again){ /* Anteil der anderen Schätzungen des Tages, die weiter weg lagen (gleich weit zählt nicht) */
- const a=dly.ans,q=dly.q,g=load("hhc-daily",null);if(!g||!q)return;
- const dd=x=>!a?Infinity:x<a.lo?a.lo-x:x>a.hi?x-a.hi:0;let cmp;
- if(!list)cmp=dly.cerr&&fbKind(dly.cerr)!=="other"?fbErrMsg(dly.cerr):t("dlyNoCmp"); /* offline/verweigert: die echte Ursache nennen */
- else{const me=dd(g.v),o=Object.keys(list).filter(u=>u!==dly.uid&&list[u]&&typeof list[u].v==="number").map(u=>dd(list[u].v));
-  cmp=o.length+1<DLY.MIN?t("dlyFew")(o.length):t("dlyBetter")(Math.round(100*o.filter(x=>x>me).length/o.length))}
+function chalGuess(){ /* Schätzung zuerst lokal speichern, dann Antwort und Punkte zeigen */
+ if(!chal||!chal.qs)return;const v=parseGuess($("dIn").value);
+ if(v==null||Math.abs(v)>1e12){$("dPrev").textContent=t("dlyBad");return}
+ const c=chalGet(chal.d),i=c.p.length;if(i!==chal.i){chalStep();return} /* ein anderer Tab war schneller: dort weitermachen */
+ const q=chal.qs[i],a=chal.ans,pt=chalPts(q,a,v),last=i+1>=chal.qs.length;
+ c.g.push(v);c.p.push(pt);if(last)c.s=chalSum(c);store("hhc-chal",c);
+ haptic.answer();chal.rev=true;$("dForm").classList.add("hidden");
  const el=$("dRes");
- el.innerHTML=`<div class="dans"><span>${esc(t("answer"))}</span><b>${esc(q.a)}</b><span>${esc(t("dlyYour"))}: ${esc(dlyFmt(g.v))}</span></div>`+
-  `<p class="dbig">${esc(cmp)}</p>${q.n?`<p class="dnote">${esc(q.n)}</p>`:""}`+
-  `<div class="dtags"><span>${esc(t("dlyStreak")(g.s||1))}</span><span id="dBonus"></span></div><p class="dnote">${esc(t("dlyNext"))}</p>`+fbBtnHtml(fbKeyOf(q.id,q.lang));
- el.classList.remove("hidden");el.classList.toggle("fresh",!again);if(!again)haptic.reveal();
- dlyBonusShow();dlyBonus();
+ el.innerHTML=`<div class="dans"><span>${esc(t("answer"))}</span><b>${esc(q.a)}</b><span>${esc(t("dlyYour"))}: ${esc(chalFmt(v,a))}</span></div>`+
+  `<div class="cpts"><b>${esc((pt===100?t("chExact")+" ":"")+t("chPts")(pt))}</b><i style="--w:${pt}%"></i></div>`+
+  `<p class="dnote">${esc(t("chSoFar")(chalSum(c)))}</p>${q.n?`<p class="dnote">${esc(q.n)}</p>`:""}`+fbBtnHtml(fbKeyOf(q.id,q.lang));
+ el.classList.remove("hidden");el.classList.add("fresh");haptic.reveal();
+ bar("",t(last?"chSee":"chNext"));chalSync();
 }
-function dlyBonusShow(){
- const el=$("dBonus"),g=load("hhc-daily",null);if(!el||!g)return;const paid=load("hhc-dailyb",0)>=g.d;
- el.textContent=t(paid?"dlyBonus":"dlyBonusWait")(DLY.BONUS);el.classList.toggle("gold",paid);
+function chalFinal(run,again){ /* alle fünf beantwortet: Punkte einmal senden, dann Vergleich */
+ const c=chalGet(chal.d);if(typeof c.s!=="number"){c.s=chalSum(c);store("hhc-chal",c)}
+ $("dForm").classList.add("hidden");$("dStep").textContent="";$("dQ").textContent="";chal.rev=false;bar("",t("cancel"));chalSync();
+ if(!c.w){chalSend(run,again);return}
+ chalFinished(c.d,c.s);chalCmp(run,again);
+}
+function chalSend(run,again){
+ const s=chalGet(chal.d).s;
+ if(!chal.uid||fbOffline()){chalRender(again,{err:chal.uid?new Error("offline"):chal.cerr||new Error("offline"),unsent:true});return} /* offline würde der Schreibvorgang nur warten */
+ chal.busy=true;const ref=chalRef(chal.uid);
+ dlyLim(chal.F.set(ref,{s,t:chal.F.serverTimestamp()})).then(()=>s,e0=>dlyLim(chal.F.get(ref)).then(x=>{const o=x.val();if(o&&typeof o.s==="number")return o.s;throw e0},()=>{throw e0})) /* abgelehnt: vielleicht schon aus einem anderen Tab eingetragen; sonst bleibt der ursprüngliche Fehler */
+  .then(v=>{if(chal)chal.busy=false;if(run!==chalRun)return;chalKeep(v);chalFinished(chal.d,v);chalCmp(run,again)},e=>{if(chal)chal.busy=false;if(run===chalRun)chalRender(again,{err:e,unsent:true})});
+}
+function chalCmp(run,again){
+ if(!chal.uid||fbOffline()){chalRender(again,{err:chal.cerr||new Error("offline")});return}
+ dlyLim(chal.F.get(chalRef())).then(x=>x.val()||{}).then(list=>{if(run===chalRun)chalRender(again,{list})},err=>{if(run===chalRun)chalRender(again,{err})});
+}
+/* Übergabe für Serie und Bonus (Teil C2): kommt an, sobald die Punkte s eines Tages d beim Server sind (frisch gesendet oder beim Öffnen gefunden).
+   Kann je Tag mehrfach kommen (Neuladen, zweiter Tab, erneutes Öffnen): dort je Tag nur einmal zählen und gutschreiben. */
+function chalFinished(d,s){}
+function chalRender(again,r){ /* Gesamtpunkte, die fünf Antworten, Vergleich: Anteil der anderen mit weniger Punkten, Gleichstand zählt halb */
+ const c=chalGet(chal.d),el=$("dRes");let cmp;
+ if(r.unsent)cmp=t("chUnsent")+" "+fbErrMsg(r.err);
+ else if(!r.list)cmp=fbKind(r.err)!=="other"?fbErrMsg(r.err):t("dlyNoCmp"); /* offline/verweigert: die echte Ursache nennen */
+ else{const o=Object.keys(r.list).filter(u=>u!==chal.uid&&r.list[u]&&typeof r.list[u].s==="number").map(u=>r.list[u].s);
+  cmp=o.length?t("chBetter")(Math.round(100*(o.filter(x=>x<c.s).length+o.filter(x=>x===c.s).length/2)/o.length)):t("chFirst")}
+ const qs=chal.qs,rows=qs&&c.p.length===qs.length&&c.g.length===qs.length?`<p class="dnote">${esc(t("chList"))}</p><ol class="clist">`+
+  qs.map((q,i)=>`<li><em>${esc(q.q)}</em><span>${esc(q.a)} · ${esc(t("dlyYour"))}: ${esc(chalFmt(c.g[i],parseAnswer(q)))}</span><b>${c.p[i]}</b></li>`).join("")+"</ol>":"";
+ el.innerHTML=`<div class="dans"><span>${esc(t("chTotal"))}</span><b>${c.s} <small>${esc(t("chOf"))}</small></b></div><p class="dbig">${esc(cmp)}</p>`+
+  (r.unsent?`<button type="button" class="ghost" id="dRetry">${esc(t("chRetry"))}</button>`:"")+rows+`<p class="dnote">${esc(t("chNextDay"))}</p>`;
+ el.classList.remove("hidden");el.classList.toggle("fresh",!again);if(!again)haptic.reveal();
 }
 function dlyBonus(){ /* offener Bonus? Einmal je geschätztem Tag; „zu früh“ (Bank-Regel 10 s) oder offline: in 11 s erneut, höchstens TRY-mal je Laden */
  clearTimeout(dlyBT);
@@ -1752,15 +1797,17 @@ function dlyBonus(){ /* offener Bonus? Einmal je geschätztem Tag; „zu früh�
   return dlyLim(coinDb.F.set(coinDb.ref,{c,d:coins.d,t:coinDb.F.serverTimestamp()})).then(()=>{
    coins=load("hhc-coins",coins);coinFresh();coins.c+=DLY.BONUS;store("hhc-coins",coins);if(coins.c!==c)coinPush(); /* ein anderer Tab hat dazwischen gebucht: dessen Stand mitschicken */
    renderCoins();sfx.chips(3);return true},()=>{store("hhc-dailyb",prev);return false});
- })).then(ok=>{if(ok){dlyTry=0;dlyBonusShow()}else if(++dlyTry<=DLY.TRY)dlyBT=setTimeout(dlyBonus,11000)});
+ })).then(ok=>{if(ok)dlyTry=0;else if(++dlyTry<=DLY.TRY)dlyBT=setTimeout(dlyBonus,11000)});
 }
-$("dlyBtn").addEventListener("click",dlyOpen);
-$("dBack").addEventListener("click",()=>dlyMain(true));
-$("dForm").addEventListener("submit",e=>{e.preventDefault();dlySend()});
-$("dIn").addEventListener("input",()=>{const v=parseGuess($("dIn").value);$("dPrev").textContent=v==null||!dly?"":"= "+dlyFmt(v)});
-function dlyMain(back){
- if(!back&&dly&&!$("dForm").classList.contains("hidden")){dlySend();return}
- dlyRun++;dly=null;$("mainBtn").disabled=false;toSetup(); /* offener Bonus-Versuch läuft weiter */
+$("dlyBtn").addEventListener("click",chalOpen);
+$("dBack").addEventListener("click",()=>chalMain(true));
+$("dForm").addEventListener("submit",e=>{e.preventDefault();chalGuess()});
+$("dIn").addEventListener("input",()=>{const v=parseGuess($("dIn").value);$("dPrev").textContent=v==null||!chal?"":"= "+chalFmt(v,chal.ans)});
+$("dRes").addEventListener("click",e=>{if(e.target.closest("#dRetry")&&chal&&!chal.busy)chalSend(chalRun,true)});
+function chalMain(back){ /* Hauptknopf: Schätzung abschicken, nächste Frage, sonst zurück */
+ if(!back&&chal&&!$("dForm").classList.contains("hidden")){chalGuess();return}
+ if(!back&&chal&&chal.rev){chalStep();return}
+ chalRun++;chal=null;$("mainBtn").disabled=false;toSetup(); /* offener alter Bonus-Versuch läuft weiter */
 }
 /* ---------- Fragenpakete ----------
    questions/packs.json listet die Pakete. free:true = für alle, sonst nur wenn freigeschaltet (hhc-packs,
@@ -1810,6 +1857,6 @@ $("packSeg").addEventListener("click",e=>{
 });
 /* ---------- Start ---------- */
 toSetup();
-loadPacks();coinSync();if(fbReady())dlyBonus(); /* offener Tagesbonus (zu früh, Neuladen): jetzt nachholen */
+loadPacks();coinSync();if(fbReady())dlyBonus(); /* offener Bonus der alten Frage des Tages (zu früh, Neuladen): jetzt nachholen */
 if(tutAuto&&!room&&!load("hhc-tut",false))tutStart(); /* ganz neu: Übungsrunde beim ersten Start; bestehende Nutzer bekommen sie nur über den Menüknopf */
 })();
