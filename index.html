@@ -79,6 +79,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .main:active{transform:translateY(2px);box-shadow:0 2px 0 #b9ad95}
 .main.warn{background:var(--red);color:#fff;box-shadow:0 4px 0 #8f1f1b}
 .ghost{background:transparent;color:var(--soft);text-decoration:underline;min-height:44px;padding:0 8px;font-size:14px}
+.lvg{display:flex;justify-content:flex-end;margin:-6px 0 2px}
 .row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 /* Setup */
 .intro{color:var(--soft);margin:10px 0 20px;max-width:60ch}
@@ -355,7 +356,7 @@ button.avb .av{width:36px;height:36px}
       <div class="opt"><span id="chipsLabel">Starting chips</span><div class="seg" id="chipsSeg"><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button></div></div>
     </div>
     <p class="money" data-i18n="playMoney">Play money only.</p>
-    <p class="money" style="opacity:.6">Version 16</p>
+    <p class="money" style="opacity:.6">Version 17</p>
   </section>
 
   <section id="hand" class="hand hidden">
@@ -365,6 +366,7 @@ button.avb .av{width:36px;height:36px}
   </section>
 
   <section id="guess" class="hidden">
+    <div class="lvg"><button type="button" class="ghost hidden" id="lvBtnG" data-i18n="lvBtn">Leave game</button></div>
     <div class="gwho" id="gWho"></div>
     <div class="card"><span class="pip">♠</span><div class="label" data-i18n="question">The question</div><div class="q" id="gQ"></div></div>
     <form id="guessForm"><label class="gl" for="gIn" data-i18n="yourGuess">Your guess</label>
@@ -406,6 +408,7 @@ button.avb .av{width:36px;height:36px}
     <h2 id="winner" style="font-size:24px;color:var(--gold)"></h2>
     <p data-i18n="endText">Final standings:</p>
     <ol class="ranking" id="ranking"></ol>
+    <button type="button" class="ghost hidden" id="endClose" data-i18n="mpClose">Close room</button>
   </section>
 
 </div>
