@@ -256,7 +256,7 @@ function potFx(){ /* Pot-Zahl poppt auf und leuchtet, nur wenn die angezeigte Za
  const b=document.querySelector("#table .potline b"),v=H.stage==="done"?0:pot(),id=H.id!=null?H.id:qi,p=potSeen,T=performance.now();
  potSeen={id,v,t0:p?p.t0:0,end:p?p.end:0};
  if(!b||!p||p.id!==id||RM())return;
- if(v>p.v){const d=fx?350:0;potSeen.t0=T+d;potSeen.end=T+d+600;b.classList.add("grow");b.style.animationDelay=d+"ms"} /* mit Chip-Flug: erst beim Ankommen */
+ if(v>p.v){const d=fx?500:0;potSeen.t0=T+d;potSeen.end=T+d+600;b.classList.add("grow");b.style.animationDelay=d+"ms"} /* mit Chip-Flug: erst beim Ankommen */
  else if(v===p.v&&T<p.end){b.classList.add("grow");b.style.animationDelay=(p.t0-T)+"ms"} /* Neuzeichnen mitten in der Animation: dort weitermachen */
 }
 function burst(host,x,y){ /* Ring und sechs Funken, mit dem Element mitgescrollt (der Bildschirm springt beim Aufdecken zur Antwort) */
@@ -1487,9 +1487,9 @@ $("roomPlayers").addEventListener("click",e=>{ /* Raum-Wartebildschirm: eigener 
 });
 /* --- Schnell-Reaktionen: rooms/CODE/react/UID = {k: Nummer 0-5, t: Serverzeit}. Nur im Raum (Solo hat kein Gegenüber).
    Die eigene Reaktion zeigt das Handy sofort selbst; die der anderen kommen über onValue (der Stand beim Beitreten zählt nicht, zu alte auch nicht).
-   Cooldown: Regel 3 s, App 3,2 s (Laufzeit-Schwankungen sollen nie an der Regel scheitern). --- */
+   Cooldown: Regel 3 s, App 3,5 s (Laufzeit-Schwankungen sollen nie an der Regel scheitern). --- */
 /* Emote-Figur „Holdi“: eigenes rundes Wesen, selbst gezeichnet (Inline-SVG, Körper in der Spielerfarbe); k = Nummer wie in den Regeln (0–5) */
-const RXN=6,RXMS=2200,RXCD=3500,RXGAP=3000; /* Anzeigedauer, eigener Sende-Cooldown, eingehend höchstens ein Emote je Spieler in 3 s */
+const RXN=6,RXMS=2200,RXCD=3500,RXGAP=2500; /* Anzeigedauer, eigener Sende-Cooldown, eingehend höchstens ein Emote je Spieler in 2,5 s (Luft für Netzschwankungen und ältere Versionen mit 3,2 s) */
 const MBODY="M40 13c15 0 25 11 25 27 0 17-10 28-25 28S15 57 15 40C15 24 25 13 40 13z";
 const mArm=d=>`<path class="mao" d="${d}"/><path class="ma" d="${d}"/>`;
 const MJOY='<path class="ml" d="M25 37q6-7 12 0M43 37q6-7 12 0"/>';
@@ -1518,8 +1518,9 @@ function rxSeat(uid){ /* Platz dieses Handys in der Spielerliste: Mensch mit r =
 /* Stummschalten einzelner Mitspieler: nur im Speicher und nur für diesen Raum-Code (Neuladen oder neuer Raum = alle wieder an) */
 let rxMc="",rxMs=new Set(),pmW=null,pmBack=null;
 const rxMuted=u=>!!room&&rxMc===room.code&&rxMs.has(u);
-function rxWho(i){const L=rxL(),p=L[i],hu=room.host?room.uid:room.hostUid;if(!p||p.b)return null;const u=p.r||hu;return u&&u!==room.uid?{u,n:p.n}:null} /* Platz i gehört zu einem anderen Handy? */
-function rxOthers(){const s=new Set(),o=[];rxL().forEach((_,i)=>{const w=rxWho(i);if(w&&!s.has(w.u)){s.add(w.u);o.push(w)}});return o} /* je anderes Handy einmal, mit dem ersten Namen */
+function rxWho(i){const L=rxL(),p=L[i],hu=room.host?room.uid:room.hostUid;if(!p||p.b)return null;const u=p.r||hu;if(!u||u===room.uid)return null;
+ return{u,n:L.filter(q=>q&&!q.b&&(q.r||hu)===u).map(q=>q.n).join(" & ")}} /* Platz i gehört zu einem anderen Handy? Name = alle Menschen dieses Handys (Stummschalten gilt je Handy) */
+function rxOthers(){const s=new Set(),o=[];rxL().forEach((_,i)=>{const w=rxWho(i);if(w&&!s.has(w.u)){s.add(w.u);o.push(w)}});return o} /* je anderes Handy einmal */
 function rxMute(u,n){
  if(rxMc!==room.code){rxMc=room.code;rxMs=new Set()}
  const m=!rxMs.has(u);if(m)rxMs.add(u);else rxMs.delete(u);toast(t(m?"rxPmMuted":"rxPmBack")(n));
@@ -1538,12 +1539,21 @@ function rxShow(uid,k){
  if(rxOff||!room||!(k>=0&&k<RXN)||uid!==room.uid&&rxMuted(uid))return; /* stummgeschaltet: weder Bild noch Ton */
  const{L,i}=rxSeat(uid),p=L[i],f=i>=0?look(L)[i][1]:myLook().f,b=document.createElement("div");
  const el=i<0?null:screen==="play"?document.querySelector(`#table .seat[data-i="${i}"]`):screen==="room"?document.querySelector(`#roomPlayers .pl:nth-child(${i+1})`):screen==="setup"?document.querySelector(`#players .pl:nth-child(${i+1})`):null;
- let x=innerWidth/2,y=90,dn=true;
- if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2;if(r.top>130){y=r.top-2;dn=false}else y=r.bottom+2} /* oben kein Platz: unter den Spieler */
  document.querySelectorAll(".rxb").forEach(o=>{if(o.dataset.u===uid)o.remove()});
- b.className="rxb"+(dn?" dn":"");b.dataset.u=uid;b.style.left=Math.max(56,Math.min(innerWidth-56,x))+"px";b.style.top=y+"px";
- b.innerHTML=`<div class="in">${rxHtml(k,f)}<span class="lb">${esc((el||!p?"":p.n+": ")+t("rxs")[k])}</span></div>`; /* ohne Platz am Bildschirm steht der Name dabei */
- document.body.appendChild(b);setTimeout(()=>b.remove(),RXMS+100);sfx.emote(k);
+ b.className="rxb";b.dataset.u=uid;b.style.left=b.style.top="0";
+ b.innerHTML=`<div class="in">${rxHtml(k,f)}<span class="lb">${esc((p?p.n+": ":"")+t("rxs")[k])}</span></div>`; /* Name immer dabei: der Absender ist auch bei engem Tisch klar */
+ document.body.appendChild(b);rxPlace(b,el);setTimeout(()=>b.remove(),RXMS+100);sfx.emote(k);
+}
+function rxPlace(b,el){ /* Figur (88 px) links, rechts, über oder unter dem Absender-Platz, mittig zu seiner Zeile: dort, wo Figur und Name am wenigsten andere Plätze und den Pot verdecken (bei Gleichstand seitlich) */
+ const W=b.offsetWidth||100,H=b.offsetHeight||110,L=b.querySelector(".lb").offsetWidth,cl=(v,a,z)=>Math.max(a,Math.min(z,v)),cx=v=>cl(v,W/2+4,innerWidth-W/2-4),cy=v=>cl(v,48,innerHeight-H+40);
+ let x=innerWidth/2,y=cy(110); /* x, y = Mitte der Figur (.rxb ist dort verankert, der Name hängt darunter) */
+ if(el){const r=el.getBoundingClientRect(),mx=r.left+r.width/2,my=r.top+r.height/2,os=[...el.parentNode.children].filter(o=>o!==el).map(o=>o.getBoundingClientRect()),pl=screen==="play"&&document.querySelector("#table .potline");
+  if(pl)os.push(pl.getBoundingClientRect());let best=1/0;
+  const ov=(l,t,w,h)=>os.reduce((a,o)=>a+Math.max(0,Math.min(l+w,o.right)-Math.max(l,o.left))*Math.max(0,Math.min(t+h,o.bottom)-Math.max(t,o.top)),0);
+  [[r.left-28,my],[r.right+28,my],[mx,r.top-2-H+44],[mx,r.bottom+46]].forEach(([u,v])=>{u=cx(u);v=cy(v);
+   const s=ov(u-44,v-44,88,88)+ov(u-L/2,v+46,L,H-90);
+   if(s<best-1){best=s;x=u;y=v}})}
+ b.style.left=cx(x)+"px";b.style.top=y+"px";
 }
 function reactListen(){
  const r=room;r.rx={};r.rxT={};r.rxInit=false;r.srv=0;
@@ -1560,28 +1570,32 @@ function rxSend(k){
  room.F.set(R("react/"+room.uid),{k,t:room.F.serverTimestamp()}).catch(()=>{});
 }
 function rxDraw(){
+ const a=document.activeElement,fk=$("rxBar").contains(a)&&["k","pm","mute"].find(n=>a.dataset[n]!=null),fv=fk&&a.dataset[fk]; /* Fokus über das Neuzeichnen retten (Tastatur) */
  const cool=Date.now()<rxCool,{L,i}=rxSeat(room.uid),f=i>=0?look(L)[i][1]:myLook().f,os=rxOthers();
  $("rxBar").innerHTML=`<div class="rxgrid">`+RXM.map((_,k)=>`<button type="button" data-k="${k}"${cool?" disabled":""} aria-label="${esc(t("rxs")[k])}">${rxHtml(k,f,true)}<span>${esc(t("rxs")[k])}</span></button>`).join("")+`</div>`+
   (os.length?`<div class="rxpm" role="group" aria-labelledby="rxPmH"><b id="rxPmH">${esc(t("rxPmT"))}</b><div>${os.map(o=>`<button type="button" data-pm="${esc(o.u)}"></button>`).join("")}</div></div>`:"")+
   `<button type="button" class="rxmute" role="switch" aria-checked="false" data-mute="1">${esc(t("rxOff"))}</button>`;
  $("rxBar").querySelectorAll("[data-pm]").forEach(b=>pmBtn(b,os.find(o=>o.u===b.dataset.pm)));
+ if(fk){const n=[...$("rxBar").querySelectorAll("button")].find(o=>o.dataset[fk]===fv&&!o.disabled)||$("rxBar").querySelector("button:not([disabled])");if(n)n.focus()}
 }
 function rxUpdate(){ /* Knopf und Leiste: nur im Raum und nicht im Setup; stumm = Leiste und Reaktionen weg, Knopf bleibt als Weg zurück */
  const on=!!room&&screen!=="setup",open=on&&!rxOff&&rxOpen,b=$("rxBtn");
  b.classList.toggle("hidden",!on);b.classList.toggle("off",rxOff);b.classList.toggle("cool",Date.now()<rxCool);
  b.setAttribute("aria-label",t(rxOff?"rxOnBtn":"rxBtn"));b.setAttribute("aria-expanded",String(open));
+ if(!open&&$("rxBar").contains(document.activeElement)&&on)b.focus(); /* Leiste zu: Fokus zurück auf den Knopf */
  $("rxBar").classList.toggle("hidden",!open);if(open)rxDraw();
  if(!on||rxOff){document.querySelectorAll(".rxb").forEach(o=>o.remove());pmClose()}
 }
 $("rxBtn").addEventListener("click",()=>{if(!room)return;
- if(rxOff){rxOff=false;store("hhc-rxoff",false);toast(t("rxOnT"))}else rxOpen=!rxOpen;rxUpdate()});
+ if(rxOff){rxOff=false;store("hhc-rxoff",false);toast(t("rxOnT"))}else rxOpen=!rxOpen;rxUpdate();
+ if(rxOpen){const f=$("rxBar").querySelector("button:not([disabled])");if(f)f.focus()}}); /* Leiste auf: Fokus aufs erste Emote (die Leiste steht im DOM vor dem Knopf) */
 $("rxBar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.mute){rxOff=true;rxOpen=false;store("hhc-rxoff",true);toast(t("rxOffT"));rxUpdate()}
  else if(b.dataset.pm){const o=rxOthers().find(x=>x.u===b.dataset.pm);if(o){rxMute(o.u,o.n);pmBtn(b,o)}}
  else rxSend(+b.dataset.k)});
 $("table").addEventListener("click",e=>{const s=e.target.closest(".seat");if(!s||!room||rxOff)return;const o=rxWho(+s.dataset.i);if(o)pmOpen(o,s)}); /* Tipp auf den Platz eines Mitspielers: Emotes von ihm stumm/wieder an */
 $("rxPm").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!pmW)return;if(b.dataset.t)rxMute(pmW.u,pmW.n);pmClose()});
-document.addEventListener("keydown",e=>{if(pmW&&e.key==="Escape"){e.preventDefault();pmClose()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)return;if(pmW){e.preventDefault();pmClose()}else if(rxOpen){e.preventDefault();rxOpen=false;rxUpdate()}}); /* Escape: erst das Platz-Fenster, dann die Leiste */
 document.addEventListener("click",e=>{if(rxOpen&&!e.target.closest("#rxBar,#rxBtn")){rxOpen=false;rxUpdate()}if(pmW&&!e.target.closest("#rxPm,#table .seat"))pmClose()});
 /* --- Bedienelemente --- */
 $("mpHost").addEventListener("click",()=>{if(!room)openRoom()});
