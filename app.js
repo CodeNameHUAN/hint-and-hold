@@ -22,10 +22,13 @@ const T={
   roundDone:r=>r===4?"Betting done · answer coming up":`Betting round ${r} done · hint ${r} coming up`,
   showdown:"Showdown",wins:(n,c)=>`${n} wins ${c}`,split:"Pot split",foldWin:n=>`Everyone else folded · ${n} takes the pot`,
   folded:"folded",broke:n=>`${n} is out of chips`,off2:"off by",exact:"spot on!",
-  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coinInfo:()=>`Your bank pays the starting chips of the first person in the list, and the final stack goes back in. Free top-up to ${chips(COIN.DAY)} every day, nothing to buy.`,noCoins:()=>`Not enough ${CUR.en} for this starting stack. Your bank fills up again tomorrow!`,coinAd:n=>`Watch a short clip: +${n} ${CUR.sym}`,packs:"Question packs",
+  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",offline:"offline",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coinInfo:()=>`Your bank pays the starting chips of the first person in the list, and the final stack goes back in. Free top-up to ${chips(COIN.DAY)} every day, nothing to buy.`,noCoins:()=>`Not enough ${CUR.en} for this starting stack. Your bank fills up again tomorrow!`,coinAd:n=>`Watch a short clip: +${n} ${CUR.sym}`,packs:"Question packs",
   bankRule:()=>`Bank: every day you get ${chips(COIN.DAY)} ${CUR.en} (${CUR.sym}) for free. Your starting chips come out of your bank, your final stack goes back in. ${CUR.en} have no money value and can never be bought.`,
   kickRule:"Cheating? In room mode, the phones at the table can vote a player off. The majority of the other phones decides, and that player's chips are gone.",
-  lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`},
+  lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`,
+  copied:"Copied",hostMe:"The host is gone. Your phone runs the game now.",hostNew:n=>`The host is gone. ${n} runs the game now.`,hostOther:"Another phone ran the game while you were away. You keep playing at your seat.",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
+  rxTitle:"Quick reactions",rxBtn:"Send a reaction",rxOnBtn:"Reactions are off. Tap to turn on",rxs:["Poker face","All in!","Shades bluff","Cards away","Eye roll","Nice hand"],rxOff:"Reactions off",rxOnT:"Reactions on",rxOffT:"Reactions off",
+  avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"]},
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
   rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Die Frage steht für alle sichtbar auf dem Bildschirm. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Zwei Spieler zahlen automatisch Small und Big Blind, die Plätze wandern mit jeder Frage weiter.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde. Sobald alle gehandelt haben, deckt die App den nächsten Tipp automatisch auf.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat, die gewählte Rundenzahl gespielt ist oder die Fragen ausgehen. Eine Runde ist eine Frage.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy rechnet und deckt die Tipps auf.","Im Raum hat jeder Zug ein Zeitlimit (30 s, wenn der Timer aus ist). Läuft es ab, schiebt die App für dich, oder steigt aus, wenn du zahlen müsstest.","Vor dem Spiel kannst du Fragenkategorien wählen (Standard: alle). Im Raum wählt der Gastgeber, die anderen sehen die Auswahl."],
@@ -43,10 +46,13 @@ const T={
   roundDone:r=>r===4?"Setzen beendet · Antwort kommt":`Setzrunde ${r} beendet · Tipp ${r} kommt`,
   showdown:"Showdown",wins:(n,c)=>`${n} gewinnt ${c}`,split:"Pot wird geteilt",foldWin:n=>`Alle anderen sind ausgestiegen · ${n} gewinnt den Pot`,
   folded:"ausgestiegen",broke:n=>`${n} hat keine Chips mehr`,off2:"daneben um",exact:"genau richtig!",
-  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coinInfo:()=>`Deine Bank zahlt die Startchips für den ersten Menschen in der Liste, der Endstand geht zurück. Jeden Tag gratis aufgefüllt auf ${chips(COIN.DAY)}, kaufen kann man nichts.`,noCoins:()=>`Nicht genug ${CUR.de} für diese Startchips. Morgen füllt sich deine Bank wieder auf!`,coinAd:n=>`Kurzen Clip ansehen: +${n} ${CUR.sym}`,packs:"Fragenpakete",
+  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",offline:"offline",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coinInfo:()=>`Deine Bank zahlt die Startchips für den ersten Menschen in der Liste, der Endstand geht zurück. Jeden Tag gratis aufgefüllt auf ${chips(COIN.DAY)}, kaufen kann man nichts.`,noCoins:()=>`Nicht genug ${CUR.de} für diese Startchips. Morgen füllt sich deine Bank wieder auf!`,coinAd:n=>`Kurzen Clip ansehen: +${n} ${CUR.sym}`,packs:"Fragenpakete",
   bankRule:()=>`Bank: Jeden Tag gibt es ${chips(COIN.DAY)} ${CUR.de} (${CUR.sym}) geschenkt. Die Startchips kommen aus deiner Bank, dein Endstand geht wieder hinein. ${CUR.de} haben keinen Geldwert und können nie gekauft werden.`,
   kickRule:"Schummelt jemand? Im Raum-Modus können die Handys am Tisch einen Spieler rauswerfen. Die Mehrheit der anderen Handys entscheidet, seine Chips sind dann weg.",
-  lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`}
+  lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`,
+  copied:"Kopiert",hostMe:"Der Gastgeber ist weg. Dein Handy rechnet jetzt das Spiel.",hostNew:n=>`Der Gastgeber ist weg. ${n} rechnet jetzt das Spiel.`,hostOther:"Ein anderes Handy hat übernommen, während du weg warst. Du spielst auf deinem Platz weiter.",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
+  rxTitle:"Schnell-Reaktionen",rxBtn:"Reaktion senden",rxOnBtn:"Reaktionen sind aus. Zum Einschalten tippen",rxs:["Pokerface","All-in!","Sonnenbrille","Karten weg","Augenrollen","Nice Hand"],rxOff:"Reaktionen aus",rxOnT:"Reaktionen an",rxOffT:"Reaktionen aus",
+  avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"]}
 };
 
 /* ---------- Native Funktionen (Capacitor), mit Web-Fallback ---------- */
@@ -168,7 +174,7 @@ const awake={
 };
 
 /* ---------- Zustand ---------- */
-const COLORS=["#d4312c","#1f5fbf","#2b2b2b","#7b3fa0","#c77a12","#138a8a","#b8336a","#4d7a1f"];
+const COLORS=["#d4312c","#2f6fd6","#8a4fb5","#12898a","#d0457f","#4f9a2a","#6b7480","#a8651f"]; /* rot, blau, lila, türkis, pink, grün, grau, braun: auf dem Filz gut unterscheidbar (Reihenfolge = Namen in T.cols) */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -189,7 +195,39 @@ const pName=i=>players[i]?players[i].n:"";
 const isBot=i=>!!(players[i]&&players[i].b);
 const isRemote=i=>!!(players[i]&&players[i].r); /* r: Spieler auf eigenem Handy (Raum-Modus) */
 const storeP=()=>store("hhc-players",players.filter(p=>!p.r));
-const pColor=i=>COLORS[i%COLORS.length];
+/* ---------- Avatare und Farben ----------
+   Eigene kleine SVG-Figuren (0-9 Menschen, 10-12 Bots je Stufe) in der Spielerfarbe. p.a = Avatar, p.f = Farbe (Index in COLORS);
+   fehlt eine Angabe (alte gespeicherte Spieler, Bots), vergibt look() automatisch den nächsten freien Wert. */
+const AVN=10,okN=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
+const AV_BASE='<path class="f" d="M10 33c0-6 4.5-8.5 10-8.5s10 2.5 10 8.5z"/><circle class="f" cx="20" cy="16.5" r="7.5"/>',
+ AV_EYES='<circle class="e" cx="17" cy="16" r="1.2"/><circle class="e" cx="23" cy="16" r="1.2"/>';
+const AVS=[
+ AV_BASE+AV_EYES+'<path class="e" d="M16.5 20.2h7v1.3h-7z"/>', /* 0 Pokerface */
+ AV_BASE+'<path class="k" d="M12.5 13.5h15v3.4c0 1.7-1.2 2.4-2.6 2.4h-2.3c-1.2 0-2-.8-2.2-2.2h-1.8c-.2 1.4-1 2.2-2.2 2.2h-2.3c-1.4 0-2.6-.7-2.6-2.4z"/><path class="es" d="M17 21.6q3 2 6 0"/>', /* 1 Sonnenbrille */
+ AV_BASE+AV_EYES+'<path class="g" d="M13.5 12.5c0-4.5 2-7 6.5-7s6.5 2.5 6.5 7z"/><path class="g" d="M8.5 13c4 2.4 19 2.4 23 0-.8 2.6-5 3.8-11.500 3.800S9.300 15.600 8.500 13z"/><path class="es" d="M17 21.4q3 2 6 0"/>', /* 2 Cowboy */
+ AV_BASE+AV_EYES+'<rect class="k" x="14" y="3.500" width="12" height="9" rx="1"/><rect class="k" x="11" y="11.500" width="18" height="2.600" rx="1.300"/><path class="e" d="M15.500 20.500c1.500-1.300 3-1.300 4.500 0 1.500-1.300 3-1.300 4.500 0-1.500 2-3 2-4.500.8-1.500 1.200-3 1.200-4.500-.8z"/>', /* 3 Zylinder */
+ AV_BASE+AV_EYES+'<path class="g" d="M12.300 14c.6-4.500 3.600-6.500 7.700-6.500s7.100 2 7.700 6.500z"/><path class="g" d="M19 13.300h11.500c0 1.800-2 2.800-5.200 2.800H19z"/><path class="es" d="M17 21.4q3 2 6 0"/>', /* 4 Schirmmütze */
+ AV_BASE+AV_EYES+'<path class="g" d="M12.500 11.800l1.200-6.300 3.800 3.600 2.500-4.600 2.500 4.600 3.800-3.600 1.200 6.300z"/><path class="es" d="M17 21.400q3 2 6 0"/>', /* 5 Krone */
+ '<path class="f" d="M10 33c0-6 4.500-8.500 10-8.500s10 2.500 10 8.500z"/><path class="f" d="M12 13.500L12.800 4.500 19 9h2l6.200-4.500.8 9z"/><circle class="f" cx="20" cy="17" r="7.500"/><circle class="e" cx="17" cy="16" r="1.200"/><circle class="e" cx="23" cy="16" r="1.200"/><path class="e" d="M18 19.800h4l-2 2.400z"/>', /* 6 Fuchs */
+ '<rect class="f" x="11" y="5.500" width="18" height="27" rx="2.500"/><path class="e" d="M20 10.500c-4.500 3.800-6.500 6.200-6.500 8.500a3 3 0 0 0 5.200 2c-.2 2.200-.8 3.200-1.800 4.500h6.200c-1-1.300-1.600-2.300-1.800-4.500a3 3 0 0 0 5.200-2c0-2.300-2-4.700-6.500-8.500z"/>', /* 7 Pik-Ass */
+ '<g class="f"><rect x="10" y="24.500" width="20" height="6.500" rx="3.200"/><rect x="10" y="17.500" width="20" height="6.500" rx="3.200"/><rect x="10" y="10.500" width="20" height="6.500" rx="3.200"/></g><path class="es" d="M14 27.800h2.500M18.800 27.800h2.500M23.500 27.800H26M14 20.800h2.500M18.800 20.800h2.500M23.500 20.800H26M14 13.800h2.500M18.800 13.800h2.500M23.500 13.800H26"/>', /* 8 Chipstapel */
+ '<rect class="f" x="9.500" y="9.500" width="21" height="21" rx="5"/><circle class="e" cx="14.500" cy="14.500" r="1.800"/><circle class="e" cx="25.500" cy="14.500" r="1.800"/><circle class="e" cx="20" cy="20" r="1.800"/><circle class="e" cx="14.500" cy="25.500" r="1.800"/><circle class="e" cx="25.500" cy="25.500" r="1.800"/>', /* 9 Würfel */
+ '<path class="es" d="M20 12.500V7.500"/><circle class="e" cx="20" cy="6.500" r="2"/><circle class="f" cx="20" cy="21" r="10"/><circle class="e" cx="16.300" cy="20" r="2.100"/><circle class="e" cx="23.700" cy="20" r="2.100"/><path class="es" d="M16.500 25.500q3.500 2 7 0"/>', /* 10 Bot Anfänger: rund, eine Antenne */
+ '<path class="es" d="M15.500 12.500L13.500 7.500M24.500 12.500L26.500 7.500"/><circle class="e" cx="13.300" cy="7" r="1.800"/><circle class="e" cx="26.700" cy="7" r="1.800"/><rect class="f" x="10.500" y="12" width="19" height="17" rx="4.500"/><rect class="e" x="14.500" y="17.500" width="4" height="4" rx=".8"/><rect class="e" x="21.500" y="17.500" width="4" height="4" rx=".8"/><path class="es" d="M15.500 25.500h9"/>', /* 11 Bot Mittel: eckig, zwei Antennen */
+ '<path class="g" d="M13.500 12.500l1.500-5 5 3.500 5-3.500 1.500 5z"/><rect class="f" x="10.500" y="12" width="19" height="17" rx="4.500"/><rect class="k" x="12.500" y="16.500" width="15" height="6.500" rx="3.200"/><circle class="g" cx="17" cy="19.700" r="1.700"/><circle class="g" cx="23" cy="19.700" r="1.700"/><path class="es" d="M16 26.200h8"/>' /* 12 Bot Profi: Visier und Krone */
+];
+/* look: je Platz [Avatar, Farbe]. Bots: fester Avatar je Stufe. Doppelte Farben bekommt nur der erste, die anderen rücken auf die nächste freie. */
+function look(L){
+ L=L||players;const ua=new Set(),seen=new Set();
+ L.forEach(p=>{if(!p.b&&okN(p.a,AVN))ua.add(p.a)});
+ const fa=[...Array(AVN).keys()].filter(x=>!ua.has(x)),fx=L.map(p=>{if(!okN(p.f,COLORS.length)||seen.has(p.f))return -1;seen.add(p.f);return p.f}),
+  ff=[...Array(COLORS.length).keys()].filter(x=>!seen.has(x));let ia=0,ic=0;
+ return L.map((p,i)=>[p.b?9+(+p.b||1):okN(p.a,AVN)?p.a:fa.length?fa[ia++%fa.length]:i%AVN,fx[i]>=0?fx[i]:ff.length?ff[ic++%ff.length]:i%COLORS.length]);
+}
+const avHtml=(a,f,cls)=>`<svg class="av${cls?" "+cls:""}" viewBox="0 0 40 40" style="--c:${COLORS[f]}" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18.500"/>${AVS[a]}</svg>`;
+const avOf=(i,cls,L)=>{const k=look(L)[i]||[0,0];return avHtml(k[0],k[1],cls)};
+const pColor=i=>COLORS[(look()[i]||[0,i%COLORS.length])[1]];
+const myLook=()=>{let v=load("hhc-myav",null);if(!(v&&okN(v.a,AVN)&&okN(v.f,COLORS.length))){v={a:Math.floor(Math.random()*AVN),f:Math.floor(Math.random()*COLORS.length)};store("hhc-myav",v)}return v}; /* eigener Avatar fürs Handy im Raum, beim ersten Mal zufällig, danach gemerkt */
 function pool(){ /* Fragen: Paket-Auswahl, dazu der Kategorien-Filter (catSel leer = alle) */
  const sel=ALL.filter(x=>packSel.includes(x.pack)),s0=sel.length?sel:ALL,cf=catSel.length?s0.filter(x=>catSel.includes(x.category)):s0,src=cf.length?cf:s0,p=src.filter(x=>x.lang===lang);return p.length?p:src}
 const fmt=n=>n.toLocaleString(lang==="de"?"de-DE":"en-US",{maximumFractionDigits:3,useGrouping:Math.abs(n)>=10000});
@@ -233,6 +271,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);if(typeof v==="string")el.textContent=v});
  document.querySelectorAll("[data-i18n-lv]").forEach(el=>el.textContent=t("lv")[+el.dataset.i18nLv]);
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+ document.querySelectorAll("[data-i18n-al]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.i18nAl)));
  $("rulesList").innerHTML=[...t("rulesList"),t("bankRule")(),t("kickRule")].map(r=>`<li>${esc(r)}</li>`).join("");
  $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());renderCoins();renderPacks();renderCats();
  seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("roundsSeg",String(rounds));seg("chipsSeg",String(startChips));seg("soundSeg",soundOn?"1":"0");seg("musicSeg",musicOn?"1":"0");
@@ -265,10 +304,10 @@ function renderTimer(){
 
 /* ---------- Bildschirme ---------- */
 function renderPlayers(){
- $("players").innerHTML=players.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.k?` <i class="tag red">${esc(t("out"))}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
+ $("players").innerHTML=players.map((p,i)=>`<div class="pl">${p.b||p.r?`<i class="avb">${avOf(i)}</i>`:`<button type="button" class="avb" data-av="${i}" aria-label="${esc(t("avBtn")(p.n))}">${avOf(i)}</button>`}<span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.k?` <i class="tag red">${esc(t("out"))}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>${offSeat(i)?` <i class="tag off">${esc(t("offline"))}</i>`:""}`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
 }
 function show(s){
- screen=s;
+ screen=s;rxUpdate();
  for(const id of ["setup","hand","guess","play","end","room"])$(id).classList.toggle("hidden",id!==s);
  window.scrollTo(0,0);
 }
@@ -419,15 +458,15 @@ function botAct(i){
 /* ---------- Spieltisch ---------- */
 function renderTable(){soundDiff();renderKick();
  if(!H){$("table").innerHTML="";return}
- const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"");
+ const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"")+(offSeat(i)?`<i class="tag off">${esc(t("offline"))}</i>`:"");
  $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
-  H.inHand.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.folded[i]?" out":""}"><i class="c" style="--c:${pColor(i)}"></i><span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
+  H.inHand.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.folded[i]?" out":""}${offSeat(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
 }
 function renderResult(){
  const rows=[...H.inHand].sort((a,b)=>(H.folded[a]-H.folded[b])||(dist(H.guess[a])-dist(H.guess[b])));
  $("result").innerHTML=`<div class="label">${t("showdown")}</div><p class="rnote">${esc(H.note)}</p>`+rows.map(i=>{
   const d=dist(H.guess[i]),g=H.guess[i];
-  return `<div class="rrow${H.folded[i]?" out":""}${H.won&&H.won[i]?" win":""}"><i class="c" style="--c:${pColor(i)}"></i><span class="nm">${esc(pName(i))}</span>`+
+  return `<div class="rrow${H.folded[i]?" out":""}${H.won&&H.won[i]?" win":""}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>`+
   `<span class="gv">${esc(showVal(g))}</span><small>${H.folded[i]?t("folded"):d===0?t("exact"):isFinite(d)?esc(t("off2")+" "+fmt(d)):""}</small>`+
   `<b>${H.won&&H.won[i]?"+"+chips(H.won[i]):""}</b></div>`}).join("");
  $("result").classList.remove("hidden");
@@ -441,7 +480,7 @@ function renderPlay(){
  if(H.stage==="intro")bar(t("guessIntro"),t("enterGuesses"));
  else if(H.stage==="bet"){
   const i=H.turn,toCall=H.cur-H.bet[i],st=G.stack[i];
-  if(isRemote(i)){bar(t("botThinks")(pName(i)),"");return}
+  if(isRemote(i)){bar(t("botThinks")(pName(i)),"");if(offSeat(i))setTimeout(awayTick,400);return} /* abwesend: Gastgeber-Handy handelt für ihn */
   if(isBot(i)){bar(t("botThinks")(pName(i)),"");$("acts").classList.add("hidden");$("peekBtn").classList.add("hidden");botTurn();return}
   bar(`${t("turn")(pName(i))} · ${t("round")(r)}`,"");
   $("callBtn").textContent=toCall<=0?t("check"):toCall>=st?`${t("allin")} ${chips(st)}`:t("call")(chips(toCall));
@@ -493,19 +532,19 @@ function toGuess(){
 function submitGuess(){
  const v=parseGuess($("gIn").value);
  if(v==null){$("gPrev").textContent=t("enterNumber");$("gIn").focus();return}
- H.guess[H.order[H.gi]]=v;$("gIn").value="";$("gIn").blur();sfx.lock();haptic.tap();H.gi++;
+ H.guess[H.order[H.gi]]=v;if(room&&room.host&&G&&H.order[H.gi]===G.own){const h=H.id;room.F.set(R("guess/"+room.uid),{h,v}).then(()=>room&&room.F.set(R("in/"+room.uid),h)).catch(()=>{})} /* eigener Platz: wie ein Gast hinterlegen, damit ein neuer Gastgeber sie beim Showdown lesen kann */$("gIn").value="";$("gIn").blur();sfx.lock();haptic.tap();H.gi++;
  if(H.gi<H.order.length){guessHand();return}
  show("play");afterGuesses();
 }
 function open(i){const s=$("s"+i);s.classList.add("open");setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"center"}),120)}
 function endGame(){
- stopTimer();awake.off();cashOut();started=false;show("end");
+ stopTimer();awake.off();if(!(room&&room.host&&room.conn===false))cashOut();started=false;show("end");
  endView();bar("",t("newGame"));
 }
 function endView(){ /* Endstand und Sieger (am Gastgeber- und am Gast-Handy gleich); bei gleichem Stand: Gleichstand statt Sieger */
  const sk=i=>G.stack[i]||0,rank=players.map((_,i)=>i).sort((a,b)=>sk(b)-sk(a)),top=rank.filter(i=>sk(i)===sk(rank[0]));
  $("winner").textContent=top.length>1?t("tie")(top.map(pName).join(", ")):t("winner")(pName(rank[0]));
- $("ranking").innerHTML=rank.map(i=>`<li><i class="c" style="--c:${pColor(i)}"></i><span class="nm">${esc(pName(i))}</span><b>${chips(sk(i))}</b></li>`).join("");
+ $("ranking").innerHTML=rank.map(i=>`<li>${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span><b>${chips(sk(i))}</b></li>`).join("");
 }
 function nextQuestion(){
  qi++;
@@ -522,8 +561,8 @@ function newGame(){
  Q=pool();order=shuffle(Q.map((_,i)=>i));qi=0;dealer=Math.max(0,players.findIndex(p=>!p.b));started=true;
  G={id:Date.now(),stack:players.map(()=>startChips),own,paid:own>=0};H=null;awake.on();toPlay();
 }
-function cashOut(){if(G&&G.paid&&!client()){G.paid=false;coinAdd(G.stack[G.own]||0)}} /* Endstand des eigenen Spielers zurück in die Bank */
-const invalidate=()=>{if(started)cashOut();started=false;order=[];H=null};
+function cashOut(){if(client())return;store("hhc-game",null);if(G&&G.paid){G.paid=false;coinAdd(G.stack[G.own]||0)}} /* Endstand des eigenen Spielers zurück in die Bank; gemerkter Raum-Spielstand weg */
+const invalidate=()=>{if(started)cashOut();if(!client())store("hhc-game",null);started=false;order=[];H=null};
 
 /* ---------- Ereignisse ---------- */
 $("mainBtn").addEventListener("click",()=>{
@@ -599,6 +638,7 @@ if(native&&P.App)P.App.addListener("backButton",()=>{if(client())return;if(scree
    Gastgeber-Handy rechnet alles (Chips, Bots, Reihenfolge) und veröffentlicht unter rooms/CODE/pub einen
    Spielstand ohne Geheimnisse. Mitspieler schreiben nur ihre Schätzung (guess, erst ab Showdown lesbar)
    und ihre Aktion (act, nur für den Gastgeber lesbar). Regeln: database.rules.json im Repo. */
+let rxOff=load("hhc-rxoff",false)===true,rxOpen=false,rxCool=0; /* Schnell-Reaktionen: stumm (hhc-rxoff), Leiste offen, Cooldown bis */
 let myGame=null,room=null,myGuess={h:0,v:null},fbP=null,pubQ=false,remoteSnap={},lastPub=null,lastHid=0,guessHid=0;
 function client(){return !!(room&&!room.host)}
 const emu=/[?&]emu\b/.test(location.search);
@@ -624,36 +664,175 @@ function renderMp(){
  const on=!!(room&&room.host);
  $("mpIdle").classList.toggle("hidden",on);$("mpOn").classList.toggle("hidden",!on);
  if(on)$("mpCodeShow").textContent=room.code;
+ {const v=myLook();$("mpAv").innerHTML=avHtml(v.a,v.f)}
+ rxUpdate();
 }
 /* --- Gastgeber --- */
 async function openRoom(code){
  mpMsg(t("mpConn"));
  try{
   const c=await fb();
+  if(code)await packsP; /* Wiederverbinden: Fragen müssen da sein, um den gemerkten Spielstand herzustellen */
   room={host:true,F:c.F,db:c.db,uid:c.uid,code:code||"",unsub:[],kv:{},banned:{}};
-  if(code){const h=await c.F.get(R("host"));if(h.val()!==c.uid)throw 0}
+  if(code){const h=await c.F.get(R("host"));if(!h.exists())throw 0;
+   if(h.val()!==c.uid){ /* ein anderes Handy hat übernommen: als Mitspieler zurück, gemerkter Stand wird zum Gast-Spiel (Startchips nicht noch einmal) */
+    room=null;const s=load("hhc-game",null),ok=s&&s.c===code&&s.G&&s.G.own>=0&&Array.isArray(s.players)&&s.players[s.G.own];
+    if(ok&&s.G.paid)store("hhc-mygame",{c:code,g:s.G.id,s:s.G.stack[s.G.own]||0});store("hhc-game",null);
+    toast(t("hostOther"),4000);joinRoom(code,ok?s.players[s.G.own].n:load("hhc-myname","")||"?");return}}
   else for(let k=0;;k++){room.code=newCode();
    try{await c.F.set(R(),{host:c.uid,t:c.F.serverTimestamp()});break}catch(e){if(k>4)throw e}}
   store("hhc-room",{c:room.code,h:1});
-  room.unsub.push(c.F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}schedulePub()}));
-  room.unsub.push(c.F.onValue(R("in"),s=>{room.ins=s.val()||{};if(H&&H.stage==="wait")afterGuesses()}));
-  room.unsub.push(c.F.onValue(R("act"),s=>onActs(s.val()||{})));
-  room.unsub.push(c.F.onValue(R("kick"),s=>{room.kv=s.val()||{};kickCheck()}));
+  if(code)restoreGame(code);else store("hhc-game",null);
+  presence();hostListen();
   mpMsg("");renderMp();schedulePub();
- }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":t("mpErr"));renderMp()}
+ }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":t("mpErr"));
+  if(code){const s=load("hhc-game",null);store("hhc-game",null);if(s&&s.c===code&&s.G&&s.G.paid)coinAdd(s.G.stack[s.G.own]||0)} /* Raum weg: letzter eigener Stand zurück in die Bank, normaler Start */
+  renderMp()}
+}
+/* Gastgeber-Spielstand lokal merken (hhc-game), damit ein Neuladen das Spiel nicht beendet. Fragen als id|lang, Rest wie im Speicher. */
+function saveGame(){
+ if(!room||!room.host)return;if(!started||!G){store("hhc-game",null);return}
+ store("hhc-game",{c:room.code,players,G,H,qs:Q.map(x=>x.id+"|"+x.lang),order,qi,dealer,phase,sc:startChips,rn:rounds,ban:room.banned});
+}
+function restoreGame(code){
+ const s=load("hhc-game",null);if(!s||s.c!==code||!s.G||!Array.isArray(s.qs))return;
+ const by={};ALL.forEach(x=>by[x.id+"|"+x.lang]=x);const q=s.qs.map(k=>by[k]);
+ if(!q.length||q.some(x=>!x)||!q[s.order[s.qi]]){if(s.G.paid)coinAdd(s.G.stack[s.G.own]||0);store("hhc-game",null);return} /* Fragen fehlen: Stand zurück in die Bank */
+ Q=q;order=s.order;qi=s.qi;dealer=s.dealer;phase=s.phase||0;players=s.players;G=s.G;H=s.H;startChips=s.sc;rounds=s.rn;room.banned=s.ban||{};started=true;
+ if(!H){toSetup();return} /* zwischen zwei Fragen: Weiterspielen wie gewohnt */
+ resumeHand();
+}
+function resumeHand(open){ /* laufende Hand am Gastgeber-Handy wieder aufnehmen (nach Neuladen oder Übernahme); open: offene Felder, sonst nach phase */
+ const qq=Q[order[qi]];show("play");awake.on();
+ $("qCount").innerHTML=esc(t("qCount")(qi+1,roundTotal())).replace(/(\d+)/g,"<b>$1</b>");$("qText").textContent=qq.q;$("result").classList.add("hidden");
+ buildSlots(qq);(open||[0,1,2,3].slice(0,Math.min(phase,4))).forEach(i=>{const e=$("s"+i);if(e)e.classList.add("open")});
+ if(H.stage==="bet"){startTimer();renderPlay()}
+ else if(H.stage==="reveal"){renderPlay();autoReveal()}
+ else if(H.stage==="busy"&&H.revealed){H.revealed=false;finishHand()}
+ else if(H.stage==="busy"||H.stage==="wait")afterGuesses();
+ else{renderPlay();if(H.stage==="done")renderResult()}
+}
+/* --- Anwesenheit: rooms/CODE/on/UID = true solange verbunden; bricht die Verbindung ab, setzt der Server false (onDisconnect).
+   Alle Handys lesen on; abwesend heißt false seit mehr als GRACE ms. Das Gastgeber-Handy handelt dann für den Spieler. --- */
+const GRACE=5000,HGRACE=20000; /* HGRACE: so lange darf der Gastgeber weg sein, dann übernimmt ein anderes Handy */
+function presence(){
+ const r=room,ref=R("on/"+r.uid);r.on=r.on||{};r.offAt=r.offAt||{}; /* nach einer Übernahme bleibt bekannt, wer seit wann weg ist */
+ r.unsub.push(r.F.onValue(r.F.ref(r.db,".info/connected"),s=>{r.conn=s.val()===true;
+  if(r.conn)r.F.onDisconnect(ref).set(false).then(()=>r.F.set(ref,true)).catch(()=>{});
+  if(r.conn&&r.host&&G&&G.paid&&!started)r.F.get(R("host")).then(h=>{if(room===r&&r.host&&h.val()===r.uid)cashOut()}).catch(()=>{})})); /* ohne Verbindung beendetes Spiel: erst jetzt gutschreiben, wenn ich noch Gastgeber bin */
+ r.unsub.push(r.F.onValue(R("on"),s=>{if(room===r)onPresence(s.val())}));
+ reactListen();
+}
+function presenceOff(){ /* Raum verlassen: kein false mehr vom Server, eigener Eintrag false (Raum weg: Regeln lehnen ab, egal) */
+ const ref=R("on/"+room.uid);room.F.onDisconnect(ref).cancel().catch(()=>{});room.F.set(ref,false).catch(()=>{});
+}
+function onPresence(v){
+ const r=room,now=Date.now();r.on=v||{};
+ Object.keys(r.on).forEach(u=>{if(r.on[u]===false){if(!r.offAt[u]){r.offAt[u]=now;setTimeout(awayTick,GRACE+100);if(u===r.hostUid&&!r.host)setTimeout(awayTick,HGRACE+100)}}else delete r.offAt[u]});
+ if(r.on[r.uid]===false&&r.conn)r.F.set(R("on/"+r.uid),true).catch(()=>{}); /* eigener Eintrag false, obwohl verbunden (alter Tab zu, später verarbeiteter Abbruch): wieder true */
+ awayTick();
+}
+function away(u){const r=room;return !!(r&&u&&r.on&&r.on[u]===false&&r.offAt[u]&&Date.now()-r.offAt[u]>=GRACE)}
+function offSeat(i){const p=players[i];if(!room||!p||p.b)return false;if(p.x)return true;return p.r?away(p.r):!room.host&&away(room.hostUid)} /* Plätze ohne r gehören zum Gastgeber-Handy; x: verwaister Platz nach einem Gastgeber-Wechsel */
+function awayTick(){
+ if(!room)return;
+ if(client()&&room.on&&room.hostUid&&room.on[room.hostUid]===false&&room.offAt[room.hostUid]&&Date.now()-room.offAt[room.hostUid]>=HGRACE)takeOver();
+ if(room.host&&H&&started){
+  if(H.stage==="bet"&&isRemote(H.turn)&&offSeat(H.turn)){timeOut();return} /* wie abgelaufene Zeit: Schieben, sonst Aussteigen */
+  if(H.stage==="wait"){afterGuesses();return}
+ }
+ if(screen==="play"&&H)renderTable();else if(screen==="setup")renderPlayers();else if(screen==="room"&&client())roomScreen(lastPub,room.me);
 }
 function closeRoom(){
  if(!room)return;const r=room;
- r.unsub.forEach(u=>u());r.F.remove(R()).catch(()=>{});
+ r.unsub.forEach(u=>u());r.F.onDisconnect(R("on/"+r.uid)).cancel().catch(()=>{});r.F.remove(R()).catch(()=>{});
  room=null;store("hhc-room",null);remoteSnap={};
  players=players.filter(p=>!p.r);invalidate();renderPlayers();renderMp();bar("",t("start"));
+}
+/* --- Gastgeber-Wechsel: ist der Gastgeber länger als HGRACE weg, übernimmt der anwesende Mensch mit dem kleinsten Platz.
+   Die Regel für rooms/CODE/host erlaubt das nur, wenn der alte Gastgeber laut on abwesend ist, der neue Wert die eigene UID ist und
+   der Übernehmende Mitglied (players/UID) und anwesend ist; jede zweite Übernahme scheitert dann (neuer Gastgeber ist anwesend).
+   Bewusst einfach: set statt Transaktion (fb.js hat keine), die Regel prüft wie ein Vergleichen-und-Setzen.
+   Der neue Gastgeber baut den Stand aus pub; die übrigen Fragen mischt er neu (pub nennt nie die kommenden). --- */
+function hostListen(){
+ const r=room,F=r.F;
+ r.unsub.push(F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}schedulePub()}));
+ r.unsub.push(F.onValue(R("in"),s=>{r.ins=s.val()||{};if(H&&H.stage==="wait")afterGuesses()}));
+ r.unsub.push(F.onValue(R("act"),s=>onActs(s.val()||{})));
+ r.unsub.push(F.onValue(R("kick"),s=>{r.kv=s.val()||{};kickCheck()}));
+ r.unsub.push(F.onValue(R("host"),s=>{if(room===r&&r.host&&s.exists()&&s.val()!==r.uid)demote()})); /* ich war zu lange weg, ein anderes Handy hat übernommen */
+}
+async function takeOver(){
+ const r=room,P=lastPub;if(!r||r.host||r.taking||!r.conn||!r.on||r.on[r.uid]!==true||!P)return;
+ const ban=arr(P.banned),ps=arr(P.players),i=ps.findIndex(p=>p&&p.r&&!p.x&&p.r!==r.hostUid&&!ban.includes(p.r)&&r.on[p.r]===true);
+ if(i<0||ps[i].r!==r.uid)return; /* genau einer: der anwesende Mensch mit dem kleinsten Platz */
+ r.taking=true;const old=r.hostUid;let ins={};
+ try{await r.F.set(R("host"),r.uid);ins=(await r.F.get(R("in"))).val()||{};await packsP}catch(e){if(room===r&&!r.host)r.taking=false;return}
+ if(room===r&&!r.host)becomeHost(lastPub||P,old,ins);
+}
+function becomeHost(P,old,ins){
+ const r=room,code=r.code,ps=arr(P.players),me=ps.findIndex(p=>p&&p.r===r.uid),ho=typeof P.ho==="number"?P.ho:ps.findIndex(p=>p&&!p.b&&!p.r);
+ r.unsub.forEach(u=>u());r.unsub=[];r.host=true;r.taking=false;r.hostUid=r.uid;r.ins=ins;r.kv={};r.banned={};arr(P.banned).forEach(u=>r.banned[u]=1);
+ store("hhc-room",{c:code,h:1});stopTimer();clearTimeout(autoT);
+ players=ps.map((p,i)=>{p=p||{};const q={n:String(p.n||"?").slice(0,20),b:p.b||0};if(okN(p.a,AVN))q.a=p.a;if(okN(p.f,COLORS.length))q.f=p.f;
+  if(i===me||q.b)return q;
+  if(p.r&&!p.x)q.r=p.r;else if(i===ho&&old)q.r=old;else{q.r="~"+i;q.x=1} /* alter Gastgeber auf seinem Platz; weitere Menschen an seinem Handy: verwaist, setzen aus */
+  return q});
+ if(typeof P.rn==="number")rounds=P.rn;if(P.sc)startChips=P.sc;catSel=arr(P.cs);dealer=P.dealer||0;phase=P.phase||0;
+ const live=!!P.gid&&P.stage!=="end";
+ bankLock(()=>{
+  const g=load("hhc-mygame",null),mine=!!(g&&g.c===code&&live&&g.g===P.gid&&me>=0);store("hhc-mygame",null);myGame=null;
+  if(g&&!mine){const st=arr(P.stack)[me],v=g.c===code&&P.stage==="end"&&me>=0&&typeof st==="number"?st:g.s;if(v>0)coinAdd(v)} /* Rest eines anderen oder beendeten Spiels: zurück in die Bank */
+  G=live?{id:P.gid,stack:players.map((_,i)=>+arr(P.stack)[i]||0),own:me,paid:mine}:null; /* Startchips hat dieses Handy schon als Gast bezahlt: Endstand später genau einmal über cashOut */
+  started=live;H=null;
+  if(live)try{takeGame(P,me,ins)}catch(e){console.error("takeGame",e)}else{order=[];toSetup()}
+ }).then(()=>{if(room!==r)return;presence();hostListen();renderMp();schedulePub();toast(t("hostMe"),4000)});
+}
+function takeGame(P,me,ins){ /* laufendes Spiel aus pub übernehmen */
+ const key=x=>x.id+"|"+x.lang,by={};ALL.forEach(x=>by[key(x)]=x);
+ const qd=arr(P.qd),cs=arr(P.cs),seen=new Set(qd);
+ let rest=shuffle(ALL.filter(x=>x.lang===P.lang&&(!cs.length||cs.includes(x.category))&&!seen.has(key(x))));
+ if(!rest.length)rest=shuffle(ALL.filter(x=>!seen.has(key(x))));
+ const cur=qd.length?by[qd[qd.length-1]]:P.q&&ALL.find(x=>x.q===P.q.q),past=[];
+ for(let k=0;k<(qd.length?qd.length-1:P.qi||0);k++)past.push(by[qd[k]]||rest.pop()); /* gespielte Fragen, die hier fehlen: Platzhalter (kommen nicht mehr dran) */
+ const pq=past.filter(Boolean);Q=[...pq,cur||rest.pop(),...rest].filter(Boolean);order=Q.map((_,i)=>i);qi=pq.length;
+ const h=P.H||{},inHand=arr(h.inHand).map(Number),back=()=>{if(h.stage!=="done")inHand.forEach(i=>G.stack[i]+=+arr(h.total)[i]||0);H=null}; /* back: Einsätze der Hand zurück */
+ if(P.stage==="setup"||!h.stage){H=null;toSetup();return}
+ if(!Q[qi]){back();endGame();return} /* keine Fragen da: Spiel endet, Chips zurück in die Banken */
+ if(!cur){const d=h.stage==="done";back();if(d)nextQuestion();else toPlay();return} /* aktuelle Frage fehlt hier: neue Hand mit anderer Frage */
+ const obj=x=>{const o={};Object.keys(x||{}).forEach(k=>{if(x[k]!=null&&x[k]!==false)o[k]=x[k]});return o},bet={},total={};
+ inHand.forEach(i=>{bet[i]=+arr(h.bet)[i]||0;total[i]=+arr(h.total)[i]||0});
+ H={id:P.hid,seq:P.seq||0,inHand,folded:obj(h.folded),allin:obj(h.allin),bet,total,guess:obj(h.guess),cur:h.cur||0,minR:h.minR||BB(),need:arr(h.need).map(Number),
+  turn:h.turn==null?-1:h.turn,stage:h.stage,gi:0,won:h.won?obj(h.won):null,note:h.note||"",order:[],ans:h.ans||parseAnswer(cur),botP:{},sb:h.sb,bb:h.bb};
+ if(H.stage!=="done"){
+  const pre=H.stage==="intro"||H.stage==="wait";
+  if(me>=0&&myGuess.h===H.id)H.guess[me]=myGuess.v;
+  inHand.forEach(i=>{if(isBot(i))H.guess[i]=botGuess(players[i].b,cur); /* Bots schätzen neu, ihre Zahl kannte nur das alte Handy */
+   else if(i===me){if(!H.folded[i]&&myGuess.h!==H.id){if(pre)H.order=[me];else H.folded[i]=true}}
+   else if(!pre&&!H.folded[i]&&ins[players[i].r]!==H.id)H.folded[i]=true}); /* ohne hinterlegte Schätzung kein Showdown möglich: setzt diese Hand aus */
+  if(pre)H.stage="intro";
+  if(H.stage==="bet"){if(!H.need.length)H.need=inHand.filter(canAct);H.need=H.need.filter(canAct);if(!H.need.includes(H.turn))H.turn=H.need.length?nextSeat(H.turn,x=>H.need.includes(x)):-1;if(H.turn<0)H.stage="reveal"}
+  if(H.stage==="busy")H.revealed=inHand.some(i=>total[i]>0); /* nach den Blinds: Showdown lief gerade, sonst warteten wir auf Schätzungen */
+ }
+ const one=H.stage!=="done"&&H.stage!=="intro"&&H.inHand.filter(live).length<2;if(one)H.stage="reveal";
+ resumeHand(arr(P.open));
+ if(one){clearTimeout(autoT);foldWin()}
+ else if(H.stage==="intro"&&!H.order.length)afterGuesses();
+}
+function demote(){ /* ein anderes Handy rechnet jetzt: eigener Platz und Chips bleiben, Bank wie bei einem Gast (Startchips nicht noch einmal) */
+ const r=room,code=r.code,own=!!(G&&G.paid&&G.own>=0&&players[G.own]),nm=own?players[G.own].n:load("hhc-myname","")||"?";
+ r.unsub.forEach(u=>u());stopTimer();clearTimeout(autoT);
+ if(own)store("hhc-mygame",{c:code,g:G.id,s:G.stack[G.own]||0});if(G)G.paid=false;store("hhc-game",null);
+ room=null;H=null;G=null;started=false;remoteSnap={};players=load("hhc-players",[]);
+ toast(t("hostOther"),4000);joinRoom(code,nm);
 }
 function syncRemote(){ /* beigetretene Handys in die Spielerliste übernehmen (nur zwischen den Spielen) */
  if(!room||!room.host||started){if(!room)players=players.filter(p=>!p.r);return}
  const ban=room.banned||{};
  const next=players.filter(p=>!p.r||remoteSnap[p.r]&&!ban[p.r]).map(p=>({...p}));
  Object.keys(remoteSnap).forEach(u=>{if(ban[u])return;const n=String(remoteSnap[u].n||"").slice(0,20);const p=next.find(x=>x.r===u);
-  if(p)p.n=n;else if(next.length<8)next.push({n,b:0,r:u})});
+  const o=remoteSnap[u],l=okN(o.a,AVN)&&okN(o.f,COLORS.length)?{a:o.a,f:o.f}:{};
+  if(p){p.n=n;p.a=l.a;p.f=l.f}else if(next.length<8)next.push({n,b:0,r:u,...l})});
  if(next.length!==players.length||next.some((p,i)=>p.r!==players[i].r))invalidate();
  players=next;
 }
@@ -661,24 +840,26 @@ function schedulePub(){if(!room||!room.host||pubQ)return;pubQ=true;Promise.resol
 function pubNow(){
  if(!room||!room.host)return;
  const st=screen==="setup"||!started&&screen!=="end"?"setup":screen==="end"?"end":H?H.stage:"setup";
- const P={stage:st,lang,players:players.map(p=>({n:p.n,b:p.b||0,r:p.r||""})),stack:G?G.stack:[],dealer,phase,ph:$("phase").dataset.base||""}; /* nur der Grundtext, ohne Timer-Sekunden und nie die Vorschau der eigenen Schätzung */
+ const P={stage:st,lang,players:players.map(p=>({n:p.n,b:p.b||0,r:p.r||"",a:p.a,f:p.f,x:p.x?1:undefined})),stack:G?G.stack:[],dealer,phase,ph:$("phase").dataset.base||""}; /* nur der Grundtext, ohne Timer-Sekunden und nie die Vorschau der eigenen Schätzung */
  if(H&&st!=="setup"&&st!=="end"){
   const q=Q[order[qi]],done=H.stage==="done",open=[0,1,2,3].filter(i=>{const e=$("s"+i);return e&&e.classList.contains("open")&&(i<3||done)});
   P.hid=H.id;P.seq=H.seq;P.qi=qi;P.qn=roundTotal();P.open=open;P.tl=H.stage==="bet"?tmSec:0; /* tl: Zeitlimit des aktuellen Zugs in Sekunden (0 = keins) */
   P.q={q:q.q,h:q.h.map((h,i)=>open.includes(i)?h:""),a:done?q.a:"",n:done?(q.n||""):""};
   P.unit=H.ans?H.ans.unit:"";P.neg=!!(H.ans&&H.ans.neg);
-  const keep=["inHand","folded","allin","bet","total","cur","minR","turn","sb","bb","stage","note"];
+  const keep=["inHand","folded","allin","bet","total","cur","minR","turn","sb","bb","stage","note","need"];
   if(done)keep.push("won","guess","ans");
   P.H={};keep.forEach(k=>P.H[k]=H[k]);
   P.wait=H.stage==="wait"?missingGuess():[];
  }
- P.gid=G&&started?G.id:0;P.sc=startChips;P.rn=rounds;P.cs=catSel;P.kick=kickTally();P.banned=Object.keys(room.banned||{});
- const js=JSON.stringify(P);if(js===lastPub)return;lastPub=js;
+ P.gid=G&&started?G.id:0;if(G&&started){P.ho=G.own;P.qd=order.slice(0,qi+1).map(k=>Q[k]?Q[k].id+"|"+Q[k].lang:"")} /* für einen Gastgeber-Wechsel: nur gespielte Fragen samt der aktuellen */P.sc=startChips;P.rn=rounds;P.cs=catSel;P.kick=kickTally();P.banned=Object.keys(room.banned||{});
+ saveGame();const js=JSON.stringify(P);if(js===lastPub)return;lastPub=js;
  room.F.set(R("pub"),JSON.parse(js)).catch(()=>{});
 }
 function missingGuess(){const ins=(room&&room.ins)||{};return H.inHand.filter(i=>isRemote(i)&&!H.folded[i]&&ins[players[i].r]!==H.id)}
 function afterGuesses(){
  if(!room||!room.host){startRound(1);return}
+ const gone=missingGuess().filter(offSeat); /* abwesend ohne Schätzung: setzt diese Hand aus, das Spiel wartet nicht */
+ if(gone.length){gone.forEach(i=>H.folded[i]=true);if(H.inHand.filter(live).length===1){foldWin();return}}
  if(missingGuess().length){H.stage="wait";show("play");renderPlay();return}
  H.stage="busy";room.F.set(R("lock"),H.id).catch(()=>{}).then(()=>{if(H&&H.stage==="busy")startRound(1)});
 }
@@ -700,7 +881,7 @@ async function revealGuesses(){
    Nötig ist die Mehrheit der übrigen Handys im Spiel. Stimmen liegen unter rooms/CODE/kick/UID = Ziel-UID. */
 function kickTally(){
  if(!room||!room.host||!G||!started)return {};
- const phones=players.filter((p,i)=>p.r&&!room.banned[p.r]&&G.stack[i]>0||p.r&&H&&inH(i)&&!H.folded[i]).map(p=>p.r);
+ const phones=players.filter((p,i)=>p.r&&!p.x&&!room.banned[p.r]&&G.stack[i]>0||p.r&&H&&inH(i)&&!H.folded[i]).map(p=>p.r);
  const out={};
  phones.forEach(tg=>{const voters=["host",...phones.filter(u=>u!==tg)];
   const votes=voters.filter(v=>(v==="host"?room.myKick:room.kv[v])===tg).length;
@@ -741,7 +922,22 @@ $("kickList").addEventListener("click",e=>{
  if(room.host)kickCheck();
  else{const r=R("kick/"+room.uid);(room.myKick?room.F.set(r,room.myKick):room.F.remove(r)).catch(()=>{});renderKick()}
 });
-function clientCash(){if(myGame){const s=myGame.s;myGame=null;coinAdd(s)}}
+/* Gast-Bank: Spiel des Gasts in hhc-mygame {c: Raum, g: Spiel-id, s: letzter eigener Stand}. Überlebt Neuladen; ein zweiter Tab liest denselben
+   Eintrag. Startchips genau einmal ab (nur wenn für dieses Spiel noch kein Eintrag da ist), Endstand genau einmal gut (Eintrag erst löschen, dann gutschreiben).
+   Web Locks (falls vorhanden) verhindern, dass zwei Tabs gleichzeitig zahlen. */
+function bankLock(fn){return navigator.locks&&navigator.locks.request?navigator.locks.request("hhc-bank",()=>fn()).catch(()=>{}):Promise.resolve(fn())}
+function cashG(){const g=load("hhc-mygame",null);store("hhc-mygame",null);myGame=null;if(g&&g.s>0)coinAdd(g.s)}
+function clientCash(){return bankLock(cashG)}
+function guestBank(P,me){
+ const code=room.code,st=me>=0?arr(P.stack)[me]:null;
+ return bankLock(()=>{let g=load("hhc-mygame",null);if(g&&g.c!==code){cashG();g=null} /* Rest aus einem anderen Raum: zurück in die Bank */
+  if(me>=0&&P.stage==="end"){if(g){if(typeof st==="number"){g.s=st;store("hhc-mygame",g)}cashG()}} /* Spielende: Endstand in die Bank (gid ist dann 0) */
+  else if(me>=0&&P.gid&&P.stage!=="setup"){
+   if(!g||g.g!==P.gid){if(g)cashG();coinPay(P.sc||startChips,true);g={c:code,g:P.gid,s:P.sc||startChips}}
+   if(typeof st==="number")g.s=st;store("hhc-mygame",g);myGame=g}
+  else if(P.stage==="setup"&&!P.gid&&g)cashG(); /* Gastgeber hat das Spiel beendet oder verworfen */
+ });
+}
 /* --- Mitspieler --- */
 async function joinRoom(code,name){
  mpMsg(t("mpConn"));
@@ -749,33 +945,30 @@ async function joinRoom(code,name){
   const c=await fb();
   room={host:false,F:c.F,db:c.db,uid:c.uid,code,me:-1,unsub:[]};
   const h=await c.F.get(R("host"));
-  if(!h.exists()){room=null;store("hhc-room",null);mpMsg(t("mpNoRoom"));return}
-  if(name)await c.F.set(R("players/"+c.uid),{n:name,c:(coinFresh(),coins.c)});room.name=name||load("hhc-myname","");
-  store("hhc-room",{c:code});
+  if(!h.exists()){room=null;store("hhc-room",null);mpMsg(t("mpNoRoom"));const g=load("hhc-mygame",null);if(g&&g.c===code)clientCash();return} /* Raum weg: gemerktes Spiel zurück in die Bank */
+  room.hostUid=h.val();
+  if(name)await c.F.set(R("players/"+c.uid),{n:name,c:(coinFresh(),coins.c),...myLook()});room.name=name||load("hhc-myname","");
+  store("hhc-room",{c:code});presence();
   const g=await c.F.get(R("guess/"+c.uid)).catch(()=>null);if(g&&g.val())myGuess=g.val();
   room.unsub.push(c.F.onValue(R("pub"),s=>{if(room&&!room.host)onPub(s.val())}));
-  room.unsub.push(c.F.onValue(R("host"),s=>{if(room&&!room.host&&!s.exists())leaveRoom(t("mpClosed"))}));
+  room.unsub.push(c.F.onValue(R("host"),s=>{if(!room||room.host)return;if(!s.exists()){leaveRoom(t("mpClosed"));return}
+   const u=s.val();if(u===room.hostUid)return;room.hostUid=u;if(u!==room.uid){room.taking=false;const p=arr(lastPub&&lastPub.players).find(x=>x&&x.r===u);toast(t("hostNew")(p?p.n:"?"),4000)}}));
   mpMsg("");awake.on();onPub(null);
  }catch(e){room=null;mpMsg(t("mpErr"))}
 }
 function leaveRoom(msg){
  clientCash();
- if(room){room.unsub.forEach(u=>u());if(room.F&&!msg)room.F.remove(R("players/"+room.uid)).catch(()=>{})}
+ if(room){room.unsub.forEach(u=>u());if(room.F){presenceOff();if(!msg)room.F.remove(R("players/"+room.uid)).catch(()=>{})}}
  room=null;store("hhc-room",null);lastHid=0;H=null;G=null;started=false;awake.off();
  players=load("hhc-players",[]);toSetup();mpMsg(msg||"");
 }
 function arr(x){return Array.isArray(x)?x:x?Object.assign([],x):[]}
 function onPub(P){
  lastPub=P;
- if(P&&arr(P.banned).includes(room.uid)){myGame=null;leaveRoom(t("kicked"));return}
+ if(P&&arr(P.banned).includes(room.uid)){myGame=null;store("hhc-mygame",null);leaveRoom(t("kicked"));return}
  const me=P?arr(P.players).findIndex(p=>p&&p.r===room.uid):-1;
  room.me=me;
- if(P&&me>=0&&P.stage==="end"){ /* Spielende: Endstand gleich in die eigene Bank (gid ist dann 0); clientCash zahlt nur einmal, ohne Spiel in myGame passiert nichts */
-  if(myGame){const st=arr(P.stack)[me];if(typeof st==="number")myGame.s=st;clientCash()}
- }else if(P&&me>=0&&P.gid&&P.stage!=="setup"){ /* eigene Bank: Startchips einzahlen, Stand merken */
-  if(!myGame||myGame.g!==P.gid){clientCash();coinPay(P.sc||startChips,true);myGame={g:P.gid,s:P.sc||startChips}}
-  const st=arr(P.stack)[me];if(typeof st==="number")myGame.s=st;
- }else if(!P||P.stage==="setup"&&!P.gid)clientCash(); /* Gastgeber hat das Spiel beendet oder verworfen */
+ if(P)guestBank(P,me); /* ohne Spielstand (gleich nach dem Beitreten) nichts tun: sonst ginge ein gemerktes Spiel beim Neuladen verloren */
  if(!P||P.stage==="setup"||P.stage==="end"&&me<0||me<0){roomScreen(P,me);return}
  players=arr(P.players);G={stack:arr(P.stack)};dealer=P.dealer;phase=P.phase||0;
  if(P.stage==="end"){stopTimer();started=false;show("end");endView();
@@ -815,7 +1008,8 @@ function roomScreen(P,me){
  $("roomRounds").textContent=P&&typeof P.rn==="number"?t("roundsShow")(P.rn):""; /* Einstellung des Gastgebers */
  $("roomCats").textContent=P&&typeof P.rn==="number"?t("roomCats")(catShow(arr(P.cs))):"";
  const ps=P?arr(P.players):[];
- $("roomPlayers").innerHTML=ps.map((p,i)=>`<div class="pl"><i class="chip" style="--c:${COLORS[i%COLORS.length]}"></i><span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:""}${p.r===room.uid?" ✓":""}</span></div>`).join("");
+ const lk=look(ps);
+ $("roomPlayers").innerHTML=ps.map((p,i)=>`<div class="pl">${p.r===room.uid?`<button type="button" class="avb" data-me="1" aria-label="${esc(t("avMine"))}">${avHtml(lk[i][0],lk[i][1])}</button>`:`<i class="avb">${avHtml(lk[i][0],lk[i][1])}</i>`}<span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:""}${p.r===room.uid?" ✓":""}${!p.b&&away(p.r||room.hostUid)?` <i class="tag off">${esc(t("offline"))}</i>`:""}</span></div>`).join("");
  bar("",t("mpLeave"));
 }
 function toGuessRemote(P){
@@ -841,6 +1035,120 @@ function clientMain(){
  if(screen==="guess"){submitRemoteGuess();return}
  if(screen==="room"||screen==="end")leaveRoom();
 }
+/* --- Einladen: Code kopieren, Teilen, Link ?room=CODE --- */
+let toastT=null;
+function toast(m,ms){const el=$("toast");el.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>{el.textContent=""},ms||1800)}
+function copyText(s){ /* Zwischenablage-API, sonst verstecktes Textfeld + execCommand; true = kopiert */
+ const old=()=>{const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;font-size:16px";
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok};
+ if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext)return navigator.clipboard.writeText(s).then(()=>true,()=>old());
+ return Promise.resolve(old());
+}
+function roomUrl(c){ /* aktuelle Adresse ohne Query und Hash; in der Store-App (kein http) die Web-Adresse */
+ const base=/^https?:$/.test(location.protocol)?location.href.split(/[?#]/)[0]:"https://hint-and-hold.vercel.app/";
+ return base+"?room="+c;
+}
+const shareRoom=()=>{if(!room)return;const c=room.code,url=roomUrl(c);haptic.tap();
+ const fallback=()=>copyText(url).then(ok=>toast(t(ok?"linkCopied":"copyFail")));
+ if(!navigator.share)return fallback();
+ return navigator.share({title:t("shareTitle"),text:t("shareText")(c),url}).catch(e=>{if(!(e&&e.name==="AbortError"))return fallback()}); /* Abbruch durch den Nutzer: still */
+};
+const copyCode=()=>{if(room)copyText(room.code).then(ok=>toast(t(ok?"copied":"copyFail")))};
+$("mpCodeShow").addEventListener("click",copyCode);$("roomCode").addEventListener("click",copyCode);
+$("mpShare").addEventListener("click",shareRoom);$("roomShare").addEventListener("click",shareRoom);
+const CODERE=new RegExp("^["+CODECH+"]{5}$");
+function takeRoomParam(){ /* ?room= aus der Adresse lesen und entfernen (andere Parameter wie ?emu bleiben); null = keiner, "" = ungültig */
+ const parts=location.search.slice(1).split("&").filter(Boolean),isR=x=>/^room(=|$)/i.test(x),hit=parts.find(isR);
+ if(hit==null)return null;
+ try{const rest=parts.filter(x=>!isR(x)).join("&");history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash)}catch(e){}
+ let v="";try{v=decodeURIComponent((hit.split("=")[1]||"").replace(/\+/g," "))}catch(e){}
+ v=v.trim().toUpperCase();return CODERE.test(v)?v:"";
+}
+/* --- Avatar und Farbe wählen (kleines Fenster) --- */
+let pk=null;
+function pickOpen(cur,taken,on){pk={a:cur[0],f:cur[1],taken,on};pickDraw();$("avPick").classList.remove("hidden");$("avDone").focus()}
+function pickDraw(){
+ $("avGrid").innerHTML=Array.from({length:AVN},(_,a)=>`<button type="button" data-a="${a}" aria-pressed="${pk.a===a}" aria-label="${esc(t("avs")[a])}">${avHtml(a,pk.f)}</button>`).join("");
+ $("avCols").innerHTML=COLORS.map((c,f)=>`<button type="button" data-f="${f}" aria-pressed="${pk.f===f}" aria-label="${esc(t("cols")[f])}"${pk.taken.includes(f)&&pk.f!==f?" disabled":""} style="--c:${c}"><i></i></button>`).join("");
+}
+function pickClose(){pk=null;$("avPick").classList.add("hidden")}
+$("avPick").addEventListener("click",e=>{
+ if(e.target===$("avPick")){pickClose();return}
+ const b=e.target.closest("button[data-a],button[data-f]");if(!b||!pk)return;
+ if(b.dataset.a!=null)pk.a=+b.dataset.a;else pk.f=+b.dataset.f;
+ haptic.tap();pk.on(pk.a,pk.f);if(pk)pickDraw();
+});
+$("avDone").addEventListener("click",pickClose);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pk)pickClose()});
+$("players").addEventListener("click",e=>{ /* Setup: Avatar eines Menschen am eigenen Handy */
+ const b=e.target.closest("button[data-av]");if(!b)return;const i=+b.dataset.av,p=players[i];if(!p)return;
+ pickOpen(look()[i],players.filter((q,j)=>j!==i&&okN(q.f,COLORS.length)).map(q=>q.f),(a,f)=>{
+  const q=players[i];if(!q||q.n!==p.n)return;q.a=a;q.f=f;storeP();renderPlayers();schedulePub()});
+});
+$("mpAv").addEventListener("click",()=>{const v=myLook();pickOpen([v.a,v.f],[],(a,f)=>{store("hhc-myav",{a,f});renderMp()})});
+$("roomPlayers").addEventListener("click",e=>{ /* Raum-Wartebildschirm: eigener Avatar, geht sofort an Gastgeber und alle */
+ if(!e.target.closest("button[data-me]")||!room||room.host)return;
+ const ps=lastPub?arr(lastPub.players):[],me=ps.findIndex(p=>p&&p.r===room.uid);if(me<0)return;
+ pickOpen(look(ps)[me],ps.filter((p,j)=>j!==me&&okN(p.f,COLORS.length)).map(p=>p.f),(a,f)=>{
+  store("hhc-myav",{a,f});room.F.set(R("players/"+room.uid),{n:room.name||load("hhc-myname","")||"?",c:(coinFresh(),coins.c),a,f}).catch(()=>{})});
+});
+/* --- Schnell-Reaktionen: rooms/CODE/react/UID = {k: Nummer 0-5, t: Serverzeit}. Nur im Raum (Solo hat kein Gegenüber).
+   Die eigene Reaktion zeigt das Handy sofort selbst; die der anderen kommen über onValue (der Stand beim Beitreten zählt nicht, zu alte auch nicht).
+   Cooldown: Regel 3 s, App 3,2 s (Laufzeit-Schwankungen sollen nie an der Regel scheitern). --- */
+const RXN=6,RXMS=2200,RXCD=3200;
+const RXS=[
+ '<g class="rxh"><circle class="f" cx="20" cy="20" r="12.5"/><path class="es" d="M13 14h6M21 14h6"/><g class="rxscan"><path class="es" d="M13.5 18h5M21.5 18h5"/></g><path class="es" d="M16 25.5h8"/></g>', /* 0 Pokerface: Augen wandern, Mund gerade */
+ '<g class="rxpush"><g class="f"><rect x="6" y="23" width="15" height="5.500" rx="2.700"/><rect x="6" y="17.500" width="15" height="5.500" rx="2.700"/></g><rect class="g" x="6" y="12" width="15" height="5.500" rx="2.700"/><path class="es" d="M10 25.700h2.500M15 25.700h2.500M10 20.200h2.500M15 20.200h2.500"/></g><path class="f" d="M28 14l7 6-7 6z"/>', /* 1 All-in: Chips schieben */
+ '<circle class="f" cx="20" cy="20" r="12.500"/><path class="es" d="M15 25.500q5 3.500 11-1.500"/><g class="rxdrop"><path class="k" d="M10.500 15h19v4.200c0 2.200-1.600 3.200-3.400 3.200h-2.600c-1.600 0-2.600-1-2.800-2.800h-2.400c-.2 1.800-1.200 2.800-2.800 2.800h-2.600c-1.800 0-3.400-1-3.400-3.200z"/></g>', /* 2 Sonnenbrillen-Bluff: Brille fällt auf die Nase */
+ '<g class="rxc c1"><rect class="k" x="14" y="17" width="12" height="17" rx="2"/><path class="r" d="M20 22l2.200 3-2.200 3-2.200-3z"/></g><g class="rxc c2"><rect class="k" x="14" y="17" width="12" height="17" rx="2"/><path class="r" d="M20 22l2.200 3-2.200 3-2.200-3z"/></g><g class="rxc c3"><rect class="k" x="14" y="17" width="12" height="17" rx="2"/><path class="r" d="M20 22l2.200 3-2.200 3-2.200-3z"/></g>', /* 3 Karten wegwerfen: fliegen auseinander */
+ '<circle class="f" cx="20" cy="20" r="12.500"/><path class="es" d="M11.500 12.500l6 1.500M28.500 12.500l-6 1.500"/><circle class="w" cx="14.500" cy="18" r="3.800"/><circle class="w" cx="25.500" cy="18" r="3.800"/><g class="rxo"><circle class="e" cx="14.500" cy="16" r="1.600"/></g><g class="rxo o2"><circle class="e" cx="25.500" cy="16" r="1.600"/></g><path class="es" d="M16 26.500q4-2 8 0"/>', /* 4 Augenrollen: Pupillen drehen */
+ '<g class="rxf1"><rect class="k" x="10" y="9" width="13" height="19" rx="2"/><path class="r" d="M16.500 15l2.300 3.200-2.300 3.200-2.300-3.200z"/></g><g class="rxf2"><rect class="k" x="17" y="9" width="13" height="19" rx="2"/><path class="e" d="M23.500 14.500c-2.300 2-3.300 3.200-3.300 4.300a1.500 1.500 0 0 0 2.600 1c-.1 1.100-.4 1.600-.9 2.200h3.200c-.5-.6-.8-1.100-.9-2.200a1.500 1.500 0 0 0 2.600-1c0-1.100-1-2.300-3.300-4.300z"/></g><path class="g rxsp" d="M31 6l1.300 3.200 3.200 1.300-3.200 1.300L31 15l-1.300-3.200-3.200-1.300 3.200-1.300z"/>' /* 5 Nice Hand: Kartenfächer mit Funkeln */
+];
+const rxHtml=(k,f)=>`<svg class="av" viewBox="0 0 40 40" style="--c:${COLORS[f]}" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18.500"/>${RXS[k]}</svg>`;
+function rxSeat(uid){ /* Platz dieses Handys in der Spielerliste: Mensch mit r = uid, sonst der erste Mensch am Gastgeber-Handy */
+ const L=client()?arr(lastPub&&lastPub.players):players,hu=room.host?room.uid:room.hostUid;
+ return{L,i:L.findIndex(p=>p&&!p.b&&(p.r?p.r===uid:uid===hu))};
+}
+function rxShow(uid,k){
+ if(rxOff||!room||!(k>=0&&k<RXN))return;
+ const{L,i}=rxSeat(uid),p=L[i],f=i>=0?look(L)[i][1]:myLook().f,b=document.createElement("div");
+ const el=i<0?null:screen==="play"?document.querySelector(`#table .seat[data-i="${i}"]`):screen==="room"?document.querySelector(`#roomPlayers .pl:nth-child(${i+1})`):screen==="setup"?document.querySelector(`#players .pl:nth-child(${i+1})`):null;
+ let x=innerWidth/2,y=90,dn=true;
+ if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2;if(r.top>110){y=r.top-2;dn=false}else y=r.bottom+2} /* oben kein Platz: unter den Spieler */
+ document.querySelectorAll(".rxb").forEach(o=>{if(o.dataset.u===uid)o.remove()});
+ b.className="rxb"+(dn?" dn":"");b.dataset.u=uid;b.style.left=Math.max(50,Math.min(innerWidth-50,x))+"px";b.style.top=y+"px";
+ b.innerHTML=`<div class="in">${rxHtml(k,f)}<span class="lb">${esc((el||!p?"":p.n+": ")+t("rxs")[k])}</span></div>`; /* ohne Platz am Bildschirm steht der Name dabei */
+ document.body.appendChild(b);setTimeout(()=>b.remove(),RXMS+100);
+}
+function reactListen(){
+ const r=room;r.rx={};r.rxInit=false;r.srv=0;
+ r.unsub.push(r.F.onValue(r.F.ref(r.db,".info/serverTimeOffset"),s=>{r.srv=+s.val()||0}));
+ r.unsub.push(r.F.onValue(R("react"),s=>{if(room!==r)return;const v=s.val()||{},first=!r.rxInit;r.rxInit=true;
+  Object.keys(v).forEach(u=>{const e=v[u];if(!e||typeof e.t!=="number")return;const old=r.rx[u];r.rx[u]=e.t;
+   if(first||u===r.uid||e.t===old||Date.now()+r.srv-e.t>8000)return; /* erster Stand, eigene (schon gezeigt), unverändert, zu alt (z. B. nach Funkloch) */
+   rxShow(u,e.k)})}));
+}
+function rxSend(k){
+ if(!room||rxOff||!(k>=0&&k<RXN)||Date.now()<rxCool)return;
+ rxCool=Date.now()+RXCD;rxShow(room.uid,k);haptic.tap();rxOpen=false;rxUpdate();setTimeout(rxUpdate,RXCD+50);
+ room.F.set(R("react/"+room.uid),{k,t:room.F.serverTimestamp()}).catch(()=>{});
+}
+function rxDraw(){
+ const cool=Date.now()<rxCool,{L,i}=rxSeat(room.uid),f=i>=0?look(L)[i][1]:myLook().f;
+ $("rxBar").innerHTML=`<div class="rxgrid">`+RXS.map((_,k)=>`<button type="button" data-k="${k}"${cool?" disabled":""} aria-label="${esc(t("rxs")[k])}">${rxHtml(k,f)}<span>${esc(t("rxs")[k])}</span></button>`).join("")+`</div><button type="button" class="rxmute" role="switch" aria-checked="false" data-mute="1">${esc(t("rxOff"))}</button>`;
+}
+function rxUpdate(){ /* Knopf und Leiste: nur im Raum und nicht im Setup; stumm = Leiste und Reaktionen weg, Knopf bleibt als Weg zurück */
+ const on=!!room&&screen!=="setup",open=on&&!rxOff&&rxOpen,b=$("rxBtn");
+ b.classList.toggle("hidden",!on);b.classList.toggle("off",rxOff);b.classList.toggle("cool",Date.now()<rxCool);
+ b.setAttribute("aria-label",t(rxOff?"rxOnBtn":"rxBtn"));b.setAttribute("aria-expanded",String(open));
+ $("rxBar").classList.toggle("hidden",!open);if(open)rxDraw();
+ if(!on||rxOff)document.querySelectorAll(".rxb").forEach(o=>o.remove());
+}
+$("rxBtn").addEventListener("click",()=>{if(!room)return;
+ if(rxOff){rxOff=false;store("hhc-rxoff",false);toast(t("rxOnT"))}else rxOpen=!rxOpen;rxUpdate()});
+$("rxBar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.mute){rxOff=true;rxOpen=false;store("hhc-rxoff",true);toast(t("rxOffT"));rxUpdate()}else rxSend(+b.dataset.k)});
+document.addEventListener("click",e=>{if(rxOpen&&!e.target.closest("#rxBar,#rxBtn")){rxOpen=false;rxUpdate()}});
 /* --- Bedienelemente --- */
 $("mpHost").addEventListener("click",()=>{if(!room)openRoom()});
 $("mpClose").addEventListener("click",closeRoom);
@@ -850,7 +1158,12 @@ $("mpJoin").addEventListener("submit",e=>{
  store("hhc-myname",name);joinRoom(code,name);
 });
 $("mpName").value=load("hhc-myname","");
-{const saved=load("hhc-room",null);if(saved&&saved.c&&fbReady()){saved.h?openRoom(saved.c):joinRoom(saved.c,"")}}
+{const link=takeRoomParam(),saved=load("hhc-room",null),back=!!(saved&&saved.c&&fbReady());
+ if(back&&(!link||saved.h||saved.c===link))saved.h?openRoom(saved.c):joinRoom(saved.c,""); /* Wiederverbinden; ein eigener offener Raum geht dem Link vor */
+ else if(link===""&&fbReady())mpMsg(t("mpBadLink")); /* ungültiger Link: Meldung, normaler Start */
+ else if(link&&fbReady()){const nm=load("hhc-myname","");
+  if(nm)joinRoom(link,nm); /* gespeicherter Name: gleich beitreten (nicht vorhandener Raum: Meldung „Kein Raum…“) */
+  else{$("mpCode").value=link;mpMsg(t("mpLinkName")(link));setTimeout(()=>{$("mpBox").scrollIntoView({block:"center"});$("mpName").focus()},80)}}}
 /* ---------- Bank: Tageskontingent, gratis, niemals kaufbar ----------
    Jeden Tag (UTC) wird auf DAY aufgefüllt. Startchips kommen aus der Bank, der Endstand geht zurück.
    Gespeichert lokal und, sobald online, pro anonymem Firebase-Konto unter users/UID/coins (Regeln: database.rules.json).
@@ -865,7 +1178,7 @@ function coinFresh(){
 }
 function coinPush(retry){
  if(coinDb)coinDb.F.set(coinDb.ref,{c:coins.c,d:coins.d,t:coinDb.F.serverTimestamp()}).catch(()=>{if(!retry)setTimeout(()=>coinPush(1),11000)}); /* Regeln: Gutschrift erst 10 s nach der letzten Änderung */
- if(client()&&room.name)room.F.set(R("players/"+room.uid),{n:room.name,c:coins.c}).catch(()=>{}); /* Gastgeber sieht, ob die Bank reicht */
+ if(client()&&room.name)room.F.set(R("players/"+room.uid),{n:room.name,c:coins.c,...myLook()}).catch(()=>{}); /* Gastgeber sieht, ob die Bank reicht */
 }
 function coinSync(){
  if(!fbReady())return;
@@ -875,8 +1188,8 @@ function coinSync(){
    else{coinFresh();coinPush()}
    renderCoins()})}).catch(()=>{}); /* offline oder Regeln noch alt: lokal weiterspielen */
 }
-function coinPay(n,force){coinFresh();if(coins.c<n&&!force)return false;coins.c=Math.max(0,coins.c-n);store("hhc-coins",coins);coinPush();renderCoins();return true}
-function coinAdd(n){if(!(n>0))return;coinFresh();coins.c+=n;store("hhc-coins",coins);coinPush();renderCoins()}
+function coinPay(n,force){coins=load("hhc-coins",coins);coinFresh(); /* immer den gespeicherten Stand nehmen: ein zweiter Tab könnte ihn geändert haben */if(coins.c<n&&!force)return false;coins.c=Math.max(0,coins.c-n);store("hhc-coins",coins);coinPush();renderCoins();return true}
+function coinAdd(n){if(!(n>0))return;coins=load("hhc-coins",coins);coinFresh();coins.c+=n;store("hhc-coins",coins);coinPush();renderCoins()}
 function renderCoins(){
  coinFresh();const low=coins.c<Math.min(startChips,COIN.MIN)||coins.c<startChips;
  $("coinSym").textContent=CUR.sym;$("coinName").textContent=CUR[lang];
@@ -893,11 +1206,11 @@ $("coinAd").addEventListener("click",()=>{
 /* ---------- Fragenpakete ----------
    questions/packs.json listet die Pakete. free:true = für alle, sonst nur wenn freigeschaltet (hhc-packs,
    später per In-App-Kauf mit product-ID). Ausgewählte Pakete: hhc-packsel. Auswahl erscheint erst ab 2 Paketen. */
-let PACKS=[],packSel=load("hhc-packsel",[]);
+let PACKS=[],packSel=load("hhc-packsel",[]),packsP=null; /* packsP: erfüllt, sobald die Fragen geladen sind */
 const owned=()=>{const o=load("hhc-packs",[]);return PACKS.filter(p=>p.free||(Array.isArray(o)&&o.includes(p.id)))};
 const validQ=x=>x&&x.q&&Array.isArray(x.h)&&x.h.length===3&&x.a&&parseAnswer(x);
 function loadPacks(){
- fetch("questions/packs.json").then(r=>r.json()).catch(()=>[{id:"basis",free:true,file:"questions.json"}]).then(list=>{
+ return packsP=fetch("questions/packs.json").then(r=>r.json()).catch(()=>[{id:"basis",free:true,file:"questions.json"}]).then(list=>{
   PACKS=Array.isArray(list)?list.filter(p=>p&&p.id&&p.file):[];
   const mine=owned();
   if(!Array.isArray(packSel)||!packSel.some(id=>mine.some(p=>p.id===id)))packSel=mine.map(p=>p.id);

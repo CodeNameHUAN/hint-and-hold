@@ -10,6 +10,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="H&amp;H Chips">
 <meta name="theme-color" content="#0a4229">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hint &amp; Hold">
+<meta property="og:description" content="Poker ohne Karten: schätzen, setzen, bluffen. Poker without cards: guess, bet, bluff.">
+<meta property="og:image" content="https://hint-and-hold.vercel.app/icons/icon-512.png">
 <style>
 @font-face{font-family:"Alfa Slab One";font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
@@ -105,6 +109,7 @@ details li{margin-bottom:6px}
 .seat{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);border-radius:10px;padding:4px 10px 4px 6px;font-size:14px;max-width:100%}
 .seat.turn{outline:3px solid var(--gold);background:rgba(232,184,74,.18)}
 .seat.out,.rrow.out{opacity:.45}
+.seat.off{opacity:.5;filter:grayscale(.8)}.tag.off{background:#555;color:#fff}
 .seat small{color:var(--gold);font-weight:800}
 .c{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
 .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -124,7 +129,7 @@ button:disabled{opacity:.4;cursor:default}
 #result{margin-top:14px;background:rgba(0,0,0,.25);border-radius:14px;padding:12px 14px}
 #result .label{color:var(--gold)}
 .rnote{margin:0 0 8px;font-weight:600}
-.rrow{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 0;border-top:1px solid rgba(247,241,227,.12)}
+.rrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 0;border-top:1px solid rgba(247,241,227,.12)}
 .rrow .gv{font-weight:800;text-align:right}
 .rrow small{grid-column:2;color:var(--soft)}
 .rrow b{grid-column:3;text-align:right;color:var(--gold)}
@@ -152,8 +157,69 @@ button:disabled{opacity:.4;cursor:default}
 .kick p{color:var(--soft);font-size:14px;margin:8px 0}.kick .seg{justify-content:flex-start}
 .coins small{flex:1 1 16em;font-size:13px}.coins .ghost{padding:0;color:var(--gold)}
 
+/* Avatare, Auswahl, Einladen */
+.av{flex:none;width:32px;height:32px;display:block}.av.sm{width:26px;height:26px}
+.av .bg{fill:var(--c);stroke:#f7f1e3;stroke-width:2}.av .f{fill:#f7f1e3}.av .e{fill:#1d1a16}
+.av .es{fill:none;stroke:#1d1a16;stroke-width:1.5;stroke-linecap:round}
+.av .k{fill:#1d1a16;stroke:#f7f1e3;stroke-width:1;stroke-linejoin:round}.av .g{fill:#e8b84a;stroke:#1d1a16;stroke-width:.8;stroke-linejoin:round}
+.avb{flex:none;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;background:transparent;border-radius:50%;margin-left:-8px;font-style:normal}
+button.avb .av{width:36px;height:36px}
+.avpick{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:16px}
+.avbox{background:var(--rail);border-radius:18px;padding:16px;width:min(100%,360px);display:grid;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.avbox .label{color:var(--gold);margin:0}
+.avgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.avgrid button{min-height:56px;padding:0;display:grid;place-items:center;background:rgba(247,241,227,.1);border-radius:12px}
+.avgrid .av{width:42px;height:42px}
+.avcols{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.avcols button{min-height:48px;padding:0;display:grid;place-items:center;background:rgba(247,241,227,.1);border-radius:12px}
+.avcols i{width:28px;height:28px;border-radius:50%;background:var(--c);border:3px solid var(--card)}
+.avgrid button[aria-pressed="true"],.avcols button[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:-1px;background:rgba(232,184,74,.2)}
+.avcols button:disabled{opacity:.3}
+.avrow{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14px}
+.avrow .avb{margin-left:-6px}
+.codebtn{display:block;width:100%;background:transparent;border:0;border-radius:12px;min-height:56px;padding:2px 10px;cursor:pointer}
+.mp small,.hintc{color:var(--soft);font-size:13px;text-align:center}
+.share{background:var(--gold);color:var(--ink);font-weight:800;padding:0 22px;min-height:48px}
+.mp .share{width:100%}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);font-weight:800;border-radius:99px;padding:8px 18px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;transition:opacity .25s;max-width:calc(100% - 32px);text-align:center}
+.toast:empty{opacity:0}
 @keyframes spin{from{transform:rotate(-200deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.flip{transition:none}.bigchip{animation:none}}
+@media (prefers-reduced-motion:reduce){.flip,.toast{transition:none}.bigchip{animation:none}}
+/* Schnell-Reaktionen: Knopf über der Leiste unten, Auswahl, kleine Animation über dem Spieler (alles selbst gezeichnet) */
+.bar .in{position:relative}
+.av .w{fill:#fff;stroke:#1d1a16;stroke-width:.8}.av .r{fill:#d4312c}
+.rxbtn{position:absolute;right:0;bottom:calc(100% + 6px);width:48px;min-height:48px;height:48px;padding:0;border-radius:50%;background:var(--card);box-shadow:0 3px 0 #b9ad95,0 6px 14px rgba(0,0,0,.35);display:grid;place-items:center}
+.rxbtn svg{width:28px;height:28px}.rxbtn.cool{opacity:.55}
+.rxbtn .slash{display:none}.rxbtn.off .slash{display:inline}.rxbtn.off{background:rgba(247,241,227,.6)}
+.rxbar{position:absolute;left:0;right:0;bottom:calc(100% + 62px);background:var(--rail);border-radius:16px;padding:8px;display:grid;gap:6px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.rxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rxgrid button{min-height:52px;padding:4px 6px;display:flex;align-items:center;gap:6px;background:rgba(247,241,227,.1);color:var(--card);font-size:12px;font-weight:800;line-height:1.15;text-align:left;border-radius:12px}
+.rxgrid button:disabled{opacity:.35}.rxgrid .av{width:38px;height:38px}
+.rxmute{min-height:44px;background:rgba(0,0,0,.28);color:var(--soft);font-size:14px;font-weight:600}
+.rxb{position:fixed;z-index:35;pointer-events:none;transform:translate(-50%,-100%)}.rxb.dn{transform:translate(-50%,0)}
+.rxb .in{display:grid;justify-items:center;gap:2px;animation:rxLife 2.2s ease both}
+.rxb .av{width:64px;height:64px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.rxb .lb{background:var(--card);color:var(--ink);font-size:12px;font-weight:800;border-radius:99px;padding:0 9px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+@keyframes rxLife{0%{opacity:0;transform:translateY(8px) scale(.85)}12%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+@keyframes rxFade{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
+.rxh{transform-origin:20px 20px}.rxpush{transform:translateX(5px)}
+.rxc{transform-origin:20px 25px;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.rxc.c1{--x:-9px;--y:-3px;--r:-38deg}.rxc.c2{--x:9px;--y:-3px;--r:38deg}.rxc.c3{--x:0;--y:-8px;--r:6deg}
+.rxo{transform-origin:14.5px 18px}.rxo.o2{transform-origin:25.5px 18px}
+.rxf1{transform-origin:16.5px 28px;transform:rotate(-14deg)}.rxf2{transform-origin:23.5px 28px;transform:rotate(14deg)}.rxsp{transform-origin:31px 10.5px}
+.rxb .rxh{animation:rxStare 1.8s ease-in-out both}.rxb .rxscan{animation:rxScan 1.8s ease-in-out both}
+.rxb .rxpush{animation:rxPush 1s cubic-bezier(.3,0,.2,1) both}.rxb .rxdrop{animation:rxDrop .7s cubic-bezier(.3,1.5,.5,1) both}
+.rxb .rxc{animation:rxToss .9s ease-out both}.rxb .rxo{animation:rxRoll 1.3s ease-in-out both}
+.rxb .rxf1,.rxb .rxf2{animation:rxFan .8s ease-out both}.rxb .rxsp{animation:rxTw 1.1s ease-in-out .5s 2 both}
+@keyframes rxStare{0%{transform:scale(.9)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes rxScan{0%,100%{transform:none}30%{transform:translateX(2px)}65%{transform:translateX(-2px)}}
+@keyframes rxPush{from{transform:translateX(-8px)}}
+@keyframes rxDrop{from{transform:translateY(-16px);opacity:0}}
+@keyframes rxToss{from{transform:none}}
+@keyframes rxRoll{from{transform:rotate(0)}to{transform:rotate(720deg)}}
+@keyframes rxFan{from{transform:none}}
+@keyframes rxTw{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.rxb .in{animation:rxFade 2.2s ease both}.rxb svg *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -175,11 +241,14 @@ button:disabled{opacity:.4;cursor:default}
       <div id="mpIdle" style="display:grid;gap:10px">
         <p><span data-i18n="mpInfo"></span> <a href="datenschutz.html" style="color:var(--gold)">Datenschutz / Privacy</a></p>
         <button class="host" id="mpHost" type="button" data-i18n="mpHost">Open room</button>
+        <div class="avrow"><button type="button" class="avb" id="mpAv" data-i18n-al="avMine"></button><span data-i18n="avMine">Your avatar and colour</span></div>
         <form class="add" id="mpJoin"><input id="mpCode" maxlength="5" placeholder="Code" data-i18n-ph="mpCodePh" autocomplete="off" autocapitalize="characters" aria-label="Code"><input id="mpName" maxlength="20" placeholder="Your name" data-i18n-ph="mpNamePh" autocomplete="off" aria-label="Name"><button type="submit" data-i18n="mpJoin">Join</button></form>
       </div>
       <div id="mpOn" class="hidden" style="display:grid;gap:8px">
-        <div class="code" id="mpCodeShow"></div>
+        <button type="button" class="code codebtn" id="mpCodeShow"></button>
+        <small data-i18n="tapCopy"></small>
         <p data-i18n="mpHostInfo"></p>
+        <button class="share" id="mpShare" type="button" data-i18n="share">Share</button>
         <button class="ghost" id="mpClose" type="button" data-i18n="mpClose">Close room</button>
       </div>
       <p id="mpMsg" aria-live="polite"></p>
@@ -199,7 +268,7 @@ button:disabled{opacity:.4;cursor:default}
       <div class="opt"><span id="chipsLabel">Starting chips</span><div class="seg" id="chipsSeg"><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button></div></div>
     </div>
     <p class="money" data-i18n="playMoney">Play money only.</p>
-    <p class="money" style="opacity:.6">Version 12</p>
+    <p class="money" style="opacity:.6">Version 13</p>
   </section>
 
   <section id="hand" class="hand hidden">
@@ -227,7 +296,8 @@ button:disabled{opacity:.4;cursor:default}
   </section>
 
   <section id="room" class="hand hidden">
-    <div><div class="label" style="color:var(--soft)" data-i18n="mpRoom">Room</div><div id="roomCode"></div></div>
+    <div><div class="label" style="color:var(--soft)" data-i18n="mpRoom">Room</div><button type="button" class="codebtn" id="roomCode"></button><small class="hintc" data-i18n="tapCopy"></small></div>
+    <button class="share" id="roomShare" type="button" data-i18n="share">Share</button>
     <p id="roomText"></p>
     <p id="roomRounds" style="margin:0;color:var(--soft)"></p>
     <p id="roomCats" style="margin:0;color:var(--soft)"></p>
@@ -245,6 +315,8 @@ button:disabled{opacity:.4;cursor:default}
 
 <div class="bar">
   <div class="in">
+    <div class="rxbar hidden" id="rxBar" role="group" data-i18n-al="rxTitle"></div>
+    <button type="button" class="rxbtn hidden" id="rxBtn" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16a2.200 2.200 0 0 1 2.200 2.200v8.100a2.200 2.200 0 0 1-2.200 2.200h-7l-4.800 3.800v-3.800H4a2.200 2.200 0 0 1-2.200-2.200V6.700A2.200 2.200 0 0 1 4 4.500z" fill="#1d1a16"/><circle cx="8" cy="10.500" r="1.400" fill="#f7f1e3"/><circle cx="12" cy="10.500" r="1.400" fill="#e8b84a"/><circle cx="16" cy="10.500" r="1.400" fill="#d4312c"/><path class="slash" d="M3.500 3.500l17 17" stroke="#d4312c" stroke-width="2.600" stroke-linecap="round"/></svg></button>
     <div class="phase" id="phase"></div>
     <button class="main" id="mainBtn">Start game</button>
     <div class="acts hidden" id="acts"><button class="fold" id="foldBtn" data-i18n="fold">Fold</button><button class="main" id="callBtn">Call</button><button class="raise" id="raiseBtn">Raise</button></div>
@@ -253,6 +325,16 @@ button:disabled{opacity:.4;cursor:default}
     <div class="row"><button class="ghost hidden" id="skipBtn" data-i18n="skip">Skip question</button><button class="ghost hidden" id="peekBtn" data-i18n="peek">Hold to see my guess</button><button class="ghost hidden" id="menuBtn" data-i18n="menu">Edit players</button></div>
   </div>
 </div>
+
+<div class="avpick hidden" id="avPick" role="dialog" aria-modal="true" aria-labelledby="avTitle">
+  <div class="avbox">
+    <div class="label" id="avTitle" data-i18n="avTitle">Avatar and colour</div>
+    <div class="avgrid" id="avGrid"></div>
+    <div class="avcols" id="avCols"></div>
+    <button class="main" id="avDone" type="button" data-i18n="done">Done</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="firebase-config.js"></script>
 <script src="app.js"></script>
