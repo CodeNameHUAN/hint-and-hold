@@ -88,6 +88,21 @@
         }
       }
     },
+    "daily": {
+      "$day": {
+        ".read": "auth != null && data.child(auth.uid).exists()",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && $day === '' + ((now - now % 86400000) / 86400000)",
+          ".validate": "newData.hasChildren(['v', 't']) && newData.child('v').isNumber() && newData.child('v').val() >= -1000000000000 && newData.child('v').val() <= 1000000000000 && newData.child('t').val() === now",
+          "v": {},
+          "t": {},
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
     "users": {
       "$uid": {
         "coins": {
