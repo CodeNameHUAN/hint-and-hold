@@ -1157,6 +1157,7 @@ function lvSend(r,g,h){ /* Abmeldung schicken (nach Neuladen erneut, falls sie n
 function leaveFail(r){ /* binnen LVWAIT keine Antwort (ältere App-Version beim Gastgeber, offline): nichts selbst buchen (sonst lägen die Chips doppelt im Umlauf), weiterspielen.
    Bewusst einfach: die Abmeldung bleibt in act; nimmt ein Gastgeber sie später an, wird wie sonst abgerechnet (guestBank) */
  if(room!==r||!r.lv)return;r.lv=0;store("hhc-lv",null);toast(t("lvFail"),4000);if(lastPub)onPub(lastPub);
+ if(screen==="guess")bar(t("yourGuess"),t("submit")); /* Schätzen: onPub kehrt dort früh zurück, Abgeben und Verlassen wieder zeigen (Eingabe bleibt stehen) */
 }
 function roomLeft(r,z){ /* Gast ist raus: Raum verlassen (Rest liegt schon in hhc-mygame bzw. ist gebucht), Code bleibt im Feld zum Wiederbeitreten */
  if(room!==r)return;clearTimeout(r.lv);const c=r.code;leaveRoom();$("mpCode").value=c;toast(t("lvDone")(z>0?hold(z):""),3000);
@@ -1233,17 +1234,19 @@ async function revealGuesses(){
    Jedes Handy hat eine Stimme (Gastgeber-Handy eingeschlossen; Bots und Mitspieler am Gastgeber-Handy stimmen nicht ab). Rauswerfen kann man nur Spieler mit eigenem Handy.
    Gibt es weniger als 3 Handys im Spiel, gibt es keine Abstimmung (schon abgegebene Stimmen zählen dann nicht).
    Nötig sind mindestens 2 Stimmen UND die Mehrheit der übrigen Handys: max(2, floor(n/2)+1), n = Stimmberechtigte. Stimmen liegen unter rooms/CODE/kick/UID = Ziel-UID. */
+const kickHost=()=>!!G&&G.own>=0&&(G.stack[G.own]>0||!!H&&inH(G.own)&&!H.folded[G.own]); /* Gastgeber-Handy zählt nur, solange es selbst mitspielt (eigener Platz mit Chips oder noch in der Hand), wie die Gäste */
 function kickTally(){
  if(!room||!room.host||!G||!started)return {};
  const phones=players.filter((p,i)=>p.r&&!p.x&&!room.banned[p.r]&&G.stack[i]>0||p.r&&H&&inH(i)&&!H.folded[i]).map(p=>p.r);
- const out={};if(phones.length<2)return out; /* Gastgeber + weniger als 2 Gäste: keine Abstimmung */
- phones.forEach(tg=>{const voters=["host",...phones.filter(u=>u!==tg)];
+ const hv=kickHost()?["host"]:[];
+ const out={};if(phones.length+hv.length<3)return out; /* weniger als 3 Handys im Spiel: keine Abstimmung */
+ phones.forEach(tg=>{const voters=[...hv,...phones.filter(u=>u!==tg)];
   const votes=voters.filter(v=>(v==="host"?room.myKick:room.kv[v])===tg).length;
   out[tg]=[votes,Math.max(2,Math.floor(voters.length/2)+1)]});
  return out;
 }
 function kickCheck(){
- const tl=kickTally();if(room&&!Object.keys(tl).length)room.myKick=null; /* keine Abstimmung (mehr): eigene Stimme verfällt */
+ const tl=kickTally();if(room&&(!Object.keys(tl).length||room.host&&!kickHost()))room.myKick=null; /* keine Abstimmung (mehr) oder Gastgeber spielt nicht mehr mit: eigene Stimme verfällt */
  const tg=Object.keys(tl).find(u=>tl[u][0]>=tl[u][1]);
  if(tg)kickOut(tg);else{renderKick();schedulePub()}
 }
@@ -1265,7 +1268,7 @@ function renderKick(){
  const box=$("kickBox");
  const P=room&&room.host?{kick:kickTally(),players}:lastPub;
  const mine=room?(room.host?room.myKick:room.myKick):null;
- const list=room&&started&&P&&P.kick?Object.keys(P.kick).filter(u=>u!==room.uid):[];
+ const list=room&&started&&P&&P.kick&&(room.host?kickHost():!!P.kick[room.uid])?Object.keys(P.kick).filter(u=>u!==room.uid):[]; /* nur wer selbst mitstimmt (Platz mit Chips oder in der Hand), sieht die Abstimmung */
  box.classList.toggle("hidden",!list.length||screen!=="play");
  if(!list.length){if(room&&!room.host&&room.myKick&&P){room.myKick=null;room.F.remove(R("kick/"+room.uid)).catch(()=>{})} /* Abstimmung weg (unter 3 Handys): Gast-Stimme zurückziehen */return}
  const nm=u=>{const p=arr(P.players).find(x=>x&&x.r===u);return p?p.n:"?"};
