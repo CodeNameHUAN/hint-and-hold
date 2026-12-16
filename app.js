@@ -40,7 +40,7 @@ const T={
   dlyYour:"Your guess",dlyNoCmp:"The comparison is not available right now.",
   chStep:(i,n)=>`Question ${i} of ${n}`,chLv:["easy","medium","hard"],chPts:n=>n===1?"+1 point":`+${n} points`,chExact:"Spot on!",chSoFar:n=>`So far: ${n} of 500 points`,
   chNext:"Next question",chSee:"See your result",chTotal:"Your points today",chOf:"of 500",chBetter:p=>`You did better than ${p}% of the others.`,
-  chFirst:"You’re the first one here today – check back later.",chStreak:n=>`Streak: ${n} ${n===1?"day":"days"}`,chStreakBonus:n=>`Streak bonus +${chips(n)} ${CUR.sym}`,chUnsent:"Your points haven’t reached the server yet.",chRetry:"Send again",chNextDay:"A new challenge tomorrow.",chList:"Your five answers",
+  chFirst:"You’re the first one here today – check back later.",chStreak:n=>`Streak: ${n} ${n===1?"day":"days"}`,chStreakBonus:n=>`Streak bonus +${chips(n)} ${CUR.sym}`,chUnsent:"Your points haven’t reached the server yet.",chRetry:"Send again",chNotSent:"not sent yet",chNextDay:"A new challenge tomorrow.",chList:"Your five answers",
   tutBtn:"Tutorial",tutNext:"Next",tutDone:"Done",tutExit:"Skip tutorial",tutFinish:"Finish tutorial",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
   tutQ:{q:"How many bones does an adult human have?",h:["Babies are born with more bones than adults have: many of them fuse later.","Both hands and both feet together already add up to over 100.","It is more than 200, but fewer than 210."],a:"206",n:"Newborns have even more."},
   tut:{q:"Welcome! A practice round without Holds: you are “Mia”. The answer is always a number: you guess it in a moment, in secret. Tap “Guess in secret” below.",
@@ -84,7 +84,7 @@ const T={
   dlyYour:"Deine Schätzung",dlyNoCmp:"Der Vergleich klappt gerade nicht.",
   chStep:(i,n)=>`Frage ${i} von ${n}`,chLv:["leicht","mittel","schwer"],chPts:n=>n===1?"+1 Punkt":`+${n} Punkte`,chExact:"Genau richtig!",chSoFar:n=>`Bisher: ${n} von 500 Punkten`,
   chNext:"Nächste Frage",chSee:"Zum Ergebnis",chTotal:"Deine Punkte heute",chOf:"von 500",chBetter:p=>`Du warst besser als ${p} % der anderen.`,
-  chFirst:"Du bist heute als Erstes dabei – schau später nochmal rein.",chStreak:n=>`Serie: ${n} ${n===1?"Tag":"Tage"}`,chStreakBonus:n=>`Serien-Bonus +${chips(n)} ${CUR.sym}`,chUnsent:"Deine Punkte sind noch nicht beim Server angekommen.",chRetry:"Nochmal senden",chNextDay:"Morgen gibt es eine neue Challenge.",chList:"Deine fünf Antworten",
+  chFirst:"Du bist heute als Erstes dabei – schau später nochmal rein.",chStreak:n=>`Serie: ${n} ${n===1?"Tag":"Tage"}`,chStreakBonus:n=>`Serien-Bonus +${chips(n)} ${CUR.sym}`,chUnsent:"Deine Punkte sind noch nicht beim Server angekommen.",chRetry:"Nochmal senden",chNotSent:"noch nicht gesendet",chNextDay:"Morgen gibt es eine neue Challenge.",chList:"Deine fünf Antworten",
   tutBtn:"Tutorial",tutNext:"Weiter",tutDone:"Fertig",tutExit:"Tutorial überspringen",tutFinish:"Tutorial beenden",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
   tutQ:{q:"Wie viele Knochen hat ein erwachsener Mensch?",h:["Babys werden mit mehr Knochen geboren als Erwachsene haben: Viele wachsen später zusammen.","Beide Hände und beide Füße zusammen bringen es schon auf über 100.","Es sind mehr als 200, aber weniger als 210."],a:"206",n:"Neugeborene haben sogar noch mehr."},
   tut:{q:"Willkommen! Eine Übungsrunde ohne Holds, du bist „Mia“. Die Antwort ist immer eine Zahl: Gleich schätzt du sie, ganz im Geheimen. Tippe unten auf „Verdeckt schätzen“.",
@@ -1708,9 +1708,9 @@ function chalGet(d){const c=load("hhc-chal",null);return c&&c.d===d&&Array.isArr
 const chalSum=c=>typeof c.s==="number"?c.s:c.p.reduce((s,x)=>s+x,0);
 const chalFmt=(v,a)=>(a&&a.neg?"−":"")+fmt(v)+(a&&a.unit?" "+a.unit:"");
 function chalSync(){ /* Startknopf: heute fertig = abgehakt; im Raum ausgeblendet (keine const hier: läuft schon beim ersten toSetup) */
- const c=chalGet(dlyToday()),done=c.p.length>=5||typeof c.s==="number";
+ const c=chalGet(dlyToday()),fin=c.p.length>=5||typeof c.s==="number",done=fin&&!!c.w; /* fertig, aber nicht beim Server: „noch nicht gesendet“ (Öffnen sendet) */
  $("dlyBtn").classList.toggle("done",done);$("dlyBtn").classList.toggle("hidden",!!room);
- const st=chalStreak();$("dlyBtnT").innerHTML=esc(t("dlyBtn"))+(done?` <small>· ${esc(t("dlyDone"))}</small>`:"")+(st?`<small class="dstk">${esc(t("chStreak")(st))}</small>`:"");
+ const st=chalStreak();$("dlyBtnT").innerHTML=esc(t("dlyBtn"))+(fin?` <small>· ${esc(t(done?"dlyDone":"chNotSent"))}</small>`:"")+(st?`<small class="dstk">${esc(t("chStreak")(st))}</small>`:"");
 }
 function chalMsg(m){$("dMsg").textContent=m||""}
 function chalOpen(){
@@ -1725,12 +1725,12 @@ function chalOpen(){
   return dlyLim(fb()).then(c=>{if(run!==chalRun)return;chal.F=c.F;chal.db=c.db;chal.uid=c.uid;
    if(fbOffline())throw new Error("offline"); /* sofort melden statt 8 s warten */
    return dlyLim(c.F.get(chalRef(c.uid))).then(s=>{if(run!==chalRun)return;const o=s.val();chalMsg("");
-    if(o&&typeof o.s==="number"){chalKeep(o.s);chalFinal(run,true);return} /* heute schon eingetragen (anderer Tab, Neuladen nach dem Senden) */
+    if(o&&typeof o.s==="number"){chalKeep(o.s,d);chalFinal(run,true);return} /* heute schon eingetragen (anderer Tab, Neuladen nach dem Senden) */
     chalStep()})})
   .catch(e=>{if(run!==chalRun)return;const c=chalGet(d);if(c.p.length>=5||typeof c.s==="number"){chal.cerr=e;chalMsg("");chalFinal(run,true)}else chalMsg(fbErrMsg(e))}); /* offline/Fehler: wer fertig ist, sieht sein Ergebnis */
  });
 }
-function chalKeep(s){const c=chalGet(chal.d);c.s=s;c.w=1;store("hhc-chal",c)} /* Stand des Servers gilt */
+function chalKeep(s,d){const c=chalGet(d);c.s=s;c.w=1;store("hhc-chal",c)} /* Stand des Servers gilt */
 function chalStep(){ /* nächste offene Frage; alle beantwortet: Ergebnis */
  const c=chalGet(chal.d),i=c.p.length;chal.rev=false;chal.i=i;
  if(i>=chal.qs.length||typeof c.s==="number"){chalFinal(chalRun,false);return}
@@ -1751,22 +1751,33 @@ function chalGuess(){ /* Schätzung zuerst lokal speichern, dann Antwort und Pun
  el.innerHTML=`<div class="dans"><span>${esc(t("answer"))}</span><b>${esc(q.a)}</b><span>${esc(t("dlyYour"))}: ${esc(chalFmt(v,a))}</span></div>`+
   `<div class="cpts"><b>${esc((pt===100?t("chExact")+" ":"")+t("chPts")(pt))}</b><i style="--w:${pt}%"></i></div>`+
   `<p class="dnote">${esc(t("chSoFar")(chalSum(c)))}</p>${q.n?`<p class="dnote">${esc(q.n)}</p>`:""}`+fbBtnHtml(fbKeyOf(q.id,q.lang));
- el.classList.remove("hidden");el.classList.add("fresh");haptic.reveal();
+ el.classList.remove("hidden");el.classList.add("fresh");haptic.reveal();chal.revT=Date.now();
  bar("",t(last?"chSee":"chNext"));chalSync();
 }
 function chalFinal(run,again){ /* alle fünf beantwortet: Punkte einmal senden, dann Vergleich */
  const c=chalGet(chal.d);if(typeof c.s!=="number"){c.s=chalSum(c);store("hhc-chal",c)}
- $("dForm").classList.add("hidden");$("dStep").textContent="";$("dQ").textContent="";chal.rev=false;bar("",t("cancel"));chalSync();
+ $("dForm").classList.add("hidden");$("dStep").textContent="";$("dQ").textContent="";chal.rev=false;bar("",t("cancel"));chalSync();if(!again)chal.revT=Date.now();
  if(!c.w){chalSend(run,again);return}
  chalFinished(c.d,c.s);chalCmp(run,again);
 }
 function chalSend(run,again){
- const s=chalGet(chal.d).s;
+ const d=chal.d,s=chalGet(d).s,o=chal;
  if(!chal.uid||fbOffline()){chalRender(again,{err:chal.uid?new Error("offline"):chal.cerr||new Error("offline"),unsent:true});return} /* offline würde der Schreibvorgang nur warten */
- chal.busy=true;const ref=chalRef(chal.uid);
- dlyLim(chal.F.set(ref,{s,t:chal.F.serverTimestamp()})).then(()=>s,e0=>dlyLim(chal.F.get(ref)).then(x=>{const o=x.val();if(o&&typeof o.s==="number")return o.s;throw e0},()=>{throw e0})) /* abgelehnt: vielleicht schon aus einem anderen Tab eingetragen; sonst bleibt der ursprüngliche Fehler */
-  .then(v=>{if(chal)chal.busy=false;if(run!==chalRun)return;chalKeep(v);chalFinished(chal.d,v);chalCmp(run,again)},e=>{if(chal)chal.busy=false;if(run===chalRun)chalRender(again,{err:e,unsent:true})});
+ o.busy=true;
+ chalPut(chal.F,chalRef(chal.uid),s)
+  .then(v=>{o.busy=false;chalKeep(v,d);chalFinished(d,v);chalSync();if(run===chalRun)chalCmp(run,again)},e=>{o.busy=false;if(run===chalRun)chalRender(again,{err:e,unsent:true})}); /* angekommen zählt immer (auch wenn der Spieler schon zurück ist), nur das Zeichnen hängt am Lauf */
 }
+function chalPut(F,ref,s){ /* Punkte einmal eintragen; abgelehnt: vielleicht schon aus einem anderen Tab eingetragen, sonst bleibt der ursprüngliche Fehler */
+ return dlyLim(F.set(ref,{s,t:F.serverTimestamp()})).then(()=>s,e0=>dlyLim(F.get(ref)).then(x=>{const o=x.val();if(o&&typeof o.s==="number")return o.s;throw e0},()=>{throw e0}));
+}
+let chalRT=false;
+function chalResend(){ /* beim Start und wenn das Netz zurückkommt: heute fertig, aber noch nicht beim Server (offline beendet) → still nachsenden, dann Serie und Bonus */
+ const d=dlyToday(),c=chalGet(d);if(chalRT||typeof c.s!=="number"||c.w||!fbReady()||(chal&&chal.busy))return;
+ chalRT=true;
+ dlyLim(fb()).then(x=>{if(fbOffline())throw new Error("offline");return chalPut(x.F,x.F.ref(x.db,"challenge/"+d+"/"+x.uid),c.s)})
+  .then(v=>{chalKeep(v,d);chalSync();return(coinP||Promise.resolve()).then(()=>chalFinished(d,v))},()=>{}).then(()=>{chalRT=false}); /* Bonus erst nach dem Bank-Abgleich */ /* Fehler: still, das Öffnen der Challenge sendet ebenfalls */
+}
+addEventListener("online",()=>setTimeout(chalResend,1500));
 function chalCmp(run,again){
  if(!chal.uid||fbOffline()){chalRender(again,{err:chal.cerr||new Error("offline")});return}
  dlyLim(chal.F.get(chalRef())).then(x=>x.val()||{}).then(list=>{if(run===chalRun)chalRender(again,{list})},err=>{if(run===chalRun)chalRender(again,{err})});
@@ -1827,6 +1838,7 @@ $("dForm").addEventListener("submit",e=>{e.preventDefault();chalGuess()});
 $("dIn").addEventListener("input",()=>{const v=parseGuess($("dIn").value);$("dPrev").textContent=v==null||!chal?"":"= "+chalFmt(v,chal.ans)});
 $("dRes").addEventListener("click",e=>{if(e.target.closest("#dRetry")&&chal&&!chal.busy)chalSend(chalRun,true)});
 function chalMain(back){ /* Hauptknopf: Schätzung abschicken, nächste Frage, sonst zurück */
+ if(!back&&chal&&Date.now()-(chal.revT||0)<400)return; /* Doppelklick: der zweite Tipp überspringt nicht die eben gezeigte Auflösung */
  if(!back&&chal&&!$("dForm").classList.contains("hidden")){chalGuess();return}
  if(!back&&chal&&chal.rev){chalStep();return}
  chalRun++;chal=null;$("mainBtn").disabled=false;toSetup(); /* offener alter Bonus-Versuch läuft weiter */
@@ -1880,5 +1892,6 @@ $("packSeg").addEventListener("click",e=>{
 /* ---------- Start ---------- */
 toSetup();
 loadPacks();coinSync();if(fbReady())dlyBonus(); /* offener Bonus der alten Frage des Tages (zu früh, Neuladen): jetzt nachholen */
+chalResend(); /* offline beendete Challenge: still nachsenden */
 if(tutAuto&&!room&&!load("hhc-tut",false))tutStart(); /* ganz neu: Übungsrunde beim ersten Start; bestehende Nutzer bekommen sie nur über den Menüknopf */
 })();
