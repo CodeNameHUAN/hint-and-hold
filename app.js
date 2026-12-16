@@ -14,7 +14,7 @@ const T={
   langLabel:"Language",soundLabel:"Sound",musicLabel:"Jazz music",musicVolLabel:"Music volume",on:"On",timerLabel:"Timer per turn",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
   playMoney:"Play money only. No real money, nothing to buy, nothing to win.",question:"The question",
   endTitle:"Game over",endText:"Final standings:",skip:"Skip question",menu:"Edit players",
-  lvBtn:"Leave game",lvTitle:"Leave the game?",lvMid:(x,f,z)=>`You leave this hand. Chips you have already bet stay in the pot. Of your remaining ${x}, 10 % (${f}) is kept as an exit fee and ${z} go back to the bank.`,lvMid0:"You leave this hand. Chips you have already bet stay in the pot. You have nothing left, so there is no fee.",lvFree:x=>`Your ${x} go back to the bank in full.`,lvFree0:"You have nothing left, so there is nothing to pay back and no fee.",lvYes:"Leave game",lvNo:"Keep playing",lvDone:z=>z?`Game left. ${z} back in your bank.`:"Game left.",lvChanged:"The situation changed – please read it again.",
+  lvBtn:"Leave game",lvTitle:"Leave the game?",lvMid:(x,f,z)=>`You leave this hand. Chips you have already bet stay in the pot. Of your remaining ${x}, 10 % (${f}) is kept as an exit fee and ${z} go back to the bank.`,lvMid0:"You leave this hand. Chips you have already bet stay in the pot. You have nothing left, so there is no fee.",lvFree:x=>`Your ${x} go back to the bank in full.`,lvFree0:"You have nothing left, so there is nothing to pay back and no fee.",lvYes:"Leave game",lvNo:"Keep playing",lvDone:z=>z?`Game left. ${z} back in your bank.`:"Game left.",lvChanged:"The situation changed – please read it again.",lvRoom:"Your seat stays free for 2 minutes: rejoin with the code and new starting chips.",lvHost:"Another phone runs the game from now on. Your seat stays free for 2 minutes: rejoin with the code and new starting chips.",lvHostEnd:"Nobody else is connected, so the room will be closed.",lvWait:"Leaving the game…",lvLeft:"left",
   start:"Start game",resume:"Resume game",newGame:"New game",need2:"Add at least 2 players",qCount:(i,n)=>n?`Round ${i}/${n}`:`Round ${i}`,roundsLabel:"Rounds",roundsShow:n=>n?`Rounds: ${n}`:"Rounds: no limit",catsLabel:"Question categories",catAll:"All",cats:{geography:"Geography",history:"History",science:"Science",nature:"Nature",tech:"Tech",sports:"Sports",culture:"Culture",everyday:"Everyday"},catCount:n=>`${n} questions in this selection`,catFew:n=>`Only ${n} questions in this selection: the game ends after ${n} rounds.`,roomCats:s=>`Categories: ${s}`,tie:n=>`Tie: ${n}`,
   passTo:n=>`Pass the phone to ${n}`,hint:"Hint",answer:"Answer",
   guessIntro:"Read the question, then guess in secret",enterGuesses:"Guess in secret",
@@ -56,7 +56,7 @@ const T={
   langLabel:"Sprache",soundLabel:"Ton",musicLabel:"Jazz-Musik",musicVolLabel:"Musik-Lautstärke",on:"An",timerLabel:"Timer pro Zug",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
   playMoney:"Nur Spielgeld. Kein echtes Geld, nichts zu kaufen, nichts zu gewinnen.",question:"Die Frage",
   endTitle:"Spiel vorbei",endText:"Endstand:",skip:"Frage überspringen",menu:"Spieler bearbeiten",
-  lvBtn:"Spiel verlassen",lvTitle:"Spiel verlassen?",lvMid:(x,f,z)=>`Du steigst aus dieser Hand aus. Gesetzte Chips bleiben im Pot. Von deinen übrigen ${x} gehen 10 % (${f}) als Abbruchgebühr ab, ${z} kommen zurück in die Bank.`,lvMid0:"Du steigst aus dieser Hand aus. Gesetzte Chips bleiben im Pot. Du hast nichts mehr übrig, deshalb fällt keine Gebühr an.",lvFree:x=>`Deine ${x} kommen vollständig zurück in die Bank.`,lvFree0:"Du hast nichts mehr übrig, deshalb gibt es nichts zurückzubuchen und keine Gebühr.",lvYes:"Spiel verlassen",lvNo:"Weiterspielen",lvDone:z=>z?`Spiel verlassen. ${z} zurück in der Bank.`:"Spiel verlassen.",lvChanged:"Der Stand hat sich geändert – bitte noch einmal lesen.",
+  lvBtn:"Spiel verlassen",lvTitle:"Spiel verlassen?",lvMid:(x,f,z)=>`Du steigst aus dieser Hand aus. Gesetzte Chips bleiben im Pot. Von deinen übrigen ${x} gehen 10 % (${f}) als Abbruchgebühr ab, ${z} kommen zurück in die Bank.`,lvMid0:"Du steigst aus dieser Hand aus. Gesetzte Chips bleiben im Pot. Du hast nichts mehr übrig, deshalb fällt keine Gebühr an.",lvFree:x=>`Deine ${x} kommen vollständig zurück in die Bank.`,lvFree0:"Du hast nichts mehr übrig, deshalb gibt es nichts zurückzubuchen und keine Gebühr.",lvYes:"Spiel verlassen",lvNo:"Weiterspielen",lvDone:z=>z?`Spiel verlassen. ${z} zurück in der Bank.`:"Spiel verlassen.",lvChanged:"Der Stand hat sich geändert – bitte noch einmal lesen.",lvRoom:"Dein Platz bleibt 2 Minuten frei: Mit dem Code steigst du mit neuen Startchips wieder ein.",lvHost:"Ein anderes Handy rechnet ab jetzt das Spiel. Dein Platz bleibt 2 Minuten frei: Mit dem Code steigst du mit neuen Startchips wieder ein.",lvHostEnd:"Sonst ist niemand verbunden, deshalb wird der Raum geschlossen.",lvWait:"Spiel wird verlassen…",lvLeft:"hat verlassen",
   start:"Spiel starten",resume:"Weiterspielen",newGame:"Neues Spiel",need2:"Mindestens 2 Spieler eintragen",qCount:(i,n)=>n?`Runde ${i}/${n}`:`Runde ${i}`,roundsLabel:"Runden",roundsShow:n=>n?`Runden: ${n}`:"Runden: unbegrenzt",catsLabel:"Fragenkategorien",catAll:"Alle",cats:{geography:"Geografie",history:"Geschichte",science:"Wissenschaft",nature:"Natur",tech:"Technik",sports:"Sport",culture:"Kultur",everyday:"Alltag"},catCount:n=>`${n} Fragen in dieser Auswahl`,catFew:n=>`Nur ${n} Fragen in dieser Auswahl: Das Spiel endet nach ${n} Runden.`,roomCats:s=>`Kategorien: ${s}`,tie:n=>`Gleichstand: ${n}`,
   passTo:n=>`Gib das Handy an ${n}`,hint:"Tipp",answer:"Antwort",
   guessIntro:"Frage lesen, dann verdeckt schätzen",enterGuesses:"Verdeckt schätzen",
@@ -404,7 +404,7 @@ function bar(phaseText,btnText,warn){
  $("mainBtn").textContent=btnText;
  $("mainBtn").classList.toggle("warn",!!warn);
  $("mainBtn").classList.toggle("hidden",!btnText);
- const betting=screen==="play"&&H&&H.stage==="bet"&&(client()?H.turn===room.me:!isRemote(H.turn));
+ const betting=screen==="play"&&H&&H.stage==="bet"&&!(room&&room.lv)&&(client()?H.turn===room.me:!isRemote(H.turn));
  $("acts").classList.toggle("hidden",!betting||raising);
  $("rz").classList.toggle("hidden",!betting||!raising);
  $("skipBtn").classList.toggle("hidden",client()||!!tut||!(screen==="play"&&H&&H.stage==="intro"));
@@ -582,9 +582,10 @@ function botAct(i){
 /* ---------- Spieltisch ---------- */
 function renderTable(){soundDiff();renderKick();
  if(!H){$("table").innerHTML="";return}
- const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"")+(offSeat(i)?`<i class="tag off">${esc(t("offline"))}</i>`:"");
+ const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"")+(players[i]&&players[i].l?`<i class="tag off">${esc(t("lvLeft"))}</i>`:offSeat(i)?`<i class="tag off">${esc(t("offline"))}</i>`:"");
+ const list=[...H.inHand,...players.map((_,i)=>i).filter(i=>!inH(i)&&leftShow(i))]; /* verlassene Plätze bleiben während der Frist sichtbar */
  $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
-  H.inHand.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]?" out":""}${offSeat(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
+  list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
  flyChips();
 }
 function renderResult(){
@@ -705,14 +706,14 @@ const invalidate=()=>{if(started)cashOut();if(!client())store("hhc-game",null);s
    „Zwischen zwei Händen“ = keine Hand offen, Tipps noch nicht angesehen (stage intro, noch nichts gesetzt) oder Hand abgerechnet (stage done). Alles andere = mitten in der Hand. */
 const leaveFee=x=>x>0?Math.ceil(x/10):0; /* 10 % aufgerundet, ganzzahlig gerechnet (x*0,1 ergibt bei 30 sonst 4); bei 0 keine Gebühr */
 const hold=n=>chips(n)+" "+CUR.sym;
-const leaveOk=()=>!room&&!tut&&started&&!!G&&G.own>=0&&!!G.paid&&screen==="play"&&!!H;
+const leaveOk=()=>!tut&&started&&!!G&&screen==="play"&&!!H&&(!room?G.own>=0&&!!G.paid:room.host?G.own>=0&&!!G.paid&&!room.hl:roomLeaveOk()); /* Raum: siehe „Spiel verlassen im Raum“ */
 function leaveInfo(){
- const own=G?G.own:-1,x=own>=0?Math.max(0,G.stack[own]||0):0,mid=!!H&&H.stage!=="intro"&&H.stage!=="done",fee=mid?leaveFee(x):0;
+ const own=client()?room.me:G?G.own:-1,x=own>=0?Math.max(0,G.stack[own]||0):0,mid=!!H&&H.stage!=="intro"&&H.stage!=="done",fee=mid?leaveFee(x):0;
  return{own,x,mid,fee,z:x-fee}}
 function leaveCash(info){ /* Gebühr vom eigenen Stand abziehen, den Rest über den normalen Weg der Endabrechnung genau einmal in die Bank (G.paid verhindert ein zweites Mal) */
  if(!G||!G.paid||info.own<0)return;G.stack[info.own]=info.z;cashOut()}
 var lvS=null,lvGuard=0;
-function leaveText(i){$("lvText").textContent=i.mid?(i.x>0?t("lvMid")(hold(i.x),hold(i.fee),hold(i.z)):t("lvMid0")):(i.x>0?t("lvFree")(hold(i.x)):t("lvFree0"))}
+function leaveText(i){$("lvText").textContent=(i.mid?(i.x>0?t("lvMid")(hold(i.x),hold(i.fee),hold(i.z)):t("lvMid0")):(i.x>0?t("lvFree")(hold(i.x)):t("lvFree0")))+(room?" "+t(!room.host?"lvRoom":leaveOthers()?"lvHost":"lvHostEnd"):"")}
 function leaveAsk(opener,onOk){
  if(lvS)return;const i=leaveInfo();lvS={op:opener,ok:onOk,key:i.mid+"|"+i.x};
  leaveText(i);$("lvWin").classList.remove("hidden");$("lvNo").focus();
@@ -737,7 +738,7 @@ function leaveGame(info){ /* Solo: mitten in der Hand zuerst aussteigen (normale
  leaveCash(info);started=false;order=[];H=null;awake.off();
  toSetup();toast(t("lvDone")(info.z>0?hold(info.z):""),3000);
 }
-$("lvBtn").addEventListener("click",e=>leaveAsk(e.currentTarget,leaveGame));
+$("lvBtn").addEventListener("click",e=>leaveAsk(e.currentTarget,i=>!room?leaveGame(i):room.host?hostLeave(i):guestLeave(i)));
 $("lvYes").addEventListener("click",leaveConfirm);
 $("lvNo").addEventListener("click",leaveClose);
 $("lvWin").addEventListener("mousedown",e=>{if(!e.target.closest("button"))e.preventDefault()});
@@ -1004,13 +1005,13 @@ function onPresence(v){
  const r=room,now=Date.now();r.on=v||{};
  Object.keys(r.on).forEach(u=>{if(r.on[u]===false){if(!r.offAt[u]){r.offAt[u]=now;setTimeout(awayTick,GRACE+100);if(u===r.hostUid&&!r.host)setTimeout(awayTick,HGRACE+100)}}else delete r.offAt[u]});
  if(r.on[r.uid]===false&&r.conn)r.F.set(R("on/"+r.uid),true).catch(()=>{}); /* eigener Eintrag false, obwohl verbunden (alter Tab zu, später verarbeiteter Abbruch): wieder true */
- awayTick();
+ if(r.host)seatBack();awayTick();
 }
 function away(u){const r=room;return !!(r&&u&&r.on&&r.on[u]===false&&r.offAt[u]&&Date.now()-r.offAt[u]>=GRACE)}
 function offSeat(i){const p=players[i];if(!room||!p||p.b)return false;if(p.x)return true;return p.r?away(p.r):!room.host&&away(room.hostUid)} /* Plätze ohne r gehören zum Gastgeber-Handy; x: verwaister Platz nach einem Gastgeber-Wechsel */
 function awayTick(){
  if(!room)return;
- if(client()&&room.on&&room.hostUid&&room.on[room.hostUid]===false&&room.offAt[room.hostUid]&&Date.now()-room.offAt[room.hostUid]>=HGRACE)takeOver();
+ if(client()&&room.on&&room.hostUid&&room.on[room.hostUid]===false&&(lastPub&&lastPub.hl||room.offAt[room.hostUid]&&Date.now()-room.offAt[room.hostUid]>=HGRACE))takeOver(); /* hl: Gastgeber hat verlassen, nicht auf HGRACE warten */
  if(room.host&&H&&started){
   if(H.stage==="bet"&&isRemote(H.turn)&&offSeat(H.turn)){timeOut();return} /* wie abgelaufene Zeit: Schieben, sonst Aussteigen */
   if(H.stage==="wait"){afterGuesses();return}
@@ -1030,7 +1031,7 @@ function closeRoom(){
    Der neue Gastgeber baut den Stand aus pub; die übrigen Fragen mischt er neu (pub nennt nie die kommenden). --- */
 function hostListen(){
  const r=room,F=r.F;
- r.unsub.push(F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}schedulePub()}));
+ r.unsub.push(F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}seatBack();schedulePub()}));
  r.unsub.push(F.onValue(R("in"),s=>{r.ins=s.val()||{};if(H&&H.stage==="wait")afterGuesses()}));
  r.unsub.push(F.onValue(R("act"),s=>onActs(s.val()||{})));
  r.unsub.push(F.onValue(R("kick"),s=>{r.kv=s.val()||{};kickCheck()}));
@@ -1038,7 +1039,7 @@ function hostListen(){
 }
 async function takeOver(){
  const r=room,P=lastPub;if(!r||r.host||r.taking||!r.conn||!r.on||r.on[r.uid]!==true||!P)return;
- const ban=arr(P.banned),ps=arr(P.players),i=ps.findIndex(p=>p&&p.r&&!p.x&&p.r!==r.hostUid&&!ban.includes(p.r)&&r.on[p.r]===true);
+ const ban=arr(P.banned),ps=arr(P.players),i=ps.findIndex(p=>p&&p.r&&!p.x&&!p.l&&p.r!==r.hostUid&&!ban.includes(p.r)&&r.on[p.r]===true);
  if(i<0||ps[i].r!==r.uid)return; /* genau einer: der anwesende Mensch mit dem kleinsten Platz */
  r.taking=true;const old=r.hostUid;let ins={};
  try{await r.F.set(R("host"),r.uid);ins=(await r.F.get(R("in"))).val()||{};await packsP}catch(e){if(room===r&&!r.host)r.taking=false;return}
@@ -1048,7 +1049,7 @@ function becomeHost(P,old,ins){
  const r=room,code=r.code,ps=arr(P.players),me=ps.findIndex(p=>p&&p.r===r.uid),ho=typeof P.ho==="number"?P.ho:ps.findIndex(p=>p&&!p.b&&!p.r);
  r.unsub.forEach(u=>u());r.unsub=[];r.host=true;r.taking=false;r.hostUid=r.uid;r.ins=ins;r.kv={};r.banned={};arr(P.banned).forEach(u=>r.banned[u]=1);
  store("hhc-room",{c:code,h:1});stopTimer();clearTimeout(autoT);
- players=ps.map((p,i)=>{p=p||{};const q={n:String(p.n||"?").slice(0,20),b:p.b||0};if(okN(p.a,AVN))q.a=p.a;if(okN(p.f,COLORS.length))q.f=p.f;
+ players=ps.map((p,i)=>{p=p||{};const q={n:String(p.n||"?").slice(0,20),b:p.b||0};if(okN(p.a,AVN))q.a=p.a;if(okN(p.f,COLORS.length))q.f=p.f;if(p.l){q.l=p.l;if(typeof p.z==="number")q.z=p.z} /* „hat verlassen“ samt Frist bleibt */
   if(i===me||q.b)return q;
   if(p.r&&!p.x)q.r=p.r;else if(i===ho&&old)q.r=old;else{q.r="~"+i;q.x=1} /* alter Gastgeber auf seinem Platz; weitere Menschen an seinem Handy: verwaist, setzen aus */
   return q});
@@ -1100,10 +1101,65 @@ function demote(){ /* ein anderes Handy rechnet jetzt: eigener Platz und Chips b
  room=null;H=null;G=null;started=false;remoteSnap={};players=load("hhc-players",[]);
  toast(t("hostOther"),4000);joinRoom(code,nm);
 }
+/* --- Spiel verlassen im Raum (Knopf und Fenster aus „Spiel verlassen“).
+   Gast: schreibt act/UID = {h, s:-1, k:"leave", g: Spiel-id} (vorhandene act-Regel; s:-1 passt zu keinem Zug, ältere Gastgeber übergehen es).
+   Das Gastgeber-Handy steigt für ihn sofort aus, setzt seinen Stand auf 0 und veröffentlicht players[i].l (Zeitpunkt) und z (Rest nach Gebühr);
+   der Gast bucht z genau einmal (hhc-mygame in guestBank). Antwortet binnen LVWAIT kein Gastgeber (ältere App-Version, offline): eigener Rest,
+   on = false, dann übernimmt der Abwesenheits-Weg (GRACE, Zeitlimit) das Aussteigen.
+   Gastgeber: eigener Platz steigt aus (l), letzter Stand mit hl = 1, dann on = false: ein anwesender Gast übernimmt sofort (host-Regel wie bei HGRACE).
+   Ohne anwesenden Menschen an einem anderen Handy endet der Raum wie bei „Raum schließen“.
+   Wiederbeitreten binnen LVWIN mit dem Code: gleicher Platz, Stand = Startchips, die das Handy wie bei einem Beitritt zahlt (wenn die Bank laut players/UID reicht).
+   Bewusst einfach: nach LVWIN bleibt der Platz bis zur nächsten Spielerliste ohne Chips im Spiel (am Tisch nicht mehr gezeigt); die Uhren der Handys gelten als gleich. --- */
+const LVWIN=120000,LVWAIT=4000;
+const leftSeat=p=>!!(p&&p.l);
+const leftShow=i=>{const p=players[i];return !!(p&&p.l&&(inH(i)||Date.now()-p.l<LVWIN))}; /* am Tisch: in der laufenden Hand immer, danach nur während der Frist */
+function roomLeaveOk(){const P=lastPub,me=room.me;return me>=0&&!room.lv&&!!P&&typeof P==="object"&&!!P.gid&&!leftSeat(arr(P.players)[me])}
+function leaveOthers(){const r=room;return !!r&&players.some(p=>p.r&&!p.x&&!p.l&&!(r.banned||{})[p.r]&&!!r.on&&r.on[p.r]===true)} /* anwesender Mensch an einem anderen Handy, der übernehmen kann */
+function seatFold(i){ /* außer der Reihe aussteigen, ohne Hänger: am Zug normaler Fold, sonst nur markieren; läuft der Showdown schon (busy), nicht noch einmal abrechnen */
+ if(!H||!inH(i)||H.folded[i]||H.stage==="done")return;
+ if(H.stage==="bet"&&H.turn===i){act("fold");return}
+ H.folded[i]=true;H.need=H.need.filter(x=>x!==i);
+ if(H.inHand.filter(live).length===1&&(H.stage==="bet"||H.stage==="reveal"||H.stage==="wait"))foldWin();
+ else if(H.stage==="wait")afterGuesses();
+}
+function seatOut(i,mine){ /* Platz verlässt das Spiel (Gastgeber-Handy rechnet): Stand 0, l und z für pub; mine = eigener Platz des gehenden Gastgebers (nur markieren, weiter rechnet das neue Handy) */
+ const p=players[i],x=Math.max(0,G.stack[i]||0),z=x-(H&&H.stage!=="intro"&&H.stage!=="done"?leaveFee(x):0);
+ if(mine){if(H&&inH(i)&&H.stage!=="done"){H.folded[i]=true;H.need=H.need.filter(k=>k!==i)}}else seatFold(i);
+ G.stack[i]=0;p.l=Date.now();p.z=z;
+ if(!mine){if(screen==="play"&&H)renderPlay();schedulePub()}
+ return z;
+}
+function guestLeave(info){
+ const r=room;if(!r||r.host||!leaveOk())return;
+ const gid=lastPub.gid;
+ r.lv=setTimeout(()=>{if(room!==r)return;bankLock(()=>{const g=load("hhc-mygame",null);if(g&&g.c===r.code&&g.g===gid){g.s=info.z;store("hhc-mygame",g)}}).then(()=>roomLeft(r,info.z))},LVWAIT); /* kein Gastgeber hat geantwortet: eigener Rest */
+ r.F.set(R("act/"+r.uid),{h:H.id||0,s:-1,k:"leave",g:gid}).catch(()=>{});
+ stopTimer();raising=false;bar(t("lvWait"),"");
+}
+function roomLeft(r,z){ /* Gast ist raus: Raum verlassen (Rest liegt schon in hhc-mygame bzw. ist gebucht), Code bleibt im Feld zum Wiederbeitreten */
+ if(room!==r)return;clearTimeout(r.lv);const c=r.code;leaveRoom();$("mpCode").value=c;toast(t("lvDone")(z>0?hold(z):""),3000);
+}
+function hostLeave(info){
+ const r=room;if(!r||!r.host||!leaveOk())return;
+ stopTimer();clearTimeout(autoT);clearTimeout(botTimer);peeking=false;raising=false;
+ if(!leaveOthers()){leaveCash(info);closeRoom();toSetup();toast(t("lvDone")(info.z>0?hold(info.z):""),3000);return} /* niemand da: wie „Raum schließen“ */
+ const z=seatOut(info.own,true),code=r.code;r.hl=1;pubNow(); /* letzter Stand mit hl, danach erst on = false (Reihenfolge der Schreibvorgänge bleibt erhalten) */
+ if(G.paid){G.paid=false;coinAdd(z)}
+ r.unsub.forEach(u=>u());presenceOff();
+ room=null;store("hhc-room",null);store("hhc-game",null);remoteSnap={};H=null;G=null;started=false;order=[];awake.off();
+ players=load("hhc-players",[]);toSetup();$("mpCode").value=code;toast(t("lvDone")(z>0?hold(z):""),3000);
+}
+function seatBack(){ /* Wiederbeitreten binnen LVWIN: anwesend, wieder in players/UID, Bank reicht für die Startchips */
+ if(!room||!room.host||!G||!started)return;let ch=false;
+ players.forEach((p,i)=>{const s=p.r&&remoteSnap[p.r];
+  const a=room.acts&&room.acts[p.r];if(!p.l||!s||a&&a.k==="leave"||Date.now()-p.l>=LVWIN||!room.on||room.on[p.r]!==true||!(s.c>=startChips))return; /* act noch „leave“: noch nicht wieder beigetreten (joinRoom löscht es zuerst) */
+  delete p.l;delete p.z;G.stack[i]=startChips;ch=true});
+ if(ch){if(screen==="play"&&H)renderTable();schedulePub()}
+}
 function syncRemote(){ /* beigetretene Handys in die Spielerliste übernehmen (nur zwischen den Spielen) */
  if(!room||!room.host||started){if(!room)players=players.filter(p=>!p.r);return}
  const ban=room.banned||{};
- const next=players.filter(p=>!p.r||remoteSnap[p.r]&&!ban[p.r]).map(p=>({...p}));
+ const next=players.filter(p=>!p.r||remoteSnap[p.r]&&!ban[p.r]).map(p=>{const q={...p};delete q.l;delete q.z;return q}); /* „hat verlassen“ gilt nur im laufenden Spiel */
  Object.keys(remoteSnap).forEach(u=>{if(ban[u])return;const n=String(remoteSnap[u].n||"").slice(0,20);const p=next.find(x=>x.r===u);
   const o=remoteSnap[u],l=okN(o.a,AVN)&&okN(o.f,COLORS.length)?{a:o.a,f:o.f}:{};
   if(p){p.n=n;p.a=l.a;p.f=l.f}else if(next.length<8)next.push({n,b:0,r:u,...l})});
@@ -1114,7 +1170,7 @@ function schedulePub(){if(!room||!room.host||pubQ)return;pubQ=true;Promise.resol
 function pubNow(){
  if(!room||!room.host)return;
  const st=screen==="setup"||!started&&screen!=="end"?"setup":screen==="end"?"end":H?H.stage:"setup";
- const P={stage:st,lang,players:players.map(p=>({n:p.n,b:p.b||0,r:p.r||"",a:p.a,f:p.f,x:p.x?1:undefined})),stack:G?G.stack:[],dealer,phase,ph:$("phase").dataset.base||""}; /* nur der Grundtext, ohne Timer-Sekunden und nie die Vorschau der eigenen Schätzung */
+ const P={stage:st,lang,players:players.map(p=>({n:p.n,b:p.b||0,r:p.r||"",a:p.a,f:p.f,x:p.x?1:undefined,l:p.l||undefined,z:p.l?p.z:undefined})),stack:G?G.stack:[],dealer,phase,ph:$("phase").dataset.base||""}; /* nur der Grundtext, ohne Timer-Sekunden und nie die Vorschau der eigenen Schätzung */
  if(H&&st!=="setup"&&st!=="end"){
   const q=Q[order[qi]],done=H.stage==="done",open=[0,1,2,3].filter(i=>{const e=$("s"+i);return e&&e.classList.contains("open")&&(i<3||done)});
   P.hid=H.id;P.seq=H.seq;P.qi=qi;P.qn=roundTotal();P.open=open;P.tl=H.stage==="bet"?tmSec:0; /* tl: Zeitlimit des aktuellen Zugs in Sekunden (0 = keins) */
@@ -1125,7 +1181,7 @@ function pubNow(){
   P.H={};keep.forEach(k=>P.H[k]=H[k]);
   P.wait=H.stage==="wait"?missingGuess():[];
  }
- P.gid=G&&started?G.id:0;if(G&&started){P.ho=G.own;P.qd=order.slice(0,qi+1).map(k=>Q[k]?Q[k].id+"|"+Q[k].lang:"")} /* für einen Gastgeber-Wechsel: nur gespielte Fragen samt der aktuellen */P.sc=startChips;P.rn=rounds;P.cs=catSel;P.kick=kickTally();P.banned=Object.keys(room.banned||{});
+ P.gid=G&&started?G.id:0;if(G&&started){P.ho=G.own;P.qd=order.slice(0,qi+1).map(k=>Q[k]?Q[k].id+"|"+Q[k].lang:"")} /* für einen Gastgeber-Wechsel: nur gespielte Fragen samt der aktuellen */P.sc=startChips;P.rn=rounds;P.cs=catSel;P.kick=kickTally();P.banned=Object.keys(room.banned||{});if(room.hl)P.hl=1; /* hl: Gastgeber hat das Spiel verlassen, sofort übernehmen */
  saveGame();const js=JSON.stringify(P);if(js===lastPub)return;lastPub=js;
  room.F.set(R("pub"),JSON.parse(js)).catch(()=>{});
 }
@@ -1138,6 +1194,7 @@ function afterGuesses(){
  H.stage="busy";room.F.set(R("lock"),H.id).catch(()=>{}).then(()=>{if(H&&H.stage==="busy")startRound(1)});
 }
 function onActs(all){
+ room.acts=all;if(G&&started)Object.keys(all).forEach(u=>{const a=all[u];if(!a||a.k!=="leave"||a.g!==G.id)return;const i=players.findIndex(p=>p.r===u);if(i>=0&&!players[i].l&&!players[i].x)seatOut(i)}); /* Gast hat „Spiel verlassen“ bestätigt */
  if(!H||H.stage!=="bet"||!isRemote(H.turn))return;
  const a=all[players[H.turn].r];
  if(!a||a.h!==H.id||a.s!==H.seq)return;
@@ -1205,6 +1262,8 @@ function clientCash(){return bankLock(cashG)}
 function guestBank(P,me){
  const code=room.code,st=me>=0?arr(P.stack)[me]:null;
  return bankLock(()=>{let g=load("hhc-mygame",null);if(g&&g.c!==code){cashG();g=null} /* Rest aus einem anderen Raum: zurück in die Bank */
+  const pl=me>=0?arr(P.players)[me]:null;
+  if(leftSeat(pl)&&P.stage!=="setup"){if(g){if((g.g===P.gid||!P.gid)&&typeof pl.z==="number"){g.s=pl.z;store("hhc-mygame",g)}cashG()}return} /* Spiel verlassen: Rest nach Gebühr genau einmal in die Bank, nichts neu zahlen (auch nicht beim Wiederbeitreten, bis der Platz wieder frei gegeben ist) */
   if(me>=0&&P.stage==="end"){if(g){if(typeof st==="number"){g.s=st;store("hhc-mygame",g)}cashG()}} /* Spielende: Endstand in die Bank (gid ist dann 0) */
   else if(me>=0&&P.gid&&P.stage!=="setup"){
    if(!g||g.g!==P.gid){if(g)cashG();coinPay(P.sc||startChips,true);g={c:code,g:P.gid,s:P.sc||startChips}}
@@ -1222,6 +1281,7 @@ async function joinRoom(code,name){
   const h=await c.F.get(R("host"));
   if(!h.exists()){room=null;store("hhc-room",null);mpMsg(t("mpNoRoom"));const g=load("hhc-mygame",null);if(g&&g.c===code)clientCash();return} /* Raum weg: gemerktes Spiel zurück in die Bank */
   room.hostUid=h.val();
+  {const a=await c.F.get(R("act/"+c.uid)).catch(()=>null);if(a&&a.val()&&a.val().k==="leave")await c.F.remove(R("act/"+c.uid)).catch(()=>{})} /* altes „Spiel verlassen“ weg, bevor players/UID wieder da ist (sonst ginge der Platz gleich wieder) */
   if(name)await c.F.set(R("players/"+c.uid),{n:name,c:(coinFresh(),coins.c),...myLook()});room.name=name||load("hhc-myname","");
   store("hhc-room",{c:code});presence();
   const g=await c.F.get(R("guess/"+c.uid)).catch(()=>null);if(g&&g.val())myGuess=g.val();
@@ -1240,11 +1300,14 @@ function leaveRoom(msg){
 function arr(x){return Array.isArray(x)?x:x?Object.assign([],x):[]}
 function onPub(P){
  lastPub=P;
+ if(P&&P.hl&&room.on&&room.hostUid&&room.on[room.hostUid]===false)takeOver(); /* Gastgeber hat verlassen */
  if(P&&arr(P.banned).includes(room.uid)){myGame=null;store("hhc-mygame",null);leaveRoom(t("kicked"));return}
  const me=P?arr(P.players).findIndex(p=>p&&p.r===room.uid):-1;
  room.me=me;
- if(P)guestBank(P,me); /* ohne Spielstand (gleich nach dem Beitreten) nichts tun: sonst ginge ein gemerktes Spiel beim Neuladen verloren */
- if(!P||P.stage==="setup"||P.stage==="end"&&me<0||me<0){roomScreen(P,me);return}
+ const gb=P?guestBank(P,me):null; /* ohne Spielstand (gleich nach dem Beitreten) nichts tun: sonst ginge ein gemerktes Spiel beim Neuladen verloren */
+ const mine=P&&me>=0?arr(P.players)[me]:null;
+ if(room.lv&&leftSeat(mine)){const r=room,z=+mine.z||0;gb.then(()=>roomLeft(r,z));return} /* Gastgeber hat das Verlassen bestätigt */
+ if(!P||P.stage==="setup"||P.stage==="end"&&me<0||me<0||leftSeat(mine)&&P.stage!=="end"){roomScreen(P,leftSeat(mine)?-1:me);return} /* verlassen und zurück, aber noch ohne Platz: zuschauen wie bei einem laufenden Spiel */
  players=arr(P.players);G={stack:arr(P.stack)};dealer=P.dealer;phase=P.phase||0;
  if(P.stage==="end"){stopTimer();started=false;show("end");endView();
   H=null;bar("",t("mpLeave"));return}
@@ -1266,7 +1329,7 @@ function onPub(P){
   if(rebuilt)s.classList.add("open");else flipSlot(s);popSlot(s);haptic.reveal()}});
  renderTable();
  if(H.stage==="done")renderResult();else $("result").classList.add("hidden");
- if(H.stage==="bet"&&H.turn===me){
+ if(H.stage==="bet"&&H.turn===me&&!room.lv){
   if(!wasTurn){sfx.turn();haptic.alarm();raising=false}
   if(P.tl&&(!wasTurn||oldSeq!==H.seq))startTimer(P.tl);else if(!P.tl)stopTimer(); /* Anzeige für den eigenen Zug, abgerechnet wird am Gastgeber-Handy */
   const toCall=H.cur-H.bet[me],st=G.stack[me];
@@ -1274,7 +1337,7 @@ function onPub(P){
   $("callBtn").textContent=toCall<=0?t("check"):toCall>=st?`${t("allin")} ${chips(st)}`:t("call")(chips(toCall));
   $("raiseBtn").textContent=H.cur>0?t("raise"):t("bet");$("raiseBtn").disabled=st<=toCall;renderRaise();return}
  raising=false;stopTimer();
- const txt=H.stage==="wait"?t("waitGuess")(arr(P.wait).map(pName).join(", ")):H.stage==="done"?H.note:inHand&&H.stage==="intro"?t("mpGuessed"):(P.ph||"");
+ const txt=room.lv?t("lvWait"):H.stage==="wait"?t("waitGuess")(arr(P.wait).map(pName).join(", ")):H.stage==="done"?H.note:inHand&&H.stage==="intro"?t("mpGuessed"):(P.ph||"");
  bar(txt,"");
 }
 function roomScreen(P,me){
@@ -1285,7 +1348,7 @@ function roomScreen(P,me){
  $("roomCats").textContent=P&&typeof P.rn==="number"?t("roomCats")(catShow(arr(P.cs))):"";
  const ps=P?arr(P.players):[];
  const lk=look(ps);
- $("roomPlayers").innerHTML=ps.map((p,i)=>`<div class="pl">${p.r===room.uid?`<button type="button" class="avb" data-me="1" aria-label="${esc(t("avMine"))}">${avHtml(lk[i][0],lk[i][1])}</button>`:`<i class="avb">${avHtml(lk[i][0],lk[i][1])}</i>`}<span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:""}${p.r===room.uid?" ✓":""}${!p.b&&away(p.r||room.hostUid)?` <i class="tag off">${esc(t("offline"))}</i>`:""}</span></div>`).join("");
+ $("roomPlayers").innerHTML=ps.map((p,i)=>`<div class="pl">${p.r===room.uid?`<button type="button" class="avb" data-me="1" aria-label="${esc(t("avMine"))}">${avHtml(lk[i][0],lk[i][1])}</button>`:`<i class="avb">${avHtml(lk[i][0],lk[i][1])}</i>`}<span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:""}${p.r===room.uid?" ✓":""}${p.l?` <i class="tag off">${esc(t("lvLeft"))}</i>`:!p.b&&away(p.r||room.hostUid)?` <i class="tag off">${esc(t("offline"))}</i>`:""}</span></div>`).join("");
  bar("",t("mpLeave"));
 }
 function toGuessRemote(P){
