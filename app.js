@@ -107,12 +107,15 @@ const sfx=(()=>{
  const clack=(t0,v)=>{hiss(t0,.025,"bandpass",1500+Math.random()*500,.45*v,0,3);tone(900+Math.random()*200,t0,.04,"sine",.05*v)};
  const now=()=>ctx.currentTime+.01;
  const s={
-  chips(n){if(!ok())return;const t0=now();n=Math.max(2,Math.min(n||2,4));for(let i=0;i<n;i++)clack(t0+i*(.06+Math.random()*.02),1-i*.15)},
-  allin(){if(!ok())return;const t0=now();for(let i=0;i<6;i++)clack(t0+i*.055+Math.random()*.015,.9-i*.1);tone(110,t0,.4,"sine",.18,80)},
-  fold(){if(!ok())return;hiss(now(),.25,"lowpass",1400,.18,400,.7)},
-  flip(){if(!ok())return;hiss(now(),.14,"bandpass",1200,.2,2400,.8)},
-  answer(){if(!ok())return;const t0=now();tone(523,t0,1.2,"sine",.12);tone(784,t0+.12,1.4,"sine",.09)},
-  win(){if(!ok())return;const t0=now();[392,494,587,784].forEach((f,i)=>tone(f,t0+i*.16,1.4-i*.15,"sine",.11))},
+  chips(n,v){if(!ok())return;v=v||1;const t0=now();n=Math.max(2,Math.min(n||2,4));for(let i=0;i<n;i++)clack(t0+i*(.06+Math.random()*.02),(1-i*.15)*v)}, /* v: Lautstärke-Faktor (Bot-Züge leiser) */
+  raise(v){if(!ok())return;v=v||1;const t0=now();for(let i=0;i<4;i++)clack(t0+i*.05,(1-i*.1)*v);tone(520,t0,.16,"sine",.07*v,780)}, /* Erhöhen: vier Klacker und ein kleiner Aufstieg */
+  knock(v){if(!ok())return;v=v||1;const t0=now();[0,.09].forEach(d=>tone(170,t0+d,.07,"sine",.13*v,120))}, /* Schieben: zweimal Klopfen */
+  allin(v){if(!ok())return;v=v||1;const t0=now();for(let i=0;i<6;i++)clack(t0+i*.055+Math.random()*.015,(.9-i*.1)*v);tone(110,t0,.4,"sine",.18*v,80)},
+  fold(v){if(!ok())return;hiss(now(),.25,"lowpass",1400,.18*(v||1),400,.7)},
+  flip(){if(!ok())return;const t0=now();hiss(t0,.14,"bandpass",1200,.2,2400,.8);tone(1040,t0+.06,.2,"sine",.04,1560)}, /* Aufdecken: Kartenwisch plus kleines Glöckchen */
+  click(){if(!ok())return;tone(1250,now(),.03,"triangle",.05,950)}, /* normaler Knopf: sehr leises Klicken */
+  answer(){if(!ok())return;const t0=now();tone(523,t0,.7,"sine",.12);tone(784,t0+.1,.8,"sine",.09)},
+  win(){if(!ok())return;const t0=now()+.12;[392,494,587,784].forEach((f,i)=>tone(f,t0+i*.13,1-i*.1,"sine",.11));tone(1568,t0+.52,.35,"sine",.04)}, /* Gewinn-Jingle, knapp 1,2 s */
   turn(){if(!ok())return;const t0=now();tone(660,t0,.6,"sine",.12);tone(990,t0+.18,.8,"sine",.08)},
   tick(){if(!ok())return;tone(700,now(),.05,"sine",.05)},
   alarm(){if(!ok())return;const t0=now();[0,.35].forEach(d=>tone(523,t0+d,.4,"sine",.13))},
@@ -151,20 +154,59 @@ const sfx=(()=>{
   };
  })();
  s.music=()=>{if(musicOn){if(init())music.sync()}else if(ctx)music.sync()};
+ /* Jeder Knopf klickt sehr leise. Die Zugknöpfe (Aussteigen, Mitgehen, Bestätigen) bekommen ihren Klang aus dem Tischzustand (soundDiff);
+    ein Gast-Handy hört den erst nach der Antwort des Gastgebers, dort klickt der Knopf sofort. Stumm (hhc-sound) schaltet alles ab; ein blockierter AudioContext schadet nicht. */
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;
+  if(["foldBtn","callBtn","rzOk"].includes(b.id)&&!client())return;try{s.click()}catch(x){}},true);
  return s;
 })();
-let snd=null; /* letzter Tischzustand, um Änderungen hörbar zu machen */
+let snd=null,fx=null,resSeen=0; /* snd: letzter Tischzustand, um Änderungen hörbar und sichtbar zu machen; fx: Chips, die nach dem Neuzeichnen in den Pot fliegen */
+const RM=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); /* Bewegung reduziert: keine Effekte, sofortiger Wechsel */
 function soundDiff(){
+ fx=null;
  if(!H||!G){snd=null;return}
  const cur={id:H.id!=null?H.id:qi,pot:H.inHand.reduce((s,i)=>s+(H.total[i]||0),0),fold:H.inHand.filter(i=>H.folded[i]).length,
-  allin:H.inHand.filter(i=>H.allin[i]&&G.stack[i]===0).length,stage:H.stage};
+  allin:H.inHand.filter(i=>H.allin[i]&&G.stack[i]===0).length,stage:H.stage,turn:H.turn,cur:H.cur,ph:phase};
  const p=snd;snd=cur;
  if(!p||p.id!==cur.id){return}
  if(cur.stage==="done"&&p.stage!=="done"){sfx.win();return}
- if(cur.allin>p.allin)sfx.allin();
- else if(cur.pot>p.pot)sfx.chips(2+Math.round(Math.log2(1+(cur.pot-p.pot)/BB())));
- else if(cur.fold>p.fold)sfx.fold();
+ const v=p.stage==="bet"&&p.turn>=0&&isBot(p.turn)?.5:1,up=cur.pot>p.pot,n=2+Math.round(Math.log2(1+(cur.pot-p.pot)/BB())); /* Bot-Züge leiser */
+ if(up)fx={n:Math.min(n,4),from:p.stage==="bet"&&p.turn>=0?[p.turn]:[H.sb,H.bb]}; /* Setzen: vom Spieler, Blinds: von den Blind-Plätzen */
+ if(cur.allin>p.allin)sfx.allin(v);
+ else if(up&&p.stage==="bet"&&cur.stage==="bet"&&cur.ph===p.ph&&cur.cur>p.cur)sfx.raise(v);
+ else if(up)sfx.chips(n,v);
+ else if(cur.fold>p.fold)sfx.fold(v);
+ else if(p.stage==="bet"&&(cur.turn!==p.turn||cur.stage!==p.stage))sfx.knock(v); /* Schieben */
 }
+/* ---------- Effekte (nur Transform und Opacity, kurz, ohne Eingaben zu blockieren; alles aus dem Tischzustand, keine neuen Raum-Felder) ---------- */
+const mid=el=>{const r=el&&el.getBoundingClientRect();return r&&r.width>0?{x:r.left+r.width/2,y:r.top+r.height/2}:null};
+function fxEl(cls,x,y,txt){const d=document.createElement("div");d.className=cls;d.style.left=x+"px";d.style.top=y+"px";if(txt)d.textContent=txt;d.setAttribute("aria-hidden","true");document.body.appendChild(d);return d}
+function fxRun(d,frames,o){if(!d.animate){d.remove();return}const a=d.animate(frames,{fill:"both",...o});a.onfinish=a.oncancel=()=>d.remove();setTimeout(()=>d.remove(),(o.duration||700)+(o.delay||0)+300)}
+function flyChips(){ /* Chips fliegen vom Spieler in den Pot */
+ const f=fx;fx=null;if(!f||RM()||document.hidden)return;
+ const to=mid(document.querySelector("#table .potline b"));if(!to)return;
+ document.querySelectorAll(".fxchip").forEach((o,k,all)=>{if(all.length>10)o.remove()});
+ f.from.forEach(i=>{const a=mid(document.querySelector(`#table .seat[data-i="${i}"]`));if(!a)return;
+  for(let k=0;k<f.n;k++){const d=fxEl("fxchip",0,0),lift=-18-k*5;
+   fxRun(d,[{transform:`translate(${a.x}px,${a.y}px) scale(1)`,opacity:0},{transform:`translate(${a.x}px,${a.y}px) scale(1)`,opacity:1,offset:.12},
+    {transform:`translate(${(a.x+to.x)/2}px,${(a.y+to.y)/2+lift}px) scale(.95)`,opacity:1,offset:.55},
+    {transform:`translate(${to.x}px,${to.y}px) scale(.6)`,opacity:0}],{duration:560,delay:k*70,easing:"cubic-bezier(.3,.6,.3,1)"})}});
+ const b=document.querySelector("#table .potline b");if(b){b.classList.add("bump");setTimeout(()=>b.classList.remove("bump"),900)} /* Pot-Zahl wippt, wenn die Chips ankommen */
+}
+function burst(host,x,y){ /* Ring und sechs Funken, mit dem Element mitgescrollt (der Bildschirm springt beim Aufdecken zur Antwort) */
+ const mk=cls=>{const d=document.createElement("i");d.className=cls;d.style.left=x;d.style.top=y;d.setAttribute("aria-hidden","true");host.appendChild(d);return d};
+ fxRun(mk("fxring"),[{transform:"translate(-50%,-50%) scale(.5)",opacity:.9},{transform:"translate(-50%,-50%) scale(1.9)",opacity:0}],{duration:760,easing:"ease-out"});
+ for(let j=0;j<6;j++){const ang=j*Math.PI/3+.3,dx=Math.cos(ang)*46,dy=Math.sin(ang)*30-8;
+  fxRun(mk("fxsp"),[{transform:"translate(-50%,-50%) rotate(45deg) scale(.4)",opacity:0},{transform:`translate(calc(-50% + ${dx*.6}px),calc(-50% + ${dy*.6}px)) rotate(45deg) scale(1)`,opacity:1,offset:.35},
+   {transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(45deg) scale(.3)`,opacity:0}],{duration:720,delay:j*25,easing:"ease-out"})}
+}
+function winFx(){ /* Gewinner-Effekt: Ring und Funken am Platz und an der Ergebniszeile, einmal je Hand */
+ if(RM()||document.hidden||!H||!H.won)return;
+ Object.keys(H.won).forEach(k=>{if(!(H.won[k]>0))return;
+  const s=document.querySelector(`#table .seat[data-i="${k}"]`),r=document.querySelector(`#result .rrow.win[data-i="${k}"]`);
+  if(s)burst(s,"50%","50%");if(r)burst(r,"13px","50%")});
+}
+function popSlot(s){if(RM())return;s.classList.add("pop");setTimeout(()=>s.classList.remove("pop"),800)} /* aufgedeckte Karte leuchtet kurz auf, das Umdrehen selbst macht die CSS-Drehung */
 let wakeLock=null;
 const awake={
  on(){if(native&&P.KeepAwake){P.KeepAwake.keepAwake().catch(()=>{});return}
@@ -460,16 +502,19 @@ function renderTable(){soundDiff();renderKick();
  if(!H){$("table").innerHTML="";return}
  const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"")+(offSeat(i)?`<i class="tag off">${esc(t("offline"))}</i>`:"");
  $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
-  H.inHand.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.folded[i]?" out":""}${offSeat(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
+  H.inHand.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]?" out":""}${offSeat(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
+ flyChips();
 }
 function renderResult(){
+ const fresh=resSeen!==H.id;resSeen=H.id; /* Gewinnerzeilen gleiten nur beim ersten Zeichnen herein, nicht bei jedem neuen Stand */
  const rows=[...H.inHand].sort((a,b)=>(H.folded[a]-H.folded[b])||(dist(H.guess[a])-dist(H.guess[b])));
  $("result").innerHTML=`<div class="label">${t("showdown")}</div><p class="rnote">${esc(H.note)}</p>`+rows.map(i=>{
   const d=dist(H.guess[i]),g=H.guess[i];
-  return `<div class="rrow${H.folded[i]?" out":""}${H.won&&H.won[i]?" win":""}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>`+
+  return `<div data-i="${i}" class="rrow${H.folded[i]?" out":""}${H.won&&H.won[i]?" win":""}${fresh&&H.won&&H.won[i]?" fresh":""}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>`+
   `<span class="gv">${esc(showVal(g))}</span><small>${H.folded[i]?t("folded"):d===0?t("exact"):isFinite(d)?esc(t("off2")+" "+fmt(d)):""}</small>`+
   `<b>${H.won&&H.won[i]?"+"+chips(H.won[i]):""}</b></div>`}).join("");
  $("result").classList.remove("hidden");
+ if(fresh)winFx();
 }
 const roundTotal=()=>rounds?Math.min(rounds,Q.length):0; /* 0 = unbegrenzt */
 function gameOver(ahead){const s=seats();return qi+(ahead||0)>=(roundTotal()||Q.length)||s.length<2||!s.some(i=>!isBot(i))}
@@ -536,7 +581,7 @@ function submitGuess(){
  if(H.gi<H.order.length){guessHand();return}
  show("play");afterGuesses();
 }
-function open(i){const s=$("s"+i);s.classList.add("open");setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"center"}),120)}
+function open(i){const s=$("s"+i);s.classList.add("open");popSlot(s);setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"center"}),120)}
 function endGame(){
  stopTimer();awake.off();if(!(room&&room.host&&room.conn===false))cashOut();started=false;show("end");
  endView();bar("",t("newGame"));
@@ -987,7 +1032,7 @@ function onPub(P){
  $("qCount").innerHTML=esc(t("qCount")(P.qi+1,P.qn)).replace(/(\d+)/g,"<b>$1</b>");
  arr(P.open).forEach(i=>{const s=$("s"+i);if(s&&!s.classList.contains("open")){
   if(i<3)s.querySelector(".t").textContent=P.q.h[i];else{s.querySelector(".big").textContent=P.q.a;if(P.q.n)s.querySelector(".big").insertAdjacentHTML("afterend",`<div class="note">${esc(P.q.n)}</div>`)}
-  s.classList.add("open");haptic.reveal()}});
+  s.classList.add("open");popSlot(s);haptic.reveal()}});
  renderTable();
  if(H.stage==="done")renderResult();else $("result").classList.add("hidden");
  if(H.stage==="bet"&&H.turn===me){
@@ -1190,10 +1235,23 @@ function coinSync(){
 }
 function coinPay(n,force){coins=load("hhc-coins",coins);coinFresh(); /* immer den gespeicherten Stand nehmen: ein zweiter Tab könnte ihn geändert haben */if(coins.c<n&&!force)return false;coins.c=Math.max(0,coins.c-n);store("hhc-coins",coins);coinPush();renderCoins();return true}
 function coinAdd(n){if(!(n>0))return;coins=load("hhc-coins",coins);coinFresh();coins.c+=n;store("hhc-coins",coins);coinPush();renderCoins()}
+/* Holds-Zähler: steigt der Stand (Gutschrift), zählt die Zahl im Setup sichtbar hoch und zeigt am Ende genau den echten Stand.
+   Bewegung reduziert: springt direkt. Abbuchungen und Sprachwechsel zeigen sofort. Erst im Setup (dort ist die Zahl zu sehen) startet das Hochzählen. */
+let coinShown=null,coinRaf=0,coinTo=0;
+function coinNum(){
+ const el=$("coinN"),to=coins.c;cancelAnimationFrame(coinRaf);clearTimeout(coinTo);
+ const done=()=>{coinShown=to;el.textContent=chips(to);el.classList.remove("up")};
+ if(coinShown==null||to<=coinShown||RM()){done();return}
+ if(screen!=="setup")return; /* Zahl ist gerade nicht sichtbar: beim nächsten Setup zählen */
+ const from=coinShown,t0=performance.now(),D=Math.min(900,400+(to-from)/4);el.classList.add("up");
+ const step=n=>{const k=Math.min(1,(n-t0)/D);if(k>=1){done();return}
+  coinShown=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=chips(coinShown);coinRaf=requestAnimationFrame(step)};
+ coinRaf=requestAnimationFrame(step);coinTo=setTimeout(done,D+150); /* falls der Browser die Frames anhält: trotzdem der echte Stand */
+}
 function renderCoins(){
  coinFresh();const low=coins.c<Math.min(startChips,COIN.MIN)||coins.c<startChips;
  $("coinSym").textContent=CUR.sym;$("coinName").textContent=CUR[lang];
- $("coinN").textContent=chips(coins.c);
+ coinNum();
  $("coinInfo").textContent=low?t("noCoins")():t("coinInfo")();
  $("coinAd").textContent=t("coinAd")(chips(COIN.AD));
  $("coinAd").classList.toggle("hidden",!(COIN.AD_ON&&coins.c<COIN.MIN&&native&&P.AdMob));

@@ -185,6 +185,23 @@ button.avb .av{width:36px;height:36px}
 .toast:empty{opacity:0}
 @keyframes spin{from{transform:rotate(-200deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.flip,.toast{transition:none}.bigchip{animation:none}}
+/* Paket C: Effekte, nur Transform und Opacity, kurz, ohne Klicks zu fangen */
+.fxchip{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--red);border:3px dashed var(--card);box-shadow:0 2px 4px rgba(0,0,0,.4);pointer-events:none;z-index:45;opacity:0;will-change:transform,opacity}
+.fxring{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid var(--gold);pointer-events:none;z-index:45;opacity:0;will-change:transform,opacity}
+.fxsp{position:absolute;width:9px;height:9px;border-radius:2px;background:var(--gold);pointer-events:none;z-index:45;opacity:0;will-change:transform,opacity}
+.potline b{display:inline-block}
+.potline b.bump{animation:potBump .4s .4s ease-out backwards}
+@keyframes potBump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.seat,.rrow{position:relative}
+.seat.won{outline:3px solid var(--gold);background:rgba(232,184,74,.18)}
+.rrow.fresh{animation:rowIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rowIn{from{transform:translateX(-14px);opacity:0}}
+.slot{position:relative}
+.slot.pop::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:0 0 0 3px var(--gold),0 0 20px rgba(232,184,74,.55);pointer-events:none;animation:slotPop .75s ease-out both}
+@keyframes slotPop{0%{opacity:0;transform:scale(.97)}25%{opacity:1}100%{opacity:0;transform:scale(1.035)}}
+.coins .cn b.up{display:inline-block;animation:coinUp .9s ease-out}
+@keyframes coinUp{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.fxchip,.fxring,.fxsp{display:none}.potline b.bump,.rrow.fresh,.slot.pop::after,.coins .cn b.up{animation:none}}
 /* Schnell-Reaktionen: Knopf über der Leiste unten, Auswahl, kleine Animation über dem Spieler (alles selbst gezeichnet) */
 .bar .in{position:relative}
 .av .w{fill:#fff;stroke:#1d1a16;stroke-width:.8}.av .r{fill:#d4312c}
@@ -268,7 +285,7 @@ button.avb .av{width:36px;height:36px}
       <div class="opt"><span id="chipsLabel">Starting chips</span><div class="seg" id="chipsSeg"><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button></div></div>
     </div>
     <p class="money" data-i18n="playMoney">Play money only.</p>
-    <p class="money" style="opacity:.6">Version 13</p>
+    <p class="money" style="opacity:.6">Version 14</p>
   </section>
 
   <section id="hand" class="hand hidden">
