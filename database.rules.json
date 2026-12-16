@@ -103,6 +103,22 @@
         }
       }
     },
+    "feedback": {
+      "$key": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && $key.matches(/^[a-z]{2,12}-[0-9]{3,4}_(de|en)$/)",
+          ".validate": "newData.hasChildren(['r', 't']) && newData.child('r').isNumber() && newData.child('r').val() >= 0 && newData.child('r').val() <= 2 && newData.child('r').val() % 1 === 0 && newData.child('t').val() === now",
+          "r": {},
+          "t": {},
+          "x": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
     "users": {
       "$uid": {
         "coins": {
