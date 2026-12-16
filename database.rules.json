@@ -43,6 +43,13 @@
             ".validate": "newData.isNumber()"
           }
         },
+        "on": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $code + '/host').exists() && newData.exists()",
+            ".validate": "newData.isBoolean()"
+          }
+        },
         "guess": {
           "$uid": {
             ".read": "auth != null && (auth.uid === $uid || (data.child('h').exists() && data.child('h').val() === root.child('rooms/' + $code + '/sd').val()))",

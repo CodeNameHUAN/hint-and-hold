@@ -109,6 +109,7 @@ details li{margin-bottom:6px}
 .seat{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);border-radius:10px;padding:4px 10px 4px 6px;font-size:14px;max-width:100%}
 .seat.turn{outline:3px solid var(--gold);background:rgba(232,184,74,.18)}
 .seat.out,.rrow.out{opacity:.45}
+.seat.off{opacity:.5;filter:grayscale(.8)}.tag.off{background:#555;color:#fff}
 .seat small{color:var(--gold);font-weight:800}
 .c{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
 .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -232,7 +233,7 @@ button.avb .av{width:36px;height:36px}
       <div class="opt"><span id="chipsLabel">Starting chips</span><div class="seg" id="chipsSeg"><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button></div></div>
     </div>
     <p class="money" data-i18n="playMoney">Play money only.</p>
-    <p class="money" style="opacity:.6">Version 13</p>
+    <p class="money" style="opacity:.6">Version 14</p>
   </section>
 
   <section id="hand" class="hand hidden">
