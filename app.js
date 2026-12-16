@@ -32,6 +32,11 @@ const T={
   copied:"Copied",hostMe:"The host is gone. Your phone runs the game now.",hostNew:n=>`The host is gone. ${n} runs the game now.`,hostOther:"Another phone ran the game while you were away. You keep playing at your seat.",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
   rxTitle:"Quick reactions",rxBtn:"Send a reaction",rxOnBtn:"Reactions are off. Tap to turn on",rxs:["Poker face","All in!","Shades bluff","Cards away","Eye roll","Nice hand"],rxOff:"Reactions off",rxOnT:"Reactions on",rxOffT:"Reactions off",
   avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"],
+  dlyBtn:"Question of the day",dlyDone:"done today",dlyInfo:"One guess a day, the same question for everyone. Afterwards you see how close you were compared to the others.",
+  dlySend:"Send guess",dlyLoad:"Loading the question …",dlyNoFb:"This version of the app is not connected to a server, so there is no question of the day here.",
+  dlyOff:"The question of the day needs an internet connection. Please try again later!",dlyErr:"That didn’t work. Please try again in a moment.",dlyBad:"Please type a number.",
+  dlyYour:"Your guess",dlyBetter:p=>`You were closer than ${p}% of the others.`,dlyFew:n=>n?`Only ${n} other${n===1?"":"s"} guessed so far today, too few to compare. Check back later!`:"You are the first today! Check back later to see how the others did.",
+  dlyNoCmp:"The comparison is not available right now.",dlyStreak:n=>n===1?"Streak: 1 day":`Streak: ${n} days in a row`,dlyBonus:n=>`+${n} ${CUR.sym} bonus`,dlyBonusWait:n=>`+${n} ${CUR.sym} bonus on its way`,dlyNext:"A new question tomorrow.",
   tutBtn:"Tutorial",tutNext:"Next",tutDone:"Done",tutExit:"Skip tutorial",tutFinish:"Finish tutorial",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
   tutQ:{q:"How many bones does an adult human have?",h:["Babies are born with more bones than adults have: many of them fuse later.","Both hands and both feet together already add up to over 100.","It is more than 200, but fewer than 210."],a:"206",n:"Newborns have even more."},
   tut:{q:"Welcome! A practice round without Holds: you are “Mia”. The answer is always a number: you guess it in a moment, in secret. Tap “Guess in secret” below.",
@@ -67,6 +72,11 @@ const T={
   copied:"Kopiert",hostMe:"Der Gastgeber ist weg. Dein Handy rechnet jetzt das Spiel.",hostNew:n=>`Der Gastgeber ist weg. ${n} rechnet jetzt das Spiel.`,hostOther:"Ein anderes Handy hat übernommen, während du weg warst. Du spielst auf deinem Platz weiter.",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
   rxTitle:"Schnell-Reaktionen",rxBtn:"Reaktion senden",rxOnBtn:"Reaktionen sind aus. Zum Einschalten tippen",rxs:["Pokerface","All-in!","Sonnenbrille","Karten weg","Augenrollen","Nice Hand"],rxOff:"Reaktionen aus",rxOnT:"Reaktionen an",rxOffT:"Reaktionen aus",
   avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"],
+  dlyBtn:"Frage des Tages",dlyDone:"heute erledigt",dlyInfo:"Eine Schätzung pro Tag, für alle dieselbe Frage. Danach siehst du, wie nah du im Vergleich zu den anderen lagst.",
+  dlySend:"Schätzung abschicken",dlyLoad:"Frage wird geladen …",dlyNoFb:"Diese Fassung der App ist mit keinem Server verbunden, deshalb gibt es hier keine Frage des Tages.",
+  dlyOff:"Die Frage des Tages braucht eine Internetverbindung. Versuch es später noch einmal!",dlyErr:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyBad:"Bitte eine Zahl eingeben.",
+  dlyYour:"Deine Schätzung",dlyBetter:p=>`Du lagst näher als ${p} % der anderen.`,dlyFew:n=>n?`Erst ${n===1?"eine andere Person hat":n+" andere haben"} heute geschätzt, zu wenige für einen Vergleich. Schau später noch mal vorbei!`:"Du bist heute die oder der Erste! Schau später noch mal, wie die anderen liegen.",
+  dlyNoCmp:"Der Vergleich klappt gerade nicht.",dlyStreak:n=>n===1?"Serie: 1 Tag":`Serie: ${n} Tage in Folge`,dlyBonus:n=>`+${n} ${CUR.sym} Bonus`,dlyBonusWait:n=>`+${n} ${CUR.sym} Bonus folgt`,dlyNext:"Morgen gibt es eine neue Frage.",
   tutBtn:"Tutorial",tutNext:"Weiter",tutDone:"Fertig",tutExit:"Tutorial überspringen",tutFinish:"Tutorial beenden",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
   tutQ:{q:"Wie viele Knochen hat ein erwachsener Mensch?",h:["Babys werden mit mehr Knochen geboren als Erwachsene haben: Viele wachsen später zusammen.","Beide Hände und beide Füße zusammen bringen es schon auf über 100.","Es sind mehr als 200, aber weniger als 210."],a:"206",n:"Neugeborene haben sogar noch mehr."},
   tut:{q:"Willkommen! Eine Übungsrunde ohne Holds, du bist „Mia“. Die Antwort ist immer eine Zahl: Gleich schätzt du sie, ganz im Geheimen. Tippe unten auf „Verdeckt schätzen“.",
@@ -376,7 +386,7 @@ function renderPlayers(){
 }
 function show(s){
  screen=s;rxUpdate();
- for(const id of ["setup","hand","guess","play","end","room"])$(id).classList.toggle("hidden",id!==s);
+ for(const id of ["setup","hand","guess","play","end","room","daily"])$(id).classList.toggle("hidden",id!==s);
  window.scrollTo(0,0);
 }
 function bar(phaseText,btnText,warn){
@@ -714,6 +724,7 @@ if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(tut)tu
 /* ---------- Ereignisse ---------- */
 $("mainBtn").addEventListener("click",()=>{
  if(tut&&screen==="play"&&H&&H.stage==="done"){tutEnd();return}
+ if(screen==="daily"){dlyMain();return}
  if(client()){clientMain();return}
  if(!ALL.length&&!tut)return;
  if(screen==="setup"){haptic.tap();if(started&&order.length){awake.on();toPlay()}else newGame();return}
@@ -808,7 +819,7 @@ const CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const newCode=()=>Array.from({length:5},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("");
 function mpMsg(m){$("mpMsg").textContent=m||""}
 function renderMp(){
- $("mpBox").classList.toggle("hidden",!fbReady());$("tutBtn").classList.toggle("hidden",!!room); /* Tutorial nicht mitten im Raum */
+ $("mpBox").classList.toggle("hidden",!fbReady());$("tutBtn").classList.toggle("hidden",!!room);dlySync(); /* Tutorial nicht mitten im Raum */
  const on=!!(room&&room.host);
  $("mpIdle").classList.toggle("hidden",on);$("mpOn").classList.toggle("hidden",!on);
  if(on)$("mpCodeShow").textContent=room.code;
@@ -1319,7 +1330,7 @@ $("mpName").value=load("hhc-myname","");
    Später: freiwilliger Werbeclip (AdMob Rewarded, nur in der Store-App), wenn die Bank fast leer ist: +AD. Bis dahin AD_ON=false. */
 const COIN={DAY:2500,AD:1000,AD_ON:false,MIN:500};
 const today=()=>Math.floor(Date.now()/864e5);
-let coins=load("hhc-coins",null),coinDb=null;
+let coins=load("hhc-coins",null),coinDb=null,coinP=null; /* coinP: erfüllt, sobald der Bank-Abgleich mit Firebase durch ist (oder gescheitert) */
 function coinFresh(){
  if(!coins||typeof coins.c!=="number"||typeof coins.d!=="number")coins={c:COIN.DAY,d:today()};
  else if(coins.d<today())coins={c:Math.max(coins.c,COIN.DAY),d:today()};
@@ -1331,7 +1342,7 @@ function coinPush(retry){
 }
 function coinSync(){
  if(!fbReady())return;
- fb().then(c=>{const ref=c.F.ref(c.db,"users/"+c.uid+"/coins");
+ coinP=fb().then(c=>{const ref=c.F.ref(c.db,"users/"+c.uid+"/coins");
   return c.F.get(ref).then(s=>{const v=s.val();coinDb={F:c.F,ref};
    if(v&&typeof v.c==="number"&&typeof v.d==="number"){coins={c:v.c,d:v.d};const d=coins.d;coinFresh();if(coins.d!==d)coinPush()}
    else{coinFresh();coinPush()}
@@ -1365,6 +1376,106 @@ $("coinAd").addEventListener("click",()=>{
  if(!(COIN.AD_ON&&native&&P.AdMob))return;
  P.AdMob.showRewardVideoAd().then(()=>coinAdd(COIN.AD)).catch(()=>{});
 });
+/* ---------- Frage des Tages ----------
+   Für alle dieselbe Frage: Tag = UTC-Tagesnummer (wie d in der Bank), Frage aus dem Grundpaket (nur ids mit DE und EN, sortiert) mit fester
+   Schrittweite, die zur Anzahl teilerfremd ist: eine Frage kommt erst wieder, wenn alle dran waren. Kommen Fragen dazu, verschiebt sich die Folge (Bewusst einfach).
+   Eine Schätzung je Tag und Nutzer unter daily/TAG/UID = {v, t}; Regeln: nur einmal, nur heute, Tagesliste erst lesbar mit eigener Schätzung.
+   Lokal: hhc-daily {d: Tag, v: Schätzung, s: Serie in Tagen}, hhc-dailyb = letzter Tag mit gezahltem Bonus. Bonus über users/UID/coins unter der
+   Bank-Sperre (zweiter Tab wartet); der Merker steht vor dem Schreiben und wird bei Fehler zurückgenommen: eher einmal verloren als doppelt.
+   Geschrieben wird ein fester Stand (nicht +100 auf den Server-Stand), ein verspätet ankommender Schreibvorgang zählt deshalb nicht doppelt. */
+const DLY={BONUS:100,MIN:5,MAX:1e12,TRY:6};
+let dly=null,dlyRun=0,dlyBT=0,dlyTry=0;
+function dlyToday(){return Math.floor(Date.now()/864e5)} /* Funktion statt const: dlySync kann schon vor dem Bank-Abschnitt laufen */
+const dlyLim=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),8000))]); /* offline bleibt ein Firebase-Aufruf sonst hängen */
+const dlyRef=k=>dly.F.ref(dly.db,"daily/"+dly.d+(k?"/"+k:""));
+function dlyQ(d){
+ const b=ALL.filter(x=>x.pack==="basis"),ids=[...new Set(b.map(x=>x.id))].filter(id=>b.some(x=>x.id===id&&x.lang==="de")&&b.some(x=>x.id===id&&x.lang==="en")).sort();
+ const n=ids.length;if(!n)return null;
+ const gcd=(a,c)=>c?gcd(c,a%c):a;let s=Math.max(1,Math.floor(n*.618));while(gcd(s,n)!==1)s++;
+ const id=ids[(d*s)%n];return b.find(x=>x.id===id&&x.lang===lang)||null;
+}
+function dlySync(){ /* Startknopf: heute erledigt = abgehakt; im Raum ausgeblendet */
+ const g=load("hhc-daily",null),done=!!(g&&g.d===dlyToday());
+ $("dlyBtn").classList.toggle("done",done);$("dlyBtn").classList.toggle("hidden",!!room);
+ $("dlyBtnT").innerHTML=esc(t("dlyBtn"))+(done?` <small>· ${esc(t("dlyDone"))}</small>`:"");
+}
+function dlyMsg(m){$("dMsg").textContent=m||""}
+function dlyOpen(){
+ if(room||tut)return;
+ const run=++dlyRun,d=dlyToday();dly={d,q:null,ans:null,uid:null,busy:false};
+ show("daily");$("dQ").textContent="";$("dForm").classList.add("hidden");$("dRes").classList.add("hidden");$("dRes").innerHTML="";bar("",t("cancel"));
+ if(!fbReady()){dlyMsg(t("dlyNoFb"));return}
+ dlyMsg(t("dlyLoad"));
+ (packsP||Promise.resolve()).then(()=>{
+  if(run!==dlyRun)return;const q=dlyQ(d);if(!q){dlyMsg(t("dlyErr"));return}
+  dly.q=q;dly.ans=parseAnswer(q);$("dQ").textContent=q.q;
+  return dlyLim(fb()).then(c=>{if(run!==dlyRun)return;dly.F=c.F;dly.db=c.db;dly.uid=c.uid;
+   return dlyLim(c.F.get(dlyRef(c.uid))).then(s=>{if(run!==dlyRun)return;const o=s.val();
+    if(o&&typeof o.v==="number"){dlyKeep(o.v);dlyResult(run,true);return} /* schon geschätzt (anderer Tab) */
+    dlyMsg("");dlyInput()})})
+  .catch(()=>{if(run!==dlyRun)return;const g=load("hhc-daily",null);if(g&&g.d===d)dlyResult(run,true);else dlyMsg(t("dlyOff"))}); /* offline: wer schon geschätzt hat, sieht sein Ergebnis ohne Vergleich */
+ });
+}
+function dlyInput(){
+ const a=dly.ans;$("dForm").classList.remove("hidden");
+ $("dUnit").textContent=a?a.unit:"";$("dNeg").classList.toggle("hidden",!(a&&a.neg));$("dIn").value="";$("dPrev").textContent="";
+ bar("",t("dlySend"));setTimeout(()=>$("dIn").focus(),50);
+}
+const dlyFmt=v=>{const a=dly.ans;return(a&&a.neg?"−":"")+fmt(v)+(a&&a.unit?" "+a.unit:"")};
+function dlySend(){
+ if(!dly||dly.busy||!dly.uid)return;const run=dlyRun,v=parseGuess($("dIn").value),ref=dlyRef(dly.uid);
+ if(v==null||Math.abs(v)>DLY.MAX){$("dPrev").textContent=t("dlyBad");return}
+ dly.busy=true;$("mainBtn").disabled=true;
+ dlyLim(dly.F.set(ref,{v,t:dly.F.serverTimestamp()})).then(()=>v,()=>dlyLim(dly.F.get(ref)).then(s=>{const o=s.val();if(o&&typeof o.v==="number")return o.v;throw 0})) /* abgelehnt: vielleicht schon aus einem anderen Tab geschätzt */
+  .then(val=>{if(run!==dlyRun)return;dlyKeep(val);haptic.answer();dlyResult(run,false)},()=>{if(run===dlyRun)$("dPrev").textContent=t("dlyErr")})
+  .then(()=>{$("mainBtn").disabled=false;if(dly)dly.busy=false});
+}
+function dlyKeep(v){ /* Schätzung merken, Serie: gestern auch geschätzt = +1, sonst 1 */
+ const p=load("hhc-daily",null),d=dly.d;if(p&&p.d===d)return;
+ store("hhc-daily",{d,v,s:p&&p.d===d-1&&p.s>0?p.s+1:1});
+}
+function dlyResult(run,again){
+ $("dForm").classList.add("hidden");dlyMsg("");bar("",t("cancel"));
+ (dly.uid?dlyLim(dly.F.get(dlyRef())).then(s=>s.val()||{}):Promise.reject()).then(l=>l,()=>null).then(l=>{if(run===dlyRun)dlyRender(l,again)});
+}
+function dlyRender(list,again){ /* Anteil der anderen Schätzungen des Tages, die weiter weg lagen (gleich weit zählt nicht) */
+ const a=dly.ans,q=dly.q,g=load("hhc-daily",null);if(!g||!q)return;
+ const dd=x=>!a?Infinity:x<a.lo?a.lo-x:x>a.hi?x-a.hi:0;let cmp;
+ if(!list)cmp=t("dlyNoCmp");
+ else{const me=dd(g.v),o=Object.keys(list).filter(u=>u!==dly.uid&&list[u]&&typeof list[u].v==="number").map(u=>dd(list[u].v));
+  cmp=o.length+1<DLY.MIN?t("dlyFew")(o.length):t("dlyBetter")(Math.round(100*o.filter(x=>x>me).length/o.length))}
+ const el=$("dRes");
+ el.innerHTML=`<div class="dans"><span>${esc(t("answer"))}</span><b>${esc(q.a)}</b><span>${esc(t("dlyYour"))}: ${esc(dlyFmt(g.v))}</span></div>`+
+  `<p class="dbig">${esc(cmp)}</p>${q.n?`<p class="dnote">${esc(q.n)}</p>`:""}`+
+  `<div class="dtags"><span>${esc(t("dlyStreak")(g.s||1))}</span><span id="dBonus"></span></div><p class="dnote">${esc(t("dlyNext"))}</p>`;
+ el.classList.remove("hidden");el.classList.toggle("fresh",!again);if(!again)haptic.reveal();
+ dlyBonusShow();dlyBonus();
+}
+function dlyBonusShow(){
+ const el=$("dBonus"),g=load("hhc-daily",null);if(!el||!g)return;const paid=load("hhc-dailyb",0)>=g.d;
+ el.textContent=t(paid?"dlyBonus":"dlyBonusWait")(DLY.BONUS);el.classList.toggle("gold",paid);
+}
+function dlyBonus(){ /* offener Bonus? Einmal je geschätztem Tag; „zu früh“ (Bank-Regel 10 s) oder offline: in 11 s erneut, höchstens TRY-mal je Laden */
+ clearTimeout(dlyBT);
+ const due=()=>{const g=load("hhc-daily",null);return g&&typeof g.d==="number"&&!(load("hhc-dailyb",0)>=g.d)?g:null};
+ if(!due()||!coinP)return;
+ coinP.then(()=>bankLock(()=>{
+  const g=due();if(!g)return true;if(!coinDb)return false;
+  const prev=load("hhc-dailyb",0);store("hhc-dailyb",g.d); /* Merker zuerst: nie doppelt */
+  coins=load("hhc-coins",coins);coinFresh();const c=coins.c+DLY.BONUS;
+  return dlyLim(coinDb.F.set(coinDb.ref,{c,d:coins.d,t:coinDb.F.serverTimestamp()})).then(()=>{
+   coins=load("hhc-coins",coins);coinFresh();coins.c+=DLY.BONUS;store("hhc-coins",coins);if(coins.c!==c)coinPush(); /* ein anderer Tab hat dazwischen gebucht: dessen Stand mitschicken */
+   renderCoins();sfx.chips(3);return true},()=>{store("hhc-dailyb",prev);return false});
+ })).then(ok=>{if(ok){dlyTry=0;dlyBonusShow()}else if(++dlyTry<=DLY.TRY)dlyBT=setTimeout(dlyBonus,11000)});
+}
+$("dlyBtn").addEventListener("click",dlyOpen);
+$("dBack").addEventListener("click",()=>dlyMain(true));
+$("dForm").addEventListener("submit",e=>{e.preventDefault();dlySend()});
+$("dIn").addEventListener("input",()=>{const v=parseGuess($("dIn").value);$("dPrev").textContent=v==null||!dly?"":"= "+dlyFmt(v)});
+function dlyMain(back){
+ if(!back&&dly&&!$("dForm").classList.contains("hidden")){dlySend();return}
+ dlyRun++;dly=null;$("mainBtn").disabled=false;toSetup(); /* offener Bonus-Versuch läuft weiter */
+}
 /* ---------- Fragenpakete ----------
    questions/packs.json listet die Pakete. free:true = für alle, sonst nur wenn freigeschaltet (hhc-packs,
    später per In-App-Kauf mit product-ID). Ausgewählte Pakete: hhc-packsel. Auswahl erscheint erst ab 2 Paketen. */
@@ -1413,6 +1524,6 @@ $("packSeg").addEventListener("click",e=>{
 });
 /* ---------- Start ---------- */
 toSetup();
-loadPacks();coinSync();
+loadPacks();coinSync();if(fbReady())dlyBonus(); /* offener Tagesbonus (zu früh, Neuladen): jetzt nachholen */
 if(tutAuto&&!room&&!load("hhc-tut",false))tutStart(); /* ganz neu: Übungsrunde beim ersten Start; bestehende Nutzer bekommen sie nur über den Menüknopf */
 })();

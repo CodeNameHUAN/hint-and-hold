@@ -251,6 +251,21 @@ button.avb .av{width:36px;height:36px}
 @keyframes tutIn{from{opacity:0;transform:translateY(6px)}}
 @keyframes tutPulse{50%{outline-color:rgba(232,184,74,.3)}}
 @media (prefers-reduced-motion:reduce){.tutbub,.tutHl{animation:none}}
+/* Frage des Tages */
+.dlybtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:-4px 0 18px;border-radius:14px;background:rgba(0,0,0,.22);border:2px solid var(--gold);color:var(--card);font-weight:800}
+.dlybtn svg{width:26px;height:26px;flex:none}.dlybtn .ck{display:none}
+.dlybtn.done{border-color:rgba(232,184,74,.4);color:var(--soft)}.dlybtn.done .ck{display:inline}.dlybtn.done .cal{display:none}
+.dlybtn small{font-weight:600;color:var(--gold)}
+#daily .dmsg{color:var(--soft);margin:14px 2px}#daily .dmsg:empty{display:none}
+.dres{display:grid;gap:10px;margin-top:14px}
+.dres .dans{background:rgba(0,0,0,.25);border-radius:14px;padding:12px 16px;display:grid;gap:2px}
+.dres .dans b{font-family:"Alfa Slab One",Georgia,serif;font-size:30px;color:var(--gold);font-weight:400}
+.dres .dans span{color:var(--soft);font-size:14px}
+.dres .dbig{font-size:20px;font-weight:800;margin:0}.dres p{margin:0}.dres .dnote{color:var(--soft);font-size:14px}
+.dres .dtags{display:flex;flex-wrap:wrap;gap:8px}.dres .dtags span{background:rgba(0,0,0,.25);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
+.dres .dtags .gold{background:var(--gold);color:var(--ink)}
+.dres.fresh>*{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) both}.dres.fresh>:nth-child(2){animation-delay:.12s}.dres.fresh>:nth-child(3){animation-delay:.24s}.dres.fresh>:nth-child(n+4){animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){.dres.fresh>*{animation:none}}
 </style>
 </head>
 <body>
@@ -260,6 +275,7 @@ button.avb .av{width:36px;height:36px}
     <h1>Hint &amp; Hold <span class="sub">Chips</span></h1>
     <p class="intro" data-i18n="intro">Poker without cards: everyone writes down a secret guess, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.</p>
     <div class="coins" id="coinBox"><span class="cn"><i class="sym" id="coinSym">Ħ</i> <b id="coinN">2500</b> <span id="coinName">Holds</span></span><small id="coinInfo"></small><button class="ghost hidden" id="coinAd" type="button"></button></div>
+    <button type="button" class="dlybtn" id="dlyBtn"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#f7f1e3"/><path d="M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2H3z" fill="#d4312c"/><path d="M8 3v4M16 3v4" stroke="#1d1a16" stroke-width="2" stroke-linecap="round"/><text x="12" y="18.500" text-anchor="middle" font-size="8.500" font-weight="800" fill="#1d1a16" font-family="system-ui,sans-serif">?</text></svg><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e8b84a"/><path d="M7 12.500l3.300 3.300L17 9" fill="none" stroke="#1d1a16" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="dlyBtnT">Question of the day</span></button>
     <div class="label" style="color:var(--soft)" data-i18n="playersLabel">Players in seating order (at least 2)</div>
     <div class="players" id="players"></div>
     <form class="add" id="addForm">
@@ -316,6 +332,16 @@ button.avb .av{width:36px;height:36px}
     <div class="gin"><span id="gNeg" class="hidden">−</span><input id="gIn" inputmode="decimal" autocomplete="off" enterkeyhint="done"><span id="gUnit"></span></div></form>
     <div class="gprev" id="gPrev" aria-live="polite"></div>
     <p class="intro" data-i18n="guessNote">Nobody else sees it until the showdown.</p>
+  </section>
+
+  <section id="daily" class="hidden">
+    <div class="card"><span class="pip">♠</span><div class="label" data-i18n="dlyBtn">Question of the day</div><div class="q" id="dQ"></div></div>
+    <p class="dmsg" id="dMsg" aria-live="polite"></p>
+    <form id="dForm" class="hidden"><label class="gl" for="dIn" data-i18n="yourGuess">Your guess</label>
+    <div class="gin"><span id="dNeg" class="hidden">−</span><input id="dIn" inputmode="decimal" autocomplete="off" enterkeyhint="done"><span id="dUnit"></span></div>
+    <div class="gprev" id="dPrev" aria-live="polite"></div>
+    <p class="intro" data-i18n="dlyInfo">One guess a day, the same question for everyone.</p><button type="button" class="ghost" id="dBack" data-i18n="cancel" style="display:block;margin:10px auto 0">Back</button></form>
+    <div class="dres hidden" id="dRes" aria-live="polite"></div>
   </section>
 
   <section id="play" class="hidden">
