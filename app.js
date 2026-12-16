@@ -517,11 +517,21 @@ function botRange(q,k,a){
 }
 const bSc=(R,x)=>R.lg?Math.log(Math.max(x,1e-9)):x,bInv=(R,y)=>R.lg?Math.exp(y):y;
 const SIG=[0,.8,.18,.07]; /* Streuung der Schätzung je Stufe als Anteil der Breite von [L,U] */
+/* Tipp-Bedingungen als 3. Element von hb: {m,r} = Rest r bei Teilung durch m (gerade, teilbar, endet auf, runde Zahl), {q} = Quersumme */
+const bFits=(v,c)=>{if(c.m){const k=(v-(c.r||0))/c.m;if(Math.abs(k-Math.round(k))>1e-6)return false}
+ return c.q==null||Number.isInteger(v)&&[...String(Math.abs(v))].reduce((s,d)=>s+ +d,0)===c.q};
+function bSnap(g,q,R){ /* nächster Wert in [L,U], der alle Tipp-Bedingungen erfüllt; null = keine Bedingung oder keiner gefunden */
+ const C=(Array.isArray(q.hb)?q.hb:[]).map(h=>h&&h[2]).filter(c=>c&&typeof c==="object");if(!C.length)return null;
+ const b=C.filter(c=>c.m).reduce((x,c)=>c.m>x.m?c:x,{m:0}),m=b.m||1,r=b.m?b.r||0:0,k0=Math.round((g-r)/m),n=Math.min(1e6,Math.ceil((R.U-R.L)/m)+2);
+ for(let d=0;d<=n;d++)for(const k of d?[k0+d,k0-d]:[k0]){const v=+(r+k*m).toFixed(6);if(v>=R.L&&v<=R.U&&C.every(c=>bFits(v,c)))return v}
+ return null;
+}
 function botGuess(lv,q){ /* schätzt zu Beginn der Hand, passt aber zu allen drei Tipps: nur innerhalb [L,U] */
  const a=parseAnswer(q),R=a&&botRange(q,3,a);if(!R)return null;
  const x0=bSc(R,R.L),x1=bSc(R,R.U),xt=bSc(R,Math.min(R.U,Math.max(R.L,(a.lo+a.hi)/2))),s=SIG[lv]*(1+.15*((q.difficulty||2)-1))*(x1-x0);
  let y=xt;for(let n=0;n<30;n++){y=xt+gauss()*s;if(y>=x0&&y<=x1)break}
- const g=bInv(R,Math.min(x1,Math.max(x0,y))),dec=v=>{const s=String(v),i=s.indexOf(".");return i<0?0:Math.min(6,s.length-i-1)};
+ const g=bInv(R,Math.min(x1,Math.max(x0,y))),sn=bSnap(g,q,R);if(sn!=null)return sn; /* sichtbare Tipps wie „ungerade“ oder „durch 60 teilbar“ beachten */
+ const dec=v=>{const s=String(v),i=s.indexOf(".");return i<0?0:Math.min(6,s.length-i-1)};
  /* runden: Jahre und Anzahlen ganz (große Zahlen auf 3 Stellen), sonst so fein wie die Antwort; was dadurch aus [L,U] fiele, feiner */
  const steps=Number.isInteger(a.lo)&&Number.isInteger(a.hi)?[g>=1e4?10**(Math.floor(Math.log10(g))-2):1,1]:[10**-Math.max(dec(a.lo),dec(a.hi)),1e-3,1e-6];
  for(const st of steps){const r=+(Math.round(g/st)*st).toFixed(6);if(r>=R.L&&r<=R.U)return r}
@@ -555,8 +565,8 @@ function botAct(i){
  const raiseAmt=f=>{const x=H.cur+Math.max(H.minR,Math.round(pt*f/BB())*BB());return Math.max(min,Math.min(max,x))};
  const canRaise=st>toCall;
  /* Erhöhen: Bluff immer, sonst bei guter Lage mit Wahrscheinlichkeit je Stufe; Werte per tools/bot-sim.mjs eingestellt (Mittel macht Druck, Profi dosiert) */
- if(canRaise&&(bluff||p>.72&&Math.random()<[0,.5,.5,.35][lv])){act("raise",raiseAmt(p>.9&&Math.random()<.3?1.5:.5+Math.random()*.5));return}
- if(toCall<=0){if(canRaise&&p>.5&&Math.random()<[0,.2,.3,.2][lv]){act("raise",raiseAmt(.5));return}act("call");return}
+ if(canRaise&&(bluff||p>.72&&Math.random()<[0,.45,.38,.3][lv])){act("raise",raiseAmt(p>.9&&Math.random()<.3?1.5:.5+Math.random()*.5));return}
+ if(toCall<=0){if(canRaise&&p>.5&&Math.random()<[0,.2,.22,.2][lv]){act("raise",raiseAmt(.5));return}act("call");return}
  /* Aussteigen: vor dem ersten Tipp weiß ein Bot nichts, da zählt nur der Einsatz im Verhältnis zum Stack.
     Ab Tipp 1 steigt die Neigung mit jedem Tipp und mit der Unsicherheit; Anfänger geht meist mit, Profi steigt gezielt aus. */
  const risk=toCall/st,odds=toCall/(pt+toCall);

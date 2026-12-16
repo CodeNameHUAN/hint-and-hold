@@ -5,6 +5,7 @@
      node tools/check-ranges.mjs --check <bereiche.json>  Beschriftungsdatei prüfen {"<id>":{"p":[lo,hi],"hb":[[lo,hi]x3]}}
      node tools/check-ranges.mjs                       questions.json selbst prüfen (p/hb an jedem Eintrag, DE = EN)
    Regeln: Zahlen endlich oder null (null = offen), lo <= hi, Antwort (bei Bereichen ganz) in p und in jedem hb,
+   Tipp-Bedingung als 3. Element eines hb ({m, r} Rest bei Teilung, {q} Quersumme) gültig und von der Antwort erfüllt,
    Jahresfragen nie über 2026, keine unbekannten ids. Exit 1 bei Verstößen. Optional: --app <app.js>. */
 import fs from "node:fs";
 import path from "node:path";
@@ -26,7 +27,25 @@ const isYear = q => { const a = parseAnswer(q); return !!a && a.lo === a.hi && N
 
 /* ---- Prüfung eines Eintrags {p, hb} gegen die Frage; liefert Liste von Meldungen ---- */
 const okNum = v => v === null || (typeof v === "number" && Number.isFinite(v));
-function checkRange(r, name, errs) {
+/* Tipp-Bedingung (3. Element eines hb-Bereichs): {m, r} = Rest r bei Teilung durch m, {q} = Quersumme; wie bFits in app.js */
+const fits = (v, c) => {
+  if (c.m) { const k = (v - (c.r || 0)) / c.m; if (Math.abs(k - Math.round(k)) > 1e-6) return false; }
+  return c.q == null || (Number.isInteger(v) && [...String(Math.abs(v))].reduce((s, d) => s + +d, 0) === c.q);
+};
+function checkCond(c, name, a, errs) {
+  const bad = m => errs.push(`${name}: Bedingung ${JSON.stringify(c)} ${m}`);
+  if (!c || typeof c !== "object" || Array.isArray(c) || !Object.keys(c).length || Object.keys(c).some(k => !["m", "r", "q"].includes(k))) return bad("ist kein Objekt aus m, r, q");
+  if (c.m !== undefined && !(typeof c.m === "number" && c.m > 0 && Number.isFinite(c.m))) return bad("m muss eine Zahl > 0 sein");
+  if (c.r !== undefined && !(c.m !== undefined && typeof c.r === "number" && c.r >= 0 && c.r < c.m)) return bad("r braucht m und 0 <= r < m");
+  if (c.q !== undefined && !(Number.isInteger(c.q) && c.q > 0)) return bad("q muss eine ganze Zahl > 0 sein");
+  if (!a) return;
+  const step = c.m || 1, k0 = Math.ceil((a.lo - (c.r || 0)) / step - 1e-9);
+  let ok = false; /* Antwort (bei Bereichen: ein Wert darin) muss die Bedingung erfüllen */
+  for (let k = k0; !ok && (c.r || 0) + k * step <= a.hi + 1e-9 && k - k0 < 1e6; k++) ok = fits(+((c.r || 0) + k * step).toFixed(6), c);
+  if (!ok) bad(`passt nicht zur Antwort ${a.lo === a.hi ? a.lo : a.lo + ".." + a.hi}`);
+}
+function checkRange(r, name, errs, a) {
+  if (Array.isArray(r) && r.length === 3 && name.startsWith("hb")) { checkCond(r[2], name, a, errs); r = r.slice(0, 2); }
   if (!Array.isArray(r) || r.length !== 2 || !r.every(okNum)) { errs.push(`${name} ist kein [lo, hi] aus Zahlen/null: ${JSON.stringify(r)}`); return false; }
   if (r[0] !== null && r[1] !== null && r[0] > r[1]) { errs.push(`${name}: lo > hi (${r[0]} > ${r[1]})`); return false; }
   return true;
@@ -39,7 +58,7 @@ function checkEntry(id, e, errs) {
   if (!Array.isArray(e.hb) || e.hb.length !== 3) E("hb ist nicht genau 3 Bereiche lang");
   else e.hb.forEach((r, k) => rs.push([`hb[${k}]`, r]));
   for (const [nm, r] of rs) {
-    if (!checkRange(r, nm, tmp)) continue;
+    if (!checkRange(r, nm, tmp, a)) continue;
     if (!a) continue;
     if (r[0] !== null && r[0] > a.lo) tmp.push(`${nm}: Antwort ${a.lo} liegt unter lo ${r[0]}`);
     if (r[1] !== null && r[1] < a.hi) tmp.push(`${nm}: Antwort ${a.hi} liegt über hi ${r[1]}`);

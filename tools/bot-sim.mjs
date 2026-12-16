@@ -4,7 +4,8 @@
    Aufruf:  node tools/bot-sim.mjs [--hands 1000] [--seed 1] [--app app.js] [--probe tech-007] [--n 10000]
    --app: andere app.js zum Vergleich (z. B. einen alten Stand als Datei). Ausgabe: Text auf stdout.
    --probe <id>: statt Händen nur Schätzungen zu einer Frage (DE und EN), --n je Stufe; Min/Max und Treffer außerhalb [L,U].
-   [L,U] = p ∩ hb1 ∩ hb2 ∩ hb3 aus questions.json, hier unabhängig von app.js berechnet. Schätzungen außerhalb: Exit 1.
+   [L,U] = p ∩ hb1 ∩ hb2 ∩ hb3 aus questions.json, hier unabhängig von app.js berechnet. „Außerhalb“ zählt auch Schätzungen,
+   die eine Tipp-Bedingung verletzen (gerade, teilbar, endet auf, Quersumme). Schätzungen außerhalb: Exit 1.
    Tische: 3 oder 4 Bots, alle drei Stufen vertreten, 1000 Chips Start, Fragen aus questions/questions.json (DE). */
 import fs from "node:fs";
 import path from "node:path";
@@ -35,14 +36,16 @@ function rangeOf(q) {
   if (!Array.isArray(q.p) || !Array.isArray(q.hb)) return null;
   let [L, U] = q.p;
   q.hb.forEach(h => { if (!h) return; if (h[0] != null) L = Math.max(L, h[0]); if (h[1] != null) U = Math.min(U, h[1]); });
-  return { L, U, lg: L > 0 && U / L > 20 };
+  return { L, U, lg: L > 0 && U / L > 20, C: q.hb.map(h => h && h[2]).filter(Boolean) };
 }
 function relErr(g, R, a) { /* Abstand zur Antwort / Breite von [L,U], bei lg im Logarithmus */
   if (g == null || !R) return 1;
   const s = x => R.lg ? Math.log(Math.max(x, 1e-9)) : x, y = s(g), lo = s(a.lo), hi = s(a.hi), d = y < lo ? lo - y : y > hi ? y - hi : 0, w = s(R.U) - s(R.L);
   return w > 0 ? d / w : d > 0 ? 1 : 0;
 }
-const outside = (g, R) => g == null || g < R.L - 1e-9 * Math.max(1, Math.abs(R.L)) || g > R.U + 1e-9 * Math.max(1, Math.abs(R.U));
+/* Tipp-Bedingung {m, r} / {q} (3. Element eines hb), unabhängig von app.js nachgerechnet */
+const fits = (v, c) => { if (c.m) { const k = (v - (c.r || 0)) / c.m; if (Math.abs(k - Math.round(k)) > 1e-6) return false; } return c.q == null || (Number.isInteger(v) && [...String(Math.abs(v))].reduce((s, d) => s + +d, 0) === c.q); };
+const outside = (g, R) => g == null || g < R.L - 1e-9 * Math.max(1, Math.abs(R.L)) || g > R.U + 1e-9 * Math.max(1, Math.abs(R.U)) || (R.C || []).some(c => !fits(g, c));
 
 /* Der Treiber läuft im selben Scope wie die ausgeschnittenen Teile (er sieht H, G, phase, botAct ...) */
 function driver(o) {
@@ -128,7 +131,7 @@ const pct = (a, b) => b ? (100 * a / b).toFixed(1).padStart(5) + "%" : "    – 
 const rate = (rs, f) => { const d = rs.filter(r => r.toCall > 0); return [d.filter(f).length, d.length]; };
 const out = [];
 out.push(`Bot-Simulation  app=${path.relative(root, APP) || APP}  Hände=${HANDS}  Seed=${SEED}  Entscheidungen=${recs.length}`);
-out.push(`Schätzungen außerhalb [L,U]: ${ov.bad} von ${ov.n}${ov.ex.length ? "  z. B. " + ov.ex.join(" | ") : ""}`);
+out.push(`Schätzungen außerhalb [L,U] oder gegen eine Tipp-Bedingung: ${ov.bad} von ${ov.n}${ov.ex.length ? "  z. B. " + ov.ex.join(" | ") : ""}`);
 out.push(`Fehler = Abstand zur Antwort / Breite von [L,U] (bereichsbezogen, 0 = getroffen).`);
 out.push(`Stufe     Fehler Ø  Median  Chips Ø je Hand`);
 for (const lv of [1, 2, 3]) out.push(`${LV[lv].padEnd(9)} ${avg(errs[lv]).toFixed(3).padStart(8)}  ${med_[lv].toFixed(3).padStart(6)}  ${(net[lv][0] / (net[lv][1] || 1)).toFixed(1).padStart(15)}`);
