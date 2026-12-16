@@ -29,8 +29,8 @@ const T={
   endGame:"Show results",lastEnd:"Not enough players left – game over.",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",offline:"offline",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coinInfo:()=>`Your bank pays the starting chips of the first person in the list, and the final stack goes back in. Free top-up to ${chips(COIN.DAY)} every day, nothing to buy.`,noCoins:()=>`Not enough ${CUR.en} for this starting stack. Your bank fills up again tomorrow!`,coinAd:n=>`Watch a video → +${n} ${CUR.sym}`,adLimit:"No more videos today – back tomorrow",adTitle:"Video placeholder",adText:"A short ad video will play here later. This is only a placeholder: nothing is loaded and nothing is sent.",adLeft:n=>`${n} s to go`,adLive:n=>`Placeholder video, reward in ${n} seconds`,adDone:n=>`Done! +${n} ${CUR.sym} are in your bank.`,adClose:"Close",adOk:"Done",adBusy:"A video is already running in another window. Try again in a moment.",
   fbBtn:"Report question",fbDone:"Reported",fbTitle:"Report this question",fbWhy:"What is wrong with it?",fbR:["Wrong","Outdated","Unclear"],fbTxt:"Your suggestion (optional)",fbSend:"Send",fbCancel:"Cancel",fbThanks:"Thanks, reported!",fbNeed:"Please pick a reason first.",fbInfo:"Please do not write any personal data.",fbCnt:n=>`${n} / 300`,adNote:"Close early and you get nothing.",packs:"Question packs",
   bankRule:()=>`Bank: every day you get ${chips(COIN.DAY)} ${CUR.en} (${CUR.sym}) for free. Your starting chips come out of your bank, your final stack goes back in. ${CUR.en} have no money value and can never be bought.`,
-  kickRule:"Cheating? In room mode, the phones at the table can vote a player off. The majority of the other phones decides, and that player's chips are gone.",
-  lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`,
+  kickRule:"Cheating? In room mode with at least 3 phones, the phones at the table can vote a player off. It takes at least 2 votes and the majority of the other phones, and that player's chips are gone.",
+  lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. It takes at least 2 votes and the majority of the other phones.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`,
   copied:"Copied",hostMe:"The host is gone. Your phone runs the game now.",hostNew:n=>`The host is gone. ${n} runs the game now.`,hostOther:"Another phone ran the game while you were away. You keep playing at your seat.",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
   rxTitle:"Quick reactions",rxBtn:"Send a reaction",rxOnBtn:"Reactions are off. Tap to turn on",rxs:["Poker face","All in!","Shades bluff","Cards away","Eye roll","Nice hand"],rxOff:"Reactions off",rxOnT:"Reactions on",rxOffT:"Reactions off",
   avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"],
@@ -73,8 +73,8 @@ const T={
   endGame:"Ergebnis zeigen",lastEnd:"Zu wenige Spieler übrig – das Spiel ist zu Ende.",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",offline:"offline",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coinInfo:()=>`Deine Bank zahlt die Startchips für den ersten Menschen in der Liste, der Endstand geht zurück. Jeden Tag gratis aufgefüllt auf ${chips(COIN.DAY)}, kaufen kann man nichts.`,noCoins:()=>`Nicht genug ${CUR.de} für diese Startchips. Morgen füllt sich deine Bank wieder auf!`,coinAd:n=>`Video ansehen → +${n} ${CUR.sym}`,adLimit:"Heute keine Videos mehr – morgen wieder",adTitle:"Video-Platzhalter",adText:"Hier läuft später ein kurzes Werbevideo. Das hier ist nur ein Platzhalter: Es wird nichts geladen und nichts gesendet.",adLeft:n=>`Noch ${n} s`,adLive:n=>`Platzhalter-Video, Belohnung in ${n} Sekunden`,adDone:n=>`Fertig! +${n} ${CUR.sym} sind in deiner Bank.`,adClose:"Schließen",adOk:"Fertig",adBusy:"In einem anderen Fenster läuft schon ein Video. Gleich nochmal versuchen.",
   fbBtn:"Frage melden",fbDone:"Gemeldet",fbTitle:"Diese Frage melden",fbWhy:"Was stimmt nicht?",fbR:["Falsch","Veraltet","Unklar"],fbTxt:"Dein Vorschlag (optional)",fbSend:"Senden",fbCancel:"Abbrechen",fbThanks:"Danke, ist gemeldet!",fbNeed:"Bitte erst einen Grund wählen.",fbInfo:"Bitte keine persönlichen Daten eintragen.",fbCnt:n=>`${n} / 300`,adNote:"Wer vorher schließt, bekommt nichts.",packs:"Fragenpakete",
   bankRule:()=>`Bank: Jeden Tag gibt es ${chips(COIN.DAY)} ${CUR.de} (${CUR.sym}) geschenkt. Die Startchips kommen aus deiner Bank, dein Endstand geht wieder hinein. ${CUR.de} haben keinen Geldwert und können nie gekauft werden.`,
-  kickRule:"Schummelt jemand? Im Raum-Modus können die Handys am Tisch einen Spieler rauswerfen. Die Mehrheit der anderen Handys entscheidet, seine Chips sind dann weg.",
-  lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`,
+  kickRule:"Schummelt jemand? Im Raum-Modus können die Handys am Tisch einen Spieler rauswerfen, sobald mindestens 3 Handys im Spiel sind. Es braucht mindestens 2 Stimmen und die Mehrheit der anderen Handys, seine Chips sind dann weg.",
+  lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Nötig sind mindestens 2 Stimmen und die Mehrheit der anderen Handys.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`,
   copied:"Kopiert",hostMe:"Der Gastgeber ist weg. Dein Handy rechnet jetzt das Spiel.",hostNew:n=>`Der Gastgeber ist weg. ${n} rechnet jetzt das Spiel.`,hostOther:"Ein anderes Handy hat übernommen, während du weg warst. Du spielst auf deinem Platz weiter.",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
   rxTitle:"Schnell-Reaktionen",rxBtn:"Reaktion senden",rxOnBtn:"Reaktionen sind aus. Zum Einschalten tippen",rxs:["Pokerface","All-in!","Sonnenbrille","Karten weg","Augenrollen","Nice Hand"],rxOff:"Reaktionen aus",rxOnT:"Reaktionen an",rxOffT:"Reaktionen aus",
   avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"],
@@ -1046,7 +1046,7 @@ function closeRoom(){
    Der neue Gastgeber baut den Stand aus pub; die übrigen Fragen mischt er neu (pub nennt nie die kommenden). --- */
 function hostListen(){
  const r=room,F=r.F;
- r.unsub.push(F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}seatBack();schedulePub()}));
+ r.unsub.push(F.onValue(R("players"),s=>{remoteSnap=s.val()||{};if(screen==="setup"){syncRemote();renderPlayers()}seatBack();kickCheck()}));
  r.unsub.push(F.onValue(R("in"),s=>{r.ins=s.val()||{};if(H&&H.stage==="wait")afterGuesses()}));
  r.unsub.push(F.onValue(R("act"),s=>onActs(s.val()||{})));
  r.unsub.push(F.onValue(R("kick"),s=>{r.kv=s.val()||{};kickCheck()}));
@@ -1141,7 +1141,7 @@ function seatOut(i,mine){ /* Platz verlässt das Spiel (Gastgeber-Handy rechnet)
  const p=players[i],x=Math.max(0,G.stack[i]||0),z=x-(H&&H.stage!=="intro"&&H.stage!=="done"?leaveFee(x):0);
  if(mine){if(H&&inH(i)&&H.stage!=="done"){H.folded[i]=true;H.need=H.need.filter(k=>k!==i)}}else seatFold(i);
  G.stack[i]=0;p.l=Date.now();p.z=z;
- if(!mine){if(screen==="play"&&H)renderPlay();schedulePub();lastCheck()}
+ if(!mine){if(screen==="play"&&H)renderPlay();kickCheck();lastCheck()}
  return z;
 }
 function guestLeave(info){
@@ -1230,19 +1230,20 @@ async function revealGuesses(){
  }catch(e){}
 }
 /* --- Rauswerfen per Abstimmung (gegen Schummeln) ---
-   Jedes Handy hat eine Stimme (Gastgeber-Handy eingeschlossen). Rauswerfen kann man nur Spieler mit eigenem Handy.
-   Nötig ist die Mehrheit der übrigen Handys im Spiel. Stimmen liegen unter rooms/CODE/kick/UID = Ziel-UID. */
+   Jedes Handy hat eine Stimme (Gastgeber-Handy eingeschlossen; Bots und Mitspieler am Gastgeber-Handy stimmen nicht ab). Rauswerfen kann man nur Spieler mit eigenem Handy.
+   Gibt es weniger als 3 Handys im Spiel, gibt es keine Abstimmung (schon abgegebene Stimmen zählen dann nicht).
+   Nötig sind mindestens 2 Stimmen UND die Mehrheit der übrigen Handys: max(2, floor(n/2)+1), n = Stimmberechtigte. Stimmen liegen unter rooms/CODE/kick/UID = Ziel-UID. */
 function kickTally(){
  if(!room||!room.host||!G||!started)return {};
  const phones=players.filter((p,i)=>p.r&&!p.x&&!room.banned[p.r]&&G.stack[i]>0||p.r&&H&&inH(i)&&!H.folded[i]).map(p=>p.r);
- const out={};
+ const out={};if(phones.length<2)return out; /* Gastgeber + weniger als 2 Gäste: keine Abstimmung */
  phones.forEach(tg=>{const voters=["host",...phones.filter(u=>u!==tg)];
   const votes=voters.filter(v=>(v==="host"?room.myKick:room.kv[v])===tg).length;
-  out[tg]=[votes,Math.floor(voters.length/2)+1]});
+  out[tg]=[votes,Math.max(2,Math.floor(voters.length/2)+1)]});
  return out;
 }
 function kickCheck(){
- const tl=kickTally();
+ const tl=kickTally();if(room&&!Object.keys(tl).length)room.myKick=null; /* keine Abstimmung (mehr): eigene Stimme verfällt */
  const tg=Object.keys(tl).find(u=>tl[u][0]>=tl[u][1]);
  if(tg)kickOut(tg);else{renderKick();schedulePub()}
 }
@@ -1265,7 +1266,8 @@ function renderKick(){
  const P=room&&room.host?{kick:kickTally(),players}:lastPub;
  const mine=room?(room.host?room.myKick:room.myKick):null;
  const list=room&&started&&P&&P.kick?Object.keys(P.kick).filter(u=>u!==room.uid):[];
- box.classList.toggle("hidden",!list.length||screen!=="play");if(!list.length)return;
+ box.classList.toggle("hidden",!list.length||screen!=="play");
+ if(!list.length){if(room&&!room.host&&room.myKick&&P){room.myKick=null;room.F.remove(R("kick/"+room.uid)).catch(()=>{})} /* Abstimmung weg (unter 3 Handys): Gast-Stimme zurückziehen */return}
  const nm=u=>{const p=arr(P.players).find(x=>x&&x.r===u);return p?p.n:"?"};
  $("kickList").innerHTML=list.map(u=>`<button type="button" data-u="${esc(u)}" aria-pressed="${mine===u}">${esc(t("kickBtn")(nm(u),P.kick[u][0],P.kick[u][1]))}</button>`).join("");
 }
