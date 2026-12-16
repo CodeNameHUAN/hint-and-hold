@@ -10,6 +10,12 @@
 "674 davon führen bis zur zweiten Etage.",
 "Die Zahl endet auf 5."
 ],
+"p": [200, 5000],
+"hb": [
+[1001, null],
+[675, null],
+[null, null]
+],
 "a": "1.665",
 "n": "Besucher dürfen nur bis zur zweiten Etage steigen."
 },
@@ -23,6 +29,12 @@
 "More than 1,000.",
 "674 of them take you to the second floor.",
 "The number ends in 5."
+],
+"p": [200, 5000],
+"hb": [
+[1001, null],
+[675, null],
+[null, null]
 ],
 "a": "1,665",
 "n": "Visitors can only climb as far as the second floor."
@@ -38,6 +50,12 @@
 "Niedriger als 400 m.",
 "Die Quersumme ist 17."
 ],
+"p": [100, 800],
+"hb": [
+[331, null],
+[null, 399],
+[null, null]
+],
 "a": "368 m",
 "n": "Fertiggestellt 1969."
 },
@@ -51,6 +69,12 @@
 "Taller than the Eiffel Tower (330 m).",
 "Shorter than 400 m.",
 "Its digits add up to 17."
+],
+"p": [100, 800],
+"hb": [
+[331, null],
+[null, 399],
+[null, null]
 ],
 "a": "368 m",
 "n": "Completed in 1969."
@@ -66,6 +90,12 @@
 "Hände und Füße zusammen haben über 100 davon.",
 "Zwischen 200 und 220."
 ],
+"p": [100, 400],
+"hb": [
+[null, null],
+[101, null],
+[200, 220]
+],
 "a": "206",
 "n": ""
 },
@@ -79,6 +109,12 @@
 "Babies have more, because some bones fuse later.",
 "Hands and feet together account for over 100 of them.",
 "Between 200 and 220."
+],
+"p": [100, 400],
+"hb": [
+[null, null],
+[101, null],
+[200, 220]
 ],
 "a": "206",
 "n": ""
@@ -94,6 +130,12 @@
 "Nach dem Mauerfall.",
 "Im selben Jahr fanden Olympische Sommerspiele statt."
 ],
+"p": [1960, 2010],
+"hb": [
+[1901, 2000],
+[1990, null],
+[null, null]
+],
 "a": "1992",
 "n": "Der Text lautete „Merry Christmas“."
 },
@@ -107,6 +149,12 @@
 "In the 20th century.",
 "After the fall of the Berlin Wall.",
 "The Summer Olympics took place that same year."
+],
+"p": [1960, 2010],
+"hb": [
+[1901, 2000],
+[1990, null],
+[null, null]
 ],
 "a": "1992",
 "n": "It said “Merry Christmas”."
@@ -122,6 +170,12 @@
 "Länger als der halbe Erdumfang (rund 20.000 km).",
 "Weniger als 25.000 km."
 ],
+"p": [2000, 50000],
+"hb": [
+[10001, null],
+[20001, null],
+[null, 24999]
+],
 "a": "21.196 km",
 "n": "Laut chinesischer Vermessung von 2012."
 },
@@ -135,6 +189,12 @@
 "More than 10,000 km.",
 "Longer than half the Earth's circumference (about 20,000 km).",
 "Less than 25,000 km."
+],
+"p": [2000, 50000],
+"hb": [
+[10001, null],
+[20001, null],
+[null, 24999]
 ],
 "a": "21,196 km",
 "n": "According to China's 2012 survey."
@@ -150,6 +210,12 @@
 "52 davon sind weiß.",
 "Die Zahl ist durch 11 teilbar."
 ],
+"p": [40, 120],
+"hb": [
+[null, 99],
+[53, null],
+[null, null]
+],
 "a": "88",
 "n": "52 weiße und 36 schwarze."
 },
@@ -163,6 +229,12 @@
 "Fewer than 100.",
 "52 of them are white.",
 "The number is divisible by 11."
+],
+"p": [40, 120],
+"hb": [
+[null, 99],
+[53, null],
+[null, null]
 ],
 "a": "88",
 "n": "52 white and 36 black."
@@ -178,6 +250,12 @@
 "Der K2, zweithöchster Berg der Welt, ist 8.611 m hoch.",
 "Die Zahl endet auf 9."
 ],
+"p": [3000, 12000],
+"hb": [
+[8001, null],
+[8612, null],
+[null, null]
+],
 "a": "8.849 m",
 "n": "Offizielle Messung von 2020."
 },
@@ -191,6 +269,12 @@
 "Over 8,000 m.",
 "K2, the second-highest mountain, is 8,611 m.",
 "The number ends in 9."
+],
+"p": [3000, 12000],
+"hb": [
+[8001, null],
+[8612, null],
+[null, null]
 ],
 "a": "8,849 m",
 "n": "Official measurement from 2020."
@@ -206,6 +290,12 @@
 "Er wurde 1749 geboren.",
 "Er starb zwischen 1830 und 1835."
 ],
+"p": [40, 100],
+"hb": [
+[71, null],
+[null, null],
+[81, 86]
+],
 "a": "82",
 "n": "Gestorben 1832 in Weimar."
 },
@@ -219,6 +309,12 @@
 "Older than 70.",
 "He was born in 1749.",
 "He died between 1830 and 1835."
+],
+"p": [40, 100],
+"hb": [
+[71, null],
+[null, null],
+[81, 86]
 ],
 "a": "82",
 "n": "Died in Weimar in 1832."
@@ -234,6 +330,12 @@
 "Zwischen 2004 und 2010.",
 "Es ist ein ungerades Jahr."
 ],
+"p": [1995, 2020],
+"hb": [
+[2001, 2026],
+[2004, 2010],
+[null, null]
+],
 "a": "2007",
 "n": "Im Juni in den USA, im November in Deutschland."
 },
@@ -247,6 +349,12 @@
 "In the 21st century.",
 "Between 2004 and 2010.",
 "It's an odd year."
+],
+"p": [1995, 2020],
+"hb": [
+[2001, 2026],
+[2004, 2010],
+[null, null]
 ],
 "a": "2007",
 "n": "June in the US, November in Germany."
@@ -262,6 +370,12 @@
 "Der Ruhepuls liegt bei etwa 70 Schlägen pro Minute.",
 "Es ist eine sechsstellige Zahl."
 ],
+"p": [10000, 500000],
+"hb": [
+[50001, null],
+[null, null],
+[100000, 999999]
+],
 "a": "rund 100.000",
 "n": "70 Schläge × 1.440 Minuten ≈ 100.800."
 },
@@ -276,6 +390,12 @@
 "A resting pulse is about 70 beats per minute.",
 "It's a six-digit number."
 ],
+"p": [10000, 500000],
+"hb": [
+[50001, null],
+[null, null],
+[100000, 999999]
+],
 "a": "about 100,000",
 "n": "70 beats × 1,440 minutes ≈ 100,800."
 },
@@ -289,6 +409,12 @@
 "Mehr als 500.",
 "Weniger als in der Wahlperiode davor (733).",
 "Die Zahl endet auf 30."
+],
+"p": [400, 800],
+"hb": [
+[501, null],
+[null, 732],
+[null, null]
 ],
 "a": "630",
 "n": "Durch die Wahlrechtsreform gedeckelt.",
@@ -305,6 +431,12 @@
 "Fewer than in the previous term (733).",
 "The number ends in 30."
 ],
+"p": [400, 800],
+"hb": [
+[501, null],
+[null, 732],
+[null, null]
+],
 "a": "630",
 "n": "Capped by the electoral reform.",
 "asOf": "2025-03"
@@ -320,6 +452,12 @@
 "Etwa 30 Erddurchmesser passen dazwischen.",
 "Zwischen 350.000 und 400.000 km."
 ],
+"p": [50000, 2000000],
+"hb": [
+[100001, null],
+[null, null],
+[350000, 400000]
+],
 "a": "384.400 km",
 "n": "Mittelwert, die Umlaufbahn ist elliptisch."
 },
@@ -333,6 +471,12 @@
 "More than 100,000 km.",
 "About 30 Earth diameters fit in between.",
 "Between 350,000 and 400,000 km."
+],
+"p": [50000, 2000000],
+"hb": [
+[100001, null],
+[null, null],
+[350000, 400000]
 ],
 "a": "384,400 km",
 "n": "Average value, the orbit is elliptical."
@@ -348,6 +492,12 @@
 "Das Gebäude ist 828 m hoch.",
 "Zwischen 150 und 170."
 ],
+"p": [50, 300],
+"hb": [
+[101, null],
+[null, null],
+[150, 170]
+],
 "a": "163",
 "n": "Oberirdische Stockwerke."
 },
@@ -361,6 +511,12 @@
 "More than 100.",
 "The building is 828 m tall.",
 "Between 150 and 170."
+],
+"p": [50, 300],
+"hb": [
+[101, null],
+[null, null],
+[150, 170]
 ],
 "a": "163",
 "n": "Floors above ground."
@@ -376,6 +532,12 @@
 "Kürzer als zwei Erdjahre.",
 "Zwischen 650 und 700 Tagen."
 ],
+"p": [200, 2000],
+"hb": [
+[366, null],
+[null, 729],
+[650, 700]
+],
 "a": "687 Tage",
 "n": "Gerechnet in Erdtagen."
 },
@@ -389,6 +551,12 @@
 "Longer than one Earth year.",
 "Shorter than two Earth years.",
 "Between 650 and 700 days."
+],
+"p": [200, 2000],
+"hb": [
+[366, null],
+[null, 729],
+[650, 700]
 ],
 "a": "687 days",
 "n": "Counted in Earth days."
@@ -404,6 +572,12 @@
 "Er begann 1337.",
 "Zwischen 110 und 120."
 ],
+"p": [50, 200],
+"hb": [
+[101, null],
+[null, null],
+[110, 120]
+],
 "a": "116 Jahre",
 "n": "1337 bis 1453."
 },
@@ -417,6 +591,12 @@
 "More than 100.",
 "It began in 1337.",
 "Between 110 and 120."
+],
+"p": [50, 200],
+"hb": [
+[101, null],
+[null, null],
+[110, 120]
 ],
 "a": "116 years",
 "n": "1337 to 1453."
@@ -432,6 +612,12 @@
 "Der Mont Blanc ist gut 1.800 m höher.",
 "Die Quersumme ist 19."
 ],
+"p": [1500, 4800],
+"hb": [
+[2500, 3000],
+[null, null],
+[null, null]
+],
 "a": "2.962 m",
 "n": ""
 },
@@ -445,6 +631,12 @@
 "Between 2,500 and 3,000 m.",
 "Mont Blanc is a good 1,800 m taller.",
 "Its digits add up to 19."
+],
+"p": [1500, 4800],
+"hb": [
+[2500, 3000],
+[null, null],
+[null, null]
 ],
 "a": "2,962 m",
 "n": ""
@@ -460,6 +652,12 @@
 "Alle Landungen fanden zwischen 1969 und 1972 statt.",
 "Es ist eine gerade Zahl."
 ],
+"p": [2, 30],
+"hb": [
+[null, 19],
+[null, null],
+[null, null]
+],
 "a": "12",
 "n": "Sechs Apollo-Missionen mit je zwei Astronauten auf der Oberfläche."
 },
@@ -473,6 +671,12 @@
 "Fewer than 20.",
 "All landings happened between 1969 and 1972.",
 "It's an even number."
+],
+"p": [2, 30],
+"hb": [
+[null, 19],
+[null, null],
+[null, null]
 ],
 "a": "12",
 "n": "Six Apollo missions, two astronauts each on the surface."
@@ -488,6 +692,12 @@
 "Zur Halbzeit stand es 5:0.",
 "Es ist eine ungerade Zahl."
 ],
+"p": [1, 12],
+"hb": [
+[5, null],
+[5, null],
+[null, null]
+],
 "a": "7",
 "n": "Endstand 7:1."
 },
@@ -501,6 +711,12 @@
 "More than 4.",
 "It was 5–0 at half-time.",
 "It's an odd number."
+],
+"p": [1, 12],
+"hb": [
+[5, null],
+[5, null],
+[null, null]
 ],
 "a": "7",
 "n": "Final score 7–1."
@@ -516,6 +732,12 @@
 "Unter 9,7 Sekunden.",
 "Zwischen 9,55 und 9,60."
 ],
+"p": [8.5, 11],
+"hb": [
+[null, 10],
+[null, 9.7],
+[9.55, 9.6]
+],
 "a": "9,58 s",
 "n": "Aufgestellt 2009 in Berlin."
 },
@@ -529,6 +751,12 @@
 "Under 10 seconds.",
 "Under 9.7 seconds.",
 "Between 9.55 and 9.60."
+],
+"p": [8.5, 11],
+"hb": [
+[null, 10],
+[null, 9.7],
+[9.55, 9.6]
 ],
 "a": "9.58 s",
 "n": "Set in Berlin in 2009."
@@ -544,6 +772,12 @@
 "Weniger als 50.",
 "Zwischen 45 und 50, und ungerade."
 ],
+"p": [20, 70],
+"hb": [
+[31, null],
+[null, 49],
+[45, 50]
+],
 "a": "47",
 "n": ""
 },
@@ -558,6 +792,12 @@
 "Fewer than 50.",
 "Between 45 and 50, and odd."
 ],
+"p": [20, 70],
+"hb": [
+[31, null],
+[null, 49],
+[45, 50]
+],
 "a": "47",
 "n": ""
 },
@@ -571,6 +811,12 @@
 "Mehr als 150.",
 "Weniger als 200.",
 "Die Zahl endet auf 3."
+],
+"p": [100, 250],
+"hb": [
+[151, null],
+[null, 199],
+[null, null]
 ],
 "a": "193",
 "n": "Zuletzt trat 2011 der Südsudan bei.",
@@ -587,6 +833,12 @@
 "Fewer than 200.",
 "The number ends in 3."
 ],
+"p": [100, 250],
+"hb": [
+[151, null],
+[null, 199],
+[null, null]
+],
 "a": "193",
 "n": "South Sudan was the latest to join, in 2011.",
 "asOf": "2011-07"
@@ -602,6 +854,12 @@
 "Weniger als 50.000 km.",
 "Zwischen 40.000 und 40.100 km."
 ],
+"p": [5000, 100000],
+"hb": [
+[30001, null],
+[null, 49999],
+[40000, 40100]
+],
 "a": "40.075 km",
 "n": ""
 },
@@ -615,6 +873,12 @@
 "More than 30,000 km.",
 "Less than 50,000 km.",
 "Between 40,000 and 40,100 km."
+],
+"p": [5000, 100000],
+"hb": [
+[30001, null],
+[null, 49999],
+[40000, 40100]
 ],
 "a": "40,075 km",
 "n": ""
@@ -630,6 +894,12 @@
 "Das schwerste heißt Oganesson.",
 "Eine gerade Zahl zwischen 110 und 120."
 ],
+"p": [80, 200],
+"hb": [
+[101, null],
+[null, null],
+[110, 120]
+],
 "a": "118",
 "n": ""
 },
@@ -643,6 +913,12 @@
 "More than 100.",
 "The heaviest is called Oganesson.",
 "An even number between 110 and 120."
+],
+"p": [80, 200],
+"hb": [
+[101, null],
+[null, null],
+[110, 120]
 ],
 "a": "118",
 "n": ""
@@ -658,6 +934,12 @@
 "Vor der Gründung von Facebook (2004).",
 "Es ist ein ungerades Jahr."
 ],
+"p": [1990, 2010],
+"hb": [
+[1996, null],
+[null, 2003],
+[null, null]
+],
 "a": "2001",
 "n": "Am 15. Januar."
 },
@@ -671,6 +953,12 @@
 "After 1995.",
 "Before Facebook was founded (2004).",
 "It's an odd year."
+],
+"p": [1990, 2010],
+"hb": [
+[1996, null],
+[null, 2003],
+[null, null]
 ],
 "a": "2001",
 "n": "On 15 January."
@@ -686,6 +974,12 @@
 "Kürzer als die Donau (2.850 km).",
 "Zwischen 1.200 und 1.250 km, Quersumme 9."
 ],
+"p": [300, 3000],
+"hb": [
+[1001, null],
+[null, 2849],
+[1200, 1250]
+],
 "a": "1.233 km",
 "n": "Lange stand in Lexika 1.320 km – ein Zahlendreher."
 },
@@ -699,6 +993,12 @@
 "More than 1,000 km.",
 "Shorter than the Danube (2,850 km).",
 "Between 1,200 and 1,250 km, digits add up to 9."
+],
+"p": [300, 3000],
+"hb": [
+[1001, null],
+[null, 2849],
+[1200, 1250]
 ],
 "a": "1,233 km",
 "n": "Encyclopaedias long said 1,320 km, a transposition error."
@@ -714,6 +1014,12 @@
 "An ihm liegen Deutschland, Österreich und die Schweiz.",
 "Eine gerade Zahl zwischen 530 und 540."
 ],
+"p": [100, 2000],
+"hb": [
+[501, null],
+[null, null],
+[530, 540]
+],
 "a": "536 km²",
 "n": ""
 },
@@ -728,6 +1034,12 @@
 "Germany, Austria and Switzerland share its shores.",
 "An even number between 530 and 540."
 ],
+"p": [100, 2000],
+"hb": [
+[501, null],
+[null, null],
+[530, 540]
+],
 "a": "536 km²",
 "n": ""
 },
@@ -741,6 +1053,12 @@
 "Mehr als 50.",
 "Der jüngste ist der Südsudan (2011).",
 "Eine gerade Zahl zwischen 50 und 58."
+],
+"p": [30, 80],
+"hb": [
+[51, null],
+[null, null],
+[50, 58]
 ],
 "a": "54",
 "n": "Gezählt werden die von der UN anerkannten Staaten.",
@@ -757,6 +1075,12 @@
 "The newest is South Sudan (2011).",
 "An even number between 50 and 58."
 ],
+"p": [30, 80],
+"hb": [
+[51, null],
+[null, null],
+[50, 58]
+],
 "a": "54",
 "n": "Counting UN-recognised states.",
 "asOf": "2026-12"
@@ -772,6 +1096,12 @@
 "Der Amazonas ist mit rund 6.400 km ähnlich lang.",
 "Zwischen 6.600 und 6.700 km, ein Vielfaches von 50."
 ],
+"p": [1000, 10000],
+"hb": [
+[5001, null],
+[5440, 7360],
+[6600, 6700]
+],
 "a": "6.650 km",
 "n": "Je nach Messung ist der Amazonas länger."
 },
@@ -785,6 +1115,12 @@
 "More than 5,000 km.",
 "The Amazon is similar, at about 6,400 km.",
 "Between 6,600 and 6,700 km, a multiple of 50."
+],
+"p": [1000, 10000],
+"hb": [
+[5001, null],
+[5440, 7360],
+[6600, 6700]
 ],
 "a": "6,650 km",
 "n": "Depending on the measurement, the Amazon is longer."
@@ -800,6 +1136,12 @@
 "Zwischen 1.600 und 1.700 m.",
 "Eine gerade Zahl mit Quersumme 13."
 ],
+"p": [200, 3000],
+"hb": [
+[1001, null],
+[1600, 1700],
+[null, null]
+],
 "a": "1.642 m",
 "n": "Er enthält rund 20 % des flüssigen Süßwassers der Erde."
 },
@@ -813,6 +1155,12 @@
 "It's the deepest lake in the world, over 1,000 m.",
 "Between 1,600 and 1,700 m.",
 "An even number whose digits add up to 13."
+],
+"p": [200, 3000],
+"hb": [
+[1001, null],
+[1600, 1700],
+[null, null]
 ],
 "a": "1,642 m",
 "n": "It holds about 20% of the Earth's liquid fresh water."
@@ -828,6 +1176,12 @@
 "Weniger als 1 km².",
 "Zwischen 0,4 und 0,5 km²."
 ],
+"p": [0.01, 10],
+"hb": [
+[null, null],
+[null, 1],
+[0.4, 0.5]
+],
 "a": "0,44 km²",
 "n": "Etwa 60 Fußballfelder."
 },
@@ -841,6 +1195,12 @@
 "The smallest country in the world.",
 "Less than 1 km².",
 "Between 0.4 and 0.5 km²."
+],
+"p": [0.01, 10],
+"hb": [
+[null, null],
+[null, 1],
+[0.4, 0.5]
 ],
 "a": "0.44 km²",
 "n": "About 60 football pitches."
@@ -856,6 +1216,12 @@
 "Kanada, das zweitgrößte Land, hat knapp 10 Millionen km².",
 "Zwischen 17 und 18 Millionen km²."
 ],
+"p": [5, 30],
+"hb": [
+[10, null],
+[10, null],
+[17, 18]
+],
 "a": "17,1 Mio. km²",
 "n": "Rund ein Neuntel der Landfläche der Erde."
 },
@@ -869,6 +1235,12 @@
 "More than 10 million km².",
 "Canada, the second largest country, has almost 10 million km².",
 "Between 17 and 18 million km²."
+],
+"p": [5, 30],
+"hb": [
+[10, null],
+[10, null],
+[17, 18]
 ],
 "a": "17.1 million km²",
 "n": "About one ninth of the Earth's land area."
@@ -884,6 +1256,12 @@
 "Er liegt in Venezuela.",
 "Zwischen 950 und 1.000 m, die Zahl endet auf 9."
 ],
+"p": [100, 3000],
+"hb": [
+[901, null],
+[null, null],
+[950, 1000]
+],
 "a": "979 m",
 "n": "Die größte freie Fallstrecke beträgt 807 m."
 },
@@ -897,6 +1275,12 @@
 "More than 900 m.",
 "It is in Venezuela.",
 "Between 950 and 1,000 m, the number ends in 9."
+],
+"p": [100, 3000],
+"hb": [
+[901, null],
+[null, null],
+[950, 1000]
 ],
 "a": "979 m",
 "n": "The longest uninterrupted drop is 807 m."
@@ -912,6 +1296,12 @@
 "Österreich, die Schweiz und Frankreich gehören dazu.",
 "Eine ungerade Zahl."
 ],
+"p": [3, 15],
+"hb": [
+[7, null],
+[3, null],
+[null, null]
+],
 "a": "9",
 "n": "Kein Land in Europa hat mehr Nachbarn als Deutschland und Russland."
 },
@@ -925,6 +1315,12 @@
 "More than 6.",
 "Austria, Switzerland and France are among them.",
 "An odd number."
+],
+"p": [3, 15],
+"hb": [
+[7, null],
+[3, null],
+[null, null]
 ],
 "a": "9",
 "n": "No European country has more neighbours except Russia."
@@ -940,6 +1336,12 @@
 "Zwischen 5.800 und 5.900 m.",
 "Die Quersumme ist 27."
 ],
+"p": [2000, 8000],
+"hb": [
+[5001, null],
+[5800, 5900],
+[null, null]
+],
 "a": "5.895 m",
 "n": ""
 },
@@ -953,6 +1355,12 @@
 "Africa's highest mountain, over 5,000 m.",
 "Between 5,800 and 5,900 m.",
 "Its digits add up to 27."
+],
+"p": [2000, 8000],
+"hb": [
+[5001, null],
+[5800, 5900],
+[null, null]
 ],
 "a": "5,895 m",
 "n": ""
@@ -968,6 +1376,12 @@
 "Zwischen 3.700 und 3.800 m.",
 "Bis 3.800 m fehlen weniger als 5 m."
 ],
+"p": [2000, 5000],
+"hb": [
+[2963, null],
+[3700, 3800],
+[3796, 3800]
+],
 "a": "3.798 m",
 "n": ""
 },
@@ -981,6 +1395,12 @@
 "Taller than the Zugspitze (2,962 m).",
 "Between 3,700 and 3,800 m.",
 "It is less than 5 m short of 3,800 m."
+],
+"p": [2000, 5000],
+"hb": [
+[2963, null],
+[3700, 3800],
+[3796, 3800]
 ],
 "a": "3,798 m",
 "n": ""
@@ -996,6 +1416,12 @@
 "Frankreich ist rund 1,5-mal so groß.",
 "Zwischen 350.000 und 360.000 km²."
 ],
+"p": [100000, 1000000],
+"hb": [
+[300001, null],
+[null, null],
+[350000, 360000]
+],
 "a": "rund 357.600 km²",
 "n": ""
 },
@@ -1009,6 +1435,12 @@
 "More than 300,000 km².",
 "France is about 1.5 times as large.",
 "Between 350,000 and 360,000 km²."
+],
+"p": [100000, 1000000],
+"hb": [
+[300001, null],
+[null, null],
+[350000, 360000]
 ],
 "a": "about 357,600 km²",
 "n": ""
@@ -1024,6 +1456,12 @@
 "Nur rund 200 davon sind bewohnt.",
 "Zwischen 1.150 und 1.200."
 ],
+"p": [100, 5000],
+"hb": [
+[1001, null],
+[200, null],
+[1150, 1200]
+],
 "a": "rund 1.190",
 "n": "Verteilt auf 26 Atolle."
 },
@@ -1037,6 +1475,12 @@
 "More than 1,000.",
 "Only about 200 of them are inhabited.",
 "Between 1,150 and 1,200."
+],
+"p": [100, 5000],
+"hb": [
+[1001, null],
+[200, null],
+[1150, 1200]
 ],
 "a": "about 1,190",
 "n": "Spread across 26 atolls."
@@ -1052,6 +1496,12 @@
 "Dort treffen Belgien, Deutschland und die Niederlande aufeinander.",
 "Zwischen 300 und 350 m, Quersumme 7."
 ],
+"p": [50, 1500],
+"hb": [
+[null, 499],
+[null, null],
+[300, 350]
+],
 "a": "322 m",
 "n": ""
 },
@@ -1065,6 +1515,12 @@
 "Under 500 m.",
 "Belgium, Germany and the Netherlands meet there.",
 "Between 300 and 350 m, digits add up to 7."
+],
+"p": [50, 1500],
+"hb": [
+[null, 499],
+[null, null],
+[300, 350]
 ],
 "a": "322 m",
 "n": ""
@@ -1080,6 +1536,12 @@
 "Er liegt in Schleswig-Holstein.",
 "Zwischen 3 und 4 m."
 ],
+"p": [0.5, 50],
+"hb": [
+[null, 10],
+[null, null],
+[3, 4]
+],
 "a": "3,54 m",
 "n": "In Neuendorf-Sachsenbande in der Wilstermarsch."
 },
@@ -1093,6 +1555,12 @@
 "Less than 10 m.",
 "It is in Schleswig-Holstein.",
 "Between 3 and 4 m."
+],
+"p": [0.5, 50],
+"hb": [
+[null, 10],
+[null, null],
+[3, 4]
 ],
 "a": "3.54 m",
 "n": "In Neuendorf-Sachsenbande in the Wilster Marsh."
@@ -1108,6 +1576,12 @@
 "Fast so groß wie die USA (9,8 Mio. km²).",
 "Zwischen 9 und 9,5 Millionen km²."
 ],
+"p": [1, 20],
+"hb": [
+[5, null],
+[8.8, 9.8],
+[9, 9.5]
+],
 "a": "rund 9,2 Mio. km²",
 "n": "Größte Trockenwüste außerhalb der Polargebiete."
 },
@@ -1122,6 +1596,12 @@
 "Almost as large as the USA (9.8 million km²).",
 "Between 9 and 9.5 million km²."
 ],
+"p": [1, 20],
+"hb": [
+[5, null],
+[8.8, 9.8],
+[9, 9.5]
+],
 "a": "about 9.2 million km²",
 "n": "The largest hot desert in the world."
 },
@@ -1135,6 +1615,12 @@
 "Mehr als 15.",
 "Zuletzt kamen Kroatien (2023) und Bulgarien (2026) dazu.",
 "Zwischen 19 und 23."
+],
+"p": [8, 27],
+"hb": [
+[16, null],
+[null, null],
+[19, 23]
 ],
 "a": "21",
 "n": "",
@@ -1151,6 +1637,12 @@
 "The latest to join were Croatia (2023) and Bulgaria (2026).",
 "Between 19 and 23."
 ],
+"p": [8, 27],
+"hb": [
+[16, null],
+[null, null],
+[19, 23]
+],
 "a": "21",
 "n": "",
 "asOf": "2026-12"
@@ -1166,6 +1658,12 @@
 "Das Ulmer Münster ist mit 161,5 m noch höher.",
 "Eine ungerade Zahl zwischen 155 und 160."
 ],
+"p": [50, 400],
+"hb": [
+[150, null],
+[null, 161.5],
+[155, 160]
+],
 "a": "157 m",
 "n": "Fertiggestellt 1880 nach über 600 Jahren Bauzeit."
 },
@@ -1179,6 +1677,12 @@
 "Over 150 m.",
 "Ulm Minster is even taller at 161.5 m.",
 "An odd number between 155 and 160."
+],
+"p": [50, 400],
+"hb": [
+[150, null],
+[null, 161.5],
+[155, 160]
 ],
 "a": "157 m",
 "n": "Completed in 1880 after more than 600 years of construction."
@@ -1194,6 +1698,12 @@
 "Die Figur allein misst 46 m.",
 "Eine ungerade Zahl zwischen 90 und 100."
 ],
+"p": [20, 300],
+"hb": [
+[50, null],
+[46, null],
+[90, 100]
+],
 "a": "93 m",
 "n": "Vom Boden bis zur Fackelspitze."
 },
@@ -1207,6 +1717,12 @@
 "More than 50 m.",
 "The figure alone measures 46 m.",
 "An odd number between 90 and 100."
+],
+"p": [20, 300],
+"hb": [
+[50, null],
+[46, null],
+[90, 100]
 ],
 "a": "93 m",
 "n": "From the ground to the tip of the torch."
@@ -1222,6 +1738,12 @@
 "Eröffnet 1914.",
 "Zwischen 80 und 85 km."
 ],
+"p": [20, 300],
+"hb": [
+[null, 99],
+[null, null],
+[80, 85]
+],
 "a": "82 km",
 "n": ""
 },
@@ -1235,6 +1757,12 @@
 "Less than 100 km.",
 "Opened in 1914.",
 "Between 80 and 85 km."
+],
+"p": [20, 300],
+"hb": [
+[null, 99],
+[null, null],
+[80, 85]
 ],
 "a": "82 km",
 "n": ""
@@ -1250,6 +1778,12 @@
 "Weniger als 200 km.",
 "Zwischen 190 und 196 km."
 ],
+"p": [50, 500],
+"hb": [
+[83, null],
+[null, 199],
+[190, 196]
+],
 "a": "193 km",
 "n": "Eröffnet 1869."
 },
@@ -1263,6 +1797,12 @@
 "Longer than the Panama Canal (82 km).",
 "Less than 200 km.",
 "Between 190 and 196 km."
+],
+"p": [50, 500],
+"hb": [
+[83, null],
+[null, 199],
+[190, 196]
 ],
 "a": "193 km",
 "n": "Opened in 1869."
@@ -1278,6 +1818,12 @@
 "Sechs davon galten früher als Halbkantone.",
 "Eine gerade Zahl zwischen 20 und 30."
 ],
+"p": [10, 50],
+"hb": [
+[21, null],
+[6, null],
+[20, 30]
+],
 "a": "26",
 "n": "Jüngster Kanton ist der Jura (1979)."
 },
@@ -1291,6 +1837,12 @@
 "More than 20.",
 "Six of them used to be called half-cantons.",
 "An even number between 20 and 30."
+],
+"p": [10, 50],
+"hb": [
+[21, null],
+[6, null],
+[20, 30]
 ],
 "a": "26",
 "n": "The newest is Jura (1979)."
@@ -1306,6 +1858,12 @@
 "Frankreich hat dank Überseegebieten 12 und liegt damit vorn.",
 "Eine ungerade Zahl zwischen 8 und 12."
 ],
+"p": [2, 25],
+"hb": [
+[6, null],
+[null, 11],
+[8, 12]
+],
 "a": "11",
 "n": ""
 },
@@ -1319,6 +1877,12 @@
 "More than 5.",
 "Thanks to overseas territories, France has 12 and leads the list.",
 "An odd number between 8 and 12."
+],
+"p": [2, 25],
+"hb": [
+[6, null],
+[null, 11],
+[8, 12]
 ],
 "a": "11",
 "n": ""
@@ -1334,6 +1898,12 @@
 "Mehr als 2 Millionen km².",
 "Zwischen 2,1 und 2,2 Millionen km²."
 ],
+"p": [0.2, 10],
+"hb": [
+[null, null],
+[2, null],
+[2.1, 2.2]
+],
 "a": "2,17 Mio. km²",
 "n": "Rund 80 % sind von Eis bedeckt."
 },
@@ -1347,6 +1917,12 @@
 "The largest island in the world.",
 "More than 2 million km².",
 "Between 2.1 and 2.2 million km²."
+],
+"p": [0.2, 10],
+"hb": [
+[null, null],
+[2, null],
+[2.1, 2.2]
 ],
 "a": "2.17 million km²",
 "n": "About 80% is covered by ice."
@@ -1362,6 +1938,12 @@
 "Zwischen 4.400 und 4.500 m.",
 "Die Quersumme ist 23."
 ],
+"p": [2000, 6000],
+"hb": [
+[4001, null],
+[4400, 4500],
+[null, null]
+],
 "a": "4.478 m",
 "n": "Erstbesteigung 1865."
 },
@@ -1375,6 +1957,12 @@
 "Over 4,000 m.",
 "Between 4,400 and 4,500 m.",
 "Its digits add up to 23."
+],
+"p": [2000, 6000],
+"hb": [
+[4001, null],
+[4400, 4500],
+[null, null]
 ],
 "a": "4,478 m",
 "n": "First climbed in 1865."
@@ -1390,6 +1978,12 @@
 "Zwischen 1.100 und 1.200 m.",
 "Die Quersumme ist 7."
 ],
+"p": [500, 2000],
+"hb": [
+[1001, null],
+[1100, 1200],
+[null, null]
+],
 "a": "1.141 m",
 "n": ""
 },
@@ -1403,6 +1997,12 @@
 "Northern Germany's highest mountain, over 1,000 m.",
 "Between 1,100 and 1,200 m.",
 "Its digits add up to 7."
+],
+"p": [500, 2000],
+"hb": [
+[1001, null],
+[1100, 1200],
+[null, null]
 ],
 "a": "1,141 m",
 "n": ""
@@ -1418,6 +2018,12 @@
 "Zwischen 250 und 260 m.",
 "Eine ungerade Zahl."
 ],
+"p": [50, 1000],
+"hb": [
+[201, null],
+[250, 260],
+[null, null]
+],
 "a": "251 m",
 "n": ""
 },
@@ -1431,6 +2037,12 @@
 "More than 200 m.",
 "Between 250 and 260 m.",
 "An odd number."
+],
+"p": [50, 1000],
+"hb": [
+[201, null],
+[250, 260],
+[null, null]
 ],
 "a": "251 m",
 "n": ""
@@ -1446,6 +2058,12 @@
 "Vor der Mondlandung.",
 "Ein ungerades Jahr zwischen 1958 und 1964."
 ],
+"p": [1945, 1975],
+"hb": [
+[1946, null],
+[null, 1968],
+[1958, 1964]
+],
 "a": "1961",
 "n": "Baubeginn am 13. August."
 },
@@ -1459,6 +2077,12 @@
 "After the Second World War.",
 "Before the Moon landing.",
 "An odd year between 1958 and 1964."
+],
+"p": [1945, 1975],
+"hb": [
+[1946, null],
+[null, 1968],
+[1958, 1964]
 ],
 "a": "1961",
 "n": "Construction began on 13 August."
@@ -1474,6 +2098,12 @@
 "Sie stand gut 28 Jahre.",
 "Zwischen 10.300 und 10.330, die Zahl endet auf 5."
 ],
+"p": [3000, 20000],
+"hb": [
+[10001, null],
+[10200, 10600],
+[10300, 10330]
+],
 "a": "10.315 Tage",
 "n": "Vom 13. August 1961 bis zum 9. November 1989."
 },
@@ -1487,6 +2117,12 @@
 "More than 10,000 days.",
 "It stood for just over 28 years.",
 "Between 10,300 and 10,330, the number ends in 5."
+],
+"p": [3000, 20000],
+"hb": [
+[10001, null],
+[10200, 10600],
+[10300, 10330]
 ],
 "a": "10,315 days",
 "n": "From 13 August 1961 to 9 November 1989."
@@ -1502,6 +2138,12 @@
 "43 km davon verliefen mitten durch die Stadt.",
 "Eine ungerade Zahl zwischen 150 und 160."
 ],
+"p": [30, 500],
+"hb": [
+[101, null],
+[44, null],
+[150, 160]
+],
 "a": "155 km",
 "n": ""
 },
@@ -1515,6 +2157,12 @@
 "More than 100 km.",
 "43 km of it ran right through the city.",
 "An odd number between 150 and 160."
+],
+"p": [30, 500],
+"hb": [
+[101, null],
+[44, null],
+[150, 160]
 ],
 "a": "155 km",
 "n": ""
@@ -1530,6 +2178,12 @@
 "Vor Kolumbus' Amerikafahrt (1492).",
 "Zwischen 1440 und 1460."
 ],
+"p": [1300, 1550],
+"hb": [
+[1401, 1500],
+[null, 1491],
+[1440, 1460]
+],
 "a": "um 1450",
 "n": "Die Gutenberg-Bibel entstand um 1454."
 },
@@ -1543,6 +2197,12 @@
 "In the 15th century.",
 "Before Columbus sailed to America (1492).",
 "Between 1440 and 1460."
+],
+"p": [1300, 1550],
+"hb": [
+[1401, 1500],
+[null, 1491],
+[1440, 1460]
 ],
 "a": "around 1450",
 "n": "The Gutenberg Bible was printed around 1454."
@@ -1558,6 +2218,12 @@
 "Nach der Unabhängigkeitserklärung der USA (1776).",
 "Das Jahr endet auf 9."
 ],
+"p": [1700, 1850],
+"hb": [
+[1701, 1800],
+[1777, null],
+[null, null]
+],
 "a": "1789",
 "n": "Sturm auf die Bastille am 14. Juli."
 },
@@ -1571,6 +2237,12 @@
 "In the 18th century.",
 "After the US Declaration of Independence (1776).",
 "The year ends in 9."
+],
+"p": [1700, 1850],
+"hb": [
+[1701, 1800],
+[1777, null],
+[null, null]
 ],
 "a": "1789",
 "n": "Storming of the Bastille on 14 July."
@@ -1586,6 +2258,12 @@
 "Über 2.200 Menschen waren an Bord.",
 "Zwischen 1.450 und 1.550."
 ],
+"p": [100, 5000],
+"hb": [
+[1001, null],
+[null, 2200],
+[1450, 1550]
+],
 "a": "rund 1.500",
 "n": "Die Titanic sank im April 1912."
 },
@@ -1599,6 +2277,12 @@
 "More than 1,000.",
 "There were over 2,200 people on board.",
 "Between 1,450 and 1,550."
+],
+"p": [100, 5000],
+"hb": [
+[1001, null],
+[null, 2200],
+[1450, 1550]
 ],
 "a": "about 1,500",
 "n": "The Titanic sank in April 1912."
@@ -1614,6 +2298,12 @@
 "Sie wurde 1952 Königin.",
 "Zwischen 65 und 75 Jahren."
 ],
+"p": [20, 100],
+"hb": [
+[51, null],
+[null, null],
+[65, 75]
+],
 "a": "70 Jahre",
 "n": "Bis zu ihrem Tod 2022."
 },
@@ -1627,6 +2317,12 @@
 "More than 50 years.",
 "She became queen in 1952.",
 "Between 65 and 75 years."
+],
+"p": [20, 100],
+"hb": [
+[51, null],
+[null, null],
+[65, 75]
 ],
 "a": "70 years",
 "n": "Until her death in 2022."
@@ -1642,6 +2338,12 @@
 "Nach der Völkerschlacht bei Leipzig (1813).",
 "Ein ungerades Jahr zwischen 1810 und 1820."
 ],
+"p": [1700, 1900],
+"hb": [
+[1801, 1900],
+[1814, null],
+[1810, 1820]
+],
 "a": "1815",
 "n": "Napoleons endgültige Niederlage."
 },
@@ -1655,6 +2357,12 @@
 "In the 19th century.",
 "After the Battle of Leipzig (1813).",
 "An odd year between 1810 and 1820."
+],
+"p": [1700, 1900],
+"hb": [
+[1801, 1900],
+[1814, null],
+[1810, 1820]
 ],
 "a": "1815",
 "n": "Napoleon's final defeat."
@@ -1670,6 +2378,12 @@
 "Luther wurde 1483 geboren.",
 "Ein ungerades Jahr zwischen 1510 und 1520."
 ],
+"p": [1400, 1600],
+"hb": [
+[1501, 1600],
+[null, null],
+[1510, 1520]
+],
 "a": "1517",
 "n": "Gilt als Beginn der Reformation."
 },
@@ -1683,6 +2397,12 @@
 "In the 16th century.",
 "Luther was born in 1483.",
 "An odd year between 1510 and 1520."
+],
+"p": [1400, 1600],
+"hb": [
+[1501, 1600],
+[null, null],
+[1510, 1520]
 ],
 "a": "1517",
 "n": "Seen as the start of the Reformation."
@@ -1698,6 +2418,12 @@
 "Die Verhandlungen fanden in Münster und Osnabrück statt.",
 "Ein gerades Jahr zwischen 1640 und 1650."
 ],
+"p": [1550, 1750],
+"hb": [
+[1601, 1700],
+[null, null],
+[1640, 1650]
+],
 "a": "1648",
 "n": ""
 },
@@ -1711,6 +2437,12 @@
 "In the 17th century.",
 "Negotiations took place in Münster and Osnabrück.",
 "An even year between 1640 and 1650."
+],
+"p": [1550, 1750],
+"hb": [
+[1601, 1700],
+[null, null],
+[1640, 1650]
 ],
 "a": "1648",
 "n": ""
@@ -1726,6 +2458,12 @@
 "Heute ist sie noch rund 139 m hoch.",
 "Zwischen 145 und 150 m."
 ],
+"p": [30, 500],
+"hb": [
+[100, null],
+[140, null],
+[145, 150]
+],
 "a": "rund 146,6 m",
 "n": "Fast 4.000 Jahre lang das höchste Bauwerk der Welt."
 },
@@ -1739,6 +2477,12 @@
 "More than 100 m.",
 "Today it is about 139 m tall.",
 "Between 145 and 150 m."
+],
+"p": [30, 500],
+"hb": [
+[100, null],
+[140, null],
+[145, 150]
 ],
 "a": "about 146.6 m",
 "n": "The tallest building in the world for almost 4,000 years."
@@ -1754,6 +2498,12 @@
 "Zwischen 800 und 700 v. Chr.",
 "Ein ungerades Jahr zwischen 750 und 760 v. Chr."
 ],
+"p": [300, 1500],
+"hb": [
+[1, null],
+[700, 800],
+[750, 760]
+],
 "a": "753 v. Chr.",
 "n": "Merkspruch: „Sieben-fünf-drei, Rom schlüpft aus dem Ei.“"
 },
@@ -1767,6 +2517,12 @@
 "Before Christ.",
 "Between 800 and 700 BC.",
 "An odd year between 750 and 760 BC."
+],
+"p": [300, 1500],
+"hb": [
+[1, null],
+[700, 800],
+[750, 760]
 ],
 "a": "753 BC",
 "n": ""
@@ -1782,6 +2538,12 @@
 "Zwischen 1450 und 1460.",
 "Ein ungerades Jahr."
 ],
+"p": [1300, 1600],
+"hb": [
+[1401, 1500],
+[1450, 1460],
+[null, null]
+],
 "a": "1453",
 "n": "Ende des Byzantinischen Reichs."
 },
@@ -1795,6 +2557,12 @@
 "In the 15th century.",
 "Between 1450 and 1460.",
 "An odd year."
+],
+"p": [1300, 1600],
+"hb": [
+[1401, 1500],
+[1450, 1460],
+[null, null]
 ],
 "a": "1453",
 "n": "The end of the Byzantine Empire."
@@ -1810,6 +2578,12 @@
 "Vor 1955.",
 "Ein ungerades Jahr."
 ],
+"p": [1945, 1975],
+"hb": [
+[1946, null],
+[null, 1954],
+[null, null]
+],
 "a": "1949",
 "n": "Am 23. Mai."
 },
@@ -1824,6 +2598,12 @@
 "Before 1955.",
 "An odd year."
 ],
+"p": [1945, 1975],
+"hb": [
+[1946, null],
+[null, 1954],
+[null, null]
+],
 "a": "1949",
 "n": "On 23 May."
 },
@@ -1837,6 +2617,12 @@
 "Mehr als 5.",
 "Angela Merkel war die Achte.",
 "Zwischen 9 und 12."
+],
+"p": [5, 15],
+"hb": [
+[6, null],
+[9, null],
+[9, 12]
 ],
 "a": "der 10.",
 "n": "Seit Mai 2025 im Amt.",
@@ -1853,6 +2639,12 @@
 "Angela Merkel was the eighth.",
 "Between 9 and 12."
 ],
+"p": [5, 15],
+"hb": [
+[6, null],
+[9, null],
+[9, 12]
+],
 "a": "the 10th",
 "n": "In office since May 2025.",
 "asOf": "2026-12"
@@ -1868,6 +2660,12 @@
 "Er wurde 1982 Kanzler.",
 "Zwischen 15 und 18 Jahren."
 ],
+"p": [4, 30],
+"hb": [
+[11, null],
+[null, null],
+[15, 18]
+],
 "a": "16 Jahre",
 "n": "Genauso lang wie Angela Merkel."
 },
@@ -1882,6 +2680,12 @@
 "He became chancellor in 1982.",
 "Between 15 and 18 years."
 ],
+"p": [4, 30],
+"hb": [
+[11, null],
+[null, null],
+[15, 18]
+],
 "a": "16 years",
 "n": "As long as Angela Merkel."
 },
@@ -1895,6 +2699,12 @@
 "Mehr als 40.",
 "Barack Obama war der 44.",
 "Eine ungerade Zahl."
+],
+"p": [30, 60],
+"hb": [
+[41, null],
+[45, null],
+[null, null]
 ],
 "a": "der 47.",
 "n": "In seiner ersten Amtszeit war er der 45.",
@@ -1911,6 +2721,12 @@
 "Barack Obama was the 44th.",
 "An odd number."
 ],
+"p": [30, 60],
+"hb": [
+[41, null],
+[45, null],
+[null, null]
+],
 "a": "the 47th",
 "n": "In his first term he was the 45th.",
 "asOf": "2026-12"
@@ -1926,6 +2742,12 @@
 "Vor der Reichsgründung 1871.",
 "Ein ungerades Jahr zwischen 1865 und 1870."
 ],
+"p": [1800, 1900],
+"hb": [
+[1801, 1900],
+[null, 1870],
+[1865, 1870]
+],
 "a": "1869",
 "n": "Bauherr war König Ludwig II."
 },
@@ -1939,6 +2761,12 @@
 "In the 19th century.",
 "Before German unification in 1871.",
 "An odd year between 1865 and 1870."
+],
+"p": [1800, 1900],
+"hb": [
+[1801, 1900],
+[null, 1870],
+[1865, 1870]
 ],
 "a": "1869",
 "n": "Commissioned by King Ludwig II."
@@ -1954,6 +2782,12 @@
 "Nach Beginn der Französischen Revolution (1789).",
 "Ein ungerades Jahr vor 1800."
 ],
+"p": [1700, 1850],
+"hb": [
+[1701, 1800],
+[1790, null],
+[null, 1799]
+],
 "a": "1791",
 "n": ""
 },
@@ -1967,6 +2801,12 @@
 "In the 18th century.",
 "After the French Revolution began (1789).",
 "An odd year before 1800."
+],
+"p": [1700, 1850],
+"hb": [
+[1701, 1800],
+[1790, null],
+[null, 1799]
 ],
 "a": "1791",
 "n": ""
@@ -1982,6 +2822,12 @@
 "Unter Kaiser Titus.",
 "Ein ungerades Jahr zwischen 70 und 80."
 ],
+"p": [1, 300],
+"hb": [
+[1, 100],
+[null, null],
+[70, 80]
+],
 "a": "79 n. Chr.",
 "n": ""
 },
@@ -1995,6 +2841,12 @@
 "In the 1st century AD.",
 "Under Emperor Titus.",
 "An odd year between 70 and 80."
+],
+"p": [1, 300],
+"hb": [
+[1, 100],
+[null, null],
+[70, 80]
 ],
 "a": "AD 79",
 "n": ""
@@ -2010,6 +2862,12 @@
 "Unter dem englischen König Johann Ohneland.",
 "Ein ungerades Jahr zwischen 1210 und 1220."
 ],
+"p": [1000, 1400],
+"hb": [
+[1201, 1300],
+[null, null],
+[1210, 1220]
+],
 "a": "1215",
 "n": ""
 },
@@ -2023,6 +2881,12 @@
 "In the 13th century.",
 "Under the English King John.",
 "An odd year between 1210 and 1220."
+],
+"p": [1000, 1400],
+"hb": [
+[1201, 1300],
+[null, null],
+[1210, 1220]
 ],
 "a": "1215",
 "n": ""
@@ -2038,6 +2902,12 @@
 "Er reichte von Küste zu Küste.",
 "Eine ungerade Zahl zwischen 110 und 120."
 ],
+"p": [40, 400],
+"hb": [
+[101, null],
+[null, null],
+[110, 120]
+],
 "a": "117 km",
 "n": "Baubeginn 122 n. Chr."
 },
@@ -2051,6 +2921,12 @@
 "More than 100 km.",
 "It ran from coast to coast.",
 "An odd number between 110 and 120."
+],
+"p": [40, 400],
+"hb": [
+[101, null],
+[null, null],
+[110, 120]
 ],
 "a": "117 km",
 "n": "Construction began in AD 122."
@@ -2066,6 +2942,12 @@
 "Eröffnet im Jahr 80 n. Chr.",
 "Zwischen 40.000 und 60.000."
 ],
+"p": [10000, 150000],
+"hb": [
+[20001, null],
+[null, null],
+[40000, 60000]
+],
 "a": "rund 50.000",
 "n": ""
 },
@@ -2079,6 +2961,12 @@
 "More than 20,000.",
 "Opened in AD 80.",
 "Between 40,000 and 60,000."
+],
+"p": [10000, 150000],
+"hb": [
+[20001, null],
+[null, null],
+[40000, 60000]
 ],
 "a": "about 50,000",
 "n": ""
@@ -2094,6 +2982,12 @@
 "In Lakehurst in den USA.",
 "Ein ungerades Jahr zwischen 1935 und 1940."
 ],
+"p": [1900, 1960],
+"hb": [
+[1919, 1938],
+[null, null],
+[1935, 1940]
+],
 "a": "1937",
 "n": "Danach endete die Ära der Passagier-Zeppeline."
 },
@@ -2107,6 +3001,12 @@
 "Between the two World Wars.",
 "In Lakehurst, USA.",
 "An odd year between 1935 and 1940."
+],
+"p": [1900, 1960],
+"hb": [
+[1919, 1938],
+[null, null],
+[1935, 1940]
 ],
 "a": "1937",
 "n": "It ended the era of passenger airships."
@@ -2122,6 +3022,12 @@
 "Vor dem Mauerfall.",
 "Ein gerades Jahr."
 ],
+"p": [1960, 2020],
+"hb": [
+[1980, 1989],
+[null, 1988],
+[null, null]
+],
 "a": "1986",
 "n": "Am 26. April."
 },
@@ -2135,6 +3041,12 @@
 "In the 1980s.",
 "Before the fall of the Berlin Wall.",
 "An even year."
+],
+"p": [1960, 2020],
+"hb": [
+[1980, 1989],
+[null, 1988],
+[null, null]
 ],
 "a": "1986",
 "n": "On 26 April."
@@ -2150,6 +3062,12 @@
 "Als Buchgeld gab es ihn schon drei Jahre früher.",
 "Zwischen 2000 und 2005."
 ],
+"p": [1990, 2026],
+"hb": [
+[2001, 2026],
+[null, null],
+[2000, 2005]
+],
 "a": "2002",
 "n": "Am 1. Januar."
 },
@@ -2163,6 +3081,12 @@
 "In the 21st century.",
 "It had existed as book money three years earlier.",
 "Between 2000 and 2005."
+],
+"p": [1990, 2026],
+"hb": [
+[2001, 2026],
+[null, null],
+[2000, 2005]
 ],
 "a": "2002",
 "n": "On 1 January."
@@ -2178,6 +3102,12 @@
 "Vor dem Bau der Berliner Mauer (1961).",
 "Ein ungerades Jahr."
 ],
+"p": [1930, 1990],
+"hb": [
+[1951, null],
+[null, 1960],
+[null, null]
+],
 "a": "1957",
 "n": "Sechs Gründerstaaten, darunter Deutschland."
 },
@@ -2191,6 +3121,12 @@
 "After 1950.",
 "Before the Berlin Wall was built (1961).",
 "An odd year."
+],
+"p": [1930, 1990],
+"hb": [
+[1951, null],
+[null, 1960],
+[null, null]
 ],
 "a": "1957",
 "n": "Six founding states, including Germany."
@@ -2206,6 +3142,12 @@
 "Er wurde 1756 geboren.",
 "Zwischen 33 und 37."
 ],
+"p": [20, 70],
+"hb": [
+[null, 39],
+[null, null],
+[33, 37]
+],
 "a": "35",
 "n": "Gestorben 1791 in Wien."
 },
@@ -2219,6 +3161,12 @@
 "Younger than 40.",
 "He was born in 1756.",
 "Between 33 and 37."
+],
+"p": [20, 70],
+"hb": [
+[null, 39],
+[null, null],
+[33, 37]
 ],
 "a": "35",
 "n": "Died in Vienna in 1791."
@@ -2234,6 +3182,12 @@
 "An Weihnachten in Rom.",
 "Eine runde Hunderterzahl."
 ],
+"p": [500, 1100],
+"hb": [
+[1, 1000],
+[null, null],
+[null, null]
+],
 "a": "800",
 "n": ""
 },
@@ -2247,6 +3201,12 @@
 "In the first millennium AD.",
 "On Christmas Day in Rome.",
 "A round hundred."
+],
+"p": [500, 1100],
+"hb": [
+[1, 1000],
+[null, null],
+[null, null]
 ],
 "a": "800",
 "n": ""
@@ -2262,6 +3222,12 @@
 "Vor der Mondlandung.",
 "Ein ungerades Jahr."
 ],
+"p": [1945, 1980],
+"hb": [
+[1958, null],
+[null, 1968],
+[null, null]
+],
 "a": "1961",
 "n": "Am 12. April."
 },
@@ -2275,6 +3241,12 @@
 "After the launch of Sputnik (1957).",
 "Before the Moon landing.",
 "An odd year."
+],
+"p": [1945, 1980],
+"hb": [
+[1958, null],
+[null, 1968],
+[null, null]
 ],
 "a": "1961",
 "n": "On 12 April."
@@ -2290,6 +3262,12 @@
 "Er wurde mit vier Jahren König.",
 "Zwischen 70 und 75 Jahren."
 ],
+"p": [30, 90],
+"hb": [
+[51, null],
+[null, null],
+[70, 75]
+],
 "a": "72 Jahre",
 "n": "1643 bis 1715, Rekord unter Europas Monarchen."
 },
@@ -2303,6 +3281,12 @@
 "More than 50 years.",
 "He became king at the age of four.",
 "Between 70 and 75 years."
+],
+"p": [30, 90],
+"hb": [
+[51, null],
+[null, null],
+[70, 75]
 ],
 "a": "72 years",
 "n": "1643 to 1715, a record among European monarchs."
@@ -2318,6 +3302,12 @@
 "Genauer gesagt die Schwesterstadt Cölln.",
 "Ein ungerades Jahr zwischen 1230 und 1240."
 ],
+"p": [1100, 1400],
+"hb": [
+[1201, 1300],
+[null, null],
+[1230, 1240]
+],
 "a": "1237",
 "n": ""
 },
@@ -2331,6 +3321,12 @@
 "In the 13th century.",
 "Strictly speaking, its twin town Cölln.",
 "An odd year between 1230 and 1240."
+],
+"p": [1100, 1400],
+"hb": [
+[1201, 1300],
+[null, null],
+[1230, 1240]
 ],
 "a": "1237",
 "n": ""
@@ -2346,6 +3342,12 @@
 "Von der Sonne zur Erde braucht es gut 8 Minuten.",
 "Zwischen 299.000 und 300.000 km/s."
 ],
+"p": [10000, 1000000],
+"hb": [
+[100001, null],
+[null, null],
+[299000, 300000]
+],
 "a": "299.792 km/s",
 "n": ""
 },
@@ -2359,6 +3361,12 @@
 "More than 100,000 km/s.",
 "It takes just over 8 minutes from the Sun to the Earth.",
 "Between 299,000 and 300,000 km/s."
+],
+"p": [10000, 1000000],
+"hb": [
+[100001, null],
+[null, null],
+[299000, 300000]
 ],
 "a": "299,792 km/s",
 "n": ""
@@ -2374,6 +3382,12 @@
 "Der Luftdruck beträgt dort nur etwa ein Drittel.",
 "Zwischen 65 und 75 °C."
 ],
+"p": [40, 100],
+"hb": [
+[null, 99],
+[null, null],
+[65, 75]
+],
 "a": "rund 70 °C",
 "n": "Nudeln werden dort kaum gar."
 },
@@ -2387,6 +3401,12 @@
 "Below 100 °C.",
 "Air pressure there is only about a third.",
 "Between 65 and 75 °C."
+],
+"p": [40, 100],
+"hb": [
+[null, 99],
+[null, null],
+[65, 75]
 ],
 "a": "about 70 °C",
 "n": "Pasta barely cooks up there."
@@ -2402,6 +3422,12 @@
 "Er entspricht 0 Kelvin.",
 "Zwischen −270 und −280 °C."
 ],
+"p": [100, 1000],
+"hb": [
+[200, null],
+[null, null],
+[270, 280]
+],
 "a": "−273,15 °C",
 "n": "Kälter geht es physikalisch nicht."
 },
@@ -2415,6 +3441,12 @@
 "Below −200 °C.",
 "It equals 0 kelvin.",
 "Between −270 and −280 °C."
+],
+"p": [100, 1000],
+"hb": [
+[200, null],
+[null, null],
+[270, 280]
 ],
 "a": "−273.15 °C",
 "n": "Nothing can be colder."
@@ -2430,6 +3462,12 @@
 "Im Kern sind es rund 15 Millionen °C.",
 "Zwischen 5.000 und 6.000 °C."
 ],
+"p": [1000, 50000],
+"hb": [
+[3001, null],
+[null, null],
+[5000, 6000]
+],
 "a": "rund 5.500 °C",
 "n": ""
 },
@@ -2443,6 +3481,12 @@
 "More than 3,000 °C.",
 "The core is about 15 million °C.",
 "Between 5,000 and 6,000 °C."
+],
+"p": [1000, 50000],
+"hb": [
+[3001, null],
+[null, null],
+[5000, 6000]
 ],
 "a": "about 5,500 °C",
 "n": ""
@@ -2458,6 +3502,12 @@
 "Das Licht braucht rund 8 Minuten und 20 Sekunden.",
 "Zwischen 145 und 155 Millionen km."
 ],
+"p": [10, 1000],
+"hb": [
+[100, null],
+[null, null],
+[145, 155]
+],
 "a": "149,6 Mio. km",
 "n": "Diese Strecke heißt Astronomische Einheit."
 },
@@ -2471,6 +3521,12 @@
 "More than 100 million km.",
 "Light takes about 8 minutes 20 seconds.",
 "Between 145 and 155 million km."
+],
+"p": [10, 1000],
+"hb": [
+[100, null],
+[null, null],
+[145, 155]
 ],
 "a": "149.6 million km",
 "n": "This distance is called an astronomical unit."
@@ -2486,6 +3542,12 @@
 "Zwischen den beiden Weltkriegen.",
 "Das Jahr endet auf 0."
 ],
+"p": [1850, 1990],
+"hb": [
+[1901, 2000],
+[1919, 1938],
+[null, null]
+],
 "a": "1930",
 "n": "2006 wurde er zum Zwergplaneten herabgestuft."
 },
@@ -2499,6 +3561,12 @@
 "In the 20th century.",
 "Between the two World Wars.",
 "The year ends in 0."
+],
+"p": [1850, 1990],
+"hb": [
+[1901, 2000],
+[1919, 1938],
+[null, null]
 ],
 "a": "1930",
 "n": "Demoted to dwarf planet in 2006."
@@ -2514,6 +3582,12 @@
 "Zwischen 240 und 250 Tagen.",
 "Eine ungerade Zahl."
 ],
+"p": [20, 1000],
+"hb": [
+[226, null],
+[240, 250],
+[null, null]
+],
 "a": "243 Tage",
 "n": "Ein Tag auf der Venus ist länger als ihr Jahr."
 },
@@ -2527,6 +3601,12 @@
 "Longer than a Venus year (225 days).",
 "Between 240 and 250 days.",
 "An odd number."
+],
+"p": [20, 1000],
+"hb": [
+[226, null],
+[240, 250],
+[null, null]
 ],
 "a": "243 days",
 "n": "A day on Venus is longer than its year."
@@ -2542,6 +3622,12 @@
 "Der Mond hat etwa ein Viertel davon (3.474 km).",
 "Zwischen 12.700 und 12.800 km."
 ],
+"p": [3000, 100000],
+"hb": [
+[10001, null],
+[11800, 16000],
+[12700, 12800]
+],
 "a": "12.742 km",
 "n": "Mittlerer Durchmesser."
 },
@@ -2555,6 +3641,12 @@
 "More than 10,000 km.",
 "The Moon's is about a quarter of that (3,474 km).",
 "Between 12,700 and 12,800 km."
+],
+"p": [3000, 100000],
+"hb": [
+[10001, null],
+[11800, 16000],
+[12700, 12800]
 ],
 "a": "12,742 km",
 "n": "Mean diameter."
@@ -2570,6 +3662,12 @@
 "Ihr Durchmesser ist 109-mal so groß wie der der Erde.",
 "Zwischen 300.000 und 350.000."
 ],
+"p": [10000, 10000000],
+"hb": [
+[100001, null],
+[null, null],
+[300000, 350000]
+],
 "a": "rund 333.000",
 "n": ""
 },
@@ -2583,6 +3681,12 @@
 "More than 100,000.",
 "Its diameter is 109 times the Earth's.",
 "Between 300,000 and 350,000."
+],
+"p": [10000, 10000000],
+"hb": [
+[100001, null],
+[null, null],
+[300000, 350000]
 ],
 "a": "about 333,000",
 "n": ""
@@ -2598,6 +3702,12 @@
 "Eine Erdumrundung dauert rund 90 Minuten.",
 "Zwischen 380 und 430 km."
 ],
+"p": [100, 2000],
+"hb": [
+[null, 999],
+[null, null],
+[380, 430]
+],
 "a": "rund 400 km",
 "n": "Die Höhe schwankt und wird regelmäßig angehoben."
 },
@@ -2611,6 +3721,12 @@
 "Under 1,000 km.",
 "One orbit takes about 90 minutes.",
 "Between 380 and 430 km."
+],
+"p": [100, 2000],
+"hb": [
+[null, 999],
+[null, null],
+[380, 430]
 ],
 "a": "about 400 km",
 "n": "The altitude varies and is boosted regularly."
@@ -2626,6 +3742,12 @@
 "Eine Runde dauert gut 90 Minuten.",
 "Zwischen 14- und 18-mal."
 ],
+"p": [1, 100],
+"hb": [
+[11, null],
+[null, null],
+[14, 18]
+],
 "a": "rund 16-mal",
 "n": "Die Crew sieht täglich 16 Sonnenaufgänge."
 },
@@ -2639,6 +3761,12 @@
 "More than 10 times.",
 "One orbit takes just over 90 minutes.",
 "Between 14 and 18 times."
+],
+"p": [1, 100],
+"hb": [
+[11, null],
+[null, null],
+[14, 18]
 ],
 "a": "about 16 times",
 "n": "The crew sees 16 sunrises a day."
@@ -2654,6 +3782,12 @@
 "Etwa 7–8 % des Körpergewichts.",
 "Zwischen 4 und 6 Litern."
 ],
+"p": [1, 20],
+"hb": [
+[null, 9],
+[null, null],
+[4, 6]
+],
 "a": "rund 5 Liter",
 "n": ""
 },
@@ -2667,6 +3801,12 @@
 "Less than 10 litres.",
 "About 7–8% of body weight.",
 "Between 4 and 6 litres."
+],
+"p": [1, 20],
+"hb": [
+[null, 9],
+[null, null],
+[4, 6]
 ],
 "a": "about 5 litres",
 "n": ""
@@ -2682,6 +3822,12 @@
 "Das Milchgebiss hat 20.",
 "Mit Weisheitszähnen, eine gerade Zahl."
 ],
+"p": [16, 50],
+"hb": [
+[26, null],
+[21, null],
+[null, null]
+],
 "a": "32",
 "n": ""
 },
@@ -2695,6 +3841,12 @@
 "More than 25.",
 "Baby teeth number 20.",
 "Including wisdom teeth, an even number."
+],
+"p": [16, 50],
+"hb": [
+[26, null],
+[21, null],
+[null, null]
 ],
 "a": "32",
 "n": ""
@@ -2710,6 +3862,12 @@
 "Bei Babys ist es noch mehr.",
 "Zwischen 55 und 65 %."
 ],
+"p": [30, 90],
+"hb": [
+[51, null],
+[null, null],
+[55, 65]
+],
 "a": "rund 60 %",
 "n": ""
 },
@@ -2723,6 +3881,12 @@
 "More than half.",
 "In babies it is even more.",
 "Between 55 and 65%."
+],
+"p": [30, 90],
+"hb": [
+[51, null],
+[null, null],
+[55, 65]
 ],
 "a": "about 60%",
 "n": ""
@@ -2738,6 +3902,12 @@
 "Etwa 2 % des Körpergewichts.",
 "Zwischen 1,2 und 1,5 kg."
 ],
+"p": [0.3, 4],
+"hb": [
+[1, null],
+[null, null],
+[1.2, 1.5]
+],
 "a": "rund 1,4 kg",
 "n": "Es verbraucht etwa 20 % unserer Energie."
 },
@@ -2751,6 +3921,12 @@
 "More than 1 kg.",
 "About 2% of body weight.",
 "Between 1.2 and 1.5 kg."
+],
+"p": [0.3, 4],
+"hb": [
+[1, null],
+[null, null],
+[1.2, 1.5]
 ],
 "a": "about 1.4 kg",
 "n": "It uses about 20% of our energy."
@@ -2766,6 +3942,12 @@
 "Zwischen 80 und 90 Milliarden.",
 "Eine gerade Zahl."
 ],
+"p": [5, 500],
+"hb": [
+[11, null],
+[80, 90],
+[null, null]
+],
 "a": "rund 86 Milliarden",
 "n": ""
 },
@@ -2779,6 +3961,12 @@
 "More than 10 billion.",
 "Between 80 and 90 billion.",
 "An even number."
+],
+"p": [5, 500],
+"hb": [
+[11, null],
+[80, 90],
+[null, null]
 ],
 "a": "about 86 billion",
 "n": ""
@@ -2794,6 +3982,12 @@
 "Blonde haben mehr, rund 150.000.",
 "Zwischen 90.000 und 120.000."
 ],
+"p": [20000, 500000],
+"hb": [
+[50001, null],
+[null, 150000],
+[90000, 120000]
+],
 "a": "rund 100.000",
 "n": "Pro Tag fallen 50 bis 100 aus."
 },
@@ -2807,6 +4001,12 @@
 "More than 50,000.",
 "Blondes have more, around 150,000.",
 "Between 90,000 and 120,000."
+],
+"p": [20000, 500000],
+"hb": [
+[50001, null],
+[null, 150000],
+[90000, 120000]
 ],
 "a": "about 100,000",
 "n": "50 to 100 fall out every day."
@@ -2822,6 +4022,12 @@
 "Ein Kilometer dauert rund 3 Sekunden.",
 "Zwischen 340 und 345 m/s."
 ],
+"p": [150, 1500],
+"hb": [
+[301, null],
+[280, 390],
+[340, 345]
+],
 "a": "343 m/s",
 "n": "Daher die Faustregel beim Gewitter."
 },
@@ -2835,6 +4041,12 @@
 "More than 300 m/s.",
 "One kilometre takes about 3 seconds.",
 "Between 340 and 345 m/s."
+],
+"p": [150, 1500],
+"hb": [
+[301, null],
+[280, 390],
+[340, 345]
 ],
 "a": "343 m/s",
 "n": "Hence the thunderstorm rule of thumb."
@@ -2850,6 +4062,12 @@
 "Silber schmilzt bei 962 °C.",
 "Zwischen 1.050 und 1.070 °C."
 ],
+"p": [500, 3000],
+"hb": [
+[1001, null],
+[null, null],
+[1050, 1070]
+],
 "a": "1.064 °C",
 "n": ""
 },
@@ -2863,6 +4081,12 @@
 "More than 1,000 °C.",
 "Silver melts at 962 °C.",
 "Between 1,050 and 1,070 °C."
+],
+"p": [500, 3000],
+"hb": [
+[1001, null],
+[null, null],
+[1050, 1070]
 ],
 "a": "1,064 °C",
 "n": ""
@@ -2878,6 +4102,12 @@
 "Silber hat die 47.",
 "Eine ungerade Zahl zwischen 75 und 80."
 ],
+"p": [10, 118],
+"hb": [
+[51, null],
+[null, null],
+[75, 80]
+],
 "a": "79",
 "n": "Chemisches Symbol Au."
 },
@@ -2891,6 +4121,12 @@
 "More than 50.",
 "Silver is 47.",
 "An odd number between 75 and 80."
+],
+"p": [10, 118],
+"hb": [
+[51, null],
+[null, null],
+[75, 80]
 ],
 "a": "79",
 "n": "Chemical symbol Au."
@@ -2906,6 +4142,12 @@
 "Das Symbol ist Fe.",
 "Eine gerade Zahl zwischen 20 und 30."
 ],
+"p": [5, 60],
+"hb": [
+[null, 29],
+[null, null],
+[20, 30]
+],
 "a": "26",
 "n": ""
 },
@@ -2919,6 +4161,12 @@
 "Less than 30.",
 "Its symbol is Fe.",
 "An even number between 20 and 30."
+],
+"p": [5, 60],
+"hb": [
+[null, 29],
+[null, null],
+[20, 30]
 ],
 "a": "26",
 "n": ""
@@ -2934,6 +4182,12 @@
 "Stickstoff macht 78 % aus.",
 "Zwischen 19 und 23 %."
 ],
+"p": [5, 50],
+"hb": [
+[null, 49],
+[null, null],
+[19, 23]
+],
 "a": "rund 21 %",
 "n": ""
 },
@@ -2948,6 +4202,12 @@
 "Nitrogen makes up 78%.",
 "Between 19 and 23%."
 ],
+"p": [5, 50],
+"hb": [
+[null, 49],
+[null, null],
+[19, 23]
+],
 "a": "about 21%",
 "n": ""
 },
@@ -2961,6 +4221,12 @@
 "Mehr als 300 ppm.",
 "Vor der Industrialisierung waren es etwa 280 ppm.",
 "Zwischen 410 und 440 ppm."
+],
+"p": [200, 1000],
+"hb": [
+[301, null],
+[281, null],
+[410, 440]
 ],
 "a": "rund 425 ppm",
 "n": "Jahresmittel 2025, Tendenz steigend.",
@@ -2977,6 +4243,12 @@
 "Before industrialisation it was about 280 ppm.",
 "Between 410 and 440 ppm."
 ],
+"p": [200, 1000],
+"hb": [
+[301, null],
+[281, null],
+[410, 440]
+],
 "a": "about 425 ppm",
 "n": "2025 annual average, still rising.",
 "asOf": "2025-12"
@@ -2992,6 +4264,12 @@
 "Die Schwerkraft beträgt etwa ein Sechstel.",
 "Zwischen 8 und 12 kg."
 ],
+"p": [1, 60],
+"hb": [
+[null, 29],
+[8, 12],
+[8, 12]
+],
 "a": "rund 10 kg",
 "n": "Die Masse bleibt gleich, nur die Gewichtskraft sinkt."
 },
@@ -3005,6 +4283,12 @@
 "Less than 30 kg.",
 "Gravity is about one sixth.",
 "Between 8 and 12 kg."
+],
+"p": [1, 60],
+"hb": [
+[null, 29],
+[8, 12],
+[8, 12]
 ],
 "a": "about 10 kg",
 "n": "Mass stays the same, only weight changes."
@@ -3020,6 +4304,12 @@
 "Der Mond ist rund 384.400 km entfernt.",
 "Zwischen 1 und 2 Sekunden."
 ],
+"p": [0.2, 20],
+"hb": [
+[null, 5],
+[null, null],
+[1, 2]
+],
 "a": "rund 1,3 s",
 "n": ""
 },
@@ -3033,6 +4323,12 @@
 "Less than 5 seconds.",
 "The Moon is about 384,400 km away.",
 "Between 1 and 2 seconds."
+],
+"p": [0.2, 20],
+"hb": [
+[null, 5],
+[null, null],
+[1, 2]
 ],
 "a": "about 1.3 s",
 "n": ""
@@ -3048,6 +4344,12 @@
 "Licht legt rund 300.000 km pro Sekunde zurück.",
 "Zwischen 9 und 10 Billionen km."
 ],
+"p": [0.5, 100],
+"hb": [
+[1, null],
+[null, null],
+[9, 10]
+],
 "a": "9,46 Billionen km",
 "n": "Billion im deutschen Sinn: 10¹²."
 },
@@ -3061,6 +4363,12 @@
 "More than 1 trillion km.",
 "Light travels about 300,000 km per second.",
 "Between 9 and 10 trillion km."
+],
+"p": [0.5, 100],
+"hb": [
+[1, null],
+[null, null],
+[9, 10]
 ],
 "a": "9.46 trillion km",
 "n": "Trillion meaning 10¹²."
@@ -3076,6 +4384,12 @@
 "Er gehört zum Alpha-Centauri-System.",
 "Zwischen 4 und 4,5 Lichtjahren."
 ],
+"p": [1, 100],
+"hb": [
+[null, 10],
+[null, null],
+[4, 4.5]
+],
 "a": "4,24 Lichtjahre",
 "n": ""
 },
@@ -3089,6 +4403,12 @@
 "Less than 10 light years.",
 "It belongs to the Alpha Centauri system.",
 "Between 4 and 4.5 light years."
+],
+"p": [1, 100],
+"hb": [
+[null, 10],
+[null, null],
+[4, 4.5]
 ],
 "a": "4.24 light years",
 "n": ""
@@ -3104,6 +4424,12 @@
 "Die Erde ist rund 4,5 Milliarden Jahre alt.",
 "Zwischen 13,5 und 14 Milliarden Jahren."
 ],
+"p": [1, 100],
+"hb": [
+[10, null],
+[4.5, null],
+[13.5, 14]
+],
 "a": "13,8 Mrd. Jahre",
 "n": ""
 },
@@ -3117,6 +4443,12 @@
 "More than 10 billion years.",
 "The Earth is about 4.5 billion years old.",
 "Between 13.5 and 14 billion years."
+],
+"p": [1, 100],
+"hb": [
+[10, null],
+[4.5, null],
+[13.5, 14]
 ],
 "a": "13.8 billion years",
 "n": ""
@@ -3132,6 +4464,12 @@
 "Er ist der größte Planet im Sonnensystem.",
 "Zwischen 1.200 und 1.400."
 ],
+"p": [200, 10000],
+"hb": [
+[1001, null],
+[null, null],
+[1200, 1400]
+],
 "a": "rund 1.300",
 "n": ""
 },
@@ -3145,6 +4483,12 @@
 "More than 1,000.",
 "It's the largest planet in the solar system.",
 "Between 1,200 and 1,400."
+],
+"p": [200, 10000],
+"hb": [
+[1001, null],
+[null, null],
+[1200, 1400]
 ],
 "a": "about 1,300",
 "n": ""
@@ -3160,6 +4504,12 @@
 "Er ist der sonnennächste Planet.",
 "Eine gerade Zahl zwischen 85 und 90."
 ],
+"p": [20, 400],
+"hb": [
+[null, 99],
+[null, null],
+[85, 90]
+],
 "a": "88 Tage",
 "n": ""
 },
@@ -3173,6 +4523,12 @@
 "Less than 100 days.",
 "It's the planet closest to the Sun.",
 "An even number between 85 and 90."
+],
+"p": [20, 400],
+"hb": [
+[null, 99],
+[null, null],
+[85, 90]
 ],
 "a": "88 days",
 "n": ""
@@ -3188,6 +4544,12 @@
 "Seit seiner Entdeckung 1846 hat er sie erst einmal vollendet.",
 "Eine ungerade Zahl zwischen 160 und 170."
 ],
+"p": [30, 800],
+"hb": [
+[101, null],
+[null, 180],
+[160, 170]
+],
 "a": "165 Jahre",
 "n": "Die erste volle Runde seit der Entdeckung endete 2011."
 },
@@ -3201,6 +4563,12 @@
 "More than 100 years.",
 "Since its discovery in 1846 it has completed only one orbit.",
 "An odd number between 160 and 170."
+],
+"p": [30, 800],
+"hb": [
+[101, null],
+[null, 180],
+[160, 170]
 ],
 "a": "165 years",
 "n": "Its first full orbit since discovery ended in 2011."
@@ -3216,6 +4584,12 @@
 "Zuletzt war er 1986 zu sehen.",
 "Zwischen 70 und 80 Jahren."
 ],
+"p": [10, 300],
+"hb": [
+[51, null],
+[null, null],
+[70, 80]
+],
 "a": "rund 76 Jahre",
 "n": "Nächster Besuch 2061."
 },
@@ -3229,6 +4603,12 @@
 "More than 50 years.",
 "It was last seen in 1986.",
 "Between 70 and 80 years."
+],
+"p": [10, 300],
+"hb": [
+[51, null],
+[null, null],
+[70, 80]
 ],
 "a": "about 76 years",
 "n": "Next visit in 2061."
@@ -3244,6 +4624,12 @@
 "Der Gorilla liegt nur knapp dahinter.",
 "Zwischen 98 und 99 %."
 ],
+"p": [50, 100],
+"hb": [
+[90, null],
+[null, null],
+[98, 99]
+],
 "a": "rund 98,8 %",
 "n": "Je nach Zählweise etwas weniger."
 },
@@ -3257,6 +4643,12 @@
 "More than 90%.",
 "Gorillas are only slightly behind.",
 "Between 98 and 99%."
+],
+"p": [50, 100],
+"hb": [
+[90, null],
+[null, null],
+[98, 99]
 ],
 "a": "about 98.8%",
 "n": "Slightly less, depending on how it's counted."
@@ -3272,6 +4664,12 @@
 "In Ruhe sind es etwa 5 Liter pro Minute.",
 "Zwischen 6.000 und 8.000 Litern."
 ],
+"p": [1000, 30000],
+"hb": [
+[1001, null],
+[null, null],
+[6000, 8000]
+],
 "a": "rund 7.000 Liter",
 "n": ""
 },
@@ -3285,6 +4683,12 @@
 "More than 1,000 litres.",
 "At rest it's about 5 litres per minute.",
 "Between 6,000 and 8,000 litres."
+],
+"p": [1000, 30000],
+"hb": [
+[1001, null],
+[null, null],
+[6000, 8000]
 ],
 "a": "about 7,000 litres",
 "n": ""
@@ -3300,6 +4704,12 @@
 "In einem Jahr legt sie rund 940 Millionen km zurück.",
 "Zwischen 25 und 35 km/s."
 ],
+"p": [2, 300],
+"hb": [
+[11, null],
+[null, null],
+[25, 35]
+],
 "a": "rund 30 km/s",
 "n": "Das sind über 100.000 km/h."
 },
@@ -3313,6 +4723,12 @@
 "More than 10 km/s.",
 "It covers about 940 million km in a year.",
 "Between 25 and 35 km/s."
+],
+"p": [2, 300],
+"hb": [
+[11, null],
+[null, null],
+[25, 35]
 ],
 "a": "about 30 km/s",
 "n": "That's over 100,000 km/h."
@@ -3328,6 +4744,12 @@
 "Er ist das größte bekannte Tier aller Zeiten.",
 "Zwischen 28 und 33 m."
 ],
+"p": [10, 60],
+"hb": [
+[21, null],
+[null, null],
+[28, 33]
+],
 "a": "bis rund 30 m",
 "n": ""
 },
@@ -3341,6 +4763,12 @@
 "More than 20 m.",
 "It's the largest known animal ever.",
 "Between 28 and 33 m."
+],
+"p": [10, 60],
+"hb": [
+[21, null],
+[null, null],
+[28, 33]
 ],
 "a": "up to about 30 m",
 "n": ""
@@ -3356,6 +4784,12 @@
 "Er hält das Tempo nur etwa 30 Sekunden durch.",
 "Zwischen 90 und 120 km/h."
 ],
+"p": [40, 200],
+"hb": [
+[71, null],
+[null, null],
+[90, 120]
+],
 "a": "rund 100–110 km/h",
 "n": "Das schnellste Landtier."
 },
@@ -3369,6 +4803,12 @@
 "Faster than 70 km/h.",
 "It can only keep it up for about 30 seconds.",
 "Between 90 and 120 km/h."
+],
+"p": [40, 200],
+"hb": [
+[71, null],
+[null, null],
+[90, 120]
 ],
 "a": "about 100–110 km/h",
 "n": "The fastest land animal."
@@ -3384,6 +4824,12 @@
 "Die längste Tragzeit aller Landsäugetiere.",
 "Eine gerade Zahl zwischen 20 und 24."
 ],
+"p": [6, 40],
+"hb": [
+[13, null],
+[null, null],
+[20, 24]
+],
 "a": "rund 22 Monate",
 "n": ""
 },
@@ -3397,6 +4843,12 @@
 "More than a year.",
 "The longest pregnancy of any land mammal.",
 "An even number between 20 and 24."
+],
+"p": [6, 40],
+"hb": [
+[13, null],
+[null, null],
+[20, 24]
 ],
 "a": "about 22 months",
 "n": ""
@@ -3412,6 +4864,12 @@
 "Entdeckt 2020 in Australien, tief unter der Erde.",
 "Eine gerade Zahl zwischen 1.300 und 1.310."
 ],
+"p": [100, 5000],
+"hb": [
+[1001, null],
+[null, null],
+[1300, 1310]
+],
 "a": "1.306",
 "n": "Art: Eumillipes persephone."
 },
@@ -3425,6 +4883,12 @@
 "More than 1,000.",
 "Discovered in 2020 deep underground in Australia.",
 "An even number between 1,300 and 1,310."
+],
+"p": [100, 5000],
+"hb": [
+[1001, null],
+[null, null],
+[1300, 1310]
 ],
 "a": "1,306",
 "n": "Species: Eumillipes persephone."
@@ -3440,6 +4904,12 @@
 "Sein Blut ist blau.",
 "Weniger als 5."
 ],
+"p": [1, 12],
+"hb": [
+[2, null],
+[null, null],
+[null, 4]
+],
 "a": "3",
 "n": "Zwei pumpen Blut durch die Kiemen, eins durch den Körper."
 },
@@ -3453,6 +4923,12 @@
 "More than one.",
 "Its blood is blue.",
 "Fewer than 5."
+],
+"p": [1, 12],
+"hb": [
+[2, null],
+[null, null],
+[null, 4]
 ],
 "a": "3",
 "n": "Two pump blood through the gills, one through the body."
@@ -3468,6 +4944,12 @@
 "Seine Eukalyptus-Nahrung liefert kaum Energie.",
 "Zwischen 18 und 22 Stunden."
 ],
+"p": [4, 24],
+"hb": [
+[13, null],
+[null, null],
+[18, 22]
+],
 "a": "rund 20 Stunden",
 "n": ""
 },
@@ -3481,6 +4963,12 @@
 "More than 12 hours.",
 "Its eucalyptus diet provides very little energy.",
 "Between 18 and 22 hours."
+],
+"p": [4, 24],
+"hb": [
+[13, null],
+[null, null],
+[18, 22]
 ],
 "a": "about 20 hours",
 "n": ""
@@ -3496,6 +4984,12 @@
 "Ein einzelner Wirbel kann über 25 cm lang sein.",
 "Eine ungerade Zahl."
 ],
+"p": [3, 20],
+"hb": [
+[null, 9],
+[null, null],
+[null, null]
+],
 "a": "7",
 "n": "Genauso viele wie der Mensch."
 },
@@ -3509,6 +5003,12 @@
 "Fewer than 10.",
 "A single vertebra can be over 25 cm long.",
 "An odd number."
+],
+"p": [3, 20],
+"hb": [
+[null, 9],
+[null, null],
+[null, null]
 ],
 "a": "7",
 "n": "The same number as humans."
@@ -3524,6 +5024,12 @@
 "Sie ist dunkel gefärbt, vermutlich als Sonnenschutz.",
 "Zwischen 40 und 55 cm."
 ],
+"p": [10, 150],
+"hb": [
+[21, null],
+[null, null],
+[40, 55]
+],
 "a": "rund 50 cm",
 "n": ""
 },
@@ -3537,6 +5043,12 @@
 "Longer than 20 cm.",
 "It's dark, probably as protection from the sun.",
 "Between 40 and 55 cm."
+],
+"p": [10, 150],
+"hb": [
+[21, null],
+[null, null],
+[40, 55]
 ],
 "a": "about 50 cm",
 "n": ""
@@ -3552,6 +5064,12 @@
 "Es gibt nur eine Königin.",
 "Zwischen 40.000 und 60.000."
 ],
+"p": [5000, 200000],
+"hb": [
+[10001, null],
+[null, null],
+[40000, 60000]
+],
 "a": "rund 50.000",
 "n": "Im Winter sind es deutlich weniger."
 },
@@ -3565,6 +5083,12 @@
 "More than 10,000.",
 "There is only one queen.",
 "Between 40,000 and 60,000."
+],
+"p": [5000, 200000],
+"hb": [
+[10001, null],
+[null, null],
+[40000, 60000]
 ],
 "a": "about 50,000",
 "n": "Far fewer in winter."
@@ -3580,6 +5104,12 @@
 "Er ist die größte Pinguinart.",
 "Zwischen 550 und 570 m."
 ],
+"p": [50, 1500],
+"hb": [
+[201, null],
+[null, null],
+[550, 570]
+],
 "a": "564 m",
 "n": "Ein Tauchgang kann über 20 Minuten dauern."
 },
@@ -3593,6 +5123,12 @@
 "More than 200 m.",
 "It's the largest penguin species.",
 "Between 550 and 570 m."
+],
+"p": [50, 1500],
+"hb": [
+[201, null],
+[null, null],
+[550, 570]
 ],
 "a": "564 m",
 "n": "A dive can last over 20 minutes."
@@ -3608,6 +5144,12 @@
 "Es entspricht etwa zwei Dutzend Hühnereiern.",
 "Zwischen 1,3 und 1,8 kg."
 ],
+"p": [0.3, 5],
+"hb": [
+[1, null],
+[null, null],
+[1.3, 1.8]
+],
 "a": "rund 1,5 kg",
 "n": ""
 },
@@ -3621,6 +5163,12 @@
 "More than 1 kg.",
 "It's equal to about two dozen hen's eggs.",
 "Between 1.3 and 1.8 kg."
+],
+"p": [0.3, 5],
+"hb": [
+[1, null],
+[null, null],
+[1.3, 1.8]
 ],
 "a": "about 1.5 kg",
 "n": ""
@@ -3636,6 +5184,12 @@
 "Rund 2,5 Millionen pro Mensch.",
 "Zwischen 10 und 30 Billiarden."
 ],
+"p": [0.01, 1000],
+"hb": [
+[0.001, null],
+[null, null],
+[10, 30]
+],
 "a": "rund 20 Billiarden",
 "n": "Schätzung einer Studie von 2022."
 },
@@ -3650,6 +5204,12 @@
 "About 2.5 million per person.",
 "Between 10 and 30 quadrillion."
 ],
+"p": [0.01, 1000],
+"hb": [
+[0.001, null],
+[null, null],
+[10, 30]
+],
 "a": "about 20 quadrillion",
 "n": "Estimate from a 2022 study."
 },
@@ -3663,6 +5223,12 @@
 "Mehr als 3.000 Jahre.",
 "Eine Grannen-Kiefer in Kalifornien.",
 "Zwischen 4.800 und 4.900 Jahren."
+],
+"p": [500, 10000],
+"hb": [
+[3001, null],
+[null, null],
+[4800, 4900]
 ],
 "a": "rund 4.850 Jahre",
 "n": "Der genaue Standort ist geheim.",
@@ -3679,6 +5245,12 @@
 "A bristlecone pine in California.",
 "Between 4,800 and 4,900 years."
 ],
+"p": [500, 10000],
+"hb": [
+[3001, null],
+[null, null],
+[4800, 4900]
+],
 "a": "about 4,850 years",
 "n": "Its exact location is kept secret.",
 "asOf": "2026-12"
@@ -3693,6 +5265,12 @@
 "Mehr als 100 m.",
 "Ein Küstenmammutbaum in Kalifornien.",
 "Zwischen 112 und 118 m."
+],
+"p": [50, 200],
+"hb": [
+[101, null],
+[null, null],
+[112, 118]
 ],
 "a": "rund 116 m",
 "n": "",
@@ -3709,6 +5287,12 @@
 "A coast redwood in California.",
 "Between 112 and 118 m."
 ],
+"p": [50, 200],
+"hb": [
+[101, null],
+[null, null],
+[112, 118]
+],
 "a": "about 116 m",
 "n": "",
 "asOf": "2026-12"
@@ -3724,6 +5308,12 @@
 "Rund fünfmal heißer als die Sonnenoberfläche.",
 "Zwischen 25.000 und 35.000 °C."
 ],
+"p": [1000, 100000],
+"hb": [
+[10001, null],
+[null, null],
+[25000, 35000]
+],
 "a": "rund 30.000 °C",
 "n": ""
 },
@@ -3737,6 +5327,12 @@
 "More than 10,000 °C.",
 "About five times hotter than the Sun's surface.",
 "Between 25,000 and 35,000 °C."
+],
+"p": [1000, 100000],
+"hb": [
+[10001, null],
+[null, null],
+[25000, 35000]
 ],
 "a": "about 30,000 °C",
 "n": ""
@@ -3752,6 +5348,12 @@
 "Über eine Milliarde pro Jahr.",
 "Zwischen 40 und 50."
 ],
+"p": [2, 500],
+"hb": [
+[11, null],
+[null, null],
+[40, 50]
+],
 "a": "rund 45",
 "n": ""
 },
@@ -3765,6 +5367,12 @@
 "More than 10.",
 "Over a billion a year.",
 "Between 40 and 50."
+],
+"p": [2, 500],
+"hb": [
+[11, null],
+[null, null],
+[40, 50]
 ],
 "a": "about 45",
 "n": ""
@@ -3780,6 +5388,12 @@
 "Gemessen 1983 in der Antarktis.",
 "Zwischen −85 und −95 °C."
 ],
+"p": [40, 150],
+"hb": [
+[50, null],
+[null, null],
+[85, 95]
+],
 "a": "−89,2 °C",
 "n": "An der Station Wostok."
 },
@@ -3793,6 +5407,12 @@
 "Colder than −50 °C.",
 "Recorded in Antarctica in 1983.",
 "Between −85 and −95 °C."
+],
+"p": [40, 150],
+"hb": [
+[50, null],
+[null, null],
+[85, 95]
 ],
 "a": "−89.2 °C",
 "n": "At Vostok Station."
@@ -3808,6 +5428,12 @@
 "Der Pazifik allein bedeckt rund ein Drittel.",
 "Zwischen 69 und 73 %."
 ],
+"p": [30, 95],
+"hb": [
+[51, null],
+[null, null],
+[69, 73]
+],
 "a": "rund 71 %",
 "n": ""
 },
@@ -3821,6 +5447,12 @@
 "More than half.",
 "The Pacific alone covers about a third.",
 "Between 69 and 73%."
+],
+"p": [30, 95],
+"hb": [
+[51, null],
+[null, null],
+[69, 73]
 ],
 "a": "about 71%",
 "n": ""
@@ -3836,6 +5468,12 @@
 "Pansen und Labmagen gehören dazu.",
 "Weniger als 6."
 ],
+"p": [1, 10],
+"hb": [
+[2, null],
+[2, null],
+[null, 5]
+],
 "a": "4",
 "n": "Pansen, Netzmagen, Blättermagen, Labmagen."
 },
@@ -3849,6 +5487,12 @@
 "More than one.",
 "The rumen and abomasum are two of them.",
 "Fewer than 6."
+],
+"p": [1, 10],
+"hb": [
+[2, null],
+[2, null],
+[null, 5]
 ],
 "a": "4",
 "n": "Rumen, reticulum, omasum, abomasum."
@@ -3864,6 +5508,12 @@
 "Deutlich mehr als ein Hund.",
 "Zwischen 13 und 17 Stunden."
 ],
+"p": [5, 24],
+"hb": [
+[11, null],
+[null, null],
+[13, 17]
+],
 "a": "rund 15 Stunden",
 "n": ""
 },
@@ -3878,6 +5528,12 @@
 "Much more than a dog.",
 "Between 13 and 17 hours."
 ],
+"p": [5, 24],
+"hb": [
+[11, null],
+[null, null],
+[13, 17]
+],
 "a": "about 15 hours",
 "n": ""
 },
@@ -3891,6 +5547,12 @@
 "Mehr als 5.000.",
 "Fledermäuse stellen rund ein Fünftel.",
 "Zwischen 6.000 und 7.000."
+],
+"p": [1000, 30000],
+"hb": [
+[5001, null],
+[null, null],
+[6000, 7000]
 ],
 "a": "rund 6.500",
 "n": "",
@@ -3907,6 +5569,12 @@
 "Bats make up about a fifth.",
 "Between 6,000 and 7,000."
 ],
+"p": [1000, 30000],
+"hb": [
+[5001, null],
+[null, null],
+[6000, 7000]
+],
 "a": "about 6,500",
 "n": "",
 "asOf": "2025-12"
@@ -3921,6 +5589,12 @@
 "Mehr als 5.000.",
 "Fast doppelt so viele wie Säugetierarten.",
 "Zwischen 10.000 und 12.000."
+],
+"p": [2000, 50000],
+"hb": [
+[5001, null],
+[null, null],
+[10000, 12000]
 ],
 "a": "rund 11.000",
 "n": "",
@@ -3937,6 +5611,12 @@
 "Almost twice as many as mammal species.",
 "Between 10,000 and 12,000."
 ],
+"p": [2000, 50000],
+"hb": [
+[5001, null],
+[null, null],
+[10000, 12000]
+],
 "a": "about 11,000",
 "n": "",
 "asOf": "2025-12"
@@ -3952,6 +5632,12 @@
 "Libellen sehen fast rundum.",
 "Zwischen 25.000 und 35.000."
 ],
+"p": [1000, 100000],
+"hb": [
+[10001, null],
+[null, null],
+[25000, 35000]
+],
 "a": "bis zu 30.000",
 "n": ""
 },
@@ -3965,6 +5651,12 @@
 "More than 10,000.",
 "Dragonflies can see almost all the way around.",
 "Between 25,000 and 35,000."
+],
+"p": [1000, 100000],
+"hb": [
+[10001, null],
+[null, null],
+[25000, 35000]
 ],
 "a": "up to 30,000",
 "n": ""
@@ -3980,6 +5672,12 @@
 "Weibchen wiegen etwa halb so viel.",
 "Zwischen 5 und 7 Tonnen."
 ],
+"p": [1, 20],
+"hb": [
+[4, null],
+[null, null],
+[5, 7]
+],
 "a": "rund 6 t",
 "n": "Das schwerste Landtier."
 },
@@ -3993,6 +5691,12 @@
 "More than 3 tonnes.",
 "Females weigh about half as much.",
 "Between 5 and 7 tonnes."
+],
+"p": [1, 20],
+"hb": [
+[4, null],
+[null, null],
+[5, 7]
 ],
 "a": "about 6 t",
 "n": "The heaviest land animal."
@@ -4008,6 +5712,12 @@
 "Kolibris können sogar rückwärts fliegen.",
 "Zwischen 70- und 90-mal."
 ],
+"p": [10, 200],
+"hb": [
+[21, null],
+[null, null],
+[70, 90]
+],
 "a": "bis zu 80-mal",
 "n": ""
 },
@@ -4021,6 +5731,12 @@
 "More than 20 times.",
 "Hummingbirds can even fly backwards.",
 "Between 70 and 90 times."
+],
+"p": [10, 200],
+"hb": [
+[21, null],
+[null, null],
+[70, 90]
 ],
 "a": "up to 80 times",
 "n": ""
@@ -4036,6 +5752,12 @@
 "Bayern hat die größte Waldfläche.",
 "Zwischen 30 und 35 %."
 ],
+"p": [5, 70],
+"hb": [
+[21, null],
+[null, null],
+[30, 35]
+],
 "a": "rund 32 %",
 "n": ""
 },
@@ -4049,6 +5771,12 @@
 "More than a fifth.",
 "Bavaria has the largest forest area.",
 "Between 30 and 35%."
+],
+"p": [5, 70],
+"hb": [
+[21, null],
+[null, null],
+[30, 35]
 ],
 "a": "about 32%",
 "n": ""
@@ -4064,6 +5792,12 @@
 "Rund 400 pro Mensch.",
 "Zwischen 2 und 4 Billionen."
 ],
+"p": [0.1, 100],
+"hb": [
+[2, null],
+[null, null],
+[2, 4]
+],
 "a": "rund 3 Billionen",
 "n": "Schätzung einer Studie von 2015."
 },
@@ -4077,6 +5811,12 @@
 "More than a trillion.",
 "About 400 per person.",
 "Between 2 and 4 trillion."
+],
+"p": [0.1, 100],
+"hb": [
+[2, null],
+[null, null],
+[2, 4]
 ],
 "a": "about 3 trillion",
 "n": "Estimate from a 2015 study."
@@ -4092,6 +5832,12 @@
 "Wachteln brauchen gut zwei Wochen.",
 "Eine ungerade Zahl zwischen 18 und 24."
 ],
+"p": [7, 60],
+"hb": [
+[null, 30],
+[null, null],
+[18, 24]
+],
 "a": "21 Tage",
 "n": ""
 },
@@ -4105,6 +5851,12 @@
 "Less than a month.",
 "Quails take just over two weeks.",
 "An odd number between 18 and 24."
+],
+"p": [7, 60],
+"hb": [
+[null, 30],
+[null, null],
+[18, 24]
 ],
 "a": "21 days",
 "n": ""
@@ -4120,6 +5872,12 @@
 "Ungefähr neun Wochen.",
 "Eine ungerade Zahl zwischen 60 und 65."
 ],
+"p": [30, 120],
+"hb": [
+[null, 89],
+[54, 72],
+[60, 65]
+],
 "a": "rund 63 Tage",
 "n": ""
 },
@@ -4134,6 +5892,12 @@
 "About nine weeks.",
 "An odd number between 60 and 65."
 ],
+"p": [30, 120],
+"hb": [
+[null, 89],
+[54, 72],
+[60, 65]
+],
 "a": "about 63 days",
 "n": ""
 },
@@ -4147,6 +5911,12 @@
 "Älter als 150 Jahre.",
 "Sie lebt auf der Insel St. Helena.",
 "Zwischen 190 und 200 Jahren."
+],
+"p": [60, 300],
+"hb": [
+[151, null],
+[null, null],
+[190, 200]
 ],
 "a": "rund 194 Jahre",
 "n": "Geschätztes Geburtsjahr: 1832.",
@@ -4163,6 +5933,12 @@
 "He lives on the island of St Helena.",
 "Between 190 and 200 years."
 ],
+"p": [60, 300],
+"hb": [
+[151, null],
+[null, null],
+[190, 200]
+],
 "a": "about 194 years",
 "n": "Estimated year of birth: 1832.",
 "asOf": "2026-12"
@@ -4178,6 +5954,12 @@
 "Finnland heißt „Land der tausend Seen“ – stark untertrieben.",
 "Zwischen 180.000 und 200.000."
 ],
+"p": [1000, 1000000],
+"hb": [
+[100001, null],
+[1001, null],
+[180000, 200000]
+],
 "a": "rund 188.000",
 "n": "Gezählt ab 5 Ar Fläche."
 },
@@ -4191,6 +5973,12 @@
 "More than 100,000.",
 "Finland is called the “land of a thousand lakes”, a big understatement.",
 "Between 180,000 and 200,000."
+],
+"p": [1000, 1000000],
+"hb": [
+[100001, null],
+[1001, null],
+[180000, 200000]
 ],
 "a": "about 188,000",
 "n": "Counting lakes of at least 500 m²."
@@ -4206,6 +5994,12 @@
 "Zwischen 42 und 43 km.",
 "Gemessen in Metern endet die Zahl auf 5."
 ],
+"p": [20, 100],
+"hb": [
+[40, null],
+[42, 43],
+[null, null]
+],
 "a": "42,195 km",
 "n": "Die Länge gilt offiziell seit 1921."
 },
@@ -4219,6 +6013,12 @@
 "More than 40 km.",
 "Between 42 and 43 km.",
 "Measured in metres, the number ends in 5."
+],
+"p": [20, 100],
+"hb": [
+[40, null],
+[42, 43],
+[null, null]
 ],
 "a": "42.195 km",
 "n": "Officially fixed in 1921."
@@ -4234,6 +6034,12 @@
 "Es ist 68 m breit.",
 "Eine ungerade Zahl zwischen 100 und 110."
 ],
+"p": [60, 150],
+"hb": [
+[101, null],
+[null, null],
+[100, 110]
+],
 "a": "105 m",
 "n": ""
 },
@@ -4247,6 +6053,12 @@
 "More than 100 m.",
 "It's 68 m wide.",
 "An odd number between 100 and 110."
+],
+"p": [60, 150],
+"hb": [
+[101, null],
+[null, null],
+[100, 110]
 ],
 "a": "105 m",
 "n": ""
@@ -4262,6 +6074,12 @@
 "Das Maß stammt aus England: 8 Yards.",
 "Zwischen 7,30 und 7,35 m."
 ],
+"p": [4, 12],
+"hb": [
+[7, null],
+[null, null],
+[7.3, 7.35]
+],
 "a": "7,32 m",
 "n": "Gemessen zwischen den Innenkanten der Pfosten."
 },
@@ -4275,6 +6093,12 @@
 "More than 7 m.",
 "The measurement comes from England: 8 yards.",
 "Between 7.30 and 7.35 m."
+],
+"p": [4, 12],
+"hb": [
+[7, null],
+[null, null],
+[7.3, 7.35]
 ],
 "a": "7.32 m",
 "n": "Measured between the inside of the posts."
@@ -4290,6 +6114,12 @@
 "Das Maß stammt aus England: 8 Fuß.",
 "Zwischen 2,40 und 2,50 m."
 ],
+"p": [1.5, 4],
+"hb": [
+[2, null],
+[null, null],
+[2.4, 2.5]
+],
 "a": "2,44 m",
 "n": ""
 },
@@ -4303,6 +6133,12 @@
 "More than 2 m.",
 "The measurement comes from England: 8 feet.",
 "Between 2.40 and 2.50 m."
+],
+"p": [1.5, 4],
+"hb": [
+[2, null],
+[null, null],
+[2.4, 2.5]
 ],
 "a": "2.44 m",
 "n": ""
@@ -4318,6 +6154,12 @@
 "Genau 10 Fuß.",
 "Zwischen 3,00 und 3,10 m."
 ],
+"p": [2, 4.5],
+"hb": [
+[3, null],
+[null, null],
+[3, 3.1]
+],
 "a": "3,05 m",
 "n": ""
 },
@@ -4332,6 +6174,12 @@
 "Exactly 10 feet.",
 "Between 3.00 and 3.10 m."
 ],
+"p": [2, 4.5],
+"hb": [
+[3, null],
+[null, null],
+[3, 3.1]
+],
 "a": "3.05 m",
 "n": ""
 },
@@ -4345,6 +6193,12 @@
 "Mehr als 20.",
 "Rafael Nadal kam auf 22.",
 "Eine gerade Zahl zwischen 20 und 26."
+],
+"p": [10, 40],
+"hb": [
+[21, null],
+[null, null],
+[20, 26]
 ],
 "a": "24",
 "n": "Rekord bei den Männern.",
@@ -4361,6 +6215,12 @@
 "Rafael Nadal won 22.",
 "An even number between 20 and 26."
 ],
+"p": [10, 40],
+"hb": [
+[21, null],
+[null, null],
+[20, 26]
+],
 "a": "24",
 "n": "A men's record.",
 "asOf": "2026-12"
@@ -4375,6 +6235,12 @@
 "Mehr als zweimal.",
 "Zuletzt 2014 in Brasilien.",
 "Eine gerade Zahl."
+],
+"p": [1, 8],
+"hb": [
+[3, null],
+[null, null],
+[null, null]
 ],
 "a": "4",
 "n": "1954, 1974, 1990, 2014.",
@@ -4391,6 +6257,12 @@
 "Most recently in 2014 in Brazil.",
 "An even number."
 ],
+"p": [1, 8],
+"hb": [
+[3, null],
+[null, null],
+[null, null]
+],
 "a": "4",
 "n": "1954, 1974, 1990, 2014.",
 "asOf": "2026-12"
@@ -4406,6 +6278,12 @@
 "Damit war er von 2014 bis 2026 WM-Rekordtorschütze.",
 "Zwischen 15 und 18."
 ],
+"p": [8, 30],
+"hb": [
+[11, null],
+[null, null],
+[15, 18]
+],
 "a": "16",
 "n": "Erzielt bei vier Weltmeisterschaften. 2026 zog Kylian Mbappé vorbei."
 },
@@ -4419,6 +6297,12 @@
 "More than 10.",
 "That made him the World Cup's record scorer from 2014 to 2026.",
 "Between 15 and 18."
+],
+"p": [8, 30],
+"hb": [
+[11, null],
+[null, null],
+[15, 18]
 ],
 "a": "16",
 "n": "Scored across four World Cups. Kylian Mbappé overtook him in 2026."
@@ -4434,6 +6318,12 @@
 "In den 1960er-Jahren.",
 "Ein ungerades Jahr zwischen 1960 und 1965."
 ],
+"p": [1945, 1990],
+"hb": [
+[1955, null],
+[1960, 1969],
+[1960, 1965]
+],
 "a": "1963",
 "n": "Erster Meister war der 1. FC Köln."
 },
@@ -4447,6 +6337,12 @@
 "After the 1954 World Cup win.",
 "In the 1960s.",
 "An odd year between 1960 and 1965."
+],
+"p": [1945, 1990],
+"hb": [
+[1955, null],
+[1960, 1969],
+[1960, 1965]
 ],
 "a": "1963",
 "n": "The first champions were 1. FC Köln."
@@ -4462,6 +6358,12 @@
 "Austragungsort war Athen.",
 "Ein gerades Jahr zwischen 1890 und 1900."
 ],
+"p": [1850, 1950],
+"hb": [
+[1801, 1900],
+[null, null],
+[1890, 1900]
+],
 "a": "1896",
 "n": ""
 },
@@ -4475,6 +6377,12 @@
 "In the 19th century.",
 "They were held in Athens.",
 "An even year between 1890 and 1900."
+],
+"p": [1850, 1950],
+"hb": [
+[1801, 1900],
+[null, null],
+[1890, 1900]
 ],
 "a": "1896",
 "n": ""
@@ -4490,6 +6398,12 @@
 "Insgesamt holte er 28 Medaillen.",
 "Eine ungerade Zahl."
 ],
+"p": [5, 40],
+"hb": [
+[21, null],
+[null, 28],
+[null, null]
+],
 "a": "23",
 "n": ""
 },
@@ -4504,6 +6418,12 @@
 "He won 28 medals in total.",
 "An odd number."
 ],
+"p": [5, 40],
+"hb": [
+[21, null],
+[null, 28],
+[null, null]
+],
 "a": "23",
 "n": ""
 },
@@ -4517,6 +6437,12 @@
 "Mehr als 2,30 m.",
 "Er hält seit 1993.",
 "Zwischen 2,40 und 2,50 m."
+],
+"p": [2, 3],
+"hb": [
+[2.3, null],
+[null, null],
+[2.4, 2.5]
 ],
 "a": "2,45 m",
 "n": "Javier Sotomayor, Kuba.",
@@ -4533,6 +6459,12 @@
 "It has stood since 1993.",
 "Between 2.40 and 2.50 m."
 ],
+"p": [2, 3],
+"hb": [
+[2.3, null],
+[null, null],
+[2.4, 2.5]
+],
 "a": "2.45 m",
 "n": "Javier Sotomayor, Cuba.",
 "asOf": "2026-12"
@@ -4547,6 +6479,12 @@
 "Mehr als 8,50 m.",
 "Er hält seit 1991.",
 "Zwischen 8,90 und 9,00 m."
+],
+"p": [7.5, 10],
+"hb": [
+[8.5, null],
+[null, null],
+[8.9, 9]
 ],
 "a": "8,95 m",
 "n": "Mike Powell, USA, bei der WM in Tokio.",
@@ -4563,6 +6501,12 @@
 "It has stood since 1991.",
 "Between 8.90 and 9.00 m."
 ],
+"p": [7.5, 10],
+"hb": [
+[8.5, null],
+[null, null],
+[8.9, 9]
+],
 "a": "8.95 m",
 "n": "Mike Powell, USA, at the World Championships in Tokyo.",
 "asOf": "2026-12"
@@ -4578,6 +6522,12 @@
 "Jeder Bauer darf ein oder zwei Felder ziehen.",
 "Zwischen 18 und 24."
 ],
+"p": [8, 60],
+"hb": [
+[11, null],
+[null, null],
+[18, 24]
+],
 "a": "20",
 "n": "16 Bauernzüge und 4 Springerzüge."
 },
@@ -4591,6 +6541,12 @@
 "More than 10.",
 "Each pawn can move one or two squares.",
 "Between 18 and 24."
+],
+"p": [8, 60],
+"hb": [
+[11, null],
+[null, null],
+[18, 24]
 ],
 "a": "20",
 "n": "16 pawn moves and 4 knight moves."
@@ -4606,6 +6562,12 @@
 "Die höchste Zahl auf der Scheibe ist die 20.",
 "Die Zahl ist durch 60 teilbar."
 ],
+"p": [60, 300],
+"hb": [
+[151, null],
+[null, null],
+[null, null]
+],
 "a": "180",
 "n": "Dreimal Triple 20."
 },
@@ -4619,6 +6581,12 @@
 "More than 150.",
 "The highest number on the board is 20.",
 "The number is divisible by 60."
+],
+"p": [60, 300],
+"hb": [
+[151, null],
+[null, null],
+[null, null]
 ],
 "a": "180",
 "n": "Three treble 20s."
@@ -4634,6 +6602,12 @@
 "Dafür braucht man 12 Strikes in Folge.",
 "Eine runde Zahl."
 ],
+"p": [100, 500],
+"hb": [
+[201, null],
+[null, null],
+[null, null]
+],
 "a": "300",
 "n": ""
 },
@@ -4647,6 +6621,12 @@
 "More than 200.",
 "It takes 12 strikes in a row.",
 "A round number."
+],
+"p": [100, 500],
+"hb": [
+[201, null],
+[null, null],
+[null, null]
 ],
 "a": "300",
 "n": ""
@@ -4662,6 +6642,12 @@
 "An den Pfosten ist es 1,07 m hoch.",
 "Zwischen 90 und 92 cm."
 ],
+"p": [50, 150],
+"hb": [
+[null, 100],
+[null, 107],
+[90, 92]
+],
 "a": "91,4 cm",
 "n": "Genau 3 Fuß."
 },
@@ -4675,6 +6661,12 @@
 "Less than 1 m.",
 "At the posts it's 1.07 m.",
 "Between 90 and 92 cm."
+],
+"p": [50, 150],
+"hb": [
+[null, 100],
+[null, 107],
+[90, 92]
 ],
 "a": "91.4 cm",
 "n": "Exactly 3 feet."
@@ -4690,6 +6682,12 @@
 "Das Maß ist ein glatter Wert in Zoll.",
 "Zwischen 7,5 und 8 cm."
 ],
+"p": [3, 15],
+"hb": [
+[null, 10],
+[null, null],
+[7.5, 8]
+],
 "a": "7,62 cm",
 "n": "Genau 3 Zoll."
 },
@@ -4704,6 +6702,12 @@
 "It's a round number in inches.",
 "Between 7.5 and 8 cm."
 ],
+"p": [3, 15],
+"hb": [
+[null, 10],
+[null, null],
+[7.5, 8]
+],
 "a": "7.62 cm",
 "n": "Exactly 3 inches."
 },
@@ -4717,6 +6721,12 @@
 "Mehr als 5.",
 "Fünf davon holte er mit Ferrari.",
 "Eine ungerade Zahl unter 10."
+],
+"p": [1, 12],
+"hb": [
+[6, null],
+[5, null],
+[null, 9]
 ],
 "a": "7",
 "n": "Gleichauf mit Lewis Hamilton.",
@@ -4733,6 +6743,12 @@
 "Five of them came with Ferrari.",
 "An odd number under 10."
 ],
+"p": [1, 12],
+"hb": [
+[6, null],
+[5, null],
+[null, 9]
+],
 "a": "7",
 "n": "Level with Lewis Hamilton.",
 "asOf": "2026-12"
@@ -4748,6 +6764,12 @@
 "Die Strecke ist die kürzeste im Kalender.",
 "Eine gerade Zahl zwischen 75 und 80."
 ],
+"p": [30, 120],
+"hb": [
+[51, null],
+[null, null],
+[75, 80]
+],
 "a": "78",
 "n": ""
 },
@@ -4762,6 +6784,12 @@
 "It's the shortest circuit on the calendar.",
 "An even number between 75 and 80."
 ],
+"p": [30, 120],
+"hb": [
+[51, null],
+[null, null],
+[75, 80]
+],
 "a": "78",
 "n": ""
 },
@@ -4775,6 +6803,12 @@
 "Weniger als 5-mal.",
 "Zuletzt 1996.",
 "Eine ungerade Zahl."
+],
+"p": [1, 8],
+"hb": [
+[null, 4],
+[null, null],
+[null, null]
 ],
 "a": "3",
 "n": "1972, 1980, 1996.",
@@ -4791,6 +6825,12 @@
 "Most recently in 1996.",
 "An odd number."
 ],
+"p": [1, 8],
+"hb": [
+[null, 4],
+[null, null],
+[null, null]
+],
 "a": "3",
 "n": "1972, 1980, 1996.",
 "asOf": "2026-12"
@@ -4805,6 +6845,12 @@
 "Unter 45 Sekunden.",
 "Aufgestellt 2016 in Rio.",
 "Zwischen 43,00 und 43,10 s."
+],
+"p": [41, 50],
+"hb": [
+[null, 45],
+[null, null],
+[43, 43.1]
 ],
 "a": "43,03 s",
 "n": "Wayde van Niekerk, Südafrika.",
@@ -4821,6 +6867,12 @@
 "Set in Rio in 2016.",
 "Between 43.00 and 43.10 s."
 ],
+"p": [41, 50],
+"hb": [
+[null, 45],
+[null, null],
+[43, 43.1]
+],
 "a": "43.03 s",
 "n": "Wayde van Niekerk, South Africa.",
 "asOf": "2026-12"
@@ -4836,6 +6888,12 @@
 "Die Regeln erlauben eine Spanne von 40 g.",
 "Zwischen 400 und 460 g."
 ],
+"p": [200, 800],
+"hb": [
+[null, 999],
+[null, null],
+[400, 460]
+],
 "a": "410–450 g",
 "n": ""
 },
@@ -4850,6 +6908,12 @@
 "The rules allow a range of 40 g.",
 "Between 400 and 460 g."
 ],
+"p": [200, 800],
+"hb": [
+[null, 999],
+[null, null],
+[400, 460]
+],
 "a": "410–450 g",
 "n": ""
 },
@@ -4863,6 +6927,12 @@
 "Mehr als 300.",
 "Robert Lewandowski kam auf 312.",
 "Eine ungerade Zahl zwischen 360 und 370."
+],
+"p": [100, 800],
+"hb": [
+[301, null],
+[null, null],
+[360, 370]
 ],
 "a": "365",
 "n": "Bis heute Rekord.",
@@ -4879,6 +6949,12 @@
 "Robert Lewandowski scored 312.",
 "An odd number between 360 and 370."
 ],
+"p": [100, 800],
+"hb": [
+[301, null],
+[null, null],
+[360, 370]
+],
 "a": "365",
 "n": "Still the record.",
 "asOf": "2026-12"
@@ -4894,6 +6970,12 @@
 "Gerd Müllers alter Rekord lag bei 40.",
 "Eine ungerade Zahl zwischen 40 und 45."
 ],
+"p": [20, 60],
+"hb": [
+[36, null],
+[41, null],
+[40, 45]
+],
 "a": "41",
 "n": ""
 },
@@ -4907,6 +6989,12 @@
 "More than 35.",
 "Gerd Müller's old record was 40.",
 "An odd number between 40 and 45."
+],
+"p": [20, 60],
+"hb": [
+[36, null],
+[41, null],
+[40, 45]
 ],
 "a": "41",
 "n": ""
@@ -4922,6 +7010,12 @@
 "Es zog sich 2010 in Wimbledon über drei Tage.",
 "Zwischen 11 und 12 Stunden."
 ],
+"p": [120, 1500],
+"hb": [
+[481, null],
+[null, null],
+[660, 720]
+],
 "a": "11 Std. 5 Min.",
 "n": "Isner gegen Mahut, der letzte Satz endete 70:68."
 },
@@ -4936,6 +7030,12 @@
 "It stretched over three days at Wimbledon in 2010.",
 "Between 11 and 12 hours."
 ],
+"p": [120, 1500],
+"hb": [
+[481, null],
+[null, null],
+[660, 720]
+],
 "a": "11 hrs 5 mins",
 "n": "Isner vs Mahut, the final set ended 70–68."
 },
@@ -4949,6 +7049,12 @@
 "Unter 100 m.",
 "Er hält seit 1996.",
 "Zwischen 98 und 99 m."
+],
+"p": [80, 110],
+"hb": [
+[null, 100],
+[null, null],
+[98, 99]
 ],
 "a": "98,48 m",
 "n": "Jan Železný, Tschechien.",
@@ -4965,6 +7071,12 @@
 "It has stood since 1996.",
 "Between 98 and 99 m."
 ],
+"p": [80, 110],
+"hb": [
+[null, 100],
+[null, null],
+[98, 99]
+],
 "a": "98.48 m",
 "n": "Jan Železný, Czech Republic.",
 "asOf": "2026-12"
@@ -4979,6 +7091,12 @@
 "Unter 20 Sekunden.",
 "Aufgestellt in derselben Stadt wie sein 100-m-Rekord.",
 "Zwischen 19,10 und 19,20 s."
+],
+"p": [18, 21],
+"hb": [
+[null, 20],
+[null, null],
+[19.1, 19.2]
 ],
 "a": "19,19 s",
 "n": "Berlin 2009.",
@@ -4995,6 +7113,12 @@
 "Set in the same city as his 100 m record.",
 "Between 19.10 and 19.20 s."
 ],
+"p": [18, 21],
+"hb": [
+[null, 20],
+[null, null],
+[19.1, 19.2]
+],
 "a": "19.19 s",
 "n": "Berlin 2009.",
 "asOf": "2026-12"
@@ -5009,6 +7133,12 @@
 "Mehr als 80.",
 "Kobe Bryant kam 2006 auf 81.",
 "Eine runde Zahl."
+],
+"p": [50, 150],
+"hb": [
+[81, null],
+[null, null],
+[null, null]
 ],
 "a": "100",
 "n": "Bis heute NBA-Rekord.",
@@ -5025,6 +7155,12 @@
 "Kobe Bryant scored 81 in 2006.",
 "A round number."
 ],
+"p": [50, 150],
+"hb": [
+[81, null],
+[null, null],
+[null, null]
+],
 "a": "100",
 "n": "Still the NBA record.",
 "asOf": "2026-12"
@@ -5040,6 +7176,12 @@
 "Erstmals in drei Ländern ausgetragen.",
 "Die Zahl ist durch 16 teilbar."
 ],
+"p": [24, 64],
+"hb": [
+[33, null],
+[null, null],
+[null, null]
+],
 "a": "48",
 "n": "USA, Kanada und Mexiko."
 },
@@ -5053,6 +7195,12 @@
 "More than 32.",
 "Held in three countries for the first time.",
 "The number is divisible by 16."
+],
+"p": [24, 64],
+"hb": [
+[33, null],
+[null, null],
+[null, null]
 ],
 "a": "48",
 "n": "USA, Canada and Mexico."
@@ -5068,6 +7216,12 @@
 "Zwischen 100 und 110.",
 "Eine gerade Zahl."
 ],
+"p": [64, 160],
+"hb": [
+[65, null],
+[100, 110],
+[null, null]
+],
 "a": "104",
 "n": ""
 },
@@ -5081,6 +7235,12 @@
 "More than 64, the number with 32 teams.",
 "Between 100 and 110.",
 "An even number."
+],
+"p": [64, 160],
+"hb": [
+[65, null],
+[100, 110],
+[null, null]
 ],
 "a": "104",
 "n": ""
@@ -5096,6 +7256,12 @@
 "Jede Runde dauert 3 Minuten.",
 "Eine gerade Zahl unter 16."
 ],
+"p": [3, 20],
+"hb": [
+[11, null],
+[null, null],
+[null, 15]
+],
 "a": "12",
 "n": "Früher waren es 15."
 },
@@ -5109,6 +7275,12 @@
 "More than 10.",
 "Each round lasts 3 minutes.",
 "An even number under 16."
+],
+"p": [3, 20],
+"hb": [
+[11, null],
+[null, null],
+[null, 15]
 ],
 "a": "12",
 "n": "It used to be 15."
@@ -5124,6 +7296,12 @@
 "Es ist das älteste Tennisturnier der Welt.",
 "Ein ungerades Jahr zwischen 1875 und 1880."
 ],
+"p": [1830, 1930],
+"hb": [
+[1801, 1900],
+[null, null],
+[1875, 1880]
+],
 "a": "1877",
 "n": ""
 },
@@ -5137,6 +7315,12 @@
 "In the 19th century.",
 "It's the oldest tennis tournament in the world.",
 "An odd year between 1875 and 1880."
+],
+"p": [1830, 1930],
+"hb": [
+[1801, 1900],
+[null, null],
+[1875, 1880]
 ],
 "a": "1877",
 "n": ""
@@ -5152,6 +7336,12 @@
 "Genau 16 Pfund.",
 "Zwischen 7 und 7,5 kg."
 ],
+"p": [3, 15],
+"hb": [
+[5, null],
+[null, null],
+[7, 7.5]
+],
 "a": "7,26 kg",
 "n": "Frauen stoßen 4 kg."
 },
@@ -5165,6 +7355,12 @@
 "More than 5 kg.",
 "Exactly 16 pounds.",
 "Between 7 and 7.5 kg."
+],
+"p": [3, 15],
+"hb": [
+[5, null],
+[null, null],
+[7, 7.5]
 ],
 "a": "7.26 kg",
 "n": "Women use 4 kg."
@@ -5180,6 +7376,12 @@
 "Bis zum Jahr 2000 waren es 38 mm.",
 "Eine runde Zahl."
 ],
+"p": [10, 100],
+"hb": [
+[null, 49],
+[null, null],
+[null, null]
+],
 "a": "40 mm",
 "n": ""
 },
@@ -5193,6 +7395,12 @@
 "Less than 5 cm.",
 "Until 2000 it was 38 mm.",
 "A round number."
+],
+"p": [10, 100],
+"hb": [
+[null, 49],
+[null, null],
+[null, null]
 ],
 "a": "40 mm",
 "n": ""
@@ -5208,6 +7416,12 @@
 "Die letzte enthält die „Ode an die Freude“.",
 "Eine ungerade Zahl."
 ],
+"p": [1, 20],
+"hb": [
+[null, 9],
+[null, null],
+[null, null]
+],
 "a": "9",
 "n": ""
 },
@@ -5221,6 +7435,12 @@
 "Fewer than 10.",
 "The last one contains the “Ode to Joy”.",
 "An odd number."
+],
+"p": [1, 20],
+"hb": [
+[null, 9],
+[null, null],
+[null, null]
 ],
 "a": "9",
 "n": ""
@@ -5236,6 +7456,12 @@
 "Sie ist 53 cm breit.",
 "Eine ungerade Zahl zwischen 75 und 80."
 ],
+"p": [30, 200],
+"hb": [
+[null, 99],
+[53, null],
+[75, 80]
+],
 "a": "77 cm",
 "n": "Gemalt auf Pappelholz."
 },
@@ -5249,6 +7475,12 @@
 "Less than 1 m.",
 "It's 53 cm wide.",
 "An odd number between 75 and 80."
+],
+"p": [30, 200],
+"hb": [
+[null, 99],
+[53, null],
+[75, 80]
 ],
 "a": "77 cm",
 "n": "Painted on poplar wood."
@@ -5264,6 +7496,12 @@
 "Das berühmteste ist Nummer 18.",
 "Eine gerade Zahl zwischen 150 und 160."
 ],
+"p": [50, 300],
+"hb": [
+[101, null],
+[18, null],
+[150, 160]
+],
 "a": "154",
 "n": ""
 },
@@ -5277,6 +7515,12 @@
 "More than 100.",
 "The most famous is number 18.",
 "An even number between 150 and 160."
+],
+"p": [50, 300],
+"hb": [
+[101, null],
+[18, null],
+[150, 160]
 ],
 "a": "154",
 "n": ""
@@ -5292,6 +7536,12 @@
 "Die Ausgabe erschien 1857.",
 "Eine runde Zahl."
 ],
+"p": [50, 400],
+"hb": [
+[101, null],
+[null, null],
+[null, null]
+],
 "a": "200",
 "n": "Dazu kommen 10 Kinderlegenden."
 },
@@ -5306,6 +7556,12 @@
 "The edition appeared in 1857.",
 "A round number."
 ],
+"p": [50, 400],
+"hb": [
+[101, null],
+[null, null],
+[null, null]
+],
 "a": "200",
 "n": "Plus 10 children's legends."
 },
@@ -5319,6 +7575,12 @@
 "Mehr als 8.",
 "Drei Filme teilen sich den Rekord, darunter „Titanic“.",
 "Eine ungerade Zahl zwischen 9 und 13."
+],
+"p": [3, 20],
+"hb": [
+[9, null],
+[null, null],
+[9, 13]
 ],
 "a": "11",
 "n": "„Ben Hur“, „Titanic“ und „Der Herr der Ringe: Die Rückkehr des Königs“.",
@@ -5335,6 +7597,12 @@
 "Three films share the record, including “Titanic”.",
 "An odd number between 9 and 13."
 ],
+"p": [3, 20],
+"hb": [
+[9, null],
+[null, null],
+[9, 13]
+],
 "a": "11",
 "n": "“Ben-Hur”, “Titanic” and “The Lord of the Rings: The Return of the King”.",
 "asOf": "2026-12"
@@ -5350,6 +7618,12 @@
 "Die Zahl hat 20 Stellen.",
 "Zwischen 40 und 45 Trillionen."
 ],
+"p": [0.01, 100000],
+"hb": [
+[0.000001, null],
+[10, 100],
+[40, 45]
+],
 "a": "rund 43 Trillionen",
 "n": "Jede davon lässt sich in höchstens 20 Zügen lösen."
 },
@@ -5363,6 +7637,12 @@
 "More than a trillion.",
 "The number has 20 digits.",
 "Between 40 and 45 quintillion."
+],
+"p": [0.01, 100000],
+"hb": [
+[0.000001, null],
+[10, 100],
+[40, 45]
 ],
 "a": "about 43 quintillion",
 "n": "Each can be solved in at most 20 moves."
@@ -5378,6 +7658,12 @@
 "Darunter vier Bahnhöfe.",
 "Die Zahl ist durch 10 teilbar."
 ],
+"p": [20, 80],
+"hb": [
+[31, null],
+[null, null],
+[null, null]
+],
 "a": "40",
 "n": ""
 },
@@ -5391,6 +7677,12 @@
 "More than 30.",
 "Including four railway stations.",
 "The number is divisible by 10."
+],
+"p": [20, 80],
+"hb": [
+[31, null],
+[null, null],
+[null, null]
 ],
 "a": "40",
 "n": ""
@@ -5406,6 +7698,12 @@
 "Es gibt nur Karten ab der Sieben.",
 "Die Zahl ist durch 8 teilbar."
 ],
+"p": [20, 60],
+"hb": [
+[null, 51],
+[null, null],
+[null, null]
+],
 "a": "32",
 "n": ""
 },
@@ -5419,6 +7717,12 @@
 "Fewer than 52.",
 "Only cards from seven upwards are used.",
 "The number is divisible by 8."
+],
+"p": [20, 60],
+"hb": [
+[null, 51],
+[null, null],
+[null, null]
 ],
 "a": "32",
 "n": ""
@@ -5434,6 +7738,12 @@
 "Einen Royal Flush gibt es nur viermal.",
 "Zwischen 2,5 und 2,7 Millionen."
 ],
+"p": [100000, 100000000],
+"hb": [
+[1000001, null],
+[null, null],
+[2500000, 2700000]
+],
 "a": "2.598.960",
 "n": ""
 },
@@ -5447,6 +7757,12 @@
 "More than a million.",
 "There are only four royal flushes.",
 "Between 2.5 and 2.7 million."
+],
+"p": [100000, 100000000],
+"hb": [
+[1000001, null],
+[null, null],
+[2500000, 2700000]
 ],
 "a": "2,598,960",
 "n": ""
@@ -5462,6 +7778,12 @@
 "Gegenüberliegende Seiten ergeben zusammen 7.",
 "Eine ungerade Zahl zwischen 18 und 24."
 ],
+"p": [6, 60],
+"hb": [
+[16, null],
+[null, null],
+[18, 24]
+],
 "a": "21",
 "n": ""
 },
@@ -5476,6 +7798,12 @@
 "Opposite sides add up to 7.",
 "An odd number between 18 and 24."
 ],
+"p": [6, 60],
+"hb": [
+[16, null],
+[null, null],
+[18, 24]
+],
 "a": "21",
 "n": ""
 },
@@ -5489,6 +7817,12 @@
 "Weniger als 5-mal.",
 "Zuletzt mit Lena in Oslo.",
 "Eine gerade Zahl."
+],
+"p": [0, 8],
+"hb": [
+[null, 4],
+[1, null],
+[null, null]
 ],
 "a": "2",
 "n": "1982 Nicole, 2010 Lena.",
@@ -5505,6 +7839,12 @@
 "Most recently with Lena in Oslo.",
 "An even number."
 ],
+"p": [0, 8],
+"hb": [
+[null, 4],
+[1, null],
+[null, null]
+],
 "a": "2",
 "n": "1982 Nicole, 2010 Lena.",
 "asOf": "2026-12"
@@ -5520,6 +7860,12 @@
 "Sonntags in der ARD.",
 "Ein gerades Jahr zwischen 1966 und 1974."
 ],
+"p": [1955, 2000],
+"hb": [
+[1966, null],
+[null, null],
+[1966, 1974]
+],
 "a": "1970",
 "n": "Die Folge hieß „Taxi nach Leipzig“."
 },
@@ -5533,6 +7879,12 @@
 "After 1965.",
 "On Sundays on ARD.",
 "An even year between 1966 and 1974."
+],
+"p": [1955, 2000],
+"hb": [
+[1966, null],
+[null, null],
+[1966, 1974]
 ],
 "a": "1970",
 "n": "The episode was called “Taxi nach Leipzig”."
@@ -5548,6 +7900,12 @@
 "In den 1980er-Jahren.",
 "Ein ungerades Jahr."
 ],
+"p": [1970, 2010],
+"hb": [
+[1901, 2000],
+[1980, 1989],
+[null, null]
+],
 "a": "1989",
 "n": "Im Dezember in den USA."
 },
@@ -5562,6 +7920,12 @@
 "In the 1980s.",
 "An odd year."
 ],
+"p": [1970, 2010],
+"hb": [
+[1901, 2000],
+[1980, 1989],
+[null, null]
+],
 "a": "1989",
 "n": "In December in the US."
 },
@@ -5575,6 +7939,12 @@
 "Mehr als 20.",
 "Der neueste ist „Keine Zeit zu sterben“ (2021).",
 "Zwischen 23 und 27."
+],
+"p": [10, 40],
+"hb": [
+[21, null],
+[null, null],
+[23, 27]
 ],
 "a": "25",
 "n": "Gezählt werden die Filme der Produktionsfirma Eon.",
@@ -5591,6 +7961,12 @@
 "The latest is “No Time to Die” (2021).",
 "Between 23 and 27."
 ],
+"p": [10, 40],
+"hb": [
+[21, null],
+[null, null],
+[23, 27]
+],
 "a": "25",
 "n": "Counting the films by Eon Productions.",
 "asOf": "2026-12"
@@ -5606,6 +7982,12 @@
 "Er gewann 11 Oscars.",
 "Eine gerade Zahl zwischen 190 und 200."
 ],
+"p": [90, 300],
+"hb": [
+[181, null],
+[null, null],
+[190, 200]
+],
 "a": "194 Minuten",
 "n": ""
 },
@@ -5619,6 +8001,12 @@
 "More than 3 hours.",
 "It won 11 Oscars.",
 "An even number between 190 and 200."
+],
+"p": [90, 300],
+"hb": [
+[181, null],
+[null, null],
+[190, 200]
 ],
 "a": "194 minutes",
 "n": ""
@@ -5634,6 +8022,12 @@
 "Es ist sein letztes Werk.",
 "Eine gerade Zahl zwischen 620 und 630."
 ],
+"p": [100, 1000],
+"hb": [
+[501, null],
+[null, null],
+[620, 630]
+],
 "a": "KV 626",
 "n": "Mozart starb vor der Vollendung."
 },
@@ -5647,6 +8041,12 @@
 "More than 500.",
 "It's his last work.",
 "An even number between 620 and 630."
+],
+"p": [100, 1000],
+"hb": [
+[501, null],
+[null, null],
+[620, 630]
 ],
 "a": "K. 626",
 "n": "Mozart died before finishing it."
@@ -5662,6 +8062,12 @@
 "Mit zwei Ehefrauen.",
 "Zwischen 18 und 22."
 ],
+"p": [3, 30],
+"hb": [
+[11, null],
+[null, null],
+[18, 22]
+],
 "a": "20",
 "n": "Nur zehn erreichten das Erwachsenenalter."
 },
@@ -5676,6 +8082,12 @@
 "With two wives.",
 "Between 18 and 22."
 ],
+"p": [3, 30],
+"hb": [
+[11, null],
+[null, null],
+[18, 22]
+],
 "a": "20",
 "n": "Only ten reached adulthood."
 },
@@ -5689,6 +8101,12 @@
 "Mehr als 100.000.",
 "Die 28. Auflage hatte rund 148.000.",
 "Zwischen 150.000 und 155.000."
+],
+"p": [50000, 500000],
+"hb": [
+[100001, null],
+[120000, 180000],
+[150000, 155000]
 ],
 "a": "rund 151.000",
 "n": "Erschienen 2024.",
@@ -5705,6 +8123,12 @@
 "The 28th edition had about 148,000.",
 "Between 150,000 and 155,000."
 ],
+"p": [50000, 500000],
+"hb": [
+[100001, null],
+[120000, 180000],
+[150000, 155000]
+],
 "a": "about 151,000",
 "n": "Published in 2024.",
 "asOf": "2024-08"
@@ -5720,6 +8144,12 @@
 "Ohne die Sonderzeichen sind es 26.",
 "Eine gerade Zahl."
 ],
+"p": [20, 40],
+"hb": [
+[27, null],
+[27, null],
+[null, null]
+],
 "a": "30",
 "n": ""
 },
@@ -5734,6 +8164,12 @@
 "Without the special characters it's 26.",
 "An even number."
 ],
+"p": [20, 40],
+"hb": [
+[27, null],
+[27, null],
+[null, null]
+],
 "a": "30",
 "n": ""
 },
@@ -5747,6 +8183,12 @@
 "Mehr als 5.000.",
 "Fast die Hälfte gilt als bedroht.",
 "Zwischen 7.000 und 7.200."
+],
+"p": [1000, 20000],
+"hb": [
+[5001, null],
+[null, null],
+[7000, 7200]
 ],
 "a": "rund 7.100",
 "n": "Laut Ethnologue.",
@@ -5763,6 +8205,12 @@
 "Almost half are considered endangered.",
 "Between 7,000 and 7,200."
 ],
+"p": [1000, 20000],
+"hb": [
+[5001, null],
+[null, null],
+[7000, 7200]
+],
 "a": "about 7,100",
 "n": "According to Ethnologue.",
 "asOf": "2025-12"
@@ -5778,6 +8226,12 @@
 "Er besteht aus vier Opern.",
 "Zwischen 14 und 16 Stunden."
 ],
+"p": [4, 40],
+"hb": [
+[10, null],
+[null, null],
+[14, 16]
+],
 "a": "rund 15 Stunden",
 "n": "Aufgeführt an vier Abenden."
 },
@@ -5791,6 +8245,12 @@
 "More than 10 hours.",
 "It consists of four operas.",
 "Between 14 and 16 hours."
+],
+"p": [4, 40],
+"hb": [
+[10, null],
+[null, null],
+[14, 16]
 ],
 "a": "about 15 hours",
 "n": "Performed over four evenings."
@@ -5806,6 +8266,12 @@
 "Anlass war die Hochzeit von Kronprinz Ludwig.",
 "Zwischen 1805 und 1815."
 ],
+"p": [1750, 1950],
+"hb": [
+[1801, 1900],
+[null, null],
+[1805, 1815]
+],
 "a": "1810",
 "n": ""
 },
@@ -5819,6 +8285,12 @@
 "In the 19th century.",
 "It celebrated the wedding of Crown Prince Ludwig.",
 "Between 1805 and 1815."
+],
+"p": [1750, 1950],
+"hb": [
+[1801, 1900],
+[null, null],
+[1805, 1815]
 ],
 "a": "1810",
 "n": ""
@@ -5834,6 +8306,12 @@
 "In einem Pariser Café.",
 "Ein ungerades Jahr zwischen 1890 und 1900."
 ],
+"p": [1850, 1930],
+"hb": [
+[1801, 1900],
+[null, null],
+[1890, 1900]
+],
 "a": "1895",
 "n": "Gilt als Geburtsstunde des Kinos."
 },
@@ -5847,6 +8325,12 @@
 "In the 19th century.",
 "In a Paris café.",
 "An odd year between 1890 and 1900."
+],
+"p": [1850, 1930],
+"hb": [
+[1801, 1900],
+[null, null],
+[1890, 1900]
 ],
 "a": "1895",
 "n": "Seen as the birth of cinema."
@@ -5862,6 +8346,12 @@
 "Sie lief zehn Staffeln lang.",
 "Eine gerade Zahl zwischen 230 und 240."
 ],
+"p": [50, 500],
+"hb": [
+[201, null],
+[null, null],
+[230, 240]
+],
 "a": "236",
 "n": ""
 },
@@ -5875,6 +8365,12 @@
 "More than 200.",
 "It ran for ten seasons.",
 "An even number between 230 and 240."
+],
+"p": [50, 500],
+"hb": [
+[201, null],
+[null, null],
+[230, 240]
 ],
 "a": "236",
 "n": ""
@@ -5890,6 +8386,12 @@
 "Die Serie hat acht Staffeln.",
 "Eine ungerade Zahl zwischen 70 und 75."
 ],
+"p": [30, 150],
+"hb": [
+[null, 99],
+[null, null],
+[70, 75]
+],
 "a": "73",
 "n": ""
 },
@@ -5903,6 +8405,12 @@
 "Fewer than 100.",
 "The series has eight seasons.",
 "An odd number between 70 and 75."
+],
+"p": [30, 150],
+"hb": [
+[null, 99],
+[null, null],
+[70, 75]
 ],
 "a": "73",
 "n": ""
@@ -5918,6 +8426,12 @@
 "Gehauen aus einem einzigen Marmorblock.",
 "Zwischen 5 und 5,5 m."
 ],
+"p": [2, 10],
+"hb": [
+[4, null],
+[null, null],
+[5, 5.5]
+],
 "a": "5,17 m",
 "n": "Ohne Sockel."
 },
@@ -5931,6 +8445,12 @@
 "More than 4 m.",
 "Carved from a single block of marble.",
 "Between 5 and 5.5 m."
+],
+"p": [2, 10],
+"hb": [
+[4, null],
+[null, null],
+[5, 5.5]
 ],
 "a": "5.17 m",
 "n": "Without the pedestal."
@@ -5946,6 +8466,12 @@
 "Er begann 1508.",
 "Eine gerade Zahl."
 ],
+"p": [1, 15],
+"hb": [
+[null, 9],
+[null, null],
+[null, null]
+],
 "a": "4 Jahre",
 "n": ""
 },
@@ -5959,6 +8485,12 @@
 "Less than 10 years.",
 "He started in 1508.",
 "An even number."
+],
+"p": [1, 15],
+"hb": [
+[null, 9],
+[null, null],
+[null, null]
 ],
 "a": "4 years",
 "n": ""
@@ -5974,6 +8506,12 @@
 "Es besteht aus vier Strophen.",
 "Eine gerade Zahl zwischen 12 und 16."
 ],
+"p": [8, 20],
+"hb": [
+[11, null],
+[null, null],
+[12, 16]
+],
 "a": "14",
 "n": "Zwei Vierzeiler und zwei Dreizeiler."
 },
@@ -5987,6 +8525,12 @@
 "More than 10.",
 "It has four stanzas.",
 "An even number between 12 and 16."
+],
+"p": [8, 20],
+"hb": [
+[11, null],
+[null, null],
+[12, 16]
 ],
 "a": "14",
 "n": "Two quatrains and two tercets."
@@ -6002,6 +8546,12 @@
 "Verteilt auf drei Zeilen.",
 "Eine ungerade Zahl."
 ],
+"p": [5, 40],
+"hb": [
+[null, 19],
+[null, null],
+[null, null]
+],
 "a": "17",
 "n": "5, 7, 5."
 },
@@ -6015,6 +8565,12 @@
 "Fewer than 20.",
 "Spread over three lines.",
 "An odd number."
+],
+"p": [5, 40],
+"hb": [
+[null, 19],
+[null, null],
+[null, null]
 ],
 "a": "17",
 "n": "5, 7, 5."
@@ -6030,6 +8586,12 @@
 "Premiere war 1981.",
 "Zwischen 20 und 22 Jahren."
 ],
+"p": [3, 40],
+"hb": [
+[11, null],
+[null, null],
+[20, 22]
+],
 "a": "21 Jahre",
 "n": ""
 },
@@ -6043,6 +8605,12 @@
 "More than 10 years.",
 "It premiered in 1981.",
 "Between 20 and 22 years."
+],
+"p": [3, 40],
+"hb": [
+[11, null],
+[null, null],
+[20, 22]
 ],
 "a": "21 years",
 "n": ""
@@ -6058,6 +8626,12 @@
 "Ein Tag hat 1.440 Minuten.",
 "Zwischen 520.000 und 530.000."
 ],
+"p": [100000, 2000000],
+"hb": [
+[500001, null],
+[null, null],
+[520000, 530000]
+],
 "a": "525.600",
 "n": "Bekannt aus dem Musical „Rent“."
 },
@@ -6071,6 +8645,12 @@
 "More than 500,000.",
 "A day has 1,440 minutes.",
 "Between 520,000 and 530,000."
+],
+"p": [100000, 2000000],
+"hb": [
+[500001, null],
+[null, null],
+[520000, 530000]
 ],
 "a": "525,600",
 "n": "Famous from the musical “Rent”."
@@ -6086,6 +8666,12 @@
 "Eine Stunde hat 3.600 Sekunden.",
 "Zwischen 85.000 und 90.000."
 ],
+"p": [10000, 500000],
+"hb": [
+[50001, null],
+[null, null],
+[85000, 90000]
+],
 "a": "86.400",
 "n": ""
 },
@@ -6100,6 +8686,12 @@
 "An hour has 3,600 seconds.",
 "Between 85,000 and 90,000."
 ],
+"p": [10000, 500000],
+"hb": [
+[50001, null],
+[null, null],
+[85000, 90000]
+],
 "a": "86,400",
 "n": ""
 },
@@ -6113,6 +8705,12 @@
 "Mehr als 1 €.",
 "2026 waren es noch 0,95 €.",
 "Zwischen 1,10 € und 1,20 €."
+],
+"p": [0.7, 2.5],
+"hb": [
+[1, null],
+[0.95, null],
+[1.1, 1.2]
 ],
 "a": "1,15 €",
 "n": "Die größte Portoerhöhung bisher.",
@@ -6129,6 +8727,12 @@
 "In 2026 it was €0.95.",
 "Between €1.10 and €1.20."
 ],
+"p": [0.7, 2.5],
+"hb": [
+[1, null],
+[0.95, null],
+[1.1, 1.2]
+],
 "a": "€1.15",
 "n": "The biggest postage increase so far.",
 "asOf": "2027-01"
@@ -6144,6 +8748,12 @@
 "Kohlenhydrate haben 4 kcal pro Gramm.",
 "Eine ungerade Zahl unter 12."
 ],
+"p": [2, 30],
+"hb": [
+[null, 19],
+[null, null],
+[null, 11]
+],
 "a": "9 kcal",
 "n": ""
 },
@@ -6157,6 +8767,12 @@
 "Less than 20 kcal.",
 "Carbohydrates have 4 kcal per gram.",
 "An odd number under 12."
+],
+"p": [2, 30],
+"hb": [
+[null, 19],
+[null, null],
+[null, 11]
 ],
 "a": "9 kcal",
 "n": ""
@@ -6172,6 +8788,12 @@
 "Die 2-Euro-Münze wiegt 8,5 g.",
 "Zwischen 7 und 8 g."
 ],
+"p": [2, 20],
+"hb": [
+[null, 10],
+[null, null],
+[7, 8]
+],
 "a": "7,5 g",
 "n": ""
 },
@@ -6185,6 +8807,12 @@
 "Less than 10 g.",
 "The 2-euro coin weighs 8.5 g.",
 "Between 7 and 8 g."
+],
+"p": [2, 20],
+"hb": [
+[null, 10],
+[null, null],
+[7, 8]
 ],
 "a": "7.5 g",
 "n": ""
@@ -6200,6 +8828,12 @@
 "Sie ist die größte Euro-Münze.",
 "Zwischen 25 und 26 mm."
 ],
+"p": [15, 40],
+"hb": [
+[20, null],
+[null, null],
+[25, 26]
+],
 "a": "25,75 mm",
 "n": ""
 },
@@ -6213,6 +8847,12 @@
 "More than 2 cm.",
 "It's the largest euro coin.",
 "Between 25 and 26 mm."
+],
+"p": [15, 40],
+"hb": [
+[20, null],
+[null, null],
+[25, 26]
 ],
 "a": "25.75 mm",
 "n": ""
@@ -6228,6 +8868,12 @@
 "Es ist 210 mm breit.",
 "Eine ungerade Zahl zwischen 290 und 300."
 ],
+"p": [150, 600],
+"hb": [
+[null, 300],
+[211, null],
+[290, 300]
+],
 "a": "297 mm",
 "n": ""
 },
@@ -6241,6 +8887,12 @@
 "Less than 30 cm.",
 "It's 210 mm wide.",
 "An odd number between 290 and 300."
+],
+"p": [150, 600],
+"hb": [
+[null, 300],
+[211, null],
+[290, 300]
 ],
 "a": "297 mm",
 "n": ""
@@ -6256,6 +8908,12 @@
 "Ein A4-Blatt ist ein Sechzehntel davon.",
 "Eine glatte Zahl."
 ],
+"p": [0.1, 10],
+"hb": [
+[null, 2],
+[null, null],
+[null, null]
+],
 "a": "1 m²",
 "n": "Alle DIN-Formate leiten sich davon ab."
 },
@@ -6269,6 +8927,12 @@
 "Less than 2 m².",
 "An A4 sheet is one sixteenth of it.",
 "A whole number."
+],
+"p": [0.1, 10],
+"hb": [
+[null, 2],
+[null, null],
+[null, null]
 ],
 "a": "1 m²",
 "n": "All A-series sizes derive from it."
@@ -6284,6 +8948,12 @@
 "Standardpapier wiegt 80 g pro Quadratmeter.",
 "Zwischen 4 und 6 g."
 ],
+"p": [1, 30],
+"hb": [
+[null, 10],
+[null, null],
+[4, 6]
+],
 "a": "rund 5 g",
 "n": ""
 },
@@ -6297,6 +8967,12 @@
 "Less than 10 g.",
 "Standard paper weighs 80 g per square metre.",
 "Between 4 and 6 g."
+],
+"p": [1, 30],
+"hb": [
+[null, 10],
+[null, null],
+[4, 6]
 ],
 "a": "about 5 g",
 "n": ""
@@ -6312,6 +8988,12 @@
 "Mindestens einen gibt es in jedem Jahr.",
 "Eine ungerade Zahl."
 ],
+"p": [1, 12],
+"hb": [
+[null, 4],
+[1, null],
+[null, null]
+],
 "a": "3",
 "n": ""
 },
@@ -6325,6 +9007,12 @@
 "Fewer than 5.",
 "Every year has at least one.",
 "An odd number."
+],
+"p": [1, 12],
+"hb": [
+[null, 4],
+[1, null],
+[null, null]
 ],
 "a": "3",
 "n": ""
@@ -6340,6 +9028,12 @@
 "Meistens sind es 52.",
 "Eine ungerade Zahl."
 ],
+"p": [48, 60],
+"hb": [
+[51, null],
+[52, null],
+[null, null]
+],
 "a": "53",
 "n": "Nach ISO-Zählung."
 },
@@ -6354,6 +9048,12 @@
 "Usually there are 52.",
 "An odd number."
 ],
+"p": [48, 60],
+"hb": [
+[51, null],
+[52, null],
+[null, null]
+],
 "a": "53",
 "n": "By ISO week numbering."
 },
@@ -6367,6 +9067,12 @@
 "Weniger als 15.",
 "Neujahr und der Tag der Deutschen Einheit gehören dazu.",
 "Eine ungerade Zahl zwischen 7 und 11."
+],
+"p": [4, 20],
+"hb": [
+[null, 14],
+[null, null],
+[7, 11]
 ],
 "a": "9",
 "n": "Dazu kommen Feiertage der Länder.",
@@ -6383,6 +9089,12 @@
 "New Year's Day and German Unity Day are among them.",
 "An odd number between 7 and 11."
 ],
+"p": [4, 20],
+"hb": [
+[null, 14],
+[null, null],
+[7, 11]
+],
 "a": "9",
 "n": "States add their own holidays.",
 "asOf": "2026-12"
@@ -6398,6 +9110,12 @@
 "Österreich hat die 43.",
 "Zwischen 45 und 50."
 ],
+"p": [1, 99],
+"hb": [
+[null, 49],
+[null, null],
+[45, 50]
+],
 "a": "+49",
 "n": ""
 },
@@ -6411,6 +9129,12 @@
 "Less than 50.",
 "Austria's is 43.",
 "Between 45 and 50."
+],
+"p": [1, 99],
+"hb": [
+[null, 49],
+[null, null],
+[45, 50]
 ],
 "a": "+49",
 "n": ""
@@ -6426,6 +9150,12 @@
 "Mathematiker berechneten es 2005 per Computer.",
 "Zwischen 900 Millionen und einer Milliarde."
 ],
+"p": [1000000, 10000000000],
+"hb": [
+[100000001, null],
+[null, null],
+[900000000, 1000000000]
+],
 "a": "915.103.765",
 "n": ""
 },
@@ -6439,6 +9169,12 @@
 "More than 100 million.",
 "Mathematicians computed it in 2005.",
 "Between 900 million and a billion."
+],
+"p": [1000000, 10000000000],
+"hb": [
+[100000001, null],
+[null, null],
+[900000000, 1000000000]
 ],
 "a": "915,103,765",
 "n": ""
@@ -6454,6 +9190,12 @@
 "Eine Dusche braucht etwa ein Drittel davon.",
 "Zwischen 120 und 180 Litern."
 ],
+"p": [40, 400],
+"hb": [
+[101, null],
+[null, null],
+[120, 180]
+],
 "a": "rund 150 Liter",
 "n": ""
 },
@@ -6468,6 +9210,12 @@
 "A shower uses about a third of that.",
 "Between 120 and 180 litres."
 ],
+"p": [40, 400],
+"hb": [
+[101, null],
+[null, null],
+[120, 180]
+],
 "a": "about 150 litres",
 "n": ""
 },
@@ -6481,6 +9229,12 @@
 "Mehr als 100 Liter.",
 "Etwa ein Viertel geht für die Toilettenspülung drauf.",
 "Zwischen 120 und 130 Litern."
+],
+"p": [30, 300],
+"hb": [
+[101, null],
+[null, null],
+[120, 130]
 ],
 "a": "rund 125 Liter",
 "n": "",
@@ -6497,6 +9251,12 @@
 "About a quarter goes on flushing the toilet.",
 "Between 120 and 130 litres."
 ],
+"p": [30, 300],
+"hb": [
+[101, null],
+[null, null],
+[120, 130]
+],
 "a": "about 125 litres",
 "n": "",
 "asOf": "2025-12"
@@ -6512,6 +9272,12 @@
 "In Cleveland, USA.",
 "Ein gerades Jahr zwischen 1910 und 1920."
 ],
+"p": [1890, 1940],
+"hb": [
+[1901, 2000],
+[null, null],
+[1910, 1920]
+],
 "a": "1914",
 "n": "Berlin folgte 1924 am Potsdamer Platz."
 },
@@ -6526,6 +9292,12 @@
 "In Cleveland, USA.",
 "An even year between 1910 and 1920."
 ],
+"p": [1890, 1940],
+"hb": [
+[1901, 2000],
+[null, null],
+[1910, 1920]
+],
 "a": "1914",
 "n": "Berlin followed in 1924 at Potsdamer Platz."
 },
@@ -6539,6 +9311,12 @@
 "Mehr als 10.000 km.",
 "Eines der dichtesten Netze der Welt.",
 "Zwischen 13.000 und 13.500 km."
+],
+"p": [5000, 30000],
+"hb": [
+[10001, null],
+[null, null],
+[13000, 13500]
 ],
 "a": "rund 13.200 km",
 "n": "",
@@ -6555,6 +9333,12 @@
 "One of the densest networks in the world.",
 "Between 13,000 and 13,500 km."
 ],
+"p": [5000, 30000],
+"hb": [
+[10001, null],
+[null, null],
+[13000, 13500]
+],
 "a": "about 13,200 km",
 "n": "",
 "asOf": "2025-01"
@@ -6569,6 +9353,12 @@
 "Mehr als 40 Millionen.",
 "Mehr als einer für jeden zweiten Einwohner.",
 "Zwischen 48 und 50 Millionen."
+],
+"p": [20, 80],
+"hb": [
+[41, null],
+[null, null],
+[48, 50]
 ],
 "a": "rund 49 Mio.",
 "n": "",
@@ -6585,6 +9375,12 @@
 "More than one for every second resident.",
 "Between 48 and 50 million."
 ],
+"p": [20, 80],
+"hb": [
+[41, null],
+[null, null],
+[48, 50]
+],
 "a": "about 49 million",
 "n": "",
 "asOf": "2025-01"
@@ -6600,6 +9396,12 @@
 "Sie ist 54 mm hoch.",
 "Zwischen 85 und 86 mm."
 ],
+"p": [50, 150],
+"hb": [
+[null, 100],
+[54, null],
+[85, 86]
+],
 "a": "85,6 mm",
 "n": "Der Personalausweis hat dasselbe Format."
 },
@@ -6613,6 +9415,12 @@
 "Less than 10 cm.",
 "It's 54 mm tall.",
 "Between 85 and 86 mm."
+],
+"p": [50, 150],
+"hb": [
+[null, 100],
+[54, null],
+[85, 86]
 ],
 "a": "85.6 mm",
 "n": "ID cards use the same size."
@@ -6628,6 +9436,12 @@
 "Nicht 20, wie viele vermuten.",
 "Eine ungerade Zahl zwischen 19 und 25."
 ],
+"p": [8, 40],
+"hb": [
+[16, null],
+[null, null],
+[19, 25]
+],
 "a": "21",
 "n": "Damit sitzt er am besten auf der Flasche."
 },
@@ -6641,6 +9455,12 @@
 "More than 15.",
 "Not 20, as many guess.",
 "An odd number between 19 and 25."
+],
+"p": [8, 40],
+"hb": [
+[16, null],
+[null, null],
+[19, 25]
 ],
 "a": "21",
 "n": "That number grips the bottle best."
@@ -6656,6 +9476,12 @@
 "Ein Espresso braucht etwa 7 g Kaffee.",
 "Zwischen 40 und 60."
 ],
+"p": [10, 150],
+"hb": [
+[21, null],
+[null, null],
+[40, 60]
+],
 "a": "rund 50",
 "n": ""
 },
@@ -6669,6 +9495,12 @@
 "More than 20.",
 "An espresso needs about 7 g of coffee.",
 "Between 40 and 60."
+],
+"p": [10, 150],
+"hb": [
+[21, null],
+[null, null],
+[40, 60]
 ],
 "a": "about 50",
 "n": ""
@@ -6684,6 +9516,12 @@
 "Zwischen 1990 und 1995.",
 "Ein ungerades Jahr."
 ],
+"p": [1970, 2005],
+"hb": [
+[1991, null],
+[1990, 1995],
+[null, null]
+],
 "a": "1993",
 "n": "Am 1. Juli."
 },
@@ -6698,6 +9536,12 @@
 "Between 1990 and 1995.",
 "An odd year."
 ],
+"p": [1970, 2005],
+"hb": [
+[1991, null],
+[1990, 1995],
+[null, null]
+],
 "a": "1993",
 "n": "On 1 July."
 },
@@ -6711,6 +9555,12 @@
 "Mehr als 1.000.",
 "Die deutsche Brotkultur ist immaterielles UNESCO-Kulturerbe.",
 "Zwischen 3.000 und 3.500."
+],
+"p": [300, 20000],
+"hb": [
+[1001, null],
+[null, null],
+[3000, 3500]
 ],
 "a": "über 3.000",
 "n": "",
@@ -6727,6 +9577,12 @@
 "German bread culture is UNESCO intangible cultural heritage.",
 "Between 3,000 and 3,500."
 ],
+"p": [300, 20000],
+"hb": [
+[1001, null],
+[null, null],
+[3000, 3500]
+],
 "a": "over 3,000",
 "n": "",
 "asOf": "2025-12"
@@ -6742,6 +9598,12 @@
 "Sie wurde in den 1720er-Jahren gebaut.",
 "Zwischen 130 und 140, ungerade."
 ],
+"p": [30, 500],
+"hb": [
+[101, null],
+[null, null],
+[130, 140]
+],
 "a": "135",
 "n": ""
 },
@@ -6755,6 +9617,12 @@
 "More than 100.",
 "They were built in the 1720s.",
 "Between 130 and 140, and odd."
+],
+"p": [30, 500],
+"hb": [
+[101, null],
+[null, null],
+[130, 140]
 ],
 "a": "135",
 "n": ""
@@ -6770,6 +9638,12 @@
 "Nach der Reichsgründung 1871.",
 "Zwischen 1884 und 1888."
 ],
+"p": [1850, 1930],
+"hb": [
+[1801, 1900],
+[1872, null],
+[1884, 1888]
+],
 "a": "1886",
 "n": "Gilt als Geburtsjahr des Automobils."
 },
@@ -6783,6 +9657,12 @@
 "In the 19th century.",
 "After German unification in 1871.",
 "Between 1884 and 1888."
+],
+"p": [1850, 1930],
+"hb": [
+[1801, 1900],
+[1872, null],
+[1884, 1888]
 ],
 "a": "1886",
 "n": "Seen as the birth of the automobile."
@@ -6798,6 +9678,12 @@
 "Der Motor hatte weniger als 1 PS.",
 "Zwischen 14 und 18 km/h."
 ],
+"p": [5, 80],
+"hb": [
+[null, 29],
+[null, null],
+[14, 18]
+],
 "a": "16 km/h",
 "n": ""
 },
@@ -6811,6 +9697,12 @@
 "Slower than 30 km/h.",
 "The engine had less than 1 hp.",
 "Between 14 and 18 km/h."
+],
+"p": [5, 80],
+"hb": [
+[null, 29],
+[null, null],
+[14, 18]
 ],
 "a": "16 km/h",
 "n": ""
@@ -6826,6 +9718,12 @@
 "In Berlin.",
 "Ein ungerades Jahr zwischen 1937 und 1945."
 ],
+"p": [1920, 1960],
+"hb": [
+[1939, 1945],
+[null, null],
+[1937, 1945]
+],
 "a": "1941",
 "n": ""
 },
@@ -6839,6 +9737,12 @@
 "During the Second World War.",
 "In Berlin.",
 "An odd year between 1937 and 1945."
+],
+"p": [1920, 1960],
+"hb": [
+[1939, 1945],
+[null, null],
+[1937, 1945]
 ],
 "a": "1941",
 "n": ""
@@ -6854,6 +9758,12 @@
 "Vor 1995.",
 "Ein ungerades Jahr."
 ],
+"p": [1980, 2005],
+"hb": [
+[1990, null],
+[null, 1994],
+[null, null]
+],
 "a": "1991",
 "n": "Erstellt von Tim Berners-Lee am CERN."
 },
@@ -6867,6 +9777,12 @@
 "After the fall of the Berlin Wall.",
 "Before 1995.",
 "An odd year."
+],
+"p": [1980, 2005],
+"hb": [
+[1990, null],
+[null, 1994],
+[null, null]
 ],
 "a": "1991",
 "n": "Created by Tim Berners-Lee at CERN."
@@ -6882,6 +9798,12 @@
 "Vor dem Start von Wikipedia (2001).",
 "Ein gerades Jahr."
 ],
+"p": [1980, 2010],
+"hb": [
+[1901, 2000],
+[null, 2000],
+[null, null]
+],
 "a": "1998",
 "n": "In einer Garage in Kalifornien."
 },
@@ -6895,6 +9817,12 @@
 "In the 20th century.",
 "Before Wikipedia launched (2001).",
 "An even year."
+],
+"p": [1980, 2010],
+"hb": [
+[1901, 2000],
+[null, 2000],
+[null, null]
 ],
 "a": "1998",
 "n": "In a garage in California."
@@ -6910,6 +9838,12 @@
 "Ihr Absender führte das @-Zeichen ein.",
 "Ein ungerades Jahr zwischen 1968 und 1974."
 ],
+"p": [1950, 1985],
+"hb": [
+[null, 1979],
+[null, null],
+[1968, 1974]
+],
 "a": "1971",
 "n": "Ray Tomlinson im ARPANET."
 },
@@ -6923,6 +9857,12 @@
 "Before 1980.",
 "Its sender introduced the @ sign.",
 "An odd year between 1968 and 1974."
+],
+"p": [1950, 1985],
+"hb": [
+[null, 1979],
+[null, null],
+[1968, 1974]
 ],
 "a": "1971",
 "n": "Ray Tomlinson on ARPANET."
@@ -6938,6 +9878,12 @@
 "Mit Ziffernblock.",
 "Eine ungerade Zahl zwischen 100 und 110."
 ],
+"p": [60, 150],
+"hb": [
+[101, null],
+[null, null],
+[100, 110]
+],
 "a": "105",
 "n": "Die US-Variante hat eine Taste weniger."
 },
@@ -6951,6 +9897,12 @@
 "More than 100.",
 "Including the number pad.",
 "An odd number between 100 and 110."
+],
+"p": [60, 150],
+"hb": [
+[101, null],
+[null, null],
+[100, 110]
 ],
 "a": "105",
 "n": "The US layout has one key fewer."
@@ -6966,6 +9918,12 @@
 "Eine Adresse besteht aus 32 Bit.",
 "Zwischen 4 und 4,5 Milliarden."
 ],
+"p": [0.5, 50],
+"hb": [
+[1, null],
+[null, null],
+[4, 4.5]
+],
 "a": "rund 4,3 Mrd.",
 "n": "Genau 2³², deshalb wurde IPv6 nötig."
 },
@@ -6979,6 +9937,12 @@
 "More than a billion.",
 "An address is 32 bits long.",
 "Between 4 and 4.5 billion."
+],
+"p": [0.5, 50],
+"hb": [
+[1, null],
+[null, null],
+[4, 4.5]
 ],
 "a": "about 4.3 billion",
 "n": "Exactly 2³², which is why IPv6 was needed."
@@ -6994,6 +9958,12 @@
 "Eine SMS hat 160 Zeichen.",
 "Die Zahl ist durch 20 teilbar."
 ],
+"p": [50, 500],
+"hb": [
+[null, 199],
+[null, null],
+[null, null]
+],
 "a": "140",
 "n": "2017 wurde auf 280 verdoppelt."
 },
@@ -7007,6 +9977,12 @@
 "Fewer than 200.",
 "A text message has 160 characters.",
 "The number is divisible by 20."
+],
+"p": [50, 500],
+"hb": [
+[null, 199],
+[null, null],
+[null, null]
 ],
 "a": "140",
 "n": "Doubled to 280 in 2017."
@@ -7022,6 +9998,12 @@
 "Er misst 1.920 × 1.080 Pixel.",
 "Zwischen 2 und 2,1 Millionen."
 ],
+"p": [500000, 10000000],
+"hb": [
+[1000001, null],
+[2073600, 2073600],
+[2000000, 2100000]
+],
 "a": "2.073.600",
 "n": ""
 },
@@ -7035,6 +10017,12 @@
 "More than a million.",
 "It measures 1,920 × 1,080 pixels.",
 "Between 2 and 2.1 million."
+],
+"p": [500000, 10000000],
+"hb": [
+[1000001, null],
+[2073600, 2073600],
+[2000000, 2100000]
 ],
 "a": "2,073,600",
 "n": ""
@@ -7050,6 +10038,12 @@
 "Er hatte 2.048 Speicherwörter.",
 "Zwischen 2 und 8 KB."
 ],
+"p": [0.5, 1000],
+"hb": [
+[null, 99],
+[null, null],
+[2, 8]
+],
 "a": "rund 4 KB",
 "n": "Ein heutiges Smartphone hat millionenfach mehr."
 },
@@ -7063,6 +10057,12 @@
 "Less than 100 KB.",
 "It had 2,048 memory words.",
 "Between 2 and 8 KB."
+],
+"p": [0.5, 1000],
+"hb": [
+[null, 99],
+[null, null],
+[2, 8]
 ],
 "a": "about 4 KB",
 "n": "A modern smartphone has millions of times more."
@@ -7078,6 +10078,12 @@
 "Es kam 1983 auf den Markt.",
 "Zwischen 750 und 850 g."
 ],
+"p": [100, 3000],
+"hb": [
+[501, null],
+[null, null],
+[750, 850]
+],
 "a": "rund 800 g",
 "n": "Spitzname: „Knochen“."
 },
@@ -7091,6 +10097,12 @@
 "More than 500 g.",
 "It went on sale in 1983.",
 "Between 750 and 850 g."
+],
+"p": [100, 3000],
+"hb": [
+[501, null],
+[null, null],
+[750, 850]
 ],
 "a": "about 800 g",
 "n": "Nicknamed “the brick”."
@@ -7106,6 +10118,12 @@
 "Es heißt „Me at the zoo“.",
 "Ein ungerades Jahr."
 ],
+"p": [1998, 2015],
+"hb": [
+[2001, 2026],
+[null, null],
+[null, null]
+],
 "a": "2005",
 "n": ""
 },
@@ -7119,6 +10137,12 @@
 "In the 21st century.",
 "It's called “Me at the zoo”.",
 "An odd year."
+],
+"p": [1998, 2015],
+"hb": [
+[2001, 2026],
+[null, null],
+[null, null]
 ],
 "a": "2005",
 "n": ""
@@ -7134,6 +10158,12 @@
 "Der Rekord liegt bei 406,9 km/h (1988).",
 "Eine runde Zahl."
 ],
+"p": [120, 450],
+"hb": [
+[251, null],
+[null, 406],
+[null, null]
+],
 "a": "300 km/h",
 "n": "Zum Beispiel zwischen Köln und Frankfurt."
 },
@@ -7148,6 +10178,12 @@
 "The record is 406.9 km/h (1988).",
 "A round number."
 ],
+"p": [120, 450],
+"hb": [
+[251, null],
+[null, 406],
+[null, null]
+],
 "a": "300 km/h",
 "n": "For example between Cologne and Frankfurt."
 },
@@ -7161,6 +10197,12 @@
 "Schneller als 500 km/h.",
 "Aufgestellt 2007 in Frankreich.",
 "Zwischen 570 und 580 km/h."
+],
+"p": [300, 700],
+"hb": [
+[500, null],
+[null, null],
+[570, 580]
 ],
 "a": "574,8 km/h",
 "n": "Ein umgebauter TGV.",
@@ -7177,6 +10219,12 @@
 "Set in France in 2007.",
 "Between 570 and 580 km/h."
 ],
+"p": [300, 700],
+"hb": [
+[500, null],
+[null, null],
+[570, 580]
+],
 "a": "574.8 km/h",
 "n": "A modified TGV.",
 "asOf": "2026-12"
@@ -7192,6 +10240,12 @@
 "Gut doppelte Schallgeschwindigkeit.",
 "Zwischen 2.100 und 2.250 km/h."
 ],
+"p": [800, 4000],
+"hb": [
+[1501, null],
+[null, null],
+[2100, 2250]
+],
 "a": "rund 2.180 km/h",
 "n": "Außer Dienst seit 2003."
 },
@@ -7205,6 +10259,12 @@
 "Faster than 1,500 km/h.",
 "Just over twice the speed of sound.",
 "Between 2,100 and 2,250 km/h."
+],
+"p": [800, 4000],
+"hb": [
+[1501, null],
+[null, null],
+[2100, 2250]
 ],
 "a": "about 2,180 km/h",
 "n": "Retired in 2003."
@@ -7220,6 +10280,12 @@
 "Airlines bauen meist rund 500 Sitze ein.",
 "Eine ungerade Zahl zwischen 850 und 860."
 ],
+"p": [300, 1500],
+"hb": [
+[501, null],
+[450, null],
+[850, 860]
+],
 "a": "853",
 "n": ""
 },
@@ -7233,6 +10299,12 @@
 "More than 500.",
 "Airlines usually fit about 500 seats.",
 "An odd number between 850 and 860."
+],
+"p": [300, 1500],
+"hb": [
+[501, null],
+[450, null],
+[850, 860]
 ],
 "a": "853",
 "n": ""
@@ -7248,6 +10320,12 @@
 "Ihr Spitzname ist „Jumbo-Jet“.",
 "Ein ungerades Jahr zwischen 1965 und 1971."
 ],
+"p": [1950, 1985],
+"hb": [
+[1960, 1969],
+[null, null],
+[1965, 1971]
+],
 "a": "1969",
 "n": "Im selben Jahr wie die Mondlandung."
 },
@@ -7261,6 +10339,12 @@
 "In the 1960s.",
 "It's nicknamed the “Jumbo Jet”.",
 "An odd year between 1965 and 1971."
+],
+"p": [1950, 1985],
+"hb": [
+[1960, 1969],
+[null, null],
+[1965, 1971]
 ],
 "a": "1969",
 "n": "The same year as the Moon landing."
@@ -7276,6 +10360,12 @@
 "Sie flogen dabei 37 m weit.",
 "Eine gerade Zahl zwischen 10 und 16."
 ],
+"p": [3, 120],
+"hb": [
+[null, 59],
+[null, null],
+[10, 16]
+],
 "a": "12 Sekunden",
 "n": "Am 17. Dezember 1903."
 },
@@ -7289,6 +10379,12 @@
 "Less than a minute.",
 "They covered 37 m.",
 "An even number between 10 and 16."
+],
+"p": [3, 120],
+"hb": [
+[null, 59],
+[null, null],
+[10, 16]
 ],
 "a": "12 seconds",
 "n": "On 17 December 1903."
@@ -7304,6 +10400,12 @@
 "Nach der Reichsgründung 1871.",
 "Ein gerades Jahr zwischen 1871 und 1879."
 ],
+"p": [1840, 1920],
+"hb": [
+[1801, 1900],
+[1872, null],
+[1871, 1879]
+],
 "a": "1876",
 "n": ""
 },
@@ -7317,6 +10419,12 @@
 "In the 19th century.",
 "After German unification in 1871.",
 "An even year between 1871 and 1879."
+],
+"p": [1840, 1920],
+"hb": [
+[1801, 1900],
+[1872, null],
+[1871, 1879]
 ],
 "a": "1876",
 "n": ""
@@ -7332,6 +10440,12 @@
 "Nach dem Telefonpatent (1876).",
 "Ein ungerades Jahr."
 ],
+"p": [1840, 1920],
+"hb": [
+[1801, 1900],
+[1877, null],
+[null, null]
+],
 "a": "1879",
 "n": ""
 },
@@ -7345,6 +10459,12 @@
 "In the 19th century.",
 "After the telephone patent (1876).",
 "An odd year."
+],
+"p": [1840, 1920],
+"hb": [
+[1801, 1900],
+[1877, null],
+[null, null]
 ],
 "a": "1879",
 "n": ""
@@ -7360,6 +10480,12 @@
 "Der Startknopf wurde auf der Funkausstellung in Berlin gedrückt.",
 "Ein ungerades Jahr."
 ],
+"p": [1950, 1985],
+"hb": [
+[1960, 1969],
+[null, null],
+[null, null]
+],
 "a": "1967",
 "n": "Willy Brandt drückte den Knopf."
 },
@@ -7373,6 +10499,12 @@
 "In the 1960s.",
 "It was launched at the Berlin radio exhibition.",
 "An odd year."
+],
+"p": [1950, 1985],
+"hb": [
+[1960, 1969],
+[null, null],
+[null, null]
 ],
 "a": "1967",
 "n": "Willy Brandt pressed the button."
@@ -7388,6 +10520,12 @@
 "Das Limit steht seit 2009 im Code.",
 "Eine ungerade Zahl zwischen 19 und 23."
 ],
+"p": [5, 500],
+"hb": [
+[11, null],
+[null, null],
+[19, 23]
+],
 "a": "21 Mio.",
 "n": ""
 },
@@ -7402,6 +10540,12 @@
 "The limit has been in the code since 2009.",
 "An odd number between 19 and 23."
 ],
+"p": [5, 500],
+"hb": [
+[11, null],
+[null, null],
+[19, 23]
+],
 "a": "21 million",
 "n": ""
 },
@@ -7415,6 +10559,12 @@
 "Mehr als 4 Milliarden.",
 "Rund drei Viertel der Menschheit.",
 "Zwischen 5,5 und 6,5 Milliarden."
+],
+"p": [2, 8],
+"hb": [
+[5, null],
+[null, null],
+[5.5, 6.5]
 ],
 "a": "rund 6 Mrd.",
 "n": "Schätzung der ITU.",
@@ -7431,6 +10581,12 @@
 "About three quarters of humanity.",
 "Between 5.5 and 6.5 billion."
 ],
+"p": [2, 8],
+"hb": [
+[5, null],
+[null, null],
+[5.5, 6.5]
+],
 "a": "about 6 billion",
 "n": "ITU estimate.",
 "asOf": "2025-11"
@@ -7446,6 +10602,12 @@
 "Martin Cooper von Motorola rief die Konkurrenz an.",
 "Ein ungerades Jahr."
 ],
+"p": [1960, 1995],
+"hb": [
+[1970, 1979],
+[null, null],
+[null, null]
+],
 "a": "1973",
 "n": "In New York."
 },
@@ -7459,6 +10621,12 @@
 "In the 1970s.",
 "Martin Cooper of Motorola called a rival company.",
 "An odd year."
+],
+"p": [1960, 1995],
+"hb": [
+[1970, 1979],
+[null, null],
+[null, null]
 ],
 "a": "1973",
 "n": "In New York."
@@ -7474,6 +10642,12 @@
 "Das reicht für 80 Minuten Musik.",
 "Ein Vielfaches von 100 zwischen 600 und 800."
 ],
+"p": [100, 3000],
+"hb": [
+[null, 999],
+[null, null],
+[600, 800]
+],
 "a": "700 MB",
 "n": ""
 },
@@ -7487,6 +10661,12 @@
 "Less than 1 GB.",
 "That's enough for 80 minutes of music.",
 "A multiple of 100 between 600 and 800."
+],
+"p": [100, 3000],
+"hb": [
+[null, 999],
+[null, null],
+[600, 800]
 ],
 "a": "700 MB",
 "n": ""
@@ -7502,6 +10682,12 @@
 "Heute noch als Speichern-Symbol bekannt.",
 "Zwischen 1,4 und 1,5 MB."
 ],
+"p": [0.2, 10],
+"hb": [
+[null, 2],
+[null, null],
+[1.4, 1.5]
+],
 "a": "1,44 MB",
 "n": ""
 },
@@ -7515,6 +10701,12 @@
 "Less than 2 MB.",
 "Still known today as the save icon.",
 "Between 1.4 and 1.5 MB."
+],
+"p": [0.2, 10],
+"hb": [
+[null, 2],
+[null, null],
+[1.4, 1.5]
 ],
 "a": "1.44 MB",
 "n": ""
@@ -7530,6 +10722,12 @@
 "Zwischen 1760 und 1770.",
 "Ein ungerades Jahr."
 ],
+"p": [1700, 1850],
+"hb": [
+[1701, 1800],
+[1760, 1770],
+[null, null]
+],
 "a": "1769",
 "n": ""
 },
@@ -7543,6 +10741,12 @@
 "In the 18th century.",
 "Between 1760 and 1770.",
 "An odd year."
+],
+"p": [1700, 1850],
+"hb": [
+[1701, 1800],
+[1760, 1770],
+[null, null]
 ],
 "a": "1769",
 "n": ""
@@ -7558,6 +10762,12 @@
 "Die Lok hieß „Adler“.",
 "Ein ungerades Jahr zwischen 1830 und 1840."
 ],
+"p": [1800, 1880],
+"hb": [
+[1801, 1900],
+[null, null],
+[1830, 1840]
+],
 "a": "1835",
 "n": "Von Nürnberg nach Fürth."
 },
@@ -7571,6 +10781,12 @@
 "In the 19th century.",
 "The locomotive was called “Adler”.",
 "An odd year between 1830 and 1840."
+],
+"p": [1800, 1880],
+"hb": [
+[1801, 1900],
+[null, null],
+[1830, 1840]
 ],
 "a": "1835",
 "n": "From Nuremberg to Fürth."
@@ -7586,6 +10802,12 @@
 "Sie hieß Ludwigsbahn.",
 "Zwischen 5 und 7 km."
 ],
+"p": [1, 40],
+"hb": [
+[null, 9],
+[null, null],
+[5, 7]
+],
 "a": "rund 6 km",
 "n": ""
 },
@@ -7599,6 +10821,12 @@
 "Less than 10 km.",
 "It was called the Ludwigsbahn.",
 "Between 5 and 7 km."
+],
+"p": [1, 40],
+"hb": [
+[null, 9],
+[null, null],
+[5, 7]
 ],
 "a": "about 6 km",
 "n": ""
@@ -7614,6 +10842,12 @@
 "Ein Tag hat 86.400 Sekunden.",
 "Zwischen 600.000 und 610.000."
 ],
+"p": [100000, 3000000],
+"hb": [
+[500001, null],
+[null, null],
+[600000, 610000]
+],
 "a": "604.800",
 "n": ""
 },
@@ -7627,6 +10861,12 @@
 "More than 500,000.",
 "A day has 86,400 seconds.",
 "Between 600,000 and 610,000."
+],
+"p": [100000, 3000000],
+"hb": [
+[500001, null],
+[null, null],
+[600000, 610000]
 ],
 "a": "604,800",
 "n": ""
@@ -7642,6 +10882,12 @@
 "Ein Tag hat 86.400 Sekunden.",
 "Zwischen 11 und 12 Tagen."
 ],
+"p": [1, 100],
+"hb": [
+[null, 30],
+[null, null],
+[11, 12]
+],
 "a": "rund 11,6 Tage",
 "n": ""
 },
@@ -7655,6 +10901,12 @@
 "Less than a month.",
 "A day has 86,400 seconds.",
 "Between 11 and 12 days."
+],
+"p": [1, 100],
+"hb": [
+[null, 30],
+[null, null],
+[11, 12]
 ],
 "a": "about 11.6 days",
 "n": ""
@@ -7670,6 +10922,12 @@
 "Ein Jahr hat rund 31,5 Millionen Sekunden.",
 "Zwischen 31 und 32 Jahren."
 ],
+"p": [5, 100],
+"hb": [
+[20, null],
+[31, 32.5],
+[31, 32]
+],
 "a": "rund 31,7 Jahre",
 "n": ""
 },
@@ -7683,6 +10941,12 @@
 "Older than 20 years.",
 "A year has about 31.5 million seconds.",
 "Between 31 and 32 years."
+],
+"p": [5, 100],
+"hb": [
+[20, null],
+[31, 32.5],
+[31, 32]
 ],
 "a": "about 31.7 years",
 "n": ""
@@ -7698,6 +10962,12 @@
 "Ein Espresso hat etwa 60–80 mg.",
 "Zwischen 80 und 100 mg."
 ],
+"p": [20, 300],
+"hb": [
+[null, 200],
+[null, null],
+[80, 100]
+],
 "a": "rund 90 mg",
 "n": "Je nach Stärke deutlich mehr oder weniger."
 },
@@ -7711,6 +10981,12 @@
 "Less than 200 mg.",
 "An espresso has about 60–80 mg.",
 "Between 80 and 100 mg."
+],
+"p": [20, 300],
+"hb": [
+[null, 200],
+[null, null],
+[80, 100]
 ],
 "a": "about 90 mg",
 "n": "Varies a lot with strength."
@@ -7726,6 +11002,12 @@
 "Größe L beginnt bei 63 g.",
 "Zwischen 50 und 65 g."
 ],
+"p": [30, 100],
+"hb": [
+[null, 100],
+[null, 63],
+[50, 65]
+],
 "a": "53–63 g",
 "n": ""
 },
@@ -7739,6 +11021,12 @@
 "Less than 100 g.",
 "Large starts at 63 g.",
 "Between 50 and 65 g."
+],
+"p": [30, 100],
+"hb": [
+[null, 100],
+[null, 63],
+[50, 65]
 ],
 "a": "53–63 g",
 "n": ""
@@ -7754,6 +11042,12 @@
 "Ein Stück Würfelzucker wiegt etwa 3 g.",
 "Zwischen 10 und 14."
 ],
+"p": [2, 40],
+"hb": [
+[6, null],
+[null, null],
+[10, 14]
+],
 "a": "rund 12",
 "n": "Rund 35 g Zucker."
 },
@@ -7767,6 +11061,12 @@
 "More than 5.",
 "A sugar cube weighs about 3 g.",
 "Between 10 and 14."
+],
+"p": [2, 40],
+"hb": [
+[6, null],
+[null, null],
+[10, 14]
 ],
 "a": "about 12",
 "n": "About 35 g of sugar."
@@ -7782,6 +11082,12 @@
 "Er besteht aus Fünf- und Sechsecken.",
 "Eine gerade Zahl zwischen 28 und 36."
 ],
+"p": [10, 100],
+"hb": [
+[21, null],
+[null, null],
+[28, 36]
+],
 "a": "32",
 "n": "12 Fünfecke und 20 Sechsecke."
 },
@@ -7795,6 +11101,12 @@
 "More than 20.",
 "It's made of pentagons and hexagons.",
 "An even number between 28 and 36."
+],
+"p": [10, 100],
+"hb": [
+[21, null],
+[null, null],
+[28, 36]
 ],
 "a": "32",
 "n": "12 pentagons and 20 hexagons."
@@ -7810,6 +11122,12 @@
 "Das Maß ist 4,25 Zoll.",
 "Zwischen 105 und 110 mm."
 ],
+"p": [50, 200],
+"hb": [
+[null, 149],
+[null, null],
+[105, 110]
+],
 "a": "108 mm",
 "n": ""
 },
@@ -7823,6 +11141,12 @@
 "Less than 15 cm.",
 "It's 4.25 inches.",
 "Between 105 and 110 mm."
+],
+"p": [50, 200],
+"hb": [
+[null, 149],
+[null, null],
+[105, 110]
 ],
 "a": "108 mm",
 "n": ""
@@ -7838,6 +11162,12 @@
 "Vor dem Ersten Weltkrieg.",
 "Ein ungerades Jahr zwischen 1901 und 1909."
 ],
+"p": [1850, 1950],
+"hb": [
+[1901, 2000],
+[null, 1913],
+[1901, 1909]
+],
 "a": "1903",
 "n": ""
 },
@@ -7851,6 +11181,12 @@
 "In the 20th century.",
 "Before the First World War.",
 "An odd year between 1901 and 1909."
+],
+"p": [1850, 1950],
+"hb": [
+[1901, 2000],
+[null, 1913],
+[1901, 1909]
 ],
 "a": "1903",
 "n": ""
@@ -7866,6 +11202,12 @@
 "Es ist 2 m hoch.",
 "Eine ganze Zahl."
 ],
+"p": [1, 8],
+"hb": [
+[null, 4],
+[null, null],
+[null, null]
+],
 "a": "3 m",
 "n": ""
 },
@@ -7879,6 +11221,12 @@
 "Less than 5 m.",
 "It's 2 m high.",
 "A whole number."
+],
+"p": [1, 8],
+"hb": [
+[null, 4],
+[null, null],
+[null, null]
 ],
 "a": "3 m",
 "n": ""
@@ -7894,6 +11242,12 @@
 "Bei den Frauen sind es 2,24 m.",
 "Zwischen 2,40 und 2,45 m."
 ],
+"p": [1.5, 3],
+"hb": [
+[2, null],
+[null, null],
+[2.4, 2.45]
+],
 "a": "2,43 m",
 "n": ""
 },
@@ -7907,6 +11261,12 @@
 "More than 2 m.",
 "For women it's 2.24 m.",
 "Between 2.40 and 2.45 m."
+],
+"p": [1.5, 3],
+"hb": [
+[2, null],
+[null, null],
+[2.4, 2.45]
 ],
 "a": "2.43 m",
 "n": ""
@@ -7922,6 +11282,12 @@
 "In Wien.",
 "Ein ungerades Jahr zwischen 1785 und 1795."
 ],
+"p": [1700, 1850],
+"hb": [
+[1701, 1800],
+[null, null],
+[1785, 1795]
+],
 "a": "1791",
 "n": "Im Todesjahr Mozarts."
 },
@@ -7935,6 +11301,12 @@
 "In the 18th century.",
 "In Vienna.",
 "An odd year between 1785 and 1795."
+],
+"p": [1700, 1850],
+"hb": [
+[1701, 1800],
+[null, null],
+[1785, 1795]
 ],
 "a": "1791",
 "n": "The year Mozart died."
@@ -7950,6 +11322,12 @@
 "Es hat 19 Linien in jede Richtung.",
 "Zwischen 350 und 370."
 ],
+"p": [100, 500],
+"hb": [
+[301, null],
+[null, null],
+[350, 370]
+],
 "a": "361",
 "n": ""
 },
@@ -7963,6 +11341,12 @@
 "More than 300.",
 "It has 19 lines in each direction.",
 "Between 350 and 370."
+],
+"p": [100, 500],
+"hb": [
+[301, null],
+[null, null],
+[350, 370]
 ],
 "a": "361",
 "n": ""
@@ -7978,6 +11362,12 @@
 "Es gibt vier Farben.",
 "Eine gerade Zahl zwischen 100 und 110."
 ],
+"p": [40, 200],
+"hb": [
+[101, null],
+[null, null],
+[100, 110]
+],
 "a": "108",
 "n": ""
 },
@@ -7991,6 +11381,12 @@
 "More than 100.",
 "There are four colours.",
 "An even number between 100 and 110."
+],
+"p": [40, 200],
+"hb": [
+[101, null],
+[null, null],
+[100, 110]
 ],
 "a": "108",
 "n": ""
@@ -8006,6 +11402,12 @@
 "Nur eine davon ist Nationalhymne.",
 "Eine ungerade Zahl."
 ],
+"p": [1, 10],
+"hb": [
+[null, 4],
+[null, null],
+[null, null]
+],
 "a": "3",
 "n": "Gesungen wird die dritte Strophe."
 },
@@ -8019,6 +11421,12 @@
 "Fewer than 5.",
 "Only one of them is the national anthem.",
 "An odd number."
+],
+"p": [1, 10],
+"hb": [
+[null, 4],
+[null, null],
+[null, null]
 ],
 "a": "3",
 "n": "The third verse is sung."
@@ -8034,6 +11442,12 @@
 "Größer als Deutschland (rund 357.600 km²).",
 "Zwischen 360.000 und 380.000 km²."
 ],
+"p": [50000, 1000000],
+"hb": [
+[null, null],
+[357601, null],
+[360000, 380000]
+],
 "a": "rund 371.000 km²",
 "n": ""
 },
@@ -8047,6 +11461,12 @@
 "It's the largest lake in the world.",
 "Larger than Germany (about 357,600 km²).",
 "Between 360,000 and 380,000 km²."
+],
+"p": [50000, 1000000],
+"hb": [
+[null, null],
+[357601, null],
+[360000, 380000]
 ],
 "a": "about 371,000 km²",
 "n": ""
@@ -8062,6 +11482,12 @@
 "Es ist der größte Inselstaat der Welt.",
 "Zwischen 16.000 und 18.000."
 ],
+"p": [1000, 50000],
+"hb": [
+[10001, null],
+[null, null],
+[16000, 18000]
+],
 "a": "rund 17.000",
 "n": "Je nach Zählung schwankt die Zahl."
 },
@@ -8075,6 +11501,12 @@
 "More than 10,000.",
 "It's the largest island country in the world.",
 "Between 16,000 and 18,000."
+],
+"p": [1000, 50000],
+"hb": [
+[10001, null],
+[null, null],
+[16000, 18000]
 ],
 "a": "about 17,000",
 "n": "The number varies with how they're counted."
@@ -8090,6 +11522,12 @@
 "Er liegt in Argentinien.",
 "Zwischen 6.940 und 6.980 m, Quersumme 22."
 ],
+"p": [3000, 9000],
+"hb": [
+[6900, 7000],
+[null, null],
+[6940, 6980]
+],
 "a": "6.961 m",
 "n": ""
 },
@@ -8103,6 +11541,12 @@
 "Between 6,900 and 7,000 m.",
 "It's in Argentina.",
 "Between 6,940 and 6,980 m, digits add up to 22."
+],
+"p": [3000, 9000],
+"hb": [
+[6900, 7000],
+[null, null],
+[6940, 6980]
 ],
 "a": "6,961 m",
 "n": ""
@@ -8118,6 +11562,12 @@
 "Sie entspringt in Tschechien.",
 "Zwischen 1.090 und 1.100 km."
 ],
+"p": [200, 3000],
+"hb": [
+[1001, null],
+[null, null],
+[1090, 1100]
+],
 "a": "1.094 km",
 "n": ""
 },
@@ -8131,6 +11581,12 @@
 "More than 1,000 km.",
 "Its source is in the Czech Republic.",
 "Between 1,090 and 1,100 km."
+],
+"p": [200, 3000],
+"hb": [
+[1001, null],
+[null, null],
+[1090, 1100]
 ],
 "a": "1,094 km",
 "n": ""
@@ -8146,6 +11602,12 @@
 "Eröffnet 1937.",
 "Zwischen 1.250 und 1.300 m, endet auf 0."
 ],
+"p": [200, 3000],
+"hb": [
+[1001, null],
+[null, null],
+[1250, 1300]
+],
 "a": "1.280 m",
 "n": "Bei der Eröffnung die längste der Welt."
 },
@@ -8159,6 +11621,12 @@
 "More than 1,000 m.",
 "Opened in 1937.",
 "Between 1,250 and 1,300 m, ending in 0."
+],
+"p": [200, 3000],
+"hb": [
+[1001, null],
+[null, null],
+[1250, 1300]
 ],
 "a": "1,280 m",
 "n": "The longest in the world when it opened."
@@ -8174,6 +11642,12 @@
 "Gegründet 1949.",
 "Eine ungerade Zahl zwischen 38 und 44."
 ],
+"p": [20, 80],
+"hb": [
+[31, null],
+[null, null],
+[38, 44]
+],
 "a": "41 Jahre",
 "n": "Bis zur Wiedervereinigung 1990."
 },
@@ -8188,6 +11662,12 @@
 "Founded in 1949.",
 "An odd number between 38 and 44."
 ],
+"p": [20, 80],
+"hb": [
+[31, null],
+[null, null],
+[38, 44]
+],
 "a": "41 years",
 "n": "Until reunification in 1990."
 },
@@ -8201,6 +11681,12 @@
 "Mehr als 200.",
 "Er ist seit 2025 im Amt.",
 "Zwischen 260 und 270."
+],
+"p": [200, 330],
+"hb": [
+[201, null],
+[null, null],
+[260, 270]
 ],
 "a": "der 267.",
 "n": "Nach offizieller Zählung des Vatikans.",
@@ -8217,6 +11703,12 @@
 "He has been in office since 2025.",
 "Between 260 and 270."
 ],
+"p": [200, 330],
+"hb": [
+[201, null],
+[null, null],
+[260, 270]
+],
 "a": "the 267th",
 "n": "By the Vatican's official count.",
 "asOf": "2026-12"
@@ -8232,6 +11724,12 @@
 "Vor der Französischen Revolution.",
 "Zwischen 1774 und 1778."
 ],
+"p": [1700, 1800],
+"hb": [
+[1701, 1800],
+[null, 1788],
+[1774, 1778]
+],
 "a": "1776",
 "n": "Am 4. Juli."
 },
@@ -8245,6 +11743,12 @@
 "In the 18th century.",
 "Before the French Revolution.",
 "Between 1774 and 1778."
+],
+"p": [1700, 1800],
+"hb": [
+[1701, 1800],
+[null, 1788],
+[1774, 1778]
 ],
 "a": "1776",
 "n": "On 4 July."
@@ -8260,6 +11764,12 @@
 "Baubeginn war 1248.",
 "Eine gerade Zahl zwischen 630 und 640."
 ],
+"p": [200, 1000],
+"hb": [
+[501, null],
+[null, null],
+[630, 640]
+],
 "a": "632 Jahre",
 "n": "Fast 300 Jahre ruhte der Bau."
 },
@@ -8273,6 +11783,12 @@
 "More than 500 years.",
 "Construction began in 1248.",
 "An even number between 630 and 640."
+],
+"p": [200, 1000],
+"hb": [
+[501, null],
+[null, null],
+[630, 640]
 ],
 "a": "632 years",
 "n": "Work stopped for almost 300 years."
@@ -8288,6 +11804,12 @@
 "Länger als ein Mensch.",
 "Zwischen 10 und 12 Monaten."
 ],
+"p": [3, 24],
+"hb": [
+[null, 11],
+[null, null],
+[10, 12]
+],
 "a": "rund 11 Monate",
 "n": ""
 },
@@ -8301,6 +11823,12 @@
 "Less than a year.",
 "Longer than a human.",
 "Between 10 and 12 months."
+],
+"p": [3, 24],
+"hb": [
+[null, 11],
+[null, null],
+[10, 12]
 ],
 "a": "about 11 months",
 "n": ""
@@ -8316,6 +11844,12 @@
 "Jeder Stachel wird etwa ein Jahr alt.",
 "Zwischen 6.000 und 8.000."
 ],
+"p": [500, 30000],
+"hb": [
+[1001, null],
+[null, null],
+[6000, 8000]
+],
 "a": "rund 7.000",
 "n": ""
 },
@@ -8329,6 +11863,12 @@
 "More than 1,000.",
 "Each spine lasts about a year.",
 "Between 6,000 and 8,000."
+],
+"p": [500, 30000],
+"hb": [
+[1001, null],
+[null, null],
+[6000, 8000]
 ],
 "a": "about 7,000",
 "n": ""
@@ -8344,6 +11884,12 @@
 "Es wiegt weniger als 1 Gramm.",
 "Zwischen 1 und 3 cm."
 ],
+"p": [0.3, 15],
+"hb": [
+[null, 9],
+[null, null],
+[1, 3]
+],
 "a": "rund 2 cm",
 "n": "Danach krabbelt es selbst in den Beutel."
 },
@@ -8357,6 +11903,12 @@
 "Smaller than 10 cm.",
 "It weighs less than 1 gram.",
 "Between 1 and 3 cm."
+],
+"p": [0.3, 15],
+"hb": [
+[null, 9],
+[null, null],
+[1, 3]
 ],
 "a": "about 2 cm",
 "n": "It then crawls into the pouch by itself."
@@ -8372,6 +11924,12 @@
 "Zusammen wiegen sie mehr als sie selbst.",
 "Zwischen 1.500 und 2.500."
 ],
+"p": [100, 10000],
+"hb": [
+[501, null],
+[null, null],
+[1500, 2500]
+],
 "a": "bis zu 2.000",
 "n": ""
 },
@@ -8385,6 +11943,12 @@
 "More than 500.",
 "Together they weigh more than she does.",
 "Between 1,500 and 2,500."
+],
+"p": [100, 10000],
+"hb": [
+[501, null],
+[null, null],
+[1500, 2500]
 ],
 "a": "up to 2,000",
 "n": ""
@@ -8400,6 +11964,12 @@
 "Trotzdem passt sie in den Zellkern.",
 "Zwischen 1,8 und 2,2 m."
 ],
+"p": [0.1, 50],
+"hb": [
+[1, null],
+[null, null],
+[1.8, 2.2]
+],
 "a": "rund 2 m",
 "n": ""
 },
@@ -8413,6 +11983,12 @@
 "Longer than 1 m.",
 "Yet it fits inside the nucleus.",
 "Between 1.8 and 2.2 m."
+],
+"p": [0.1, 50],
+"hb": [
+[1, null],
+[null, null],
+[1.8, 2.2]
 ],
 "a": "about 2 m",
 "n": ""
@@ -8428,6 +12004,12 @@
 "Der Gefrierpunkt liegt bei 32 °F.",
 "Eine gerade Zahl zwischen 205 und 215."
 ],
+"p": [100, 400],
+"hb": [
+[201, null],
+[33, null],
+[205, 215]
+],
 "a": "212 °F",
 "n": ""
 },
@@ -8441,6 +12023,12 @@
 "More than 200 °F.",
 "Its freezing point is 32 °F.",
 "An even number between 205 and 215."
+],
+"p": [100, 400],
+"hb": [
+[201, null],
+[33, null],
+[205, 215]
 ],
 "a": "212 °F",
 "n": ""
@@ -8456,6 +12044,12 @@
 "Pro ruhigem Atemzug sind es etwa 0,5 Liter.",
 "Zwischen 5 und 7 Litern."
 ],
+"p": [1, 20],
+"hb": [
+[null, 9],
+[0.5, null],
+[5, 7]
+],
 "a": "rund 6 Liter",
 "n": ""
 },
@@ -8469,6 +12063,12 @@
 "Less than 10 litres.",
 "A calm breath is about 0.5 litres.",
 "Between 5 and 7 litres."
+],
+"p": [1, 20],
+"hb": [
+[null, 9],
+[0.5, null],
+[5, 7]
 ],
 "a": "about 6 litres",
 "n": ""
