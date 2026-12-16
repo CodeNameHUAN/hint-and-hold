@@ -108,7 +108,7 @@ const sfx=(()=>{
  function init(){
   if(!AC)return false;
   try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){} /* iPhone: auch bei Lautlos-Schalter hörbar, die Schalter in der App entscheiden */
-  if(!ctx){ctx=new AC();
+  if(!ctx){try{ctx=new AC()}catch(e){return false} /* kein Audio möglich: stumm weiterspielen */
    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5000;lp.connect(ctx.destination); /* nimmt allen Tönen die Schärfe */
    out=ctx.createGain();out.gain.value=.3;out.connect(lp);
    mus=ctx.createGain();mus.gain.value=0;mus.connect(lp);
