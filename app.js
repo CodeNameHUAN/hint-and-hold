@@ -495,7 +495,7 @@ function finishHand(){
 }
 function foldWin(){
  const w=H.inHand.find(live);H.note=t("foldWin")(pName(w));
- for(let i=0;i<4;i++)$("s"+i).classList.add("open");haptic.answer();finishHand();
+ for(let i=0;i<4;i++)flipSlot($("s"+i));haptic.answer();finishHand();
 }
 function showdown(){open(3);haptic.answer();finishHand()}
 
@@ -608,9 +608,15 @@ function toPlay(){
  renderPlay();
  if(room&&!H.order.length)afterGuesses(); /* Raum ohne Mensch am Gastgeber-Handy: gleich zu den Schätzungen der anderen Handys */
 }
+const BK='<svg class="bk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 6l6 6-6 6-6-6Z" fill="currentColor" opacity=".55"/></svg>'; /* Kartenrückseite: kleine Raute, selbst gezeichnet */
+function flipSlot(s){ /* Tipp aufdecken: .open setzt den Endstand, .flipping spielt einmal Drehung und Glanz ab (nur für frisch aufgedeckte Karten) */
+ if(!s||s.classList.contains("open"))return false;
+ s.classList.add("open");
+ if(!document.hidden){clearTimeout(s._ft);s.classList.add("flipping");s._ft=setTimeout(()=>s.classList.remove("flipping"),1000)}
+ return true}
 function buildSlots(q){
- $("slots").innerHTML=q.h.map((h,i)=>`<div class="slot" id="s${i}"><div class="flip"><div class="face back"><span>${t("hint")} ${i+1}</span></div><div class="face front card"><span class="pip">${["♥","♦","♣"][i]}</span><div class="label">${t("hint")} ${i+1}</div><div class="t">${esc(h)}</div></div></div></div>`).join("")+
-  `<div class="slot answer" id="s3"><div class="flip"><div class="face back"><span>${t("answer")}</span></div><div class="face front card"><span class="pip">★</span><div class="label">${t("answer")}</div><div class="big">${esc(q.a)}</div>${q.n?`<div class="note">${esc(q.n)}</div>`:""}</div></div></div>`;
+ $("slots").innerHTML=q.h.map((h,i)=>`<div class="slot" id="s${i}"><div class="flip"><div class="face back" aria-hidden="true">${BK}<span>${t("hint")} ${i+1}</span></div><div class="face front card"><span class="pip">${["♥","♦","♣"][i]}</span><div class="label">${t("hint")} ${i+1}</div><div class="t">${esc(h)}</div></div></div></div>`).join("")+
+  `<div class="slot answer" id="s3"><div class="flip"><div class="face back" aria-hidden="true">${BK}<span>${t("answer")}</span></div><div class="face front card"><span class="pip">★</span><div class="label">${t("answer")}</div><div class="big">${esc(q.a)}</div>${q.n?`<div class="note">${esc(q.n)}</div>`:""}</div></div></div>`;
 }
 function guessHand(){const p=H.order[H.gi];if(H.gi===0){toGuess();return} /* wer das Handy gerade hält, schätzt zuerst (der Knopf nach der letzten Frage nennt ihn) */handScreen(p,t("guessText"),t("iAm")(pName(p)),t("guessOf")(H.gi+1,H.order.length))}
 function toGuess(){
@@ -629,7 +635,7 @@ function submitGuess(){
  if(H.gi<H.order.length){guessHand();return}
  show("play");afterGuesses();
 }
-function open(i){const s=$("s"+i);s.classList.add("open");popSlot(s);setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"center"}),120)}
+function open(i){const s=$("s"+i);flipSlot(s);popSlot(s);setTimeout(()=>s.scrollIntoView({behavior:"smooth",block:"center"}),120)}
 function endGame(){
  stopTimer();awake.off();if(!(room&&room.host&&room.conn===false))cashOut();started=false;show("end");
  endView();bar("",t("newGame"));
@@ -1152,12 +1158,13 @@ function onPub(P){
  if(inHand&&myGuess.h!==H.id&&(H.stage==="intro"||H.stage==="wait")){
   if(screen!=="guess"||guessHid!==H.id){guessHid=H.id;toGuessRemote(P)}
   return}
- if(lastHid!==H.id){lastHid=H.id;show("play");buildSlots(P.q);$("qText").textContent=P.q.q;$("result").classList.add("hidden")}
+ let rebuilt=false; /* frisch gebaut (Neuladen, Wiederbeitreten): schon offene Tipps ohne Drehung zeigen */
+ if(lastHid!==H.id){lastHid=H.id;rebuilt=true;show("play");buildSlots(P.q);$("qText").textContent=P.q.q;$("result").classList.add("hidden")}
  else if(screen!=="play")show("play");
  $("qCount").innerHTML=esc(t("qCount")(P.qi+1,P.qn)).replace(/(\d+)/g,"<b>$1</b>");
  arr(P.open).forEach(i=>{const s=$("s"+i);if(s&&!s.classList.contains("open")){
   if(i<3)s.querySelector(".t").textContent=P.q.h[i];else{s.querySelector(".big").textContent=P.q.a;if(P.q.n)s.querySelector(".big").insertAdjacentHTML("afterend",`<div class="note">${esc(P.q.n)}</div>`)}
-  s.classList.add("open");popSlot(s);haptic.reveal()}});
+  if(rebuilt)s.classList.add("open");else flipSlot(s);popSlot(s);haptic.reveal()}});
  renderTable();
  if(H.stage==="done")renderResult();else $("result").classList.add("hidden");
  if(H.stage==="bet"&&H.turn===me){
