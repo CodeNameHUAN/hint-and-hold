@@ -11,7 +11,7 @@ const T={
  en:{intro:"Poker without cards: everyone types a secret guess into the phone, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.",
   playersLabel:"Players in seating order (at least 2)",addBot:"Add a bot",lv:["","Rookie","Regular","Pro"],botThinks:n=>`${n} is thinking…`,needHuman:"Add at least one human player",next:"Next question",namePh:"Enter a name",add:"Add",rules:"Rules",
   rulesList:["Everyone starts with the same stack of play chips. They have no real value and can't be bought.","The question is on everyone's screen. Then the phone goes round: everyone types their guess in secret.","Two players post the small and big blind automatically; the seats move on with every question.","Betting round, then hint 1. Betting round, hint 2. Betting round, hint 3. Final betting round. As soon as everyone has acted, the app reveals the next hint by itself.","On your turn: fold, call (or check) or raise. The app keeps track of who has to act.","Showdown: the closest guess among the players still in wins the pot, ties split it. Out of chips means out of the game.","Bots play along on their own: rookies guess roughly, pros quite accurately, and every bot bluffs now and then.","The game ends when one player has all the chips, no human has chips left, the chosen number of rounds is played, or the questions run out. One round is one question.","Several phones: open a room, the others join with the code. Everyone types their guess and bets on their own phone, the host phone does the counting and reveals the hints.","In a room every turn has a time limit (30 s if the timer is off). When it runs out, the app checks for you, or folds if you would have to pay.","Before the game you can pick question categories (default: all). In a room the host chooses and the others see the choice."],
-  langLabel:"Language",soundLabel:"Sound",musicLabel:"Jazz music",on:"On",timerLabel:"Timer per turn",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
+  langLabel:"Language",soundLabel:"Sound",musicLabel:"Jazz music",musicVolLabel:"Music volume",on:"On",timerLabel:"Timer per turn",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
   playMoney:"Play money only. No real money, nothing to buy, nothing to win.",question:"The question",
   endTitle:"Game over",endText:"Final standings:",skip:"Skip question",menu:"Edit players",
   start:"Start game",resume:"Resume game",newGame:"New game",need2:"Add at least 2 players",qCount:(i,n)=>n?`Round ${i}/${n}`:`Round ${i}`,roundsLabel:"Rounds",roundsShow:n=>n?`Rounds: ${n}`:"Rounds: no limit",catsLabel:"Question categories",catAll:"All",cats:{geography:"Geography",history:"History",science:"Science",nature:"Nature",tech:"Tech",sports:"Sports",culture:"Culture",everyday:"Everyday"},catCount:n=>`${n} questions in this selection`,catFew:n=>`Only ${n} questions in this selection: the game ends after ${n} rounds.`,roomCats:s=>`Categories: ${s}`,tie:n=>`Tie: ${n}`,
@@ -52,7 +52,7 @@ const T={
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
   rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Die Frage steht für alle sichtbar auf dem Bildschirm. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Zwei Spieler zahlen automatisch Small und Big Blind, die Plätze wandern mit jeder Frage weiter.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde. Sobald alle gehandelt haben, deckt die App den nächsten Tipp automatisch auf.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat, die gewählte Rundenzahl gespielt ist oder die Fragen ausgehen. Eine Runde ist eine Frage.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy rechnet und deckt die Tipps auf.","Im Raum hat jeder Zug ein Zeitlimit (30 s, wenn der Timer aus ist). Läuft es ab, schiebt die App für dich, oder steigt aus, wenn du zahlen müsstest.","Vor dem Spiel kannst du Fragenkategorien wählen (Standard: alle). Im Raum wählt der Gastgeber, die anderen sehen die Auswahl."],
-  langLabel:"Sprache",soundLabel:"Ton",musicLabel:"Jazz-Musik",on:"An",timerLabel:"Timer pro Zug",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
+  langLabel:"Sprache",soundLabel:"Ton",musicLabel:"Jazz-Musik",musicVolLabel:"Musik-Lautstärke",on:"An",timerLabel:"Timer pro Zug",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
   playMoney:"Nur Spielgeld. Kein echtes Geld, nichts zu kaufen, nichts zu gewinnen.",question:"Die Frage",
   endTitle:"Spiel vorbei",endText:"Endstand:",skip:"Frage überspringen",menu:"Spieler bearbeiten",
   start:"Spiel starten",resume:"Weiterspielen",newGame:"Neues Spiel",need2:"Mindestens 2 Spieler eintragen",qCount:(i,n)=>n?`Runde ${i}/${n}`:`Runde ${i}`,roundsLabel:"Runden",roundsShow:n=>n?`Runden: ${n}`:"Runden: unbegrenzt",catsLabel:"Fragenkategorien",catAll:"Alle",cats:{geography:"Geografie",history:"Geschichte",science:"Wissenschaft",nature:"Natur",tech:"Technik",sports:"Sport",culture:"Kultur",everyday:"Alltag"},catCount:n=>`${n} Fragen in dieser Auswahl`,catFew:n=>`Nur ${n} Fragen in dieser Auswahl: Das Spiel endet nach ${n} Runden.`,roomCats:s=>`Kategorien: ${s}`,tie:n=>`Gleichstand: ${n}`,
@@ -103,9 +103,10 @@ const haptic={
 };
 /* ---------- Sounds und Musik (Web Audio, alles im Gerät erzeugt, keine Dateien, keine Lizenzen) ---------- */
 const flag=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:!!v}catch(e){return d}};
-let soundOn=flag("hhc-sound",true),musicOn=flag("hhc-music",true);
+const vol01=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return typeof v==="number"&&v>=0&&v<=1?v:d}catch(e){return d}}; /* Zahl 0–1 aus dem Speicher, sonst Standard */
+let soundOn=flag("hhc-sound",true),musicOn=flag("hhc-music",true),musicVol=vol01("hhc-musicvol",1); /* musicVol: nur die Musik-Lautstärke, 1 = wie bisher */
 const sfx=(()=>{
- let ctx=null,noise=null,out=null,mus=null;
+ let ctx=null,noise=null,out=null,mus=null,musV=null,lastClick=-1;
  const AC=window.AudioContext||window.webkitAudioContext;
  function init(){
   if(!AC)return false;
@@ -113,7 +114,8 @@ const sfx=(()=>{
   if(!ctx){try{ctx=new AC()}catch(e){return false} /* kein Audio möglich: stumm weiterspielen */
    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5000;lp.connect(ctx.destination); /* nimmt allen Tönen die Schärfe */
    out=ctx.createGain();out.gain.value=.3;out.connect(lp);
-   mus=ctx.createGain();mus.gain.value=0;mus.connect(lp);
+   musV=ctx.createGain();musV.gain.value=musicVol*musicVol;musV.connect(lp); /* eigener Regler nur für die Musik; quadratisch klingt gleichmäßiger */
+   mus=ctx.createGain();mus.gain.value=0;mus.connect(musV);
    noise=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   if(ctx.state!=="running")ctx.resume().catch(()=>{});
   return true;
@@ -150,7 +152,9 @@ const sfx=(()=>{
   allin(v){if(!ok())return;v=v||1;const t0=now();for(let i=0;i<6;i++)clack(t0+i*.055+Math.random()*.015,(.9-i*.1)*v);tone(110,t0,.4,"sine",.18*v,80)},
   fold(v){if(!ok())return;hiss(now(),.25,"lowpass",1400,.18*(v||1),400,.7)},
   flip(){if(!ok())return;const t0=now();hiss(t0,.14,"bandpass",1200,.2,2400,.8);tone(1040,t0+.06,.2,"sine",.04,1560)}, /* Aufdecken: Kartenwisch plus kleines Glöckchen */
-  click(){if(!ok())return;tone(1250,now(),.03,"triangle",.05,950)}, /* normaler Knopf: sehr leises Klicken */
+  click(){if(!ok())return;const T=ctx.currentTime;if(T-lastClick<.09)return;lastClick=T; /* bei sehr schnellen Klicks nicht stapeln */
+   const j=1+(Math.random()-.5)*.2,v=.75+Math.random()*.25,t0=now(); /* kleine Zufallsschwankung in Tonhöhe und Lautstärke */
+   tone(230*j,t0,.06,"sine",.019*v,150*j);hiss(t0,.03,"lowpass",800*j,.016*v,0,.7)}, /* normaler Knopf: dumpfes Tippen auf Filz, tief, leise, unter 80 ms */
   answer(){if(!ok())return;const t0=now();tone(523,t0,.7,"sine",.12);tone(784,t0+.1,.8,"sine",.09)},
   win(){if(!ok())return;const t0=now()+.12;[392,494,587,784].forEach((f,i)=>tone(f,t0+i*.13,1-i*.1,"sine",.11));tone(1568,t0+.52,.35,"sine",.04)}, /* Gewinn-Jingle, knapp 1,2 s */
   turn(){if(!ok())return;const t0=now();tone(660,t0,.6,"sine",.12);tone(990,t0+.18,.8,"sine",.08)},
@@ -191,6 +195,7 @@ const sfx=(()=>{
   };
  })();
  s.music=()=>{if(musicOn){if(init())music.sync()}else if(ctx)music.sync()};
+ s.musicVol=()=>{if(ctx)musV.gain.setTargetAtTime(musicVol*musicVol,ctx.currentTime,.05)}; /* wirkt sofort, nur auf die Musik */
  /* Jeder Knopf klickt sehr leise. Die Zugknöpfe (Aussteigen, Mitgehen, Bestätigen) bekommen ihren Klang aus dem Tischzustand (soundDiff);
     ein Gast-Handy hört den erst nach der Antwort des Gastgebers, dort klickt der Knopf sofort. Stumm (hhc-sound) schaltet alles ab; ein blockierter AudioContext schadet nicht. */
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;
@@ -354,8 +359,9 @@ function applyLang(){
  document.querySelectorAll("[data-i18n-al]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.i18nAl)));
  $("rulesList").innerHTML=[...t("rulesList"),t("bankRule")(),t("kickRule")].map(r=>`<li>${esc(r)}</li>`).join("");
  $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());renderCoins();renderPacks();renderCats();
- seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("roundsSeg",String(rounds));seg("chipsSeg",String(startChips));seg("soundSeg",soundOn?"1":"0");seg("musicSeg",musicOn?"1":"0");
+ seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("roundsSeg",String(rounds));seg("chipsSeg",String(startChips));seg("soundSeg",soundOn?"1":"0");seg("musicSeg",musicOn?"1":"0");syncVol();
 }
+function syncVol(){const r=$("musicVol");r.value=Math.round(musicVol*100);r.disabled=!musicOn;$("musicVolOut").textContent=Math.round(musicVol*100)+" %";$("musicVolBox").classList.toggle("dim",!musicOn)} /* Regler nur aktiv, wenn die Musik an ist */
 function seg(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
 
 /* ---------- Timer pro Zug ----------
@@ -774,7 +780,10 @@ $("langSeg").addEventListener("click",e=>{
 });
 $("musicSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- musicOn=b.dataset.v==="1";store("hhc-music",musicOn);seg("musicSeg",musicOn?"1":"0");sfx.music();
+ musicOn=b.dataset.v==="1";store("hhc-music",musicOn);seg("musicSeg",musicOn?"1":"0");syncVol();sfx.music();
+});
+$("musicVol").addEventListener("input",e=>{
+ musicVol=Math.max(0,Math.min(1,(+e.target.value||0)/100));store("hhc-musicvol",musicVol);syncVol();sfx.music();sfx.musicVol();
 });
 $("soundSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
