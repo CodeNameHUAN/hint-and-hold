@@ -165,8 +165,22 @@ button:disabled{opacity:.4;cursor:default}
 .avb{flex:none;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;background:transparent;border-radius:50%;margin-left:-8px;font-style:normal}
 button.avb .av{width:36px;height:36px}
 .avpick{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:16px}
+.adwin{position:fixed;inset:0;z-index:31;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:16px}
+.adwin .avbox{text-align:center}.adwin p{margin:0;color:var(--card);font-size:15px;line-height:1.4}.adwin small{color:var(--soft);font-size:13px}
+.adscr{width:min(100%,220px);height:auto;justify-self:center}
+.adbar{height:10px;border-radius:5px;background:rgba(247,241,227,.15);overflow:hidden}.adbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s linear}
+.adleft{font-weight:800;color:var(--gold);min-height:1.4em}.adwin.fin .adscr path{fill:#f7f1e3}.adwin.fin small{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.adbar i{transition:none}}
+.fbwrap{text-align:right;margin-top:2px}.fbbtn{font-size:13px;color:var(--soft)}.fbbtn:disabled{text-decoration:none;opacity:.85}.fbbtn:disabled::before{content:"✓ "}
+.fbwin{position:fixed;inset:0;z-index:32;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:16px;overflow:auto}
+.fbwin .avbox{max-height:100%;overflow:auto;text-align:left}.fbwin .seg{justify-content:flex-start}.fbwin .seg button{flex:1 1 0;min-height:44px}
+.fbwin label,.fbwin .fbwhy{font-weight:600;font-size:15px}.fbwin textarea{width:100%;box-sizing:border-box;resize:none;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid rgba(247,241,227,.35);background:rgba(0,0,0,.2);color:var(--card)}
+.fbwin textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fbwin small{color:var(--soft);font-size:13px}.fbmeta{display:flex;justify-content:space-between;gap:8px}.fbmsg{margin:0;min-height:1.3em;color:var(--gold);font-size:14px}
+.fbrow{display:flex;gap:8px}.fbrow button{flex:1;min-height:48px}
 .avbox{background:var(--rail);border-radius:18px;padding:16px;width:min(100%,360px);display:grid;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .avbox .label{color:var(--gold);margin:0}
+.coins .ghost:disabled{color:var(--soft);text-decoration:none;opacity:.85}
 .avgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .avgrid button{min-height:56px;padding:0;display:grid;place-items:center;background:rgba(247,241,227,.1);border-radius:12px}
 .avgrid .av{width:42px;height:42px}
@@ -316,7 +330,7 @@ button.avb .av{width:36px;height:36px}
       <div class="opt"><span id="chipsLabel">Starting chips</span><div class="seg" id="chipsSeg"><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button></div></div>
     </div>
     <p class="money" data-i18n="playMoney">Play money only.</p>
-    <p class="money" style="opacity:.6">Version 14</p>
+    <p class="money" style="opacity:.6">Version 15</p>
   </section>
 
   <section id="hand" class="hand hidden">
@@ -392,6 +406,30 @@ button.avb .av{width:36px;height:36px}
     <div class="avgrid" id="avGrid"></div>
     <div class="avcols" id="avCols"></div>
     <button class="main" id="avDone" type="button" data-i18n="done">Done</button>
+  </div>
+</div>
+<div class="adwin hidden" id="adWin" role="dialog" aria-modal="true" aria-labelledby="adTitle" aria-describedby="adText">
+  <div class="avbox">
+    <div class="label" id="adTitle" data-i18n="adTitle">Video placeholder</div>
+    <svg class="adscr" viewBox="0 0 120 68" aria-hidden="true"><rect x="2" y="2" width="116" height="64" rx="8" fill="#0a4229" stroke="#e8b84a" stroke-width="2" stroke-dasharray="6 4"/><path d="M50 22l26 12-26 12z" fill="#e8b84a"/></svg>
+    <p id="adText" data-i18n="adText">A short ad video will play here later. This is only a placeholder: nothing is loaded and nothing is sent.</p>
+    <div class="adbar" aria-hidden="true"><i id="adFill"></i></div>
+    <div class="adleft" id="adLeft" aria-hidden="true"></div>
+    <small id="adNote" data-i18n="adNote">Close early and you get nothing.</small>
+    <button class="main" id="adClose" type="button">Close</button>
+    <div class="tutsr" id="adLive" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div class="fbwin hidden" id="fbWin" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+  <div class="avbox">
+    <div class="label" id="fbTitle" data-i18n="fbTitle">Report this question</div>
+    <div class="fbwhy" id="fbWhy" data-i18n="fbWhy">What is wrong with it?</div>
+    <div class="seg" id="fbReasons" role="group" aria-labelledby="fbWhy"></div>
+    <label for="fbText" data-i18n="fbTxt">Your suggestion (optional)</label>
+    <textarea id="fbText" rows="3" maxlength="300" autocomplete="off"></textarea>
+    <div class="fbmeta"><small data-i18n="fbInfo">Please do not write any personal data.</small><small id="fbCnt"></small></div>
+    <p class="fbmsg" id="fbMsg" role="status" aria-live="polite"></p>
+    <div class="fbrow"><button class="ghost" id="fbCancel" type="button" data-i18n="fbCancel">Cancel</button><button class="main" id="fbSend" type="button" data-i18n="fbSend">Send</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
