@@ -501,25 +501,47 @@ function showdown(){open(3);haptic.answer();finishHand()}
 
 /* ---------- Bots ---------- */
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
-const SIG=[0,.55,.3,.13]; /* Streuung der Schätzung je Stufe (log-normal) */
-function botGuess(lv,q){
- const a=parseAnswer(q);if(!a)return null;
- const truth=a.lo===a.hi?a.lo:(a.lo+a.hi)/2;
- let g=truth*Math.exp(gauss()*SIG[lv]*(1+.3*((q.difficulty||2)-1)));
- if(Number.isInteger(truth)&&Math.abs(truth)>=1)g=Math.round(g);
- else{const d=Math.max(0,2-Math.floor(Math.log10(Math.abs(g)||1)));g=Math.round(g*10**d)/10**d}
- return Math.max(0,g);
+const NOWY=new Date().getFullYear();
+const isYearQ=(q,a)=>a.lo===a.hi&&Number.isInteger(a.lo)&&((!a.unit&&/^(In welchem Jahr|Welches Jahr|Wann|In which year|Which year|What year|When)/i.test(q.q))||/Chr\./.test(a.unit));
+/* botRange: erlaubter Bereich [L,U] aus p (vor jedem Tipp) und den ersten k Tipp-Bereichen hb (null = offen), als Betrag wie die Eingabe.
+   lg = logarithmisch rechnen (Spanne über das 20-Fache). Fehlen p/hb (künftige Pakete): enger Rückfall um die Antwort
+   (Jahre ±15, sonst Faktor 1,5), nie unter 0, Jahre nie in der Zukunft. */
+function botRange(q,k,a){
+ a=a||parseAnswer(q);if(!a)return null;
+ let L,U;
+ if(Array.isArray(q.p)&&q.p.length===2){[L,U]=q.p;(Array.isArray(q.hb)?q.hb:[]).slice(0,k).forEach(h=>{if(!h)return;if(h[0]!=null)L=Math.max(L,h[0]);if(h[1]!=null)U=Math.min(U,h[1])})}
+ else if(isYearQ(q,a)){L=a.lo-15;U=/Chr\./.test(a.unit)?a.hi+15:Math.min(NOWY,a.hi+15)}
+ else{L=a.lo/1.5;U=Math.max(a.hi*1.5,a.hi+1)}
+ L=Math.max(0,L);if(!(L<=U)){L=a.lo;U=a.hi} /* Bewusst einfach: widersprüchliche Daten (fängt tools/check-ranges.mjs) = nur die Antwort */
+ return{L,U,lg:L>0&&U/L>20};
 }
-const SURE0=[0,.2,.14,.07]; /* ab welchem relativen Fehler sich ein Bot unsicher fühlt: Profi merkt kleine Fehler, Anfänger kaum */
+const bSc=(R,x)=>R.lg?Math.log(Math.max(x,1e-9)):x,bInv=(R,y)=>R.lg?Math.exp(y):y;
+const SIG=[0,.8,.18,.07]; /* Streuung der Schätzung je Stufe als Anteil der Breite von [L,U] */
+function botGuess(lv,q){ /* schätzt zu Beginn der Hand, passt aber zu allen drei Tipps: nur innerhalb [L,U] */
+ const a=parseAnswer(q),R=a&&botRange(q,3,a);if(!R)return null;
+ const x0=bSc(R,R.L),x1=bSc(R,R.U),xt=bSc(R,Math.min(R.U,Math.max(R.L,(a.lo+a.hi)/2))),s=SIG[lv]*(1+.15*((q.difficulty||2)-1))*(x1-x0);
+ let y=xt;for(let n=0;n<30;n++){y=xt+gauss()*s;if(y>=x0&&y<=x1)break}
+ const g=bInv(R,Math.min(x1,Math.max(x0,y))),dec=v=>{const s=String(v),i=s.indexOf(".");return i<0?0:Math.min(6,s.length-i-1)};
+ /* runden: Jahre und Anzahlen ganz (große Zahlen auf 3 Stellen), sonst so fein wie die Antwort; was dadurch aus [L,U] fiele, feiner */
+ const steps=Number.isInteger(a.lo)&&Number.isInteger(a.hi)?[g>=1e4?10**(Math.floor(Math.log10(g))-2):1,1]:[10**-Math.max(dec(a.lo),dec(a.hi)),1e-3,1e-6];
+ for(const st of steps){const r=+(Math.round(g/st)*st).toFixed(6);if(r>=R.L&&r<=R.U)return r}
+ return g;
+}
+function botErr(g,R,a){ /* bereichsbezogener Fehler: Abstand zur Antwort geteilt durch die Breite von [L,U] (0 = getroffen, 1 = ganze Breite daneben) */
+ if(g==null||!R||!a)return 1;
+ const y=bSc(R,g),lo=bSc(R,a.lo),hi=bSc(R,a.hi),d=y<lo?lo-y:y>hi?y-hi:0,w=bSc(R,R.U)-bSc(R,R.L);
+ return w>0?d/w:d>0?1:0;
+}
+const SURE0=[0,.2,.14,.07]; /* ab welchem bereichsbezogenen Fehler sich ein Bot unsicher fühlt: Profi merkt kleine Fehler, Anfänger kaum */
 function botStrength(i){ /* Wie gut fühlt sich der Bot? Je mehr Tipps offen, desto genauer weiß er es.
  sure = Sicherheit bei der eigenen Schätzung (steuert Aussteigen), win = Gewinnchance gegen alle Gegner (steuert Erhöhen) */
  const k=i+"-"+phase;if(H.botP[k]!=null)return H.botP[k];
- const lv=players[i].b,a=H.ans,truth=Math.max(Math.abs((a.lo+a.hi)/2),1e-9);
- const e=dist(H.guess[i])/truth;
+ const lv=players[i].b,q=Q[order[qi]],a=H.ans;
+ const e=botErr(H.guess[i],q&&botRange(q,3,a),a); /* früher Fehler relativ zur Antwort: bei Jahreszahlen fühlte sich jeder Bot sicher */
  const felt=e*Math.exp(gauss()*[.9,.6,.35,.15][phase]*(lv===1?1.4:1));
  const wob=(Math.random()-.5)*.4,f=x=>{const s=1/(1+Math.pow(felt/x,1.4));return lv===1?Math.min(1,Math.max(0,s+wob)):s};
  const opp=H.inHand.filter(x=>live(x)&&x!==i).length;
- return H.botP[k]={sure:f(SURE0[lv]),win:Math.pow(f(.12),.6*Math.max(1,opp))};
+ return H.botP[k]={sure:f(SURE0[lv]),win:Math.pow(f(.06),.6*Math.max(1,opp))};
 }
 let botTimer=null;
 function botTurn(){
@@ -528,12 +550,13 @@ function botTurn(){
 }
 function botAct(i){
  const lv=players[i].b,{sure,win:p}=botStrength(i),toCall=H.cur-H.bet[i],st=G.stack[i],pt=pot();
- const bluff=Math.random()<[0,.04,.06,phase>0&&sure<.5?.13:.09][lv]; /* Profi blufft gezielt, wenn er sich unsicher fühlt */
+ const bluff=Math.random()<[0,.03,.06,phase>0&&sure<.5?.18:.1][lv]; /* Profi blufft gezielt, wenn er sich unsicher fühlt */
  const{min,max}=raiseBounds();
  const raiseAmt=f=>{const x=H.cur+Math.max(H.minR,Math.round(pt*f/BB())*BB());return Math.max(min,Math.min(max,x))};
  const canRaise=st>toCall;
- if(canRaise&&(p>.72||bluff)&&Math.random()<(lv===3?.8:.65)){act("raise",raiseAmt(p>.9&&Math.random()<.3?1.5:.5+Math.random()*.5));return}
- if(toCall<=0){if(canRaise&&p>.5&&Math.random()<.35){act("raise",raiseAmt(.5));return}act("call");return}
+ /* Erhöhen: Bluff immer, sonst bei guter Lage mit Wahrscheinlichkeit je Stufe; Werte per tools/bot-sim.mjs eingestellt (Mittel macht Druck, Profi dosiert) */
+ if(canRaise&&(bluff||p>.72&&Math.random()<[0,.5,.5,.35][lv])){act("raise",raiseAmt(p>.9&&Math.random()<.3?1.5:.5+Math.random()*.5));return}
+ if(toCall<=0){if(canRaise&&p>.5&&Math.random()<[0,.2,.3,.2][lv]){act("raise",raiseAmt(.5));return}act("call");return}
  /* Aussteigen: vor dem ersten Tipp weiß ein Bot nichts, da zählt nur der Einsatz im Verhältnis zum Stack.
     Ab Tipp 1 steigt die Neigung mit jedem Tipp und mit der Unsicherheit; Anfänger geht meist mit, Profi steigt gezielt aus. */
  const risk=toCall/st,odds=toCall/(pt+toCall);

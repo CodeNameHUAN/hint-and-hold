@@ -1,8 +1,10 @@
-/* Bot-Simulation: misst, wie oft die Bots je Stufe und Tipp-Phase aussteigen, erhöhen und bluffen.
+/* Bot-Simulation: misst je Stufe, wie gut die Bots schätzen und wie oft sie je Tipp-Phase aussteigen, erhöhen und bluffen.
    Die Bot-Logik wird nicht nachgebaut, sondern zur Laufzeit aus app.js ausgeschnitten (botGuess, botStrength,
    botAct, Setzrunden, act, settle ...). So misst man vorher und nachher mit derselben Simulation.
-   Aufruf:  node tools/bot-sim.mjs [--hands 1000] [--seed 1] [--app app.js]
-   --app: andere app.js zum Vergleich (z. B. den Stand von origin/main als Datei). Ausgabe: Text auf stdout.
+   Aufruf:  node tools/bot-sim.mjs [--hands 1000] [--seed 1] [--app app.js] [--probe tech-007] [--n 10000]
+   --app: andere app.js zum Vergleich (z. B. einen alten Stand als Datei). Ausgabe: Text auf stdout.
+   --probe <id>: statt Händen nur Schätzungen zu einer Frage (DE und EN), --n je Stufe; Min/Max und Treffer außerhalb [L,U].
+   [L,U] = p ∩ hb1 ∩ hb2 ∩ hb3 aus questions.json, hier unabhängig von app.js berechnet. Schätzungen außerhalb: Exit 1.
    Tische: 3 oder 4 Bots, alle drei Stufen vertreten, 1000 Chips Start, Fragen aus questions/questions.json (DE). */
 import fs from "node:fs";
 import path from "node:path";
@@ -11,6 +13,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
 const HANDS = +arg("hands", 1000), SEED = +arg("seed", 1), APP = path.resolve(arg("app", path.join(root, "app.js")));
+const PROBE = arg("probe", null), PN = +arg("n", 10000);
 const src = fs.readFileSync(APP, "utf8");
 
 /* Teile aus app.js schneiden (von Marker bis vor Endmarker bzw. bis Zeilenende) */
@@ -27,9 +30,24 @@ const parts = [
   cut("/* ---------- Bots ---------- */", "/* ---------- Spieltisch ---------- */"), cut("function raiseBounds("),
 ];
 
+/* Erlaubter Bereich und bereichsbezogener Fehler, unabhängig von app.js (damit auch alte Stände messbar sind) */
+function rangeOf(q) {
+  if (!Array.isArray(q.p) || !Array.isArray(q.hb)) return null;
+  let [L, U] = q.p;
+  q.hb.forEach(h => { if (!h) return; if (h[0] != null) L = Math.max(L, h[0]); if (h[1] != null) U = Math.min(U, h[1]); });
+  return { L, U, lg: L > 0 && U / L > 20 };
+}
+function relErr(g, R, a) { /* Abstand zur Antwort / Breite von [L,U], bei lg im Logarithmus */
+  if (g == null || !R) return 1;
+  const s = x => R.lg ? Math.log(Math.max(x, 1e-9)) : x, y = s(g), lo = s(a.lo), hi = s(a.hi), d = y < lo ? lo - y : y > hi ? y - hi : 0, w = s(R.U) - s(R.L);
+  return w > 0 ? d / w : d > 0 ? 1 : 0;
+}
+const outside = (g, R) => g == null || g < R.L - 1e-9 * Math.max(1, Math.abs(R.L)) || g > R.U + 1e-9 * Math.max(1, Math.abs(R.U));
+
 /* Der Treiber läuft im selben Scope wie die ausgeschnittenen Teile (er sieht H, G, phase, botAct ...) */
 function driver(o) {
-  const { hands, rng, qs } = o, recs = [], errs = { 1: [], 2: [], 3: [] }, hs = { n: 0, showdown: 0, raises: 0, maxRaises: 0 };
+  const { hands, rng, qs, rangeOf, relErr, outside } = o, recs = [], errs = { 1: [], 2: [], 3: [] }, out = { n: 0, bad: 0, ex: [] },
+    net = { 1: [0, 0], 2: [0, 0], 3: [0, 0] }, hs = { n: 0, showdown: 0, raises: 0, maxRaises: 0 };
   Q = qs; order = qs.map((_, i) => i); startChips = 1000;
   const newGame = () => {
     const k = 3 + Math.floor(rng() * 2); let lv;
@@ -40,14 +58,18 @@ function driver(o) {
   while (hs.n < hands) {
     if (!G || seats().length < 2) newGame();
     qi = Math.floor(rng() * Q.length); phase = 0; newHand();
-    const errOf = {};
-    H.inHand.forEach(i => { const a = H.ans, tr = Math.max(Math.abs((a.lo + a.hi) / 2), 1e-9); errOf[i] = dist(H.guess[i]) / tr; errs[players[i].b].push(errOf[i]); });
+    const q = Q[order[qi]], R = rangeOf(q), errOf = {}, s0 = [...G.stack];
+    H.inHand.forEach(i => {
+      const g = H.guess[i];
+      if (R) { out.n++; if (outside(g, R)) { out.bad++; if (out.ex.length < 5) out.ex.push(`${q.id} [${R.L}, ${R.U}] Stufe ${players[i].b}: ${g}`); } }
+      errOf[i] = relErr(g, R, H.ans); errs[players[i].b].push(errOf[i]);
+    });
     let raises = 0, guard = 0;
     startRound(1);
     for (;;) {
       if (++guard > 5000) throw new Error("Endlosschleife in Hand " + hs.n);
       while (H.stage === "bet") {
-        const i = H.turn, curB = H.cur, toCall = H.cur - H.bet[i], st = G.stack[i], n = H.inHand.filter(live).length;
+        const i = H.turn, curB = H.cur, toCall = H.cur - H.bet[i], st = G.stack[i];
         if (++guard > 5000) throw new Error("Endlosschleife in Hand " + hs.n);
         botAct(i);
         const kind = H.folded[i] ? "fold" : H.cur > curB ? "raise" : "call";
@@ -59,10 +81,11 @@ function driver(o) {
       if (H.inHand.filter(live).length > 1) hs.showdown++;
       H.won = settle(); break;
     }
+    H.inHand.forEach(i => { const nn = net[players[i].b]; nn[0] += G.stack[i] - s0[i]; nn[1]++; });
     hs.n++; hs.raises += raises; hs.maxRaises = Math.max(hs.maxRaises, raises);
     dealer = nextSeat(dealer, i => G.stack[i] > 0);
   }
-  return { recs, errs, hs };
+  return { recs, errs, out, net, hs };
 }
 
 function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -73,22 +96,44 @@ const client=()=>false,haptic={tap(){}},startTimer=()=>{},renderPlay=()=>{};
 function roundDone(){H.turn=-1;H.stage="reveal"}
 function foldWin(){H.won=settle();H.stage="done"}
 ${parts.join("\n")}
-return ${driver.toString()};`;
-const run = new Function("rng", body)(rng);
-const qs = JSON.parse(fs.readFileSync(path.join(root, "questions", "questions.json"), "utf8")).filter(q => q.lang === "de");
-const { recs, errs, hs } = run({ hands: HANDS, rng, qs });
+return {driver:${driver.toString()},botGuess};`;
+const sim = new Function("rng", body)(rng);
+const all = JSON.parse(fs.readFileSync(path.join(root, "questions", "questions.json"), "utf8"));
+const LV = { 1: "Anfänger", 2: "Mittel", 3: "Profi" };
+
+if (PROBE) { /* Einzelfrage: viele Schätzungen je Stufe und Sprache */
+  const lines = [`Probe ${PROBE}  app=${path.relative(root, APP) || APP}  je Stufe und Sprache ${PN} Schätzungen  Seed=${SEED}`];
+  let bad = 0;
+  for (const q of all.filter(x => x.id === PROBE)) {
+    const R = rangeOf(q);
+    lines.push(`${q.lang}: ${q.q}  Antwort ${q.a}  [L,U] = [${R.L}, ${R.U}]`);
+    for (const lv of [1, 2, 3]) {
+      let mn = Infinity, mx = -Infinity, b = 0, fut = 0;
+      for (let n = 0; n < PN; n++) { const g = sim.botGuess(lv, q); mn = Math.min(mn, g); mx = Math.max(mx, g); if (outside(g, R)) b++; if (g > new Date().getFullYear()) fut++; }
+      bad += b; lines.push(`  ${LV[lv].padEnd(9)} Min ${mn}  Max ${mx}  außerhalb ${b}  in der Zukunft ${fut}`);
+    }
+  }
+  console.log(lines.join("\n")); process.exit(bad ? 1 : 0);
+}
+
+const qs = all.filter(q => q.lang === "de");
+const { recs, errs, out: ov, net, hs } = sim.driver({ hands: HANDS, rng, qs, rangeOf, relErr, outside });
 
 /* Auswertung */
 const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+const avg = a => a.reduce((s, x) => s + x, 0) / (a.length || 1);
 const med_ = { 1: med(errs[1]), 2: med(errs[2]), 3: med(errs[3]) };
-const bad = r => r.rel > med_[r.lv], weak = r => r.rel > .25; /* schwache Hand: Schätzung mehr als 25 % daneben */
+const bad = r => r.rel > med_[r.lv], weak = r => r.rel > .25; /* schwache Hand: mehr als ein Viertel der Breite von [L,U] daneben */
 const pct = (a, b) => b ? (100 * a / b).toFixed(1).padStart(5) + "%" : "    – ";
 const rate = (rs, f) => { const d = rs.filter(r => r.toCall > 0); return [d.filter(f).length, d.length]; };
-const LV = { 1: "Anfänger", 2: "Mittel", 3: "Profi" };
 const out = [];
 out.push(`Bot-Simulation  app=${path.relative(root, APP) || APP}  Hände=${HANDS}  Seed=${SEED}  Entscheidungen=${recs.length}`);
-out.push(`Fold-Rate = Folds je Entscheidung mit Einsatz zum Mitgehen. Raise = Erhöhungen je Entscheidung (inkl. Check).`);
-out.push(`gut/schlecht = bessere/schlechtere Hälfte der eigenen Schätzungen der Stufe nach relativem Fehler. Bluff = Raise bei schwacher Hand (Schätzung >25 % daneben).`);
+out.push(`Schätzungen außerhalb [L,U]: ${ov.bad} von ${ov.n}${ov.ex.length ? "  z. B. " + ov.ex.join(" | ") : ""}`);
+out.push(`Fehler = Abstand zur Antwort / Breite von [L,U] (bereichsbezogen, 0 = getroffen).`);
+out.push(`Stufe     Fehler Ø  Median  Chips Ø je Hand`);
+for (const lv of [1, 2, 3]) out.push(`${LV[lv].padEnd(9)} ${avg(errs[lv]).toFixed(3).padStart(8)}  ${med_[lv].toFixed(3).padStart(6)}  ${(net[lv][0] / (net[lv][1] || 1)).toFixed(1).padStart(15)}`);
+out.push(`\nFold-Rate = Folds je Entscheidung mit Einsatz zum Mitgehen. Raise = Erhöhungen je Entscheidung (inkl. Check).`);
+out.push(`gut/schlecht = bessere/schlechtere Hälfte der Schätzungen der Stufe nach Fehler. Bluff = Raise-Anteil bei schwacher Hand (Fehler > 0,25).`);
 out.push(`Stufe     Phase  Entsch.(Einsatz)  Fold   Fold gut  Fold schlecht  Raise   Bluff`);
 const fold = r => r.kind === "fold";
 for (const lv of [1, 2, 3]) for (let ph = 0; ph < 4; ph++) {
@@ -96,6 +141,12 @@ for (const lv of [1, 2, 3]) for (let ph = 0; ph < 4; ph++) {
   const [ga, gn] = rate(rs.filter(r => !bad(r)), fold), [ba, bn] = rate(rs.filter(bad), fold);
   const w = rs.filter(weak);
   out.push(`${LV[lv].padEnd(9)} ${String(ph).padStart(5)}  ${String(fn).padStart(16)}  ${pct(fa, fn)} ${pct(ga, gn).padStart(9)} ${pct(ba, bn).padStart(14)} ${pct(rs.filter(r => r.kind === "raise").length, rs.length)} ${pct(w.filter(r => r.kind === "raise").length, w.length)}`);
+}
+out.push(`\nJe Stufe über alle Phasen:`);
+out.push(`Stufe     Fold vor Tipp 1  Raise gesamt  Bluff gesamt  Bluff je Entsch.`);
+for (const lv of [1, 2, 3]) {
+  const rs = recs.filter(r => r.lv === lv), [fa, fn] = rate(rs.filter(r => r.ph === 0), fold), w = rs.filter(weak), wr = w.filter(r => r.kind === "raise").length;
+  out.push(`${LV[lv].padEnd(9)} ${pct(fa, fn).padStart(15)}  ${pct(rs.filter(r => r.kind === "raise").length, rs.length).padStart(12)}  ${pct(wr, w.length).padStart(12)}  ${pct(wr, rs.length).padStart(16)}`);
 }
 out.push(`\nPhase 0 nach Einsatzhöhe (Mitgehen im Verhältnis zum eigenen Stack):`);
 out.push(`Stufe     normal (<=15%)  Entsch.   hoch (>40%)  Entsch.`);
@@ -106,3 +157,4 @@ for (const lv of [1, 2, 3]) {
 }
 out.push(`\nSpielfluss: Showdown in ${(100 * hs.showdown / hs.n).toFixed(1)}% der Hände, Erhöhungen je Hand Ø ${(hs.raises / hs.n).toFixed(2)}, Maximum ${hs.maxRaises} in einer Hand.`);
 console.log(out.join("\n"));
+process.exit(ov.bad ? 1 : 0);
