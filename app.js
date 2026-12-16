@@ -11,7 +11,7 @@ const T={
  en:{intro:"Poker without cards: everyone types a secret guess into the phone, and three hints slowly reveal how good it is. The app counts play chips, blinds and the pot.",
   playersLabel:"Players in seating order (at least 2)",addBot:"Add a bot",lv:["","Rookie","Regular","Pro"],botThinks:n=>`${n} is thinking…`,needHuman:"Add at least one human player",next:"Next question",namePh:"Enter a name",add:"Add",rules:"Rules",
   rulesList:["Everyone starts with the same stack of play chips. They have no real value and can't be bought.","The question is on everyone's screen. Then the phone goes round: everyone types their guess in secret.","Two players post the small and big blind automatically; the seats move on with every question.","Betting round, then hint 1. Betting round, hint 2. Betting round, hint 3. Final betting round. As soon as everyone has acted, the app reveals the next hint by itself.","On your turn: fold, call (or check) or raise. The app keeps track of who has to act.","Showdown: the closest guess among the players still in wins the pot, ties split it. Out of chips means out of the game.","Bots play along on their own: rookies guess roughly, pros quite accurately, and every bot bluffs now and then.","The game ends when one player has all the chips, no human has chips left, the chosen number of rounds is played, or the questions run out. One round is one question.","Several phones: open a room, the others join with the code. Everyone types their guess and bets on their own phone, the host phone does the counting and reveals the hints.","In a room every turn has a time limit (30 s if the timer is off). When it runs out, the app checks for you, or folds if you would have to pay.","Before the game you can pick question categories (default: all). In a room the host chooses and the others see the choice."],
-  langLabel:"Language",soundLabel:"Sound",musicLabel:"Jazz music",musicVolLabel:"Music volume",on:"On",timerLabel:"Timer per turn",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
+  langLabel:"Language",soundLabel:"Sound",musicLabel:"Jazz music",musicVolLabel:"Music volume",sfxVolLabel:"Sound effects",on:"On",timerLabel:"Timer per turn",off:"Off",chipsLabel:(s,b)=>`Starting chips · blinds ${s}/${b}`,
   playMoney:"Play money only. No real money, nothing to buy, nothing to win.",question:"The question",
   endTitle:"Game over",endText:"Final standings:",skip:"Skip question",menu:"Edit players",
   lvBtn:"Leave game",lvTitle:"Leave the game?",lvMid:(x,f,z)=>`You leave this hand. Chips you have already bet stay in the pot. Of your remaining ${x}, 10 % (${f}) is kept as an exit fee and ${z} go back to the bank.`,lvMid0:"You leave this hand. Chips you have already bet stay in the pot. You have nothing left, so there is no fee.",lvFree:x=>`Your ${x} go back to the bank in full.`,lvFree0:"You have nothing left, so there is nothing to pay back and no fee.",lvYes:"Leave game",lvNo:"Keep playing",lvDone:z=>z?`Game left. ${z} back in your bank.`:"Game left.",lvChanged:"The situation changed – please read it again.",lvRoom:"Your seat stays free for 2 minutes: rejoin with the code and new starting chips.",lvHost:"Another phone runs the game from now on. Your seat stays free for 2 minutes: rejoin with the code and new starting chips.",lvHostEnd:"Nobody else is connected, so the room will be closed.",lvWait:"Leaving the game…",lvLeft:"left",lvFail:"Leaving didn't work just now (no answer from the game). You keep playing – please try again in a moment.",
@@ -55,7 +55,7 @@ const T={
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
   rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Die Frage steht für alle sichtbar auf dem Bildschirm. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Zwei Spieler zahlen automatisch Small und Big Blind, die Plätze wandern mit jeder Frage weiter.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde. Sobald alle gehandelt haben, deckt die App den nächsten Tipp automatisch auf.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat, die gewählte Rundenzahl gespielt ist oder die Fragen ausgehen. Eine Runde ist eine Frage.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy rechnet und deckt die Tipps auf.","Im Raum hat jeder Zug ein Zeitlimit (30 s, wenn der Timer aus ist). Läuft es ab, schiebt die App für dich, oder steigt aus, wenn du zahlen müsstest.","Vor dem Spiel kannst du Fragenkategorien wählen (Standard: alle). Im Raum wählt der Gastgeber, die anderen sehen die Auswahl."],
-  langLabel:"Sprache",soundLabel:"Ton",musicLabel:"Jazz-Musik",musicVolLabel:"Musik-Lautstärke",on:"An",timerLabel:"Timer pro Zug",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
+  langLabel:"Sprache",soundLabel:"Ton",musicLabel:"Jazz-Musik",musicVolLabel:"Musik-Lautstärke",sfxVolLabel:"Effekte",on:"An",timerLabel:"Timer pro Zug",off:"Aus",chipsLabel:(s,b)=>`Startchips · Blinds ${s}/${b}`,
   playMoney:"Nur Spielgeld. Kein echtes Geld, nichts zu kaufen, nichts zu gewinnen.",question:"Die Frage",
   endTitle:"Spiel vorbei",endText:"Endstand:",skip:"Frage überspringen",menu:"Spieler bearbeiten",
   lvBtn:"Spiel verlassen",lvTitle:"Spiel verlassen?",lvMid:(x,f,z)=>`Du steigst aus dieser Hand aus. Gesetzte Chips bleiben im Pot. Von deinen übrigen ${x} gehen 10 % (${f}) als Abbruchgebühr ab, ${z} kommen zurück in die Bank.`,lvMid0:"Du steigst aus dieser Hand aus. Gesetzte Chips bleiben im Pot. Du hast nichts mehr übrig, deshalb fällt keine Gebühr an.",lvFree:x=>`Deine ${x} kommen vollständig zurück in die Bank.`,lvFree0:"Du hast nichts mehr übrig, deshalb gibt es nichts zurückzubuchen und keine Gebühr.",lvYes:"Spiel verlassen",lvNo:"Weiterspielen",lvDone:z=>z?`Spiel verlassen. ${z} zurück in der Bank.`:"Spiel verlassen.",lvChanged:"Der Stand hat sich geändert – bitte noch einmal lesen.",lvRoom:"Dein Platz bleibt 2 Minuten frei: Mit dem Code steigst du mit neuen Startchips wieder ein.",lvHost:"Ein anderes Handy rechnet ab jetzt das Spiel. Dein Platz bleibt 2 Minuten frei: Mit dem Code steigst du mit neuen Startchips wieder ein.",lvHostEnd:"Sonst ist niemand verbunden, deshalb wird der Raum geschlossen.",lvWait:"Spiel wird verlassen…",lvLeft:"hat verlassen",lvFail:"Verlassen hat gerade nicht geklappt (keine Antwort vom Spiel). Du spielst weiter – versuch es gleich noch einmal.",
@@ -110,7 +110,7 @@ const haptic={
 /* ---------- Sounds und Musik (Web Audio, alles im Gerät erzeugt, keine Dateien, keine Lizenzen) ---------- */
 const flag=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:!!v}catch(e){return d}};
 const vol01=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return typeof v==="number"&&v>=0&&v<=1?v:d}catch(e){return d}}; /* Zahl 0–1 aus dem Speicher, sonst Standard */
-let soundOn=flag("hhc-sound",true),musicOn=flag("hhc-music",true),musicVol=vol01("hhc-musicvol",1); /* musicVol: nur die Musik-Lautstärke, 1 = wie bisher */
+let soundOn=flag("hhc-sound",true),musicOn=flag("hhc-music",true),musicVol=vol01("hhc-musicvol",1),sfxVol=vol01("hhc-sfxvol",1); /* musicVol: nur die Musik-Lautstärke, sfxVol: nur die Effekte (Chips, Karten, Klicks …); 1 = wie bisher */
 const sfx=(()=>{
  let ctx=null,noise=null,out=null,mus=null,musV=null,lastClick=-1;
  const AC=window.AudioContext||window.webkitAudioContext;
@@ -119,7 +119,7 @@ const sfx=(()=>{
   try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){} /* iPhone: auch bei Lautlos-Schalter hörbar, die Schalter in der App entscheiden */
   if(!ctx){try{ctx=new AC()}catch(e){return false} /* kein Audio möglich: stumm weiterspielen */
    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5000;lp.connect(ctx.destination); /* nimmt allen Tönen die Schärfe */
-   out=ctx.createGain();out.gain.value=.3;out.connect(lp);
+   out=ctx.createGain();out.gain.value=.3*sfxVol*sfxVol;out.connect(lp); /* fester Grundpegel .3, dazu der Effekte-Regler (quadratisch wie bei der Musik) */
    musV=ctx.createGain();musV.gain.value=musicVol*musicVol;musV.connect(lp); /* eigener Regler nur für die Musik; quadratisch klingt gleichmäßiger */
    mus=ctx.createGain();mus.gain.value=0;mus.connect(musV);
    noise=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
@@ -201,6 +201,7 @@ const sfx=(()=>{
   };
  })();
  s.music=()=>{if(musicOn){if(init())music.sync()}else if(ctx)music.sync()};
+ s.sfxVol=()=>{if(ctx)out.gain.setTargetAtTime(.3*sfxVol*sfxVol,ctx.currentTime,.05)}; /* wirkt sofort, nur auf die Effekte */
  s.musicVol=()=>{if(ctx)musV.gain.setTargetAtTime(musicVol*musicVol,ctx.currentTime,.05)}; /* wirkt sofort, nur auf die Musik */
  /* Jeder Knopf klickt sehr leise. Die Zugknöpfe (Aussteigen, Mitgehen, Bestätigen) bekommen ihren Klang aus dem Tischzustand (soundDiff);
     ein Gast-Handy hört den erst nach der Antwort des Gastgebers, dort klickt der Knopf sofort. Stumm (hhc-sound) schaltet alles ab; ein blockierter AudioContext schadet nicht. */
@@ -240,7 +241,14 @@ function flyChips(){ /* Chips fliegen vom Spieler in den Pot */
    fxRun(d,[{transform:`translate(${a.x}px,${a.y}px) scale(1)`,opacity:0},{transform:`translate(${a.x}px,${a.y}px) scale(1)`,opacity:1,offset:.12},
     {transform:`translate(${(a.x+to.x)/2}px,${(a.y+to.y)/2+lift}px) scale(.95)`,opacity:1,offset:.55},
     {transform:`translate(${to.x}px,${to.y}px) scale(.6)`,opacity:0}],{duration:560,delay:k*70,easing:"cubic-bezier(.3,.6,.3,1)"})}});
- const b=document.querySelector("#table .potline b");if(b){b.classList.add("bump");setTimeout(()=>b.classList.remove("bump"),900)} /* Pot-Zahl wippt, wenn die Chips ankommen */
+}
+let potSeen=null; /* zuletzt angezeigter Pot: {id: Hand, v: Wert, t0: Start der Animation, end: Ende} */
+function potFx(){ /* Pot-Zahl poppt auf und leuchtet, nur wenn die angezeigte Zahl in derselben Hand wirklich steigt (Solo, Gastgeber und Gast gleich, alles aus dem Tischzustand) */
+ const b=document.querySelector("#table .potline b"),v=H.stage==="done"?0:pot(),id=H.id!=null?H.id:qi,p=potSeen,T=performance.now();
+ potSeen={id,v,t0:p?p.t0:0,end:p?p.end:0};
+ if(!b||!p||p.id!==id||RM())return;
+ if(v>p.v){const d=fx?350:0;potSeen.t0=T+d;potSeen.end=T+d+600;b.classList.add("grow");b.style.animationDelay=d+"ms"} /* mit Chip-Flug: erst beim Ankommen */
+ else if(v===p.v&&T<p.end){b.classList.add("grow");b.style.animationDelay=(p.t0-T)+"ms"} /* Neuzeichnen mitten in der Animation: dort weitermachen */
 }
 function burst(host,x,y){ /* Ring und sechs Funken, mit dem Element mitgescrollt (der Bildschirm springt beim Aufdecken zur Antwort) */
  const mk=cls=>{const d=document.createElement("i");d.className=cls;d.style.left=x;d.style.top=y;d.setAttribute("aria-hidden","true");host.appendChild(d);return d};
@@ -367,7 +375,8 @@ function applyLang(){
  $("chipsLabel").textContent=t("chipsLabel")(SB(),BB());renderCoins();renderPacks();renderCats();
  seg("langSeg",lang);seg("timerSeg",String(timerSec));seg("roundsSeg",String(rounds));seg("chipsSeg",String(startChips));seg("soundSeg",soundOn?"1":"0");seg("musicSeg",musicOn?"1":"0");syncVol();
 }
-function syncVol(){const r=$("musicVol");r.value=Math.round(musicVol*100);r.disabled=!musicOn;$("musicVolOut").textContent=Math.round(musicVol*100)+" %";$("musicVolBox").classList.toggle("dim",!musicOn)} /* Regler nur aktiv, wenn die Musik an ist */
+function syncVol(){const r=$("musicVol");r.value=Math.round(musicVol*100);r.disabled=!musicOn;$("musicVolOut").textContent=Math.round(musicVol*100)+" %";$("musicVolBox").classList.toggle("dim",!musicOn);
+ const e=$("sfxVol");e.value=Math.round(sfxVol*100);e.disabled=!soundOn;$("sfxVolOut").textContent=Math.round(sfxVol*100)+" %";$("sfxVolBox").classList.toggle("dim",!soundOn)} /* Regler nur aktiv, wenn Musik bzw. Ton an ist */
 function seg(id,v){$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
 
 /* ---------- Timer pro Zug ----------
@@ -586,12 +595,12 @@ function botAct(i){
 
 /* ---------- Spieltisch ---------- */
 function renderTable(){soundDiff();renderKick();
- if(!H){$("table").innerHTML="";return}
+ if(!H){$("table").innerHTML="";potSeen=null;return}
  const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"")+(players[i]&&players[i].l?`<i class="tag off">${esc(t("lvLeft"))}</i>`:offSeat(i)?`<i class="tag off">${esc(t("offline"))}</i>`:"");
  const list=[...H.inHand,...players.map((_,i)=>i).filter(i=>!inH(i)&&leftShow(i))]; /* verlassene Plätze bleiben während der Frist sichtbar */
  $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
   list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
- flyChips();
+ potFx();flyChips();
 }
 function renderResult(){
  const fresh=resSeen!==H.id;resSeen=H.id; /* Gewinnerzeilen gleiten nur beim ersten Zeichnen herein, nicht bei jedem neuen Stand */
@@ -890,9 +899,13 @@ $("musicSeg").addEventListener("click",e=>{
 $("musicVol").addEventListener("input",e=>{
  musicVol=Math.max(0,Math.min(1,(+e.target.value||0)/100));store("hhc-musicvol",musicVol);syncVol();sfx.music();sfx.musicVol();
 });
+$("sfxVol").addEventListener("input",e=>{
+ sfxVol=Math.max(0,Math.min(1,(+e.target.value||0)/100));store("hhc-sfxvol",sfxVol);syncVol();sfx.sfxVol();
+});
+$("sfxVol").addEventListener("change",()=>{if(soundOn&&sfxVol>0)sfx.chips(3)}); /* beim Loslassen kurz anspielen */
 $("soundSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- soundOn=b.dataset.v==="1";store("hhc-sound",soundOn);seg("soundSeg",soundOn?"1":"0");if(soundOn)setTimeout(()=>sfx.chips(3),30);
+ soundOn=b.dataset.v==="1";store("hhc-sound",soundOn);seg("soundSeg",soundOn?"1":"0");syncVol();if(soundOn)setTimeout(()=>sfx.chips(3),30);
 });
 $("timerSeg").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
