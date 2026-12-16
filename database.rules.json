@@ -52,6 +52,18 @@
             ".validate": "newData.isBoolean()"
           }
         },
+        "react": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && newData.exists() && (root.child('rooms/' + $code + '/host').val() === auth.uid || root.child('rooms/' + $code + '/players/' + auth.uid).exists()) && (!data.exists() || now >= data.child('t').val() + 3000)",
+            ".validate": "newData.hasChildren(['k', 't']) && newData.child('k').isNumber() && newData.child('k').val() >= 0 && newData.child('k').val() <= 5 && newData.child('k').val() % 1 === 0 && newData.child('t').val() === now",
+            "k": {},
+            "t": {},
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
         "guess": {
           "$uid": {
             ".read": "auth != null && (auth.uid === $uid || (data.child('h').exists() && data.child('h').val() === root.child('rooms/' + $code + '/sd').val()))",

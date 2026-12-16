@@ -27,6 +27,7 @@ const T={
   kickRule:"Cheating? In room mode, the phones at the table can vote a player off. The majority of the other phones decides, and that player's chips are gone.",
   lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`,
   copied:"Copied",hostMe:"The host is gone. Your phone runs the game now.",hostNew:n=>`The host is gone. ${n} runs the game now.`,hostOther:"Another phone ran the game while you were away. You keep playing at your seat.",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
+  rxTitle:"Quick reactions",rxBtn:"Send a reaction",rxOnBtn:"Reactions are off. Tap to turn on",rxs:["Poker face","All in!","Shades bluff","Cards away","Eye roll","Nice hand"],rxOff:"Reactions off",rxOnT:"Reactions on",rxOffT:"Reactions off",
   avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"]},
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
@@ -50,6 +51,7 @@ const T={
   kickRule:"Schummelt jemand? Im Raum-Modus können die Handys am Tisch einen Spieler rauswerfen. Die Mehrheit der anderen Handys entscheidet, seine Chips sind dann weg.",
   lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`,
   copied:"Kopiert",hostMe:"Der Gastgeber ist weg. Dein Handy rechnet jetzt das Spiel.",hostNew:n=>`Der Gastgeber ist weg. ${n} rechnet jetzt das Spiel.`,hostOther:"Ein anderes Handy hat übernommen, während du weg warst. Du spielst auf deinem Platz weiter.",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
+  rxTitle:"Schnell-Reaktionen",rxBtn:"Reaktion senden",rxOnBtn:"Reaktionen sind aus. Zum Einschalten tippen",rxs:["Pokerface","All-in!","Sonnenbrille","Karten weg","Augenrollen","Nice Hand"],rxOff:"Reaktionen aus",rxOnT:"Reaktionen an",rxOffT:"Reaktionen aus",
   avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"]}
 };
 
@@ -305,7 +307,7 @@ function renderPlayers(){
  $("players").innerHTML=players.map((p,i)=>`<div class="pl">${p.b||p.r?`<i class="avb">${avOf(i)}</i>`:`<button type="button" class="avb" data-av="${i}" aria-label="${esc(t("avBtn")(p.n))}">${avOf(i)}</button>`}<span>${esc(p.n)}${p.b?` <i class="tag">${esc(t("lv")[p.b])}</i>`:p.k?` <i class="tag red">${esc(t("out"))}</i>`:p.r?` <i class="tag">📱 ${esc(t("phone"))}</i>${offSeat(i)?` <i class="tag off">${esc(t("offline"))}</i>`:""}`:""}</span><button data-i="${i}" aria-label="${esc(t("remove")(p.n))}">×</button></div>`).join("");
 }
 function show(s){
- screen=s;
+ screen=s;rxUpdate();
  for(const id of ["setup","hand","guess","play","end","room"])$(id).classList.toggle("hidden",id!==s);
  window.scrollTo(0,0);
 }
@@ -458,7 +460,7 @@ function renderTable(){soundDiff();renderKick();
  if(!H){$("table").innerHTML="";return}
  const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"")+(offSeat(i)?`<i class="tag off">${esc(t("offline"))}</i>`:"");
  $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
-  H.inHand.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.folded[i]?" out":""}${offSeat(i)?" off":""}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
+  H.inHand.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.folded[i]?" out":""}${offSeat(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
 }
 function renderResult(){
  const rows=[...H.inHand].sort((a,b)=>(H.folded[a]-H.folded[b])||(dist(H.guess[a])-dist(H.guess[b])));
@@ -636,6 +638,7 @@ if(native&&P.App)P.App.addListener("backButton",()=>{if(client())return;if(scree
    Gastgeber-Handy rechnet alles (Chips, Bots, Reihenfolge) und veröffentlicht unter rooms/CODE/pub einen
    Spielstand ohne Geheimnisse. Mitspieler schreiben nur ihre Schätzung (guess, erst ab Showdown lesbar)
    und ihre Aktion (act, nur für den Gastgeber lesbar). Regeln: database.rules.json im Repo. */
+let rxOff=load("hhc-rxoff",false)===true,rxOpen=false,rxCool=0; /* Schnell-Reaktionen: stumm (hhc-rxoff), Leiste offen, Cooldown bis */
 let myGame=null,room=null,myGuess={h:0,v:null},fbP=null,pubQ=false,remoteSnap={},lastPub=null,lastHid=0,guessHid=0;
 function client(){return !!(room&&!room.host)}
 const emu=/[?&]emu\b/.test(location.search);
@@ -662,6 +665,7 @@ function renderMp(){
  $("mpIdle").classList.toggle("hidden",on);$("mpOn").classList.toggle("hidden",!on);
  if(on)$("mpCodeShow").textContent=room.code;
  {const v=myLook();$("mpAv").innerHTML=avHtml(v.a,v.f)}
+ rxUpdate();
 }
 /* --- Gastgeber --- */
 async function openRoom(code){
@@ -717,6 +721,7 @@ function presence(){
   if(r.conn)r.F.onDisconnect(ref).set(false).then(()=>r.F.set(ref,true)).catch(()=>{});
   if(r.conn&&r.host&&G&&G.paid&&!started)r.F.get(R("host")).then(h=>{if(room===r&&r.host&&h.val()===r.uid)cashOut()}).catch(()=>{})})); /* ohne Verbindung beendetes Spiel: erst jetzt gutschreiben, wenn ich noch Gastgeber bin */
  r.unsub.push(r.F.onValue(R("on"),s=>{if(room===r)onPresence(s.val())}));
+ reactListen();
 }
 function presenceOff(){ /* Raum verlassen: kein false mehr vom Server, eigener Eintrag false (Raum weg: Regeln lehnen ab, egal) */
  const ref=R("on/"+room.uid);room.F.onDisconnect(ref).cancel().catch(()=>{});room.F.set(ref,false).catch(()=>{});
@@ -1087,6 +1092,63 @@ $("roomPlayers").addEventListener("click",e=>{ /* Raum-Wartebildschirm: eigener 
  pickOpen(look(ps)[me],ps.filter((p,j)=>j!==me&&okN(p.f,COLORS.length)).map(p=>p.f),(a,f)=>{
   store("hhc-myav",{a,f});room.F.set(R("players/"+room.uid),{n:room.name||load("hhc-myname","")||"?",c:(coinFresh(),coins.c),a,f}).catch(()=>{})});
 });
+/* --- Schnell-Reaktionen: rooms/CODE/react/UID = {k: Nummer 0-5, t: Serverzeit}. Nur im Raum (Solo hat kein Gegenüber).
+   Die eigene Reaktion zeigt das Handy sofort selbst; die der anderen kommen über onValue (der Stand beim Beitreten zählt nicht, zu alte auch nicht).
+   Cooldown: Regel 3 s, App 3,2 s (Laufzeit-Schwankungen sollen nie an der Regel scheitern). --- */
+const RXN=6,RXMS=2200,RXCD=3200;
+const RXS=[
+ '<g class="rxh"><circle class="f" cx="20" cy="20" r="12.5"/><path class="es" d="M13 14h6M21 14h6"/><g class="rxscan"><path class="es" d="M13.5 18h5M21.5 18h5"/></g><path class="es" d="M16 25.5h8"/></g>', /* 0 Pokerface: Augen wandern, Mund gerade */
+ '<g class="rxpush"><g class="f"><rect x="6" y="23" width="15" height="5.500" rx="2.700"/><rect x="6" y="17.500" width="15" height="5.500" rx="2.700"/></g><rect class="g" x="6" y="12" width="15" height="5.500" rx="2.700"/><path class="es" d="M10 25.700h2.500M15 25.700h2.500M10 20.200h2.500M15 20.200h2.500"/></g><path class="f" d="M28 14l7 6-7 6z"/>', /* 1 All-in: Chips schieben */
+ '<circle class="f" cx="20" cy="20" r="12.500"/><path class="es" d="M15 25.500q5 3.500 11-1.500"/><g class="rxdrop"><path class="k" d="M10.500 15h19v4.200c0 2.200-1.600 3.200-3.400 3.200h-2.600c-1.600 0-2.600-1-2.800-2.800h-2.400c-.2 1.800-1.200 2.800-2.800 2.800h-2.600c-1.800 0-3.400-1-3.400-3.200z"/></g>', /* 2 Sonnenbrillen-Bluff: Brille fällt auf die Nase */
+ '<g class="rxc c1"><rect class="k" x="14" y="17" width="12" height="17" rx="2"/><path class="r" d="M20 22l2.200 3-2.200 3-2.200-3z"/></g><g class="rxc c2"><rect class="k" x="14" y="17" width="12" height="17" rx="2"/><path class="r" d="M20 22l2.200 3-2.200 3-2.200-3z"/></g><g class="rxc c3"><rect class="k" x="14" y="17" width="12" height="17" rx="2"/><path class="r" d="M20 22l2.200 3-2.200 3-2.200-3z"/></g>', /* 3 Karten wegwerfen: fliegen auseinander */
+ '<circle class="f" cx="20" cy="20" r="12.500"/><path class="es" d="M11.500 12.500l6 1.500M28.500 12.500l-6 1.500"/><circle class="w" cx="14.500" cy="18" r="3.800"/><circle class="w" cx="25.500" cy="18" r="3.800"/><g class="rxo"><circle class="e" cx="14.500" cy="16" r="1.600"/></g><g class="rxo o2"><circle class="e" cx="25.500" cy="16" r="1.600"/></g><path class="es" d="M16 26.500q4-2 8 0"/>', /* 4 Augenrollen: Pupillen drehen */
+ '<g class="rxf1"><rect class="k" x="10" y="9" width="13" height="19" rx="2"/><path class="r" d="M16.500 15l2.300 3.200-2.300 3.200-2.300-3.200z"/></g><g class="rxf2"><rect class="k" x="17" y="9" width="13" height="19" rx="2"/><path class="e" d="M23.500 14.500c-2.300 2-3.300 3.200-3.300 4.300a1.500 1.500 0 0 0 2.600 1c-.1 1.100-.4 1.600-.9 2.200h3.200c-.5-.6-.8-1.100-.9-2.200a1.500 1.500 0 0 0 2.600-1c0-1.100-1-2.300-3.300-4.300z"/></g><path class="g rxsp" d="M31 6l1.300 3.200 3.200 1.300-3.200 1.300L31 15l-1.300-3.200-3.200-1.300 3.200-1.300z"/>' /* 5 Nice Hand: Kartenfächer mit Funkeln */
+];
+const rxHtml=(k,f)=>`<svg class="av" viewBox="0 0 40 40" style="--c:${COLORS[f]}" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18.500"/>${RXS[k]}</svg>`;
+function rxSeat(uid){ /* Platz dieses Handys in der Spielerliste: Mensch mit r = uid, sonst der erste Mensch am Gastgeber-Handy */
+ const L=client()?arr(lastPub&&lastPub.players):players,hu=room.host?room.uid:room.hostUid;
+ return{L,i:L.findIndex(p=>p&&!p.b&&(p.r?p.r===uid:uid===hu))};
+}
+function rxShow(uid,k){
+ if(rxOff||!room||!(k>=0&&k<RXN))return;
+ const{L,i}=rxSeat(uid),p=L[i],f=i>=0?look(L)[i][1]:myLook().f,b=document.createElement("div");
+ const el=i<0?null:screen==="play"?document.querySelector(`#table .seat[data-i="${i}"]`):screen==="room"?document.querySelector(`#roomPlayers .pl:nth-child(${i+1})`):screen==="setup"?document.querySelector(`#players .pl:nth-child(${i+1})`):null;
+ let x=innerWidth/2,y=90,dn=true;
+ if(el){const r=el.getBoundingClientRect();x=r.left+r.width/2;if(r.top>110){y=r.top-2;dn=false}else y=r.bottom+2} /* oben kein Platz: unter den Spieler */
+ document.querySelectorAll(".rxb").forEach(o=>{if(o.dataset.u===uid)o.remove()});
+ b.className="rxb"+(dn?" dn":"");b.dataset.u=uid;b.style.left=Math.max(50,Math.min(innerWidth-50,x))+"px";b.style.top=y+"px";
+ b.innerHTML=`<div class="in">${rxHtml(k,f)}<span class="lb">${esc((el||!p?"":p.n+": ")+t("rxs")[k])}</span></div>`; /* ohne Platz am Bildschirm steht der Name dabei */
+ document.body.appendChild(b);setTimeout(()=>b.remove(),RXMS+100);
+}
+function reactListen(){
+ const r=room;r.rx={};r.rxInit=false;r.srv=0;
+ r.unsub.push(r.F.onValue(r.F.ref(r.db,".info/serverTimeOffset"),s=>{r.srv=+s.val()||0}));
+ r.unsub.push(r.F.onValue(R("react"),s=>{if(room!==r)return;const v=s.val()||{},first=!r.rxInit;r.rxInit=true;
+  Object.keys(v).forEach(u=>{const e=v[u];if(!e||typeof e.t!=="number")return;const old=r.rx[u];r.rx[u]=e.t;
+   if(first||u===r.uid||e.t===old||Date.now()+r.srv-e.t>8000)return; /* erster Stand, eigene (schon gezeigt), unverändert, zu alt (z. B. nach Funkloch) */
+   rxShow(u,e.k)})}));
+}
+function rxSend(k){
+ if(!room||rxOff||!(k>=0&&k<RXN)||Date.now()<rxCool)return;
+ rxCool=Date.now()+RXCD;rxShow(room.uid,k);haptic.tap();rxOpen=false;rxUpdate();setTimeout(rxUpdate,RXCD+50);
+ room.F.set(R("react/"+room.uid),{k,t:room.F.serverTimestamp()}).catch(()=>{});
+}
+function rxDraw(){
+ const cool=Date.now()<rxCool,{L,i}=rxSeat(room.uid),f=i>=0?look(L)[i][1]:myLook().f;
+ $("rxBar").innerHTML=`<div class="rxgrid">`+RXS.map((_,k)=>`<button type="button" data-k="${k}"${cool?" disabled":""} aria-label="${esc(t("rxs")[k])}">${rxHtml(k,f)}<span>${esc(t("rxs")[k])}</span></button>`).join("")+`</div><button type="button" class="rxmute" role="switch" aria-checked="false" data-mute="1">${esc(t("rxOff"))}</button>`;
+}
+function rxUpdate(){ /* Knopf und Leiste: nur im Raum und nicht im Setup; stumm = Leiste und Reaktionen weg, Knopf bleibt als Weg zurück */
+ const on=!!room&&screen!=="setup",open=on&&!rxOff&&rxOpen,b=$("rxBtn");
+ b.classList.toggle("hidden",!on);b.classList.toggle("off",rxOff);b.classList.toggle("cool",Date.now()<rxCool);
+ b.setAttribute("aria-label",t(rxOff?"rxOnBtn":"rxBtn"));b.setAttribute("aria-expanded",String(open));
+ $("rxBar").classList.toggle("hidden",!open);if(open)rxDraw();
+ if(!on||rxOff)document.querySelectorAll(".rxb").forEach(o=>o.remove());
+}
+$("rxBtn").addEventListener("click",()=>{if(!room)return;
+ if(rxOff){rxOff=false;store("hhc-rxoff",false);toast(t("rxOnT"))}else rxOpen=!rxOpen;rxUpdate()});
+$("rxBar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.mute){rxOff=true;rxOpen=false;store("hhc-rxoff",true);toast(t("rxOffT"));rxUpdate()}else rxSend(+b.dataset.k)});
+document.addEventListener("click",e=>{if(rxOpen&&!e.target.closest("#rxBar,#rxBtn")){rxOpen=false;rxUpdate()}});
 /* --- Bedienelemente --- */
 $("mpHost").addEventListener("click",()=>{if(!room)openRoom()});
 $("mpClose").addEventListener("click",closeRoom);
