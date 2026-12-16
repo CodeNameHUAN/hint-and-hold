@@ -1,5 +1,8 @@
 (()=>{
 "use strict";
+/* Wirklich neu = noch kein hhc-/tp-Schlüssel im Speicher (muss vor allem anderen geprüft werden, weil die App gleich selbst speichert). Nur dann startet das Tutorial von allein. */
+const FRESH=(()=>{try{for(let i=0;i<localStorage.length;i++){if(/^(hhc|tp)-/.test(localStorage.key(i)||""))return false}return true}catch(e){return false}})();
+let tutAuto=FRESH;
 /* Hint & Hold · Spielgeld-Version: die App zählt Chips, Blinds und Pot, Schätzungen werden verdeckt eingetippt. */
 /* ---------- Spielwährung: Name und Zeichen an einer Stelle ---------- */
 const CUR={sym:"Ħ",de:"Holds",en:"Holds"};
@@ -28,7 +31,18 @@ const T={
   lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`,
   copied:"Copied",hostMe:"The host is gone. Your phone runs the game now.",hostNew:n=>`The host is gone. ${n} runs the game now.`,hostOther:"Another phone ran the game while you were away. You keep playing at your seat.",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
   rxTitle:"Quick reactions",rxBtn:"Send a reaction",rxOnBtn:"Reactions are off. Tap to turn on",rxs:["Poker face","All in!","Shades bluff","Cards away","Eye roll","Nice hand"],rxOff:"Reactions off",rxOnT:"Reactions on",rxOffT:"Reactions off",
-  avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"]},
+  avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"],
+  tutBtn:"Tutorial",tutNext:"Next",tutDone:"Done",tutExit:"Skip tutorial",tutFinish:"Finish tutorial",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
+  tutQ:{q:"How many bones does an adult human have?",h:["Babies are born with more bones than adults have: many of them fuse later.","Both hands and both feet together already add up to over 100.","It is more than 200, but fewer than 210."],a:"206",n:"Newborns have even more."},
+  tut:{q:"Welcome! A practice round without Holds: you are “Mia”. The answer is always a number: you guess it in a moment, in secret. Tap “Guess in secret” below.",
+   guess:"Type your guess. Nobody else sees it until the showdown. Then tap “Lock in guess”.",
+   bet1:"Now you bet. The blinds are already in the pot (the sum of all stakes). “Call” means you pay the stake and stay in. Give it a try!",
+   tips:"Hint 1 is open. The hints narrow down the answer: compare them with your guess. After every hint there is another round of betting.",
+   raise:"Feeling sure? “Bet” (later “Raise”) puts more into the pot. Tap Bet.",
+   rz:"Use − and + to set the amount, then tap “Confirm”. The bots will call.",
+   check:"Nothing to pay? Then “Call” turns into “Check”: you stay in without betting anything.",
+   fold:"Last round. Unsure? “Fold” ends your round, and what you paid stays in the pot. Try it, or stay in with “Check”.",
+   result:"Showdown: of the players still in, the one closest to the answer wins the pot, no matter how much they bet. That’s it, have fun!"}},
  de:{intro:"Poker ohne Karten: Alle tippen verdeckt eine Schätzung ins Handy, und drei Tipps zeigen nach und nach, wie gut sie ist. Die App zählt Spielchips, Blinds und Pot.",
   playersLabel:"Spieler in Sitzreihenfolge (mindestens 2)",addBot:"Bot hinzufügen",lv:["","Anfänger","Mittel","Profi"],botThinks:n=>`${n} überlegt…`,needHuman:"Mindestens einen Menschen eintragen",next:"Nächste Frage",namePh:"Name eingeben",add:"Hinzufügen",rules:"Regeln",
   rulesList:["Alle starten mit gleich vielen Spielchips. Sie haben keinen echten Wert und können nicht gekauft werden.","Die Frage steht für alle sichtbar auf dem Bildschirm. Dann geht das Handy reihum: Alle tippen verdeckt ihre Schätzung ein.","Zwei Spieler zahlen automatisch Small und Big Blind, die Plätze wandern mit jeder Frage weiter.","Setzrunde, dann Tipp 1. Setzrunde, Tipp 2. Setzrunde, Tipp 3. Letzte Setzrunde. Sobald alle gehandelt haben, deckt die App den nächsten Tipp automatisch auf.","Wer dran ist: aussteigen, mitgehen (oder schieben) oder erhöhen. Die App merkt sich, wer noch handeln muss.","Showdown: Wer von den Verbliebenen am nächsten dran ist, gewinnt den Pot, bei Gleichstand wird geteilt. Ohne Chips ist man raus.","Bots spielen selbstständig mit: Anfänger schätzen grob, Profis recht genau, und jeder Bot blufft ab und zu.","Das Spiel endet, wenn einer alle Chips hat, kein Mensch mehr Chips hat, die gewählte Rundenzahl gespielt ist oder die Fragen ausgehen. Eine Runde ist eine Frage.","Mehrere Handys: Raum eröffnen, die anderen treten mit dem Code bei. Jeder tippt Schätzung und Einsätze auf dem eigenen Handy, das Gastgeber-Handy rechnet und deckt die Tipps auf.","Im Raum hat jeder Zug ein Zeitlimit (30 s, wenn der Timer aus ist). Läuft es ab, schiebt die App für dich, oder steigt aus, wenn du zahlen müsstest.","Vor dem Spiel kannst du Fragenkategorien wählen (Standard: alle). Im Raum wählt der Gastgeber, die anderen sehen die Auswahl."],
@@ -52,7 +66,18 @@ const T={
   lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`,
   copied:"Kopiert",hostMe:"Der Gastgeber ist weg. Dein Handy rechnet jetzt das Spiel.",hostNew:n=>`Der Gastgeber ist weg. ${n} rechnet jetzt das Spiel.`,hostOther:"Ein anderes Handy hat übernommen, während du weg warst. Du spielst auf deinem Platz weiter.",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
   rxTitle:"Schnell-Reaktionen",rxBtn:"Reaktion senden",rxOnBtn:"Reaktionen sind aus. Zum Einschalten tippen",rxs:["Pokerface","All-in!","Sonnenbrille","Karten weg","Augenrollen","Nice Hand"],rxOff:"Reaktionen aus",rxOnT:"Reaktionen an",rxOffT:"Reaktionen aus",
-  avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"]}
+  avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"],
+  tutBtn:"Tutorial",tutNext:"Weiter",tutDone:"Fertig",tutExit:"Tutorial überspringen",tutFinish:"Tutorial beenden",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
+  tutQ:{q:"Wie viele Knochen hat ein erwachsener Mensch?",h:["Babys werden mit mehr Knochen geboren als Erwachsene haben: Viele wachsen später zusammen.","Beide Hände und beide Füße zusammen bringen es schon auf über 100.","Es sind mehr als 200, aber weniger als 210."],a:"206",n:"Neugeborene haben sogar noch mehr."},
+  tut:{q:"Willkommen! Eine Übungsrunde ohne Holds, du bist „Mia“. Die Antwort ist immer eine Zahl: Gleich schätzt du sie, ganz im Geheimen. Tippe unten auf „Verdeckt schätzen“.",
+   guess:"Tippe deine Schätzung ein. Niemand sonst sieht sie bis zum Showdown. Dann „Schätzung abgeben“.",
+   bet1:"Jetzt wird gesetzt. Die Blinds liegen schon im Pot (Summe aller Einsätze). „Mitgehen“ heißt: Einsatz zahlen und dabeibleiben. Probier es aus!",
+   tips:"Tipp 1 ist offen. Die Tipps grenzen die Antwort ein: Vergleiche sie mit deiner Schätzung. Nach jedem Tipp wird noch einmal gesetzt.",
+   raise:"Fühlst du dich sicher? Mit „Setzen“ (später „Erhöhen“) legst du mehr in den Pot. Tippe auf Setzen.",
+   rz:"Mit − und + stellst du den Betrag ein, dann „Bestätigen“. Die Bots gehen mit.",
+   check:"Nichts zu zahlen? Dann wird aus „Mitgehen“ ein „Schieben“: Du bleibst dabei, ohne etwas zu setzen.",
+   fold:"Letzte Runde. Unsicher? „Aussteigen“ beendet deine Runde, was du gezahlt hast, bleibt im Pot. Probier es aus oder bleib mit „Schieben“ dabei.",
+   result:"Auflösung: Wer von den Verbliebenen am nächsten an der Antwort liegt, gewinnt den Pot, egal wie viel er gesetzt hat. Das war’s, viel Spaß!"}}
 };
 
 /* ---------- Native Funktionen (Capacitor), mit Web-Fallback ---------- */
@@ -160,6 +185,7 @@ const sfx=(()=>{
   if(["foldBtn","callBtn","rzOk"].includes(b.id)&&!client())return;try{s.click()}catch(x){}},true);
  return s;
 })();
+let tut=null; /* Tutorial-Zustand (null = aus): {snap: gemerkter normaler Zustand, seen: gelesene Blasen, cur: sichtbare Blase, el: Ziel} */
 let snd=null,fx=null,resSeen=0; /* snd: letzter Tischzustand, um Änderungen hörbar und sichtbar zu machen; fx: Chips, die nach dem Neuzeichnen in den Pot fliegen */
 const RM=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); /* Bewegung reduziert: keine Effekte, sofortiger Wechsel */
 function soundDiff(){
@@ -361,10 +387,11 @@ function bar(phaseText,btnText,warn){
  const betting=screen==="play"&&H&&H.stage==="bet"&&(client()?H.turn===room.me:!isRemote(H.turn));
  $("acts").classList.toggle("hidden",!betting||raising);
  $("rz").classList.toggle("hidden",!betting||!raising);
- $("skipBtn").classList.toggle("hidden",client()||!(screen==="play"&&H&&H.stage==="intro"));
- $("menuBtn").classList.toggle("hidden",client()||!(screen==="play"&&H&&H.stage==="intro"));
+ $("skipBtn").classList.toggle("hidden",client()||!!tut||!(screen==="play"&&H&&H.stage==="intro"));
+ $("menuBtn").classList.toggle("hidden",client()||!!tut||!(screen==="play"&&H&&H.stage==="intro"));
  $("peekBtn").classList.toggle("hidden",!betting);
- renderTimer();schedulePub();
+ $("tutExit").classList.toggle("hidden",!tut);
+ renderTimer();schedulePub();tutSync();
 }
 function toSetup(){stopTimer();clearTimeout(autoT);if(H&&H.stage!=="done"&&G){H.inHand.forEach(i=>G.stack[i]+=H.total[i]||0);H=null} /* abgebrochene Runde: Einsätze zurück */
  awake.off();show("setup");applyLang();syncRemote();renderPlayers();renderMp();bar("",started?t("resume"):t("start"))}
@@ -515,6 +542,7 @@ function renderResult(){
   `<b>${H.won&&H.won[i]?"+"+chips(H.won[i]):""}</b></div>`}).join("");
  $("result").classList.remove("hidden");
  if(fresh)winFx();
+ tutSync(); /* Ergebniszeilen stehen jetzt: Blase neu platzieren */
 }
 const roundTotal=()=>rounds?Math.min(rounds,Q.length):0; /* 0 = unbegrenzt */
 function gameOver(ahead){const s=seats();return qi+(ahead||0)>=(roundTotal()||Q.length)||s.length<2||!s.some(i=>!isBot(i))}
@@ -526,11 +554,12 @@ function renderPlay(){
  else if(H.stage==="bet"){
   const i=H.turn,toCall=H.cur-H.bet[i],st=G.stack[i];
   if(isRemote(i)){bar(t("botThinks")(pName(i)),"");if(offSeat(i))setTimeout(awayTick,400);return} /* abwesend: Gastgeber-Handy handelt für ihn */
-  if(isBot(i)){bar(t("botThinks")(pName(i)),"");$("acts").classList.add("hidden");$("peekBtn").classList.add("hidden");botTurn();return}
+  if(isBot(i)){bar(t("botThinks")(pName(i)),"");$("acts").classList.add("hidden");$("peekBtn").classList.add("hidden");tut?tutBot():botTurn();return}
   bar(`${t("turn")(pName(i))} · ${t("round")(r)}`,"");
   $("callBtn").textContent=toCall<=0?t("check"):toCall>=st?`${t("allin")} ${chips(st)}`:t("call")(chips(toCall));
   $("raiseBtn").textContent=H.cur>0?t("raise"):t("bet");
-  $("raiseBtn").disabled=st<=toCall;
+  $("raiseBtn").disabled=st<=toCall||!!tut&&(phase===0||phase===2); /* Tutorial: je Runde nur der Zug, der gerade erklärt wird (Aussteigen erst in der letzten) */
+  $("foldBtn").disabled=!!tut&&phase<3;$("callBtn").disabled=!!tut&&phase===1;
   renderRaise();
  }
  else if(H.stage==="reveal"){
@@ -540,18 +569,19 @@ function renderPlay(){
  else if(H.stage==="busy")bar("…","");
  else{ /* nächste Frage: am Handy wissen, wer als Erster schätzt (nur wenn mehrere Menschen am Handy sitzen) */
   const g=room?[]:guessOrder(nextDealer());
-  bar(H.note,last?t("endGame"):g.length>1?t("nextTo")(pName(g[0])):t("next"))}
+  bar(H.note,tut?t("tutFinish"):last?t("endGame"):g.length>1?t("nextTo")(pName(g[0])):t("next"))}
 }
 function raiseBounds(){const i=H.turn,max=H.bet[i]+G.stack[i];return{min:Math.min(H.cur+H.minR,max),max}}
 function renderRaise(){
  const{min,max}=raiseBounds();raiseTo=Math.max(min,Math.min(raiseTo,max));
  $("rzVal").textContent=raiseTo>=max?`${t("allin")} ${chips(max)}`:t("raiseTo")(chips(raiseTo));
- $("rzMinus").disabled=raiseTo<=min;$("rzPlus").disabled=raiseTo>=max;
+ $("rzMinus").disabled=raiseTo<=min;$("rzPlus").disabled=raiseTo>=max;$("rzAll").disabled=!!tut; /* Tutorial: kein All-in, damit alle Runden drankommen */
 }
 
 /* ---------- Ablauf ---------- */
 function toPlay(){
  stopTimer();clearTimeout(autoT);show("play");phase=0;newHand();
+ if(tut)tutFix();
  const q=Q[order[qi]];
  $("qCount").innerHTML=esc(t("qCount")(qi+1,roundTotal())).replace(/(\d+)/g,"<b>$1</b>");
  $("qText").textContent=q.q;
@@ -609,10 +639,83 @@ function newGame(){
 function cashOut(){if(client())return;store("hhc-game",null);if(G&&G.paid){G.paid=false;coinAdd(G.stack[G.own]||0)}} /* Endstand des eigenen Spielers zurück in die Bank; gemerkter Raum-Spielstand weg */
 const invalidate=()=>{if(started)cashOut();if(!client())store("hhc-game",null);started=false;order=[];H=null};
 
+/* ---------- Tutorial ----------
+   Übungsrunde gegen zwei Bots mit Erklärblasen. Läuft auf dem normalen Spieltisch, aber mit eigenem Zustand: der normale Stand (Spieler, Spiel, Fragen,
+   Einstellungen) wird gemerkt und am Ende zurückgesetzt. G.own = -1 und G.paid = false: die Bank wird weder belastet noch gutgeschrieben, nichts wird
+   gespeichert oder an Firebase geschickt. hhc-tut = gesehen oder übersprungen. Bewusst einfach: die Bots gehen immer nur mit, und die Blasen kommen aus dem
+   Spielzustand (Bildschirm, Phase, Zug), nicht aus einem Skript. */
+const TUTORDER=["q","guess","bet1","tips","raise","rz","check","fold","result"];
+const TUTEL={q:"#qText",guess:"#gIn",bet1:"#callBtn",tips:"#s0",raise:"#raiseBtn",rz:"#rz",check:"#callBtn",fold:"#foldBtn",result:"#result"};
+function tutStart(){
+ if(tut||room)return;
+ tut={snap:{players,G,H,Q,order,qi,dealer,phase,started,startChips,rounds,timerSec,raiseTo},seen:{},cur:null,el:null};
+ stopTimer();clearTimeout(autoT);clearTimeout(botTimer);
+ players=[{n:t("tutYou"),b:0},{n:"Ada",b:1},{n:"Bruno",b:1}];
+ startChips=1000;rounds=1;timerSec=0;Q=[{id:"tut",lang,category:"science",difficulty:1,...t("tutQ")}];order=[0];qi=0;dealer=0;phase=0;
+ G={id:Date.now(),stack:[1000,1000,1000],own:-1,paid:false};H=null;snd=null;fx=null;raising=false;
+ toPlay();
+}
+function tutFix(){H.guess[1]=180;H.guess[2]=240} /* feste Bot-Schätzungen (Antwort 206), damit der Ausgang nicht von Zufall abhängt */
+function tutEnd(){
+ if(!tut)return;const s=tut.snap;tut=null;
+ clearTimeout(botTimer);clearTimeout(autoT);stopTimer();peeking=false;raising=false;
+ ({players,G,H,Q,order,qi,dealer,phase,started,startChips,rounds,timerSec,raiseTo}=s);
+ ["foldBtn","callBtn","raiseBtn","rzAll"].forEach(id=>$(id).disabled=false);
+ snd=null;fx=null;store("hhc-tut",1);tutSync();toSetup();
+}
+const tutBubOn=()=>!!tut&&!$("tutBub").classList.contains("hidden");
+function tutBot(){ /* Tutorial-Bots: gehen immer mit (oder schieben); solange eine Blase offen ist, warten sie */
+ clearTimeout(botTimer);const me=H.turn;
+ const go=()=>{if(!tut||!H||H.stage!=="bet"||H.turn!==me)return;if(tutBubOn()){botTimer=setTimeout(go,300);return}act("call")};
+ botTimer=setTimeout(go,900);
+}
+function tutStep(){ /* welche Blase passt zum Spielzustand? */
+ if(screen==="guess")return"guess";
+ if(screen!=="play"||!H)return null;
+ if(H.stage==="intro")return"q";
+ if(H.stage==="done")return"result";
+ if(H.stage!=="bet")return null;
+ if(phase===1&&!tut.seen.tips)return"tips";
+ if(H.turn<0||isBot(H.turn))return null;
+ if(raising)return"rz";
+ return["bet1","raise","check","fold"][phase]||null;
+}
+function tutSync(){
+ const b=$("tutBub"),k=tut?tutStep():null;
+ document.querySelectorAll(".tutHl").forEach(e=>e.classList.remove("tutHl"));
+ if(!k||tut.seen[k]){b.classList.add("hidden");if(tut)tut.cur=null;return}
+ if(tut.cur!==k){tut.cur=k;const n=t("tutNo")(TUTORDER.indexOf(k)+1,TUTORDER.length),x=t("tut")[k];
+  $("tutN").textContent=n;$("tutTxt").textContent=x;$("tutNext").textContent=t(k==="result"?"tutDone":"tutNext");$("tutLive").textContent=n+": "+x}
+ tut.el=TUTEL[k];b.classList.remove("hidden");
+ const el=document.querySelector(tut.el);if(el)el.classList.add("tutHl");
+ tutPlace();
+}
+function tutPlace(){ /* Blase an das Ziel setzen: unter oder über das Ziel, nie darüber; bei Zielen in der unteren Leiste über die Leiste */
+ const b=$("tutBub");if(!tut||!tut.el||b.classList.contains("hidden"))return;
+ const el=document.querySelector(tut.el),bar=document.querySelector(".bar");if(!el)return;
+ const r=el.getBoundingClientRect(),vw=document.documentElement.clientWidth,bw=Math.min(340,vw-24),barT=bar.getBoundingClientRect().top;
+ b.style.width=bw+"px";const h=b.offsetHeight,cx=r.width?r.left+r.width/2:vw/2,left=Math.max(12,Math.min(cx-bw/2,vw-12-bw));
+ let top,dn=true;
+ if(r.top>=barT-2)top=barT-h-12; /* Ziel in der Leiste */
+ else if(barT-r.bottom-12>=h){top=r.bottom+12;dn=false}
+ else if(r.top-12>=h+8)top=r.top-h-12;
+ else top=barT-h-12;
+ if(tut.cur==="result")top=8; /* Ergebnis: Blase oben am Bildschirmrand, damit weder Antwortkarte noch Ergebniszeilen verdeckt werden */
+ top=Math.max(8,Math.min(top,barT-h-8));
+ b.style.left=left+"px";b.style.top=top+"px";b.classList.toggle("dn",dn);b.classList.toggle("up",!dn);
+ b.style.setProperty("--ax",Math.max(22,Math.min(cx-left,bw-22))+"px");
+}
+$("tutNext").addEventListener("click",()=>{if(!tut||!tut.cur)return;const k=tut.cur;if(k==="result"){tutEnd();return}tut.seen[k]=true;tutSync();if(screen==="guess")$("gIn").focus()});
+$("tutExit").addEventListener("click",tutEnd);
+$("tutBtn").addEventListener("click",tutStart);
+["scroll","resize"].forEach(ev=>addEventListener(ev,()=>{if(tut)tutPlace()},{passive:true}));
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(tut)tutPlace()});
+
 /* ---------- Ereignisse ---------- */
 $("mainBtn").addEventListener("click",()=>{
+ if(tut&&screen==="play"&&H&&H.stage==="done"){tutEnd();return}
  if(client()){clientMain();return}
- if(!ALL.length)return;
+ if(!ALL.length&&!tut)return;
  if(screen==="setup"){haptic.tap();if(started&&order.length){awake.on();toPlay()}else newGame();return}
  if(screen==="hand"){haptic.tap();toGuess();return}
  if(screen==="guess"){submitGuess();return}
@@ -705,7 +808,7 @@ const CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const newCode=()=>Array.from({length:5},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("");
 function mpMsg(m){$("mpMsg").textContent=m||""}
 function renderMp(){
- $("mpBox").classList.toggle("hidden",!fbReady());
+ $("mpBox").classList.toggle("hidden",!fbReady());$("tutBtn").classList.toggle("hidden",!!room); /* Tutorial nicht mitten im Raum */
  const on=!!(room&&room.host);
  $("mpIdle").classList.toggle("hidden",on);$("mpOn").classList.toggle("hidden",!on);
  if(on)$("mpCodeShow").textContent=room.code;
@@ -1204,6 +1307,7 @@ $("mpJoin").addEventListener("submit",e=>{
 });
 $("mpName").value=load("hhc-myname","");
 {const link=takeRoomParam(),saved=load("hhc-room",null),back=!!(saved&&saved.c&&fbReady());
+ if(link!==null)tutAuto=false; /* wer über einen Einladungslink kommt, will in den Raum, nicht ins Tutorial (im Menü bleibt es erreichbar) */
  if(back&&(!link||saved.h||saved.c===link))saved.h?openRoom(saved.c):joinRoom(saved.c,""); /* Wiederverbinden; ein eigener offener Raum geht dem Link vor */
  else if(link===""&&fbReady())mpMsg(t("mpBadLink")); /* ungültiger Link: Meldung, normaler Start */
  else if(link&&fbReady()){const nm=load("hhc-myname","");
@@ -1310,4 +1414,5 @@ $("packSeg").addEventListener("click",e=>{
 /* ---------- Start ---------- */
 toSetup();
 loadPacks();coinSync();
+if(tutAuto&&!room&&!load("hhc-tut",false))tutStart(); /* ganz neu: Übungsrunde beim ersten Start; bestehende Nutzer bekommen sie nur über den Menüknopf */
 })();
