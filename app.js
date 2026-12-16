@@ -25,8 +25,8 @@ const T={
   roundDone:r=>r===4?"Betting done · answer coming up":`Betting round ${r} done · hint ${r} coming up`,
   showdown:"Showdown",wins:(n,c)=>`${n} wins ${c}`,split:"Pot split",foldWin:n=>`Everyone else folded · ${n} takes the pot`,
   folded:"folded",broke:n=>`${n} is out of chips`,off2:"off by",exact:"spot on!",
-  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpErr:"No connection. Check your internet and try again.",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",offline:"offline",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coinInfo:()=>`Your bank pays the starting chips of the first person in the list, and the final stack goes back in. Free top-up to ${chips(COIN.DAY)} every day, nothing to buy.`,noCoins:()=>`Not enough ${CUR.en} for this starting stack. Your bank fills up again tomorrow!`,coinAd:n=>`Watch a video → +${n} ${CUR.sym}`,adLimit:"No more videos today – back tomorrow",adTitle:"Video placeholder",adText:"A short ad video will play here later. This is only a placeholder: nothing is loaded and nothing is sent.",adLeft:n=>`${n} s to go`,adLive:n=>`Placeholder video, reward in ${n} seconds`,adDone:n=>`Done! +${n} ${CUR.sym} are in your bank.`,adClose:"Close",adOk:"Done",adBusy:"A video is already running in another window. Try again in a moment.",
-  fbBtn:"Report question",fbDone:"Reported",fbTitle:"Report this question",fbWhy:"What is wrong with it?",fbR:["Wrong","Outdated","Unclear"],fbTxt:"Your suggestion (optional)",fbSend:"Send",fbCancel:"Cancel",fbThanks:"Thanks, reported!",fbNeed:"Please pick a reason first.",fbOff:"No connection right now. Please try again in a moment.",fbInfo:"Please do not write any personal data.",fbCnt:n=>`${n} / 300`,adNote:"Close early and you get nothing.",packs:"Question packs",
+  endGame:"Show results",mpTitle:"Play on several phones",mpInfo:"Open a room, the others join with the code on their own phone. Bots run on this phone.",mpHost:"Open room",mpCodePh:"Code",mpNamePh:"Your name",mpJoin:"Join",mpHostInfo:"The others open this page on their phone and enter the code under “Join”. Add yourself as a player here too.",mpClose:"Close room",mpRoom:"Room",mpWait:"Waiting for the host to start the game.",mpLeave:"Leave room",mpNoRoom:"No room with this code",mpRunning:"A game is running. You’ll be in once the host goes back to the player list.",mpClosed:"The room was closed.",mpGuessed:"Guess locked in. Waiting for the others…",offline:"offline",mpConn:"Connecting…",waitGuess:n=>`Waiting for guesses: ${n}`,mpNeedName:"Enter your name and the code",phone:"phone",nextTo:n=>`Next question · pass to ${n}`,timeUp:"Time's up!",remove:n=>`Remove ${n}`,winner:n=>`${n} wins the game!`,coinInfo:()=>`Your bank pays the starting chips of the first person in the list, and the final stack goes back in. Free top-up to ${chips(COIN.DAY)} every day, nothing to buy.`,noCoins:()=>`Not enough ${CUR.en} for this starting stack. Your bank fills up again tomorrow!`,coinAd:n=>`Watch a video → +${n} ${CUR.sym}`,adLimit:"No more videos today – back tomorrow",adTitle:"Video placeholder",adText:"A short ad video will play here later. This is only a placeholder: nothing is loaded and nothing is sent.",adLeft:n=>`${n} s to go`,adLive:n=>`Placeholder video, reward in ${n} seconds`,adDone:n=>`Done! +${n} ${CUR.sym} are in your bank.`,adClose:"Close",adOk:"Done",adBusy:"A video is already running in another window. Try again in a moment.",
+  fbBtn:"Report question",fbDone:"Reported",fbTitle:"Report this question",fbWhy:"What is wrong with it?",fbR:["Wrong","Outdated","Unclear"],fbTxt:"Your suggestion (optional)",fbSend:"Send",fbCancel:"Cancel",fbThanks:"Thanks, reported!",fbNeed:"Please pick a reason first.",fbInfo:"Please do not write any personal data.",fbCnt:n=>`${n} / 300`,adNote:"Close early and you get nothing.",packs:"Question packs",
   bankRule:()=>`Bank: every day you get ${chips(COIN.DAY)} ${CUR.en} (${CUR.sym}) for free. Your starting chips come out of your bank, your final stack goes back in. ${CUR.en} have no money value and can never be bought.`,
   kickRule:"Cheating? In room mode, the phones at the table can vote a player off. The majority of the other phones decides, and that player's chips are gone.",
   lowCoins:n=>`Not enough ${CUR.en} for this starting stack: ${n}`,kickT:"Is someone cheating?",kickInfo:"Vote to remove a player from the table. The majority of the other phones decides.",kickBtn:(n,c,k)=>`Remove ${n} · ${c}/${k}`,kicked:"You were removed from the table.",out:"removed",kickedNote:n=>`${n} was removed from the table`,
@@ -35,7 +35,7 @@ const T={
   avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"],
   dlyBtn:"Question of the day",dlyDone:"done today",dlyInfo:"One guess a day, the same question for everyone. Afterwards you see how close you were compared to the others.",
   dlySend:"Send guess",dlyLoad:"Loading the question …",dlyNoFb:"This version of the app is not connected to a server, so there is no question of the day here.",
-  dlyOff:"The question of the day needs an internet connection. Please try again later!",dlyErr:"That didn’t work. Please try again in a moment.",dlyBad:"Please type a number.",
+  fbeOff:"No internet connection – please try again in a moment.",fbeDenied:"The server isn’t allowing this right now. That’s not your fault – please try again later.",fbeOther:"That didn’t work. Please try again in a moment.",dlyErr:"That didn’t work. Please try again in a moment.",dlyBad:"Please type a number.",
   dlyYour:"Your guess",dlyBetter:p=>`You were closer than ${p}% of the others.`,dlyFew:n=>n?`Only ${n} other${n===1?"":"s"} guessed so far today, too few to compare. Check back later!`:"You are the first today! Check back later to see how the others did.",
   dlyNoCmp:"The comparison is not available right now.",dlyStreak:n=>n===1?"Streak: 1 day":`Streak: ${n} days in a row`,dlyBonus:n=>`+${n} ${CUR.sym} bonus`,dlyBonusWait:n=>`+${n} ${CUR.sym} bonus on its way`,dlyNext:"A new question tomorrow.",
   tutBtn:"Tutorial",tutNext:"Next",tutDone:"Done",tutExit:"Skip tutorial",tutFinish:"Finish tutorial",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
@@ -66,8 +66,8 @@ const T={
   roundDone:r=>r===4?"Setzen beendet · Antwort kommt":`Setzrunde ${r} beendet · Tipp ${r} kommt`,
   showdown:"Showdown",wins:(n,c)=>`${n} gewinnt ${c}`,split:"Pot wird geteilt",foldWin:n=>`Alle anderen sind ausgestiegen · ${n} gewinnt den Pot`,
   folded:"ausgestiegen",broke:n=>`${n} hat keine Chips mehr`,off2:"daneben um",exact:"genau richtig!",
-  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpErr:"Keine Verbindung. Prüfe dein Internet und versuch es nochmal.",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",offline:"offline",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coinInfo:()=>`Deine Bank zahlt die Startchips für den ersten Menschen in der Liste, der Endstand geht zurück. Jeden Tag gratis aufgefüllt auf ${chips(COIN.DAY)}, kaufen kann man nichts.`,noCoins:()=>`Nicht genug ${CUR.de} für diese Startchips. Morgen füllt sich deine Bank wieder auf!`,coinAd:n=>`Video ansehen → +${n} ${CUR.sym}`,adLimit:"Heute keine Videos mehr – morgen wieder",adTitle:"Video-Platzhalter",adText:"Hier läuft später ein kurzes Werbevideo. Das hier ist nur ein Platzhalter: Es wird nichts geladen und nichts gesendet.",adLeft:n=>`Noch ${n} s`,adLive:n=>`Platzhalter-Video, Belohnung in ${n} Sekunden`,adDone:n=>`Fertig! +${n} ${CUR.sym} sind in deiner Bank.`,adClose:"Schließen",adOk:"Fertig",adBusy:"In einem anderen Fenster läuft schon ein Video. Gleich nochmal versuchen.",
-  fbBtn:"Frage melden",fbDone:"Gemeldet",fbTitle:"Diese Frage melden",fbWhy:"Was stimmt nicht?",fbR:["Falsch","Veraltet","Unklar"],fbTxt:"Dein Vorschlag (optional)",fbSend:"Senden",fbCancel:"Abbrechen",fbThanks:"Danke, ist gemeldet!",fbNeed:"Bitte erst einen Grund wählen.",fbOff:"Gerade keine Verbindung. Gleich nochmal versuchen.",fbInfo:"Bitte keine persönlichen Daten eintragen.",fbCnt:n=>`${n} / 300`,adNote:"Wer vorher schließt, bekommt nichts.",packs:"Fragenpakete",
+  endGame:"Ergebnis zeigen",mpTitle:"Mit mehreren Handys spielen",mpInfo:"Eröffne einen Raum, die anderen treten mit dem Code auf ihrem eigenen Handy bei. Bots laufen auf diesem Handy mit.",mpHost:"Raum eröffnen",mpCodePh:"Code",mpNamePh:"Dein Name",mpJoin:"Beitreten",mpHostInfo:"Die anderen öffnen diese Seite auf ihrem Handy und geben den Code unter „Beitreten“ ein. Trag dich selbst hier auch als Spieler ein.",mpClose:"Raum schließen",mpRoom:"Raum",mpWait:"Warte, bis der Gastgeber das Spiel startet.",mpLeave:"Raum verlassen",mpNoRoom:"Kein Raum mit diesem Code",mpRunning:"Gerade läuft ein Spiel. Du bist dabei, sobald der Gastgeber zur Spielerliste zurückgeht.",mpClosed:"Der Raum wurde geschlossen.",mpGuessed:"Schätzung abgegeben. Warte auf die anderen…",offline:"offline",mpConn:"Verbinde…",waitGuess:n=>`Warte auf Schätzungen: ${n}`,mpNeedName:"Name und Code eingeben",phone:"Handy",nextTo:n=>`Nächste Frage · weiter an ${n}`,timeUp:"Zeit ist um!",remove:n=>`${n} entfernen`,winner:n=>`${n} gewinnt das Spiel!`,coinInfo:()=>`Deine Bank zahlt die Startchips für den ersten Menschen in der Liste, der Endstand geht zurück. Jeden Tag gratis aufgefüllt auf ${chips(COIN.DAY)}, kaufen kann man nichts.`,noCoins:()=>`Nicht genug ${CUR.de} für diese Startchips. Morgen füllt sich deine Bank wieder auf!`,coinAd:n=>`Video ansehen → +${n} ${CUR.sym}`,adLimit:"Heute keine Videos mehr – morgen wieder",adTitle:"Video-Platzhalter",adText:"Hier läuft später ein kurzes Werbevideo. Das hier ist nur ein Platzhalter: Es wird nichts geladen und nichts gesendet.",adLeft:n=>`Noch ${n} s`,adLive:n=>`Platzhalter-Video, Belohnung in ${n} Sekunden`,adDone:n=>`Fertig! +${n} ${CUR.sym} sind in deiner Bank.`,adClose:"Schließen",adOk:"Fertig",adBusy:"In einem anderen Fenster läuft schon ein Video. Gleich nochmal versuchen.",
+  fbBtn:"Frage melden",fbDone:"Gemeldet",fbTitle:"Diese Frage melden",fbWhy:"Was stimmt nicht?",fbR:["Falsch","Veraltet","Unklar"],fbTxt:"Dein Vorschlag (optional)",fbSend:"Senden",fbCancel:"Abbrechen",fbThanks:"Danke, ist gemeldet!",fbNeed:"Bitte erst einen Grund wählen.",fbInfo:"Bitte keine persönlichen Daten eintragen.",fbCnt:n=>`${n} / 300`,adNote:"Wer vorher schließt, bekommt nichts.",packs:"Fragenpakete",
   bankRule:()=>`Bank: Jeden Tag gibt es ${chips(COIN.DAY)} ${CUR.de} (${CUR.sym}) geschenkt. Die Startchips kommen aus deiner Bank, dein Endstand geht wieder hinein. ${CUR.de} haben keinen Geldwert und können nie gekauft werden.`,
   kickRule:"Schummelt jemand? Im Raum-Modus können die Handys am Tisch einen Spieler rauswerfen. Die Mehrheit der anderen Handys entscheidet, seine Chips sind dann weg.",
   lowCoins:n=>`Nicht genug ${CUR.de} für diese Startchips: ${n}`,kickT:"Schummelt jemand?",kickInfo:"Stimmt ab, um einen Spieler vom Tisch zu werfen. Die Mehrheit der anderen Handys entscheidet.",kickBtn:(n,c,k)=>`${n} rauswerfen · ${c}/${k}`,kicked:"Du wurdest vom Tisch entfernt.",out:"raus",kickedNote:n=>`${n} wurde vom Tisch entfernt`,
@@ -76,7 +76,7 @@ const T={
   avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"],
   dlyBtn:"Frage des Tages",dlyDone:"heute erledigt",dlyInfo:"Eine Schätzung pro Tag, für alle dieselbe Frage. Danach siehst du, wie nah du im Vergleich zu den anderen lagst.",
   dlySend:"Schätzung abschicken",dlyLoad:"Frage wird geladen …",dlyNoFb:"Diese Fassung der App ist mit keinem Server verbunden, deshalb gibt es hier keine Frage des Tages.",
-  dlyOff:"Die Frage des Tages braucht eine Internetverbindung. Versuch es später noch einmal!",dlyErr:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyBad:"Bitte eine Zahl eingeben.",
+  fbeOff:"Keine Internetverbindung – versuch es gleich nochmal.",fbeDenied:"Der Server lässt das gerade nicht zu. Das liegt nicht an dir – bitte später nochmal.",fbeOther:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyErr:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyBad:"Bitte eine Zahl eingeben.",
   dlyYour:"Deine Schätzung",dlyBetter:p=>`Du lagst näher als ${p} % der anderen.`,dlyFew:n=>n?`Erst ${n===1?"eine andere Person hat":n+" andere haben"} heute geschätzt, zu wenige für einen Vergleich. Schau später noch mal vorbei!`:"Du bist heute die oder der Erste! Schau später noch mal, wie die anderen liegen.",
   dlyNoCmp:"Der Vergleich klappt gerade nicht.",dlyStreak:n=>n===1?"Serie: 1 Tag":`Serie: ${n} Tage in Folge`,dlyBonus:n=>`+${n} ${CUR.sym} Bonus`,dlyBonusWait:n=>`+${n} ${CUR.sym} Bonus folgt`,dlyNext:"Morgen gibt es eine neue Frage.",
   tutBtn:"Tutorial",tutNext:"Weiter",tutDone:"Fertig",tutExit:"Tutorial überspringen",tutFinish:"Tutorial beenden",tutYou:"Mia",tutNo:(i,n)=>`Tutorial ${i}/${n}`,
@@ -826,11 +826,25 @@ function fb(){
   const F=window.FB,cfg=emu?{apiKey:"demo-key",projectId:"demo-hh",databaseURL:"http://"+location.hostname+":9000?ns=demo-hh-default-rtdb"}:window.HH_FIREBASE;
   const app=F.initializeApp(cfg),auth=F.getAuth(app),db=F.getDatabase(app);
   if(emu){F.connectAuthEmulator(auth,"http://"+location.hostname+":9099",{disableWarnings:true});F.connectDatabaseEmulator(db,location.hostname,9000)}
-  return F.signInAnonymously(auth).then(c=>({F,db,uid:c.user.uid}));
+  return F.signInAnonymously(auth).then(c=>{F.onValue(F.ref(db,".info/connected"),s=>{fbConn=s.val()===true;if(fbConn)fbEver=true}); /* Verbindungszustand für fbOffline */
+   return{F,db,uid:c.user.uid}});
  });
  fbP.catch(()=>{fbP=null});
  return fbP;
 }
+/* Firebase-Fehler einordnen (auch für die spätere Challenge des Tages): fbKind(e) = "off" | "denied" | "other", fbErrMsg(e) = passende Meldung, fbOffline() = jetzt ohne Verbindung.
+   Schreibvorgänge scheitern offline nicht, sie warten: darum vor dem Schreiben fbOffline() fragen (navigator.onLine bzw. .info/connected), nicht auf den Fehler warten.
+   Bewusst einfach: bis die erste Verbindung stand, zählt nur navigator.onLine (.info/connected ist beim Start kurz false). */
+let fbConn=null,fbEver=false;
+const fbOffline=()=>navigator.onLine===false||(fbEver&&!fbConn);
+function fbKind(e){
+ const code=e&&e.code?String(e.code):"",msg=e&&e.message?String(e.message):typeof e==="string"?e:"",x=code+" "+msg;
+ if(/permission[_ ]denied/i.test(x))return "denied"; /* Server war erreichbar und hat abgelehnt: SDK-Fehler mit code PERMISSION_DENIED */
+ if(/timeout/i.test(x))return fbConn===true?"other":"off"; /* eigene Zeitgrenze: nur ohne Verbindung als offline werten */
+ if(fbOffline()||!e||/network|offline|unavailable|disconnect/i.test(x)||(typeof Event!=="undefined"&&e instanceof Event))return "off"; /* kein Fehlerobjekt / fb.js nicht ladbar (Event) = nicht erreichbar */
+ return "other";
+}
+const fbErrMsg=e=>t({off:"fbeOff",denied:"fbeDenied",other:"fbeOther"}[fbKind(e)]);
 const R=(k)=>room.F.ref(room.db,"rooms/"+room.code+(k?"/"+k:""));
 const CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const newCode=()=>Array.from({length:5},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("");
@@ -848,6 +862,7 @@ async function openRoom(code){
  mpMsg(t("mpConn"));
  try{
   const c=await fb();
+  if(!code&&fbOffline())throw new Error("offline"); /* sonst wartet das Anlegen offline ewig */
   if(code)await packsP; /* Wiederverbinden: Fragen müssen da sein, um den gemerkten Spielstand herzustellen */
   room={host:true,F:c.F,db:c.db,uid:c.uid,code:code||"",unsub:[],kv:{},banned:{}};
   if(code){const h=await c.F.get(R("host"));if(!h.exists())throw 0;
@@ -861,7 +876,7 @@ async function openRoom(code){
   if(code)restoreGame(code);else store("hhc-game",null);
   presence();hostListen();
   mpMsg("");renderMp();schedulePub();
- }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":t("mpErr"));
+ }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":fbErrMsg(e));
   if(code){const s=load("hhc-game",null);store("hhc-game",null);if(s&&s.c===code&&s.G&&s.G.paid)coinAdd(s.G.stack[s.G.own]||0)} /* Raum weg: letzter eigener Stand zurück in die Bank, normaler Start */
   renderMp()}
 }
@@ -1119,6 +1134,7 @@ async function joinRoom(code,name){
  mpMsg(t("mpConn"));
  try{
   const c=await fb();
+  if(fbOffline())throw new Error("offline");
   room={host:false,F:c.F,db:c.db,uid:c.uid,code,me:-1,unsub:[]};
   const h=await c.F.get(R("host"));
   if(!h.exists()){room=null;store("hhc-room",null);mpMsg(t("mpNoRoom"));const g=load("hhc-mygame",null);if(g&&g.c===code)clientCash();return} /* Raum weg: gemerktes Spiel zurück in die Bank */
@@ -1130,7 +1146,7 @@ async function joinRoom(code,name){
   room.unsub.push(c.F.onValue(R("host"),s=>{if(!room||room.host)return;if(!s.exists()){leaveRoom(t("mpClosed"));return}
    const u=s.val();if(u===room.hostUid)return;room.hostUid=u;if(u!==room.uid){room.taking=false;const p=arr(lastPub&&lastPub.players).find(x=>x&&x.r===u);toast(t("hostNew")(p?p.n:"?"),4000)}}));
   mpMsg("");awake.on();onPub(null);
- }catch(e){room=null;mpMsg(t("mpErr"))}
+ }catch(e){room=null;mpMsg(fbErrMsg(e))}
 }
 function leaveRoom(msg){
  clientCash();
@@ -1199,9 +1215,10 @@ function toGuessRemote(P){
 async function submitRemoteGuess(){
  const v=parseGuess($("gIn").value);
  if(v==null){$("gPrev").textContent=t("enterNumber");$("gIn").focus();return}
+ if(fbOffline()){$("gPrev").textContent=t("fbeOff");return}
  const h=H.id;$("gIn").blur();sfx.lock();haptic.tap();
  try{await room.F.set(R("guess/"+room.uid),{h,v});await room.F.set(R("in/"+room.uid),h);myGuess={h,v};onPub(lastPub)}
- catch(e){$("gPrev").textContent=t("mpErr")}
+ catch(e){$("gPrev").textContent=fbErrMsg(e)}
 }
 function sendAct(k,to){
  if(!H||H.turn!==room.me)return;haptic.tap();raising=false;
@@ -1466,11 +1483,11 @@ function fbSend(){
  const s=fbS;if(!s||s.busy)return;
  if(s.r<0){$("fbMsg").textContent=t("fbNeed");$("fbReasons").firstChild.focus();return}
  const x=$("fbText").value.trim().slice(0,300);s.busy=true;$("fbSend").disabled=true;$("fbMsg").textContent="";
- Promise.race([fb(),new Promise((_,no)=>setTimeout(()=>no(0),8000))]).then(c=>{
+ Promise.race([fb(),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),8000))]).then(c=>{
   const v={r:s.r,t:c.F.serverTimestamp()};if(x)v.x=x;
   c.F.set(c.F.ref(c.db,"feedback/"+s.k+"/"+c.uid),v).catch(()=>{}); /* offline gepuffert; abgelehnt = war schon gemeldet */
   fbMark(s.k);if(fbS===s)fbClose();toast(t("fbThanks"),2600);
- },()=>{if(fbS===s){s.busy=false;$("fbSend").disabled=false;$("fbMsg").textContent=t("fbOff")}});
+ },e=>{if(fbS===s){s.busy=false;$("fbSend").disabled=false;$("fbMsg").textContent=fbErrMsg(e)}});
 }
 $("fbReasons").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b||!fbS)return;
  fbS.r=+b.dataset.r;$("fbMsg").textContent="";$("fbReasons").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"))});
@@ -1517,10 +1534,11 @@ function dlyOpen(){
   if(run!==dlyRun)return;const q=dlyQ(d);if(!q){dlyMsg(t("dlyErr"));return}
   dly.q=q;dly.ans=parseAnswer(q);$("dQ").textContent=q.q;
   return dlyLim(fb()).then(c=>{if(run!==dlyRun)return;dly.F=c.F;dly.db=c.db;dly.uid=c.uid;
+   if(fbOffline())throw new Error("offline"); /* sofort melden statt 8 s warten */
    return dlyLim(c.F.get(dlyRef(c.uid))).then(s=>{if(run!==dlyRun)return;const o=s.val();
     if(o&&typeof o.v==="number"){dlyKeep(o.v);dlyResult(run,true);return} /* schon geschätzt (anderer Tab) */
     dlyMsg("");dlyInput()})})
-  .catch(()=>{if(run!==dlyRun)return;const g=load("hhc-daily",null);if(g&&g.d===d)dlyResult(run,true);else dlyMsg(t("dlyOff"))}); /* offline: wer schon geschätzt hat, sieht sein Ergebnis ohne Vergleich */
+  .catch(e=>{if(run!==dlyRun)return;const g=load("hhc-daily",null);if(g&&g.d===d)dlyResult(run,true);else dlyMsg(fbErrMsg(e))}); /* offline: wer schon geschätzt hat, sieht sein Ergebnis ohne Vergleich */
  });
 }
 function dlyInput(){
@@ -1532,9 +1550,10 @@ const dlyFmt=v=>{const a=dly.ans;return(a&&a.neg?"−":"")+fmt(v)+(a&&a.unit?" "
 function dlySend(){
  if(!dly||dly.busy||!dly.uid)return;const run=dlyRun,v=parseGuess($("dIn").value),ref=dlyRef(dly.uid);
  if(v==null||Math.abs(v)>DLY.MAX){$("dPrev").textContent=t("dlyBad");return}
+ if(fbOffline()){$("dPrev").textContent=t("fbeOff");return} /* offline würde der Schreibvorgang nur warten und später doch gehen */
  dly.busy=true;$("mainBtn").disabled=true;
- dlyLim(dly.F.set(ref,{v,t:dly.F.serverTimestamp()})).then(()=>v,()=>dlyLim(dly.F.get(ref)).then(s=>{const o=s.val();if(o&&typeof o.v==="number")return o.v;throw 0})) /* abgelehnt: vielleicht schon aus einem anderen Tab geschätzt */
-  .then(val=>{if(run!==dlyRun)return;dlyKeep(val);haptic.answer();dlyResult(run,false)},()=>{if(run===dlyRun)$("dPrev").textContent=t("dlyErr")})
+ dlyLim(dly.F.set(ref,{v,t:dly.F.serverTimestamp()})).then(()=>v,e0=>dlyLim(dly.F.get(ref)).then(s=>{const o=s.val();if(o&&typeof o.v==="number")return o.v;throw e0},()=>{throw e0})) /* abgelehnt: vielleicht schon aus einem anderen Tab geschätzt; sonst bleibt der ursprüngliche Fehler */
+  .then(val=>{if(run!==dlyRun)return;dlyKeep(val);haptic.answer();dlyResult(run,false)},e=>{if(run===dlyRun)$("dPrev").textContent=fbErrMsg(e)})
   .then(()=>{$("mainBtn").disabled=false;if(dly)dly.busy=false});
 }
 function dlyKeep(v){ /* Schätzung merken, Serie: gestern auch geschätzt = +1, sonst 1 */
@@ -1543,12 +1562,12 @@ function dlyKeep(v){ /* Schätzung merken, Serie: gestern auch geschätzt = +1, 
 }
 function dlyResult(run,again){
  $("dForm").classList.add("hidden");dlyMsg("");bar("",t("cancel"));
- (dly.uid?dlyLim(dly.F.get(dlyRef())).then(s=>s.val()||{}):Promise.reject()).then(l=>l,()=>null).then(l=>{if(run===dlyRun)dlyRender(l,again)});
+ (dly.uid&&!fbOffline()?dlyLim(dly.F.get(dlyRef())).then(s=>s.val()||{}):Promise.reject(new Error("offline"))).then(l=>l,e=>{if(dly)dly.cerr=e;return null}).then(l=>{if(run===dlyRun)dlyRender(l,again)});
 }
 function dlyRender(list,again){ /* Anteil der anderen Schätzungen des Tages, die weiter weg lagen (gleich weit zählt nicht) */
  const a=dly.ans,q=dly.q,g=load("hhc-daily",null);if(!g||!q)return;
  const dd=x=>!a?Infinity:x<a.lo?a.lo-x:x>a.hi?x-a.hi:0;let cmp;
- if(!list)cmp=t("dlyNoCmp");
+ if(!list)cmp=dly.cerr&&fbKind(dly.cerr)!=="other"?fbErrMsg(dly.cerr):t("dlyNoCmp"); /* offline/verweigert: die echte Ursache nennen */
  else{const me=dd(g.v),o=Object.keys(list).filter(u=>u!==dly.uid&&list[u]&&typeof list[u].v==="number").map(u=>dd(list[u].v));
   cmp=o.length+1<DLY.MIN?t("dlyFew")(o.length):t("dlyBetter")(Math.round(100*o.filter(x=>x>me).length/o.length))}
  const el=$("dRes");
