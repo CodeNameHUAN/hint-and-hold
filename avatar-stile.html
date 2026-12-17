@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Avatar-Stile · Hint &amp; Hold</title>
-<!-- Vergleichsseite (Issue #24, überarbeitet für #27): vier Art-déco-Avatar-Stile und eine Baukasten-Skizze als Vorschlag.
-     Nicht im Spiel verlinkt, nicht im Offline-Cache (sw.js). Alles in dieser Datei: CSS, SVG-Bausteine und ein kleines Skript,
+<!-- Vergleichsseite (Issue #24, überarbeitet für #27, Pixelart für #30): oben die Pixelart-Vorschläge (12 Figuren + Bot,
+     Gold-Akzent-Variante, Baukasten-Ebenen), darunter eingeklappt die früheren Art-déco-Stile mit ihrer Baukasten-Skizze.
+     Nicht im Spiel verlinkt, nicht im Offline-Cache (sw.js). Alles in dieser Datei: CSS, Pixel-Raster, SVG-Bausteine und ein kleines Skript,
      Schriften nur lokal aus fonts/. Lädt nichts nach, speichert nichts. Keine SVG-Filter, damit auch 8 Plätze am Tisch flüssig bleiben. -->
 <style>
 @font-face{font-family:"Alfa Slab One";font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2")}
@@ -62,6 +63,14 @@ h3{font:800 16px/1.3 Figtree,sans-serif;margin:16px 0 6px;color:var(--gold)}
 .sw i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);box-shadow:inset -4px -5px 8px rgba(0,0,0,.25)}
 footer{margin-top:30px;color:var(--soft);font-size:13px;max-width:70ch}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
+/* Pixelart: Leinwand immer in ganzzahligem Vielfachen des Rasters, Browser darf nicht weichzeichnen */
+.px{display:block;image-rendering:crisp-edges;image-rendering:pixelated}
+.scene .px{margin:0 auto}
+.mini canvas,.tile canvas{display:block}
+.acc{margin-top:4px;font-size:12px;font-weight:600;line-height:1.2;color:var(--gold);text-align:center}
+details.old{margin-top:36px;padding-top:12px;border-top:1px solid rgba(247,241,227,.2)}
+details.old>summary{cursor:pointer;min-height:44px;padding:8px 0;font:400 20px/1.2 "Alfa Slab One",serif;color:var(--gold)}
+details.old>summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (min-width:760px){
  .wrap{padding:26px 28px 56px}
  h1{font-size:38px}
@@ -97,9 +106,17 @@ footer{margin-top:30px;color:var(--soft);font-size:13px;max-width:70ch}
    <button type="button" data-lang="de" lang="de">DE</button><button type="button" data-lang="en" lang="en">EN</button>
   </div>
  </header>
- <p class="intro" data-t="intro"></p>
- <p class="note" data-t="note"></p>
- <main id="styles"></main>
+ <p class="intro" data-t="pxIntro"></p>
+ <p class="note" data-t="pxNote"></p>
+ <main>
+  <div id="px"></div>
+  <details class="old">
+   <summary data-t="oldSum"></summary>
+   <p class="intro" data-t="intro"></p>
+   <p class="note" data-t="note"></p>
+   <div id="styles"></div>
+  </details>
+ </main>
  <footer data-t="foot"></footer>
 </div>
 
@@ -107,7 +124,16 @@ footer{margin-top:30px;color:var(--soft);font-size:13px;max-width:70ch}
 "use strict";
 /* ---------- Texte DE/EN ---------- */
 const T={
- de:{doc:"Avatar-Stile · Hint & Hold",title:"Avatar-Stile",sub:"Vorschläge für die Online-Version · Art déco",langLabel:"Sprache",
+ de:{doc:"Avatar-Stile · Hint & Hold",title:"Avatar-Stile",sub:"Vorschläge für die Online-Version · neu: Pixelart",langLabel:"Sprache",
+  pxIntro:"Neue Richtung: freundliche Pixelart-Brustbilder – Kopf und Schultern, klare Konturen, warme Farben. Zwölf eigene Figuren und ein Bot als Extra, jede groß über ihrem Namensschild und darunter in Spielgröße. Noch ist nichts davon im Spiel.",
+  pxNote:"Technik: Jede Figur liegt auf einem festen Raster von 24 × 24 Pixeln und wird nur ganzzahlig vergrößert, damit jeder Pixel scharf bleibt – groß 4× oder 6× (96 bzw. 144 px), im Spiel 2× = 48 px. Für 56 px bleibt es bei 2×, nur die Kachel wächst auf 28 × 28 Raster (mehr Luft über dem Kopf). So sind die Figuren in beiden Spielgrößen gleich groß und gleich scharf.",
+  px1:"Pixelart",px1d:"Gemischte Besetzung: sechs Hauttöne, Locken, Dutt, Glatze, kurze und lange Haare, vier mit Brille, vier mit Bart. Kontur 1 Pixel, Licht von links oben, je Fläche ein Schattenton. Die helle Kachel hält dunkle Haare und Konturen auf dem grünen Filz lesbar.",
+  px2:"Mit Gold-Akzent",px2d:"Dieselben Figuren mit genau einem Gold-Detail als Poker-Note, wie bei „Silhouette mit Akzent“: Haarspange, Creolen, Ohrstecker, Brosche, Kette, Haargummi, Fliege, Kordelenden, Hutband, Einstecktuch, Goldbrille, Antenne.",
+  px3:"Baukasten (Pixel)",px3d:"Jede Figur oben ist aus denselben Ebenen gebaut: Schultern/Kleidung, Kopf mit Hautton, Frisur und Bart, Brille oder Kopfbedeckung, dazu auf Wunsch der Gold-Akzent. Später können Spieler die Teile selbst kombinieren; Bots bekommen feste Kombinationen. Nur Ansicht – nichts wird gespeichert, nichts ist im Spiel.",
+  bp1:"1 · Schultern und Kleidung",bp2:"2 · Kopf und Hautton",bp3:"3 · Frisuren",bp3b:"… und Bärte (mit jeder Frisur kombinierbar):",bp4:"4 · Brille und Kopfbedeckung",bp5:"Zusammengesetzte Beispiele",bpTone:"Ton",
+  bpN:"6 Kleidungen × 6 Hauttöne × 6 Frisuren × 4 Bärte × 5 Brillen/Kopfbedeckungen ergeben über 4000 Kombinationen – noch ohne eigene Haar- und Kleidungsfarben.",
+  bpB:"Bots: Jeder Bot bekommt eine feste Kombination aus einer kurzen Liste, abhängig von seiner Nummer und nicht vom Zufall – so sieht derselbe Bot in jeder Runde gleich aus und ist am Tisch wiederzuerkennen. Der Roboter bleibt als eigene Figur möglich.",
+  oldSum:"Frühere Vorschläge (Art déco) – zum Aufklappen",extra:"Extra",
   intro:"Vier Art-déco-Richtungen für hochwertigere Spieler-Avatare. Jede Figur ist ein Brustbild – Kopf und Schultern – und sitzt wie am Pokertisch direkt über ihrem Namensschild. In jedem Stil spielt dieselbe Besetzung mit, so lassen sich die Stile gut vergleichen.",
   note:"Neu bei allen Stilen: kräftigerer Hals (etwa 44 % der Kopfbreite), natürlich abfallende Schultern, Licht und Schatten für Tiefe. Noch ist nichts davon im Spiel – Leo wählt, erst dann kommt ein Stil für Spieler und Bots ins Spiel.",
   g48:"In Spielgröße 48 px:",g56:"In Spielgröße 56 px:",
@@ -116,8 +142,17 @@ const T={
   bk1:"1 · Schultern und Kleidung",bk2:"2 · Kopf: Frisuren",bkS:"Hauttöne – jede Frisur geht mit jedem Ton:",bkTone:"Ton",bk3:"3 · Kopfbedeckung",bk4:"Zusammengesetzte Beispiele",
   bkN:"5 Kleidungen × 5 Frisuren × 6 Hauttöne × 5 Kopfbedeckungen ergeben 750 Kombinationen, ohne eigene Haarfarben.",
   bkB:"Bots: Jeder Bot bekommt eine feste, vorher ausgesuchte Kombination aus einer kleinen Liste (zum Beispiel „Weste · Kurz · Ton 2 · Schirm“). Welche, hängt an der Bot-Nummer und nicht am Zufall – so sieht derselbe Bot in jeder Runde gleich aus und ist am Tisch wiederzuerkennen. Der Roboter bleibt daneben als eigene Figur möglich.",
-  foot:"Alles selbst gezeichnet, direkt in dieser Datei (SVG). Keine echten Personen und keine Figuren aus Filmen oder Spielen. Die Seite lädt nichts nach und speichert nichts."},
- en:{doc:"Avatar styles · Hint & Hold",title:"Avatar styles",sub:"Proposals for the online version · Art Deco",langLabel:"Language",
+  foot:"Alles selbst gezeichnet, direkt in dieser Datei (Pixel-Raster im Skript, die früheren Stile als SVG). Keine echten Personen und keine Figuren aus Filmen oder Spielen. Die Seite lädt nichts nach und speichert nichts."},
+ en:{doc:"Avatar styles · Hint & Hold",title:"Avatar styles",sub:"Proposals for the online version · new: pixel art",langLabel:"Language",
+  pxIntro:"New direction: friendly pixel-art busts – head and shoulders, clear outlines, warm colours. Twelve original characters plus a bot as an extra, each shown large above its name plate and below at game size. None of this is in the game yet.",
+  pxNote:"How it works: every character sits on a fixed grid of 24 × 24 pixels and is only scaled by whole numbers, so every pixel stays sharp – large at 4× or 6× (96 or 144 px), in the game at 2× = 48 px. For 56 px it stays at 2×; only the tile grows to a 28 × 28 grid (more room above the head). That way the characters are the same size and equally sharp at both game sizes.",
+  px1:"Pixel art",px1d:"A mixed cast: six skin tones, curls, a bun, bald, short and long hair, four with glasses, four with beards. 1-pixel outline, light from the top left, one shadow tone per area. The light tile keeps dark hair and outlines readable on the green felt.",
+  px2:"With a gold accent",px2d:"The same characters with exactly one gold detail as a poker touch, like in “Silhouette with accent”: hair clip, hoop earrings, ear stud, brooch, necklace, hair tie, bow tie, cord tips, hat band, pocket square, gold glasses, antenna.",
+  px3:"Avatar builder (pixel)",px3d:"Every character above is built from the same layers: shoulders/clothing, head with skin tone, hairstyle and beard, glasses or headwear, plus the gold accent if wanted. Later, players can combine the parts themselves; bots get fixed combinations. View only – nothing is saved, nothing is in the game.",
+  bp1:"1 · Shoulders and clothing",bp2:"2 · Head and skin tone",bp3:"3 · Hairstyles",bp3b:"… and beards (work with every hairstyle):",bp4:"4 · Glasses and headwear",bp5:"Combined examples",bpTone:"Tone",
+  bpN:"6 outfits × 6 skin tones × 6 hairstyles × 4 beards × 5 glasses/headwear options make more than 4000 combinations – before any hair or clothing colours.",
+  bpB:"Bots: each bot gets a fixed combination from a short list, based on its number rather than chance – so the same bot looks the same every round and is easy to recognise at the table. The robot stays possible as a separate character.",
+  oldSum:"Earlier proposals (Art Deco) – click to expand",extra:"Extra",
   intro:"Four Art Deco directions for higher-quality player avatars. Every character is a bust – head and shoulders – sitting right above its name plate, like at a poker table. The same cast appears in every style, so the styles are easy to compare.",
   note:"New in every style: a sturdier neck (about 44 % of the head width), naturally sloping shoulders, light and shadow for depth. None of this is in the game yet – Leo chooses, and only then does a style go into the game for players and bots.",
   g48:"At game size 48 px:",g56:"At game size 56 px:",
@@ -126,7 +161,7 @@ const T={
   bk1:"1 · Shoulders and clothing",bk2:"2 · Head: hairstyles",bkS:"Skin tones – every hairstyle works with every tone:",bkTone:"Tone",bk3:"3 · Headwear",bk4:"Combined examples",
   bkN:"5 outfits × 5 hairstyles × 6 skin tones × 5 headwear options make 750 combinations, before any hair colours.",
   bkB:"Bots: each bot gets a fixed, hand-picked combination from a short list (for example “Waistcoat · Short · Tone 2 · Visor”). Which one depends on the bot's number, not on chance – so the same bot looks the same every round and is easy to recognise at the table. The robot stays possible as a separate character.",
-  foot:"Everything drawn by hand, right in this file (SVG). No real people and no characters from films or games. The page loads nothing else and stores nothing."}
+  foot:"Everything drawn by hand, right in this file (pixel grids in the script, the earlier styles as SVG). No real people and no characters from films or games. The page loads nothing else and stores nothing."}
 };
 const STYLES=[
  {k:"gatsby",n:{de:"Gatsby-Porträt",en:"Gatsby portrait"},
@@ -367,6 +402,161 @@ function builder(t){const i=lang==="de"?1:2;
   `<h3>${esc(t.bk4)}</h3><div class="parts ex">${BK.ex.map(x=>tile(x.s,x[lang])).join("")}</div>`+
   `<p class="desc" style="margin-top:12px">${esc(t.bkN)}</p><p class="desc">${esc(t.bkB)}</p></section>`}
 
+/* ========== Pixelart (#30) ==========
+   Raster 24 × 24. Jede Ebene = Startzeile + Zeichenketten: 12 Zeichen = linke Hälfte (wird an der Mittelachse gespiegelt),
+   24 Zeichen = ganze Breite (für Ungleiches wie Seitenscheitel oder Zopf). "." = leer, die Ebene darunter bleibt sichtbar.
+   Buchstaben sind Rollen, die Farbe kommt erst aus der Palette (pxPal) – so passt jede Frisur zu jedem Hautton.
+   Rollen: s Haut, h Haar, B Brauen, e Auge, g Glanzpunkt, m Mund, w Zähne, b Wange, c/d Kleidung, x Hemd/Kordel,
+   k Brillengestell, t Hut, n Hutband, G/Y/Q Gold, r/z/l/a Roboter, L Glanz auf der Glatze; Großbuchstaben = Schattenton. */
+const PXOFF=1,PXGOLD="#e8b84a";
+const Ly=(y,...r)=>({y,r});
+const PX={
+ head:Ly(3,"........ssss",".......sssss","......ssssss","......ssssss","......ssssss",".....sssssss",".....Sssssss",".....sssssss",
+  "......ssssss","......ssssss",".......sssss","........ssss",".........sss",".........SSS",".........sss"),
+ body:Ly(17,".....sssssss","...sssssssss","..ssssssssss",".sssssssssss",".sssssssssss",".sssssssssss",".sssssssssss"),
+ face:Ly(7,"........BB....BB........","","........ge....ge........","........ee....ee........",".......b....S...b......."),
+ faceNB:Ly(9,"........ge....ge........","........ee....ee........",".......b....S...b......."),
+ lash:Ly(8,".......e........e......."),
+ grin:Ly(12,".........mwwwwm.........","..........mmmm.........."),
+ smile:Ly(12,".........m....m.........","..........mmmm.........."),
+ bot:Ly(0,"...........a","...........R","......rrrrrr",".....rrrrrrr",".....rrzzzzz",".....rrzzzzz","....Rrrzllzz","....Rrrzllzz",".....rrzzzzz",
+  ".....rrzlzzz",".....rrzzlll",".....rrrrrrr","......rrrrrr",".........RRR",".........rrr",".........RRR",".........rrr")
+};
+/* Ebene 1: Schultern und Kleidung */
+const PXGARM={
+ tee:Ly(17,".....cccd...","...ccccccddd","..cccccccccc",".ccccccccccc",".ccccccccccc",".ccccccccccc",".ccccccccccc"),
+ vneck:Ly(17,".....cccd...","...ccccccd..","..ccccccccd.",".ccccccccccd",".ccccccccccc",".ccccccccccc",".ccccccccccc"),
+ hemd:Ly(17,".....ccdd...","...ccccccdd.","..cccccccccC",".ccccccccccC",".ccccccccccC",".ccccccccccC",".ccccccccccC"),
+ hoodie:Ly(16,".......dd...","....ccdd....","...ccccddddd","..cccccccxcc",".ccccccccxcc",".ccccccccxcc",".ccccccccccc",".ccccccccccc"),
+ sakko:Ly(17,".....cccxx..","...cccccdxxx","..ccccccdxxx",".ccccccccdxx",".cccccccccdx",".ccccccccccd",".ccccccccccc"),
+ strick:Ly(17,".....cccdxx.","...ccccccdxx","..ccccccccdx",".cccccccccdx",".cccccccccdx",".cccccccccdx",".cccccccccdx"),
+ top:Ly(18,"......c.....","......c.....",".cccccccc...",".cccccccccc.",".ccccccccccc",".ccccccccccc")
+};
+const PXD2={tee:-.18,vneck:-.18,hemd:.4,hoodie:-.12,sakko:.16,strick:-.2,top:-.15}; /* Zweitfarbe (Kragen, Revers, Kapuze) relativ zur Grundfarbe */
+/* Ebene 3: Frisuren (b = hinter Kopf und Schultern, f = vorn) und Bärte */
+const PXHAIR={
+ kurz:{f:Ly(2,"........hhhh",".......hIhhh","......hhhhhh","......hhh.hh","......h.....","......h.....")},
+ kraus:{f:Ly(2,"........hhhh",".......hHhhH","......hhhHhh","......hhhhhh","......h.....")},
+ scheitel:{f:Ly(2,"........hhhhhhh.........",".......hhhIIhhhhh.......","......hhhhhhhhhhhh......","......h...hhhhhhhh......","......h........hhh......","......h..........h......")},
+ locken:{f:Ly(0,".......hh.hh",".....hhhhhhh","....hhhhIhhh","...hhhhhhhhh","...hhHhhhhhh","...hhhhhhhhh","...hhhh.h...","...hhh......","...hhh......","...hhh......","....hh......")},
+ dutt:{f:Ly(0,"..........hh",".........hIh","........hhHH",".......hhhhh","......hhhhhh","......hhhh..","......hh....","......h.....")},
+ lang:{b:Ly(3,"......hhhhhh",".....hhhhhhh",...Array(14).fill("....hhhhhhhh")),
+  f:Ly(2,"........hhhh","......hhhhhh",".....hhhhh..",".....hhhh...",".....hh.....",...Array(9).fill("....hhh....."),"....hh......","...hhhh.....","...hhh......","....hh......")},
+ wellig:{b:Ly(3,"......hhhhhh",".....hhhhhhh",...Array(11).fill("....hhhhhhhh")),
+  f:Ly(2,"........hhhh","......hhhhhh",".....hhhIhhh",".....hhhhh..",".....hhh....","....hhh.....","...hhh......","....hhh.....","....hhh.....","...hhh......","....hhh.....","....hh......","...hhh......","....hh......")},
+ bob:{b:Ly(7,...Array(8).fill(".....hhhhhhh")),
+  f:Ly(2,"........hhhh","......hhhhhh",".....hhhIhhh",".....hhhhhhh",".....hhhhhhh",...Array(6).fill(".....hh....."),"....hhh.....","....hh......")},
+ zopf:{f:Ly(2,"........hhhh",".......hhhhh","......hhhhhh","......hhhh..","......hh....","......h.....","......h....."),
+  b:Ly(4,"..................hh....","..................HHh...","..................hhhh..","...................hhh..","...................hhh..","...................hhh..",
+   "..................hhh...","..................hhh...","...................hh...","...................h....")},
+ kranz:{f:Ly(4,".........LL.............","......h.....",".....hh.....",".....h......")},
+ glatze:{f:Ly(4,".........LL.............")}
+};
+const PXBEARD={
+ voll:Ly(10,"......h.....","......hh.hhh","......hhh...",".......hhh..","........hhhh",".........hhh","..........hh"),
+ kinn:Ly(11,".........hhh","........h...","........hh..","........hhhh",".........hhh"),
+ schnurr:Ly(11,"........hhhh","........h...")
+};
+/* Ebene 4: Brille oder Kopfbedeckung */
+/* Glas j hell neben dem Auge, damit die Brille nicht wie eine Sonnenbrille wirkt; mit Brille entfallen die Brauen (der Rahmen ersetzt sie) */
+const PXGLS={eckig:Ly(8,"......kkkkk.","......kj..kk","......kj..k.","......kkkkk."),rund:Ly(8,".......kkk..","......kj..kk","......kj..k.",".......kkk..")};
+const PXHAT={hut:Ly(0,".........ttt","........tttt","........nnnn","....tttttttt","......TTTTTT"),
+ muetze:Ly(0,"...........x","........tttt",".......ttttt","......tttttt","......nnnnnn","......nnnnnn")};
+/* Ebene 5: Gold-Akzent (eigene Pixel oder nur eine Farbe in Gold, siehe accPal bei den Figuren) */
+const PXACC={
+ spange:Ly(5,".......GY..............."),creolen:Ly(11,".....Y......","....G.......",".....G......"),stecker:Ly(11,".....G......"),
+ brosche:Ly(20,"......GY................"),kette:Ly(17,".........G..","..........G.","...........Y"),kette2:Ly(17,".........G..","..........GG"),
+ gummi:Ly(5,"..................GG...."),fliege:Ly(18,".........GGQQGG.........",".........GG..GG........."),tuch:Ly(20,"................YGG.....")
+};
+const PXSKIN=["#f7d6b8","#efc39c","#dfa877","#c28455","#94603a","#6b4128"];
+
+/* Besetzung: 6 eher weiblich, 6 eher männlich, dazu der Bot als Extra. Alle Namen und Figuren frei erfunden. */
+const PF=(n,o,de,en,ade,aen)=>Object.assign({n,d:{de,en},a:{de:ade,en:aen}},o);
+const PXFIGS=[
+ PF("Mia",{tone:0,hair:"wellig",hc:"#e2b955",garm:"tee",cloth:"#5fa3d6",lash:1,m:"#a8433a",acc:"spange"},"helle Haut, blonde wellige Haare, hellblaues Shirt","fair skin, wavy blonde hair, light blue T-shirt","Haarspange","hair clip"),
+ PF("Ama",{tone:5,hair:"locken",hc:"#1d1513",garm:"top",cloth:"#2f9a6a",lash:1,m:"#5e2420",acc:"creolen"},"dunkle Haut, große Locken, grünes Trägertop","dark skin, big curls, green strappy top","Creolen","hoop earrings"),
+ PF("Lena",{tone:0,hair:"dutt",hc:"#c4532a",garm:"strick",cloth:"#7d4a8a",glasses:"rund",k:"#7a2a22",lash:1,mouth:"smile",m:"#a8433a",acc:"stecker"},"helle Haut, roter Dutt, runde Brille, lila Strickjacke","fair skin, red bun, round glasses, purple cardigan","Ohrstecker","ear studs"),
+ PF("Yuki",{tone:1,hair:"bob",hc:"#1f1a1d",garm:"hemd",cloth:"#e48fa6",lash:1,m:"#a8433a",acc:"brosche"},"helle Haut, schwarzer Bob mit Pony, rosa Bluse","light skin, black bob with fringe, pink blouse","Brosche","brooch"),
+ PF("Sofia",{tone:3,hair:"lang",hc:"#4a2c1c",garm:"vneck",cloth:"#d96b4f",lash:1,m:"#8a3530",acc:"kette"},"gebräunte Haut, lange dunkle Haare mit Mittelscheitel, Shirt mit V-Ausschnitt","tanned skin, long dark hair with a centre parting, V-neck top","Kette mit Anhänger","necklace with pendant"),
+ PF("Priya",{tone:4,hair:"zopf",hc:"#1b1416",garm:"sakko",cloth:"#3b4f8a",glasses:"eckig",lash:1,mouth:"smile",m:"#6e2a26",acc:"gummi"},"braune Haut, zurückgebundene Haare, eckige Brille, blauer Blazer","brown skin, tied-back hair, square glasses, blue blazer","Haargummi","hair tie"),
+ PF("Tom",{tone:1,hair:"scheitel",hc:"#5a3a24",beard:"voll",garm:"hemd",cloth:"#7fb36a",glasses:"eckig",acc:"fliege"},"helle Haut, Seitenscheitel, Vollbart, eckige Brille, grünes Hemd","light skin, side parting, full beard, square glasses, green shirt","Fliege","bow tie"),
+ PF("Finn",{tone:0,hair:"kurz",hc:"#c85a28",beard:"voll",garm:"hoodie",cloth:"#4a4f57",shirt:"#e9e4d8",accPal:{x:PXGOLD}},"helle Haut, kurze rote Haare, roter Vollbart, grauer Kapuzenpulli","fair skin, short red hair, red full beard, grey hoodie","Kordelenden","cord tips"),
+ PF("Kwame",{tone:5,hair:"kraus",hc:"#17110f",beard:"kinn",garm:"tee",cloth:"#8e2e3a",m:"#5e2420",acc:"kette2"},"dunkle Haut, kurze krause Haare, Kinnbart, weinrotes Shirt","dark skin, short curly hair, chin beard, wine-red T-shirt","Kette","chain"),
+ PF("Ben",{tone:3,hair:"glatze",garm:"sakko",cloth:"#26314a",acc:"tuch"},"gebräunte Haut, Glatze, dunkelblaues Sakko","tanned skin, bald, dark blue blazer","Einstecktuch","pocket square"),
+ PF("Raul",{tone:2,hair:"kurz",hc:"#2a1d18",hat:"hut",hatc:"#5b4636",band:"#2a1d18",garm:"tee",cloth:"#2f7f86",accPal:{n:PXGOLD}},"mittlerer Hautton, Hut, türkises Shirt","medium skin tone, hat, teal T-shirt","Hutband","hat band"),
+ PF("Jonas",{tone:1,hair:"kranz",hc:"#c9c3ba",beard:"schnurr",garm:"strick",cloth:"#7a5a3a",shirt:"#dfe7ef",glasses:"rund",mouth:"smile",accPal:{k:PXGOLD}},"helle Haut, grauer Haarkranz, Schnurrbart, runde Brille, braune Strickjacke","light skin, grey fringe of hair, moustache, round glasses, brown cardigan","Goldbrille","gold glasses"),
+ PF("Bot",{bot:1,garm:"sakko",cloth:"#1b1d21",shirt:"#e9e4d8",accPal:{a:PXGOLD}},"Roboter mit Bildschirmgesicht und Antenne, im dunklen Sakko (Beispiel für einen Bot)","robot with a screen face and antenna, in a dark blazer (example of a bot)","Antenne","antenna")
+];
+
+/* Palette: Rolle → Farbe; Schattentöne werden aus der Grundfarbe gerechnet */
+function pxPal(f,gold){const s=PXSKIN[f.tone||0],h=f.hc||"#3a2a20",c=f.cloth||"#8a8f96",x=f.shirt||"#f4efe4",t2=PXD2[f.garm]||-.18,
+ d=t2<0?dk(c,-t2):lt(c,t2),t=f.hatc||"#3a3a3a";
+ const P={s,S:dk(s,.16),L:lt(s,.4),b:mix(s,"#e0675a",.35),h,H:dk(h,.3),I:lt(h,.2),B:dk(h,.42),e:"#2a1d17",g:"#ffffff",m:f.m||"#7a2e28",w:"#fffaf0",
+  c,C:dk(c,.22),d,D:dk(d,.22),x,X:dk(x,.12),k:f.k||"#2a1d17",j:"#e4eef0",t,T:dk(t,.3),n:f.band||"#1d1a16",
+  G:PXGOLD,Y:"#fff0a8",Q:"#a8771f",r:"#b9c5cc",R:"#7f8c95",z:"#1f2d35",l:"#5fe0b4",a:"#5fe0b4",o:"#2b1d16","#":"rgba(43,29,22,.13)"};
+ if(gold&&f.accPal)Object.assign(P,f.accPal);
+ return P}
+/* Ebenen in fester Reihenfolge: Haar hinten, Körper, Kopf, Kleidung, Gesicht, Bart, Mund, Haar vorn, Brille, Hut, Gold */
+function pxLayers(f,gold){
+ if(f.bot)return[PX.bot,PXGARM[f.garm]];
+ const H=PXHAIR[f.hair]||{};
+ return[H.b,PX.body,PX.head,PXGARM[f.garm],f.glasses?PX.faceNB:PX.face,f.lash&&PX.lash,PXBEARD[f.beard],PX[f.mouth||"grin"],H.f,PXGLS[f.glasses],PXHAT[f.hat],gold&&PXACC[f.acc]].filter(Boolean)}
+const pxGhost=L=>({y:L.y,r:L.r.map(s=>s.replace(/[^.]/g,"#"))}); /* Platzhalter für die Baukasten-Ansicht */
+function pxGrid(layers){const g=Array.from({length:24},()=>Array(24).fill(""));
+ for(const L of layers)L.r.forEach((row,i)=>{const y=L.y+i+PXOFF;if(y<0||y>23||!row)return;
+  if(row.length===12){for(let x=0;x<12;x++){const ch=row[x];if(ch!=="."){g[y][x]=ch;g[y][23-x]=ch}}}
+  else for(let x=0;x<24;x++){const ch=row[x];if(ch!==".")g[y][x]=ch}});
+ return g}
+/* Licht von links oben: rechter Rand von Haut/Haar/Hut/Metall eine Stufe dunkler, Kleidung ab Spalte 18 im Schatten; danach 1-Pixel-Kontur außen */
+function pxFinish(g){const SH={s:"S",h:"H",t:"T",r:"R"},CL={c:"C",d:"D"},o=g.map(r=>r.slice()),
+ empty=(y,x)=>x>23||g[y][x]===""||g[y][x]==="#",solid=(y,x)=>y>=0&&x>=0&&y<24&&x<24&&!empty(y,x);
+ for(let y=0;y<24;y++)for(let x=0;x<24;x++){const ch=g[y][x];
+  if(SH[ch]&&empty(y,x+1))o[y][x]=SH[ch];else if(CL[ch]&&x>=18)o[y][x]=CL[ch];
+  if(empty(y,x)&&(solid(y-1,x)||solid(y+1,x)||solid(y,x-1)||solid(y,x+1)))o[y][x]="o"}
+ return o}
+/* Zeichnen: Kachel N × N Rasterpunkte (24 oder 28), Figur unten mittig, jeder Rasterpunkt = sc × sc echte Pixel */
+function pxDraw(cv,layers,P,sc,N){const ox=(N-24)/2,oy=N-24,g=pxFinish(pxGrid(layers)),ctx=cv.getContext("2d");
+ cv.width=cv.height=N*sc;cv.style.width=cv.style.height=N*sc+"px";ctx.imageSmoothingEnabled=false;
+ const dot=(x,y,c)=>{ctx.fillStyle=c;ctx.fillRect(x*sc,y*sc,sc,sc)},edge=(x,y)=>x===0||y===0||x===N-1||y===N-1,corner=(x,y)=>(x===0||x===N-1)&&(y===0||y===N-1);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!corner(x,y)&&!edge(x,y))dot(x,y,y<N*.62?"#f6eedc":"#efe4cb");
+ for(let y=0;y<24;y++)for(let x=0;x<24;x++){const ch=g[y][x];if(ch&&!edge(x+ox,y+oy))dot(x+ox,y+oy,P[ch]||"#ff00ff")}
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(edge(x,y)&&!corner(x,y))dot(x,y,"#b8862c")}
+
+/* Seite: Abschnitte 1–3 der Pixelart; Leinwände werden nach dem Einsetzen gezeichnet */
+const PXMQ=matchMedia("(min-width:760px)");
+let PXJOBS=[];
+const pxCv=(layers,P,sc,N,lab)=>{PXJOBS.push([layers,P,sc,N]);
+ return`<canvas class="px" data-j="${PXJOBS.length-1}" width="${N*sc}" height="${N*sc}" ${lab?`role="img" aria-label="${esc(lab)}"`:'aria-hidden="true"'}></canvas>`};
+function pxSection(t,gold,no){const big=PXMQ.matches?6:4,id=gold?"h-pxg":"h-px";
+ const nm=f=>f.bot?f.n+" · "+t.extra:f.n;
+ const scenes=PXFIGS.map(f=>`<figure class="scene">${pxCv(pxLayers(f,gold),pxPal(f,gold),big,24,f.n+": "+f.d[lang]+(gold?" – "+f.a[lang]:""))}<figcaption class="plate">${esc(nm(f))}</figcaption>${gold?`<span class="acc">${esc(f.a[lang])}</span>`:""}</figure>`).join("");
+ const strip=sz=>`<p class="gsize">${esc(t["g"+sz])}</p><div class="strip">`+PXFIGS.map(f=>`<div class="mini m${sz}">${pxCv(pxLayers(f,gold),pxPal(f,gold),2,sz===48?24:28)}<span>${esc(f.n)}</span></div>`).join("")+"</div>";
+ return`<section aria-labelledby="${id}"><h2 id="${id}"><span class="no">${no} ·</span> ${esc(gold?t.px2:t.px1)}</h2><p class="desc">${esc(gold?t.px2d:t.px1d)}</p>`+
+  `<div class="grid">${scenes}</div>${strip(48)}${strip(56)}</section>`}
+const PXBK={
+ garm:[["tee","T-Shirt","T-shirt"],["vneck","V-Ausschnitt","V-neck"],["hemd","Hemd","Shirt"],["hoodie","Kapuzenpulli","Hoodie"],["sakko","Sakko","Blazer"],["strick","Strickjacke","Cardigan"]],
+ hair:[["kurz","Kurz","Short"],["locken","Locken","Curls"],["dutt","Dutt","Bun"],["lang","Lang","Long"],["zopf","Zurückgebunden","Tied back"],["glatze","Glatze","Bald"]],
+ beard:[["none","Kein Bart","No beard"],["voll","Vollbart","Full beard"],["kinn","Kinnbart","Chin beard"],["schnurr","Schnurrbart","Moustache"]],
+ extra:[["none","Keine","None"],["eckig","Eckige Brille","Square glasses"],["rund","Runde Brille","Round glasses"],["muetze","Mütze","Beanie"],["hut","Hut","Hat"]],
+ ex:[{s:{tone:4,hair:"dutt",hc:"#1b1416",garm:"hoodie",cloth:"#3f7f5f",glasses:"rund",lash:1,m:"#6e2a26"},de:"Kapuzenpulli · Ton 5 · Dutt · runde Brille",en:"hoodie · tone 5 · bun · round glasses"},
+  {s:{tone:2,hair:"glatze",hc:"#2a1d18",beard:"kinn",hat:"hut",hatc:"#2f3b52",band:"#8e1f24",garm:"sakko",cloth:"#5a2a38"},de:"Sakko · Ton 3 · Kinnbart · Hut",en:"blazer · tone 3 · chin beard · hat"},
+  {s:{tone:2,hair:"kurz",hc:"#6b4426",garm:"hemd",cloth:"#9cc3e6",glasses:"eckig"},de:"Bot „Ass“ (feste Kombination): Hemd · Ton 3 · Kurz · eckige Brille",en:"Bot “Ace” (fixed combination): shirt · tone 3 · short · square glasses"}]
+};
+function pxBuilder(t){const i=lang==="de"?1:2,G=pxGhost,gb=G(PX.body),gh=G(PX.head),base={tone:1,hc:"#5a3a24",cloth:"#5b7fa8"},P=pxPal(base,false);
+ const tl=(layers,lab,pal,sc)=>`<figure class="tile">${pxCv(layers,pal||P,sc||3,24,lab)}<figcaption>${esc(lab)}</figcaption></figure>`;
+ const row=a=>`<div class="parts">${a.join("")}</div>`;
+ return`<section aria-labelledby="h-pxbk"><h2 id="h-pxbk"><span class="no">3 ·</span> ${esc(t.px3)}</h2><p class="desc">${esc(t.px3d)}</p>`+
+  `<h3>${esc(t.bp1)}</h3>`+row(PXBK.garm.map(g=>tl([gh,PX.body,PXGARM[g[0]]],g[i],pxPal({...base,garm:g[0]},false))))+
+  `<h3>${esc(t.bp2)}</h3>`+row(PXSKIN.map((s,j)=>tl([gb,PX.head,PX.face,PX.grin],t.bpTone+" "+(j+1),pxPal({tone:j},false))))+
+  `<h3>${esc(t.bp3)}</h3>`+row(PXBK.hair.map(h=>{const H=PXHAIR[h[0]];return tl([H.b,gb,gh,H.f].filter(Boolean),h[i])}))+
+  `<p class="gsize">${esc(t.bp3b)}</p>`+row(PXBK.beard.map(b=>tl([gb,gh,PXBEARD[b[0]]].filter(Boolean),b[i])))+
+  `<h3>${esc(t.bp4)}</h3>`+row(PXBK.extra.map(e=>tl([gb,gh,PXGLS[e[0]]||PXHAT[e[0]]].filter(Boolean),e[i],pxPal({...base,hatc:"#3d5a80",band:"#1d1a16"},false))))+
+  `<h3>${esc(t.bp5)}</h3><div class="parts ex">${PXBK.ex.map(x=>tl(pxLayers(x.s,false),x[lang],pxPal(x.s,false),4)).join("")}</div>`+
+  `<p class="desc" style="margin-top:12px">${esc(t.bpN)}</p><p class="desc">${esc(t.bpB)}</p></section>`}
+function renderPx(t){PXJOBS=[];
+ const box=document.getElementById("px");box.innerHTML=pxSection(t,false,1)+pxSection(t,true,2)+pxBuilder(t);
+ box.querySelectorAll("canvas[data-j]").forEach(c=>pxDraw(c,...PXJOBS[+c.dataset.j]))}
+
 /* ---------- Seite zeichnen ---------- */
 let lang=(navigator.language||"").toLowerCase().startsWith("de")?"de":"en";
 function render(){
@@ -381,8 +571,10 @@ function render(){
   return`<section aria-labelledby="h-${s.k}"><h2 id="h-${s.k}"><span class="no">${i+1} ·</span> ${esc(s.n[lang])}</h2><p class="desc">${esc(s.d[lang])}</p>`+
    `<div class="grid">${big}</div>${strip(s.k,48)}${strip(s.k,56)}</section>`}).join("")+builder(t);
  document.getElementById("dyn").innerHTML=[...DYN.values()].join("");
+ renderPx(t);
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(lang!==b.dataset.lang){lang=b.dataset.lang;render()}}));
+PXMQ.addEventListener("change",()=>renderPx(T[lang]));
 render();
 </script>
 </body>
