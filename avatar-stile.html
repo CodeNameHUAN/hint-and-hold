@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Avatar-Stile · Hint &amp; Hold</title>
-<!-- Vergleichsseite für Issue #24: vier Avatar-Stile als Vorschlag. Nicht im Spiel verlinkt, nicht im Offline-Cache (sw.js).
-     Alles in dieser Datei: CSS, SVG-Bausteine und ein kleines Skript, Schriften nur lokal aus fonts/. Lädt nichts nach, speichert nichts. -->
+<!-- Vergleichsseite (Issue #24, überarbeitet für #27): vier Art-déco-Avatar-Stile und eine Baukasten-Skizze als Vorschlag.
+     Nicht im Spiel verlinkt, nicht im Offline-Cache (sw.js). Alles in dieser Datei: CSS, SVG-Bausteine und ein kleines Skript,
+     Schriften nur lokal aus fonts/. Lädt nichts nach, speichert nichts. Keine SVG-Filter, damit auch 8 Plätze am Tisch flüssig bleiben. -->
 <style>
 @font-face{font-family:"Alfa Slab One";font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
@@ -17,7 +18,7 @@
 html{-webkit-text-size-adjust:100%;background:#072d1c}
 body{margin:0;min-height:100vh;font:400 16px/1.45 Figtree,system-ui,sans-serif;color:var(--card);
  background:radial-gradient(120% 80% at 50% 30%,var(--felt) 0%,var(--felt2) 70%,#072d1c 100%) fixed}
-.wrap{max-width:1120px;margin:0 auto;padding:14px 14px 40px}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 10px 40px}
 header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 h1{font:400 28px/1.1 "Alfa Slab One",serif;color:var(--gold);margin:6px 0 2px;letter-spacing:.3px}
 .sub{margin:0;color:var(--soft);font-weight:600;font-size:14px}
@@ -31,6 +32,7 @@ h1{font:400 28px/1.1 "Alfa Slab One",serif;color:var(--gold);margin:6px 0 2px;le
 section{margin-top:26px}
 h2{font:400 22px/1.15 "Alfa Slab One",serif;margin:0 0 4px;color:var(--card)}
 h2 .no{color:var(--gold)}
+h3{font:800 16px/1.3 Figtree,sans-serif;margin:16px 0 6px;color:var(--gold)}
 .desc{margin:0 0 12px;color:var(--soft);font-size:15px;max-width:72ch}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .scene{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px 8px 10px;border-radius:14px;
@@ -41,12 +43,23 @@ h2 .no{color:var(--gold)}
  font:800 14px/1.2 Figtree,sans-serif;color:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
  background:linear-gradient(180deg,#2a1a10,#150c07);border:1px solid rgba(232,184,74,.6);box-shadow:0 2px 4px rgba(0,0,0,.35)}
 .gsize{margin:12px 0 4px;font-size:13px;font-weight:600;color:var(--soft)}
-.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 5px;padding:10px 6px;border-radius:12px;
+.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 4px;padding:8px 3px;border-radius:12px;
  background:radial-gradient(120% 120% at 50% 0%,var(--felt) 0%,var(--felt2) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.mini{display:flex;flex-direction:column;align-items:center;width:52px}
-.mini svg{display:block;width:48px;height:48px}
-.mini span{margin-top:-1px;width:100%;padding:2px 4px;border-radius:6px;text-align:center;font:800 12px/1.2 Figtree,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.mini{display:flex;flex-direction:column;align-items:center}
+.mini svg{display:block}
+.m48{width:52px}.m48 svg{width:48px;height:48px}
+.m56{width:56px}.m56 svg{width:56px;height:56px}
+.mini span{margin-top:-1px;width:100%;padding:2px 3px;border-radius:6px;text-align:center;font:800 12px/1.2 Figtree,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
  background:linear-gradient(180deg,#2a1a10,#150c07);border:1px solid rgba(232,184,74,.55)}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.tile{margin:0;display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.tile svg{display:block;width:76px;height:76px}
+.tile figcaption{margin-top:4px;font-size:13px;font-weight:600;text-align:center;line-height:1.2}
+.ex .tile svg{width:104px;height:104px}
+.ex{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.skins{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:600;width:48px}
+.sw i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);box-shadow:inset -4px -5px 8px rgba(0,0,0,.25)}
 footer{margin-top:30px;color:var(--soft);font-size:13px;max-width:70ch}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
 @media (min-width:760px){
@@ -54,21 +67,25 @@ footer{margin-top:30px;color:var(--soft);font-size:13px;max-width:70ch}
  h1{font-size:38px}
  .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
  .bust{max-width:140px}
- .strip{padding:12px 16px}
+ .strip{padding:12px 16px;gap:10px 8px}
 }
 </style>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" focusable="false">
  <defs>
-  <radialGradient id="spot" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#f3d27a" stop-opacity=".34"/><stop offset=".7" stop-color="#f3d27a" stop-opacity=".08"/><stop offset="1" stop-color="#f3d27a" stop-opacity="0"/></radialGradient>
-  <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#000" flood-opacity=".38"/></filter>
-  <pattern id="dots" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1.2" cy="1.2" r=".62" fill="#211b17"/></pattern>
-  <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 1.1H2.2" stroke="#1d1a16" stroke-width=".55" opacity=".75"/></pattern>
-  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .1  0 0 0 0 .08  0 0 0 -2.2 1.35"/></filter>
-  <clipPath id="cpS"><circle cx="50" cy="54" r="46"/><path d="M8 100C8 86 18 78 34 74.5H66C82 78 92 86 92 100Z"/></clipPath>
-  <clipPath id="cpD"><path d="M12 100V44A38 38 0 0 1 88 44V100Z"/></clipPath>
-  <clipPath id="cpC"><rect x="24" y="5" width="52" height="45"/></clipPath>
+  <linearGradient id="gld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e19a"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#9c6c1c"/></linearGradient>
+  <linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b25"/><stop offset="1" stop-color="#090f0c"/></linearGradient>
+  <linearGradient id="gcone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".55"/><stop offset=".6" stop-color="#fff3cf" stop-opacity=".2"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient>
+  <radialGradient id="ghalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbe6ad" stop-opacity=".85"/><stop offset=".55" stop-color="#fbe6ad" stop-opacity=".38"/><stop offset="1" stop-color="#fbe6ad" stop-opacity="0"/></radialGradient>
+  <radialGradient id="mfield" cx=".5" cy=".38" r=".6"><stop offset="0" stop-color="#3aa475"/><stop offset=".6" stop-color="#12573c"/><stop offset="1" stop-color="#0a3524"/></radialGradient>
+  <linearGradient id="mring" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".45" stop-color="#d9a441"/><stop offset="1" stop-color="#8a5d17"/></linearGradient>
+  <radialGradient id="cam" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fffaf0"/><stop offset=".65" stop-color="#f3e6c6"/><stop offset="1" stop-color="#d9bf86"/></radialGradient>
+  <linearGradient id="silg" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="100"><stop offset="0" stop-color="#29332e"/><stop offset="1" stop-color="#0b100d"/></linearGradient>
+  <clipPath id="cpG"><rect x="2" y="2" width="96" height="96" rx="8"/></clipPath>
+  <clipPath id="cpM"><circle cx="50" cy="50" r="41"/></clipPath>
+  <clipPath id="cpP"><rect x="2" y="2" width="96" height="96" rx="3"/></clipPath>
+  <clipPath id="cpS"><ellipse cx="50" cy="50" rx="45.5" ry="47.5"/></clipPath>
  </defs>
  <defs id="dyn"></defs>
 </svg>
@@ -90,204 +107,265 @@ footer{margin-top:30px;color:var(--soft);font-size:13px;max-width:70ch}
 "use strict";
 /* ---------- Texte DE/EN ---------- */
 const T={
- de:{doc:"Avatar-Stile · Hint & Hold",title:"Avatar-Stile",sub:"Vorschläge für die Online-Version",langLabel:"Sprache",
-  intro:"Vier Stilrichtungen für hochwertigere Spieler-Avatare. Jede Figur ist ein Brustbild – Kopf und Schultern – und sitzt wie am Pokertisch direkt über ihrem Namensschild. In jedem Stil spielt dieselbe Besetzung mit, so lassen sich die Stile gut vergleichen.",
-  note:"Noch ist nichts davon im Spiel. Leo wählt einen Stil, erst dann kommt er für Spieler und Bots ins Spiel.",
-  gsize:"In Spielgröße (48 px):",foot:"Alles selbst gezeichnet, direkt in dieser Datei (SVG). Die Seite lädt nichts nach und speichert nichts."},
- en:{doc:"Avatar styles · Hint & Hold",title:"Avatar styles",sub:"Proposals for the online version",langLabel:"Language",
-  intro:"Four directions for higher-quality player avatars. Every character is a bust – head and shoulders – sitting right above its name plate, like at a poker table. The same cast appears in every style, so the styles are easy to compare.",
-  note:"None of this is in the game yet. Leo picks one style, and only then does it go into the game for players and bots.",
-  gsize:"At game size (48 px):",foot:"Everything drawn by hand, right in this file (SVG). The page loads nothing else and stores nothing."}
+ de:{doc:"Avatar-Stile · Hint & Hold",title:"Avatar-Stile",sub:"Vorschläge für die Online-Version · Art déco",langLabel:"Sprache",
+  intro:"Vier Art-déco-Richtungen für hochwertigere Spieler-Avatare. Jede Figur ist ein Brustbild – Kopf und Schultern – und sitzt wie am Pokertisch direkt über ihrem Namensschild. In jedem Stil spielt dieselbe Besetzung mit, so lassen sich die Stile gut vergleichen.",
+  note:"Neu bei allen Stilen: kräftigerer Hals (etwa 44 % der Kopfbreite), natürlich abfallende Schultern, Licht und Schatten für Tiefe. Noch ist nichts davon im Spiel – Leo wählt, erst dann kommt ein Stil für Spieler und Bots ins Spiel.",
+  g48:"In Spielgröße 48 px:",g56:"In Spielgröße 56 px:",
+  bkT:"Baukasten (Skizze)",
+  bkI:"So könnten Spieler ihren Avatar später aus Teilen zusammenstellen. Gezeigt im Medaillon-Stil (Leos Favorit) – jeder der vier Stile ginge genauso, weil alle Figuren aus denselben Teilen gebaut sind. Nur Ansicht: nichts wird gespeichert, nichts ist im Spiel.",
+  bk1:"1 · Schultern und Kleidung",bk2:"2 · Kopf: Frisuren",bkS:"Hauttöne – jede Frisur geht mit jedem Ton:",bkTone:"Ton",bk3:"3 · Kopfbedeckung",bk4:"Zusammengesetzte Beispiele",
+  bkN:"5 Kleidungen × 5 Frisuren × 6 Hauttöne × 5 Kopfbedeckungen ergeben 750 Kombinationen, ohne eigene Haarfarben.",
+  bkB:"Bots: Jeder Bot bekommt eine feste, vorher ausgesuchte Kombination aus einer kleinen Liste (zum Beispiel „Weste · Kurz · Ton 2 · Schirm“). Welche, hängt an der Bot-Nummer und nicht am Zufall – so sieht derselbe Bot in jeder Runde gleich aus und ist am Tisch wiederzuerkennen. Der Roboter bleibt daneben als eigene Figur möglich.",
+  foot:"Alles selbst gezeichnet, direkt in dieser Datei (SVG). Keine echten Personen und keine Figuren aus Filmen oder Spielen. Die Seite lädt nichts nach und speichert nichts."},
+ en:{doc:"Avatar styles · Hint & Hold",title:"Avatar styles",sub:"Proposals for the online version · Art Deco",langLabel:"Language",
+  intro:"Four Art Deco directions for higher-quality player avatars. Every character is a bust – head and shoulders – sitting right above its name plate, like at a poker table. The same cast appears in every style, so the styles are easy to compare.",
+  note:"New in every style: a sturdier neck (about 44 % of the head width), naturally sloping shoulders, light and shadow for depth. None of this is in the game yet – Leo chooses, and only then does a style go into the game for players and bots.",
+  g48:"At game size 48 px:",g56:"At game size 56 px:",
+  bkT:"Avatar builder (sketch)",
+  bkI:"This is how players could later put their avatar together from parts. Shown in the medallion style (Leo's favourite) – any of the four styles would work the same way, because every character is built from the same parts. View only: nothing is saved, nothing is in the game.",
+  bk1:"1 · Shoulders and clothing",bk2:"2 · Head: hairstyles",bkS:"Skin tones – every hairstyle works with every tone:",bkTone:"Tone",bk3:"3 · Headwear",bk4:"Combined examples",
+  bkN:"5 outfits × 5 hairstyles × 6 skin tones × 5 headwear options make 750 combinations, before any hair colours.",
+  bkB:"Bots: each bot gets a fixed, hand-picked combination from a short list (for example “Waistcoat · Short · Tone 2 · Visor”). Which one depends on the bot's number, not on chance – so the same bot looks the same every round and is easy to recognise at the table. The robot stays possible as a separate character.",
+  foot:"Everything drawn by hand, right in this file (SVG). No real people and no characters from films or games. The page loads nothing else and stores nothing."}
 };
 const STYLES=[
- {k:"gloss",n:{de:"Samtglanz",en:"Velvet Gloss"},
-  d:{de:"Flächiger Vektor-Stil mit weichen Verläufen, Glanzlichtern und sanftem Schatten – modern und freundlich, wie liebevoll gemachte App-Figuren.",
-     en:"Flat vector style with soft gradients, highlights and a gentle shadow – modern and friendly, like carefully made app characters."}},
- {k:"print",n:{de:"Siebdruck",en:"Screen Print"},
-  d:{de:"Wenige kräftige Farben, dunkle Kontur, Rasterpunkte und Papierkörnung – mit leicht versetztem Farbdruck wie ein Plakat aus der Werkstatt.",
-     en:"A few bold inks, dark outlines, halftone dots and paper grain – with a slightly offset colour pass, like a workshop poster."}},
- {k:"deco",n:{de:"Art déco",en:"Art Deco"},
-  d:{de:"Dunkler Bogen mit Goldlinien, Strahlenkranz und gestreiftem Haar – elegant wie ein Casino der 1920er-Jahre.",
-     en:"A dark arch with gold lines, a sunburst and striped hair – elegant like a 1920s casino."}},
- {k:"card",n:{de:"Hofkarte",en:"Court Card"},
-  d:{de:"Jede Figur als Spielkarte mit Doppelbild, Eckzeichen und Ornamentband – König, Dame, Bube, und der Bot als Joker.",
-     en:"Every character as a playing card with a mirrored double image, corner index and ornament band – king, queen, jack, and the bot as the joker."}}
+ {k:"gatsby",n:{de:"Gatsby-Porträt",en:"Gatsby portrait"},
+  d:{de:"Dreiviertelansicht in Abendgarderobe, goldene Kontur, dunkler Grund mit hellem Lichtkegel hinter dem Kopf. Bei 48 px: Lichtkegel und Goldrand halten Kopf und dunkle Kleidung gut lesbar; feine Details wie die Brille werden sehr klein.",
+     en:"Three-quarter view in evening wear, gold outline, dark ground with a bright cone of light behind the head. At 48 px: the light cone and gold rim keep the head and dark clothes readable; fine details like the glasses get very small."}},
+ {k:"medal",n:{de:"Medaillon",en:"Medallion"},
+  d:{de:"Kopf und Schultern im runden Goldrahmen mit Perlrand, wie eine Münze oder Casino-Plakette; ein achteckiger Rahmen ginge genauso. Bei 48 px: sehr klar, der Rahmen gibt eine feste Form – das Bild darin wird dafür etwas kleiner.",
+     en:"Head and shoulders in a round gold frame with a beaded rim, like a coin or casino plaque; an octagonal frame would work just as well. At 48 px: very clear, the frame gives a strong shape – the picture inside gets a little smaller."}},
+ {k:"poster",n:{de:"Plakat der 20er",en:"1920s poster"},
+  d:{de:"Flächige Farben aus Smaragd, Elfenbein und Gold, klare Formen, kaum Details. Bei 48 px: am hellsten und robustesten, wirkt aber am wenigsten edel.",
+     en:"Flat colours in emerald, ivory and gold, clear shapes, few details. At 48 px: the brightest and most robust, but the least luxurious."}},
+ {k:"sil",n:{de:"Silhouette mit Akzent",en:"Silhouette with accent"},
+  d:{de:"Schattenriss vor hellem Kameen-Grund, dazu genau ein Goldakzent je Figur: Fliege, Ohrringe, Hutband, Perlen, Schirm, Leuchtaugen. Bei 48 px: Umriss und Akzent sofort erkennbar; Figuren unterscheiden sich nur darüber.",
+     en:"A shadow profile against a light cameo ground, with exactly one gold accent per character: bow tie, earrings, hat band, pearls, visor, glowing eyes. At 48 px: outline and accent read at once; the characters differ only by those."}}
 ];
 
 /* ---------- Farben ---------- */
 const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
 const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("")};
 const dk=(c,t)=>mix(c,"#000000",t),lt=(c,t)=>mix(c,"#ffffff",t);
-const DYN=new Map(); /* Verläufe und Streifenmuster, je Farbe einmal, landen in <defs id="dyn"> */
-const grad=c=>{const id="g"+c.slice(1);if(!DYN.has(id))DYN.set(id,`<linearGradient id="${id}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${lt(c,.24)}"/><stop offset="1" stop-color="${dk(c,.24)}"/></linearGradient>`);return`url(#${id})`};
-const stripe=c=>{const id="s"+c.slice(1);if(!DYN.has(id))DYN.set(id,`<pattern id="${id}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="3" height="3" fill="${dk(c,.15)}"/><path d="M0 .6H3" stroke="#d8ae55" stroke-width=".55" opacity=".8"/></pattern>`);return`url(#${id})`};
+const DYN=new Map(); /* Verläufe je Farbe einmal, landen in <defs id="dyn">; Licht kommt von links oben */
+const grad=c=>{const id="g"+c.slice(1);if(!DYN.has(id))DYN.set(id,`<linearGradient id="${id}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${lt(c,.24)}"/><stop offset="1" stop-color="${dk(c,.26)}"/></linearGradient>`);return`url(#${id})`};
 
-/* ---------- Bausteine: Ebenen [Rolle, Form, Daten], Koordinaten 0-100, Brustbild endet unten bei 100 ---------- */
-const p=(r,d)=>[r,"p",d],c=(r,x,y,R)=>[r,"c",[x,y,R]],e=(r,x,y,rx,ry)=>[r,"e",[x,y,rx,ry]];
-const TORSO="M8 100C8 86 18 78 34 74.5H66C82 78 92 86 92 100Z",
- NECK="M42.5 56V72C45 77 55 77 57.5 72V56Z",NECKSH="M42.5 58C45 64 55 64 57.5 58V64.5C55 68 45 68 42.5 64.5Z",
- HEAD="M32.5 40C32.5 24 40.5 17 50 17S67.5 24 67.5 40C67.5 54 60 63.5 50 63.5S32.5 54 32.5 40Z",
- FACESH="M61 25C66 30 67.5 36 67.5 41C67.5 54 60 63.5 50 63.5C56 60 63 52 63 41C63 34 62.5 29 61 25Z",
- SHINE="M38 29C40 23.5 44.5 21 49 21.5C45 23.5 41.5 26.5 39.8 31Z",
- VEST_L="M8 100C8 86 18 78 34 74.5H42L50 100Z",VEST_R="M92 100C92 86 82 78 66 74.5H58L50 100Z";
-/* Gesicht: Ohren, Kopf, Schatten, Glanz, Wangen, Augen, Brauen, Nase, Mund; o.under = Ebenen direkt nach dem Gesichtsschatten */
-function face(o){o=o||{};const L=[];
- if(o.ears!==false)L.push(e("skin",32.6,44,3.6,5.4),e("skin",67.4,44,3.6,5.4),e("shade",33,44.4,1.5,3),e("shade",67,44.4,1.5,3));
- L.push(p("skin",HEAD),p("shade",FACESH),...(o.under||[]),p("shine",SHINE),e("blush",40,51.5,3.6,2.2),e("blush",60,51.5,3.6,2.2),
-  e("eye",43.5,43,2.2,2.6),e("eye",56.5,43,2.2,2.6),c("catch",44.3,42,.8),c("catch",57.3,42,.8));
- if(o.lashes)L.push(p("line","M41.6 41.3L40.2 40M58.4 41.3L59.8 40"));
- L.push(p("brow","M39 37.6Q43.5 35.2 47.5 37"),p("brow","M52.5 37Q56.5 35.2 61 37.6"),p("line",o.nose||"M50 44.5Q48.6 50 50.8 51"));
- if(o.mouth!==null)L.push(p("line",o.mouth||"M45.5 56Q50 59 54.5 56"));
+/* ---------- Bausteine: Ebenen [Rolle, Form, Daten, Marke], Koordinaten 0-100, Brustbild endet unten bei 100 ----------
+   Marke "f" = gehört zum Gesicht, "b" = Brustmitte (beide drehen bei Dreiviertelansicht mit), "R" = rechtes Ohr (verdeckt bei Dreiviertel) */
+const p=(r,d,f)=>[r,"p",d,f||""],c=(r,x,y,R,f)=>[r,"c",[x,y,R],f||""],e=(r,x,y,rx,ry,f)=>[r,"e",[x,y,rx,ry],f||""];
+/* Spiegeln an der Mittelachse; Bewusst einfach: nur für Pfade aus Koordinatenpaaren (M/L/C/Q/S/Z, kein H/V/A) */
+const mir=d=>d.replace(/(\d*\.?\d+) (\d*\.?\d+)/g,(m,x,y)=>`${+(100-x).toFixed(2)} ${y}`);
+/* Anatomie: Kopf 32 breit (34-66), Hals 14 breit (43-57) = 44 % der Kopfbreite, Schultern als Trapezmuskel-Kurve */
+const HEAD="M34 39C34 24.5 41 17 50 17S66 24.5 66 39C66 52.5 59 62 50 62S34 52.5 34 39Z",
+ HEAD_T="M34.5 39C34.5 24.5 41.5 17 51 17S67 24 67 38C67 41.5 68.3 44.8 68.6 47.6C68.8 49 67.4 49.6 67 50.6C65.2 57.5 60 62 52.5 62C42.5 62 34.5 52.5 34.5 39Z",
+ FACESH="M60 24C64.5 29 66 34 66 39C66 52.5 59 62 50 62C56 58.5 62.5 51 62.5 40C62.5 33.5 62 28.5 60 24Z",
+ SHINE="M39 29C41 23.5 45 21 49.5 21.5C45.5 23.5 42.5 26.5 40.8 31Z",
+ BODY="M43 54V64C41.5 70.5 34 73.5 23 77C14 80 8.5 87.5 7.5 100H92.5C91.5 87.5 86 80 77 77C66 73.5 58.5 70.5 57 64V54Z",
+ NECKSH="M43 55C45.5 63.5 54.5 63.5 57 55V62.5C54.5 68 45.5 68 43 62.5Z",
+ TRAPSH="M57 64C58.5 70.5 66 73.5 77 77C86 80 91.5 87.5 92.5 100H86C85 90 80.5 83 71.5 80C63.5 77.5 58.5 72.5 57 64Z",
+ CLAV="M37.5 77.5Q43 80.5 47.5 79M52.5 79Q57 80.5 62.5 77.5",
+ JACKET="M41.5 66C39 71.5 32 74 22.5 77.3C13.5 80.5 8.5 88 7.5 100H92.5C91.5 88 86.5 80.5 77.5 77.3C68 74 61 71.5 58.5 66Z",
+ CSH="M58.5 66C61 71.5 68 74 77.5 77.3C86.5 80.5 91.5 88 92.5 100H85C84.5 90 80 83.5 72 80.5C64 77.5 59.5 72 58.5 66Z",
+ CSHINE="M13 90C15 84.5 19 81 25.5 78.8",SHIRTV="M42.5 66C45 70.5 55 70.5 57.5 66L50 95Z";
+const COLLAR=()=>{const d="M43 66.2L49 71.2L45.2 73.8Z";return[p("shirt",d,"b"),p("shirt",mir(d),"b")]};
+const BOW=()=>[p("accent","M43.8 70.2L50 72.8L56.2 70.2V76.4L50 73.8L43.8 76.4Z","b"),c("accent",50,73.3,1.8,"b")];
+const lips=()=>p("lip","M45.6 55C47.6 54 49 54.2 50 54.7C51 54.2 52.4 54 54.4 55C52.6 57.8 47.4 57.8 45.6 55Z","f");
+
+/* Gesicht: Ohren, Kopf, Schatten, Glanz, Wangen, Augen, Brauen, Nase, Mund; tq = Dreiviertelansicht (Gesicht nach rechts gedreht) */
+function face(tq,o){o=o||{};const L=[];
+ L.push(e("skin",tq?35.5:34.2,44,3.3,5),e("shade",tq?35.9:34.6,44.4,1.4,2.8));
+ if(!tq)L.push(e("skin",65.8,44,3.3,5),e("shade",65.4,44.4,1.4,2.8));
+ L.push(p("skin",tq?HEAD_T:HEAD),p("shade",FACESH,"f"),...(o.under||[]),p("shine",SHINE,"f"),e("blush",40.5,51,3.4,2,"f"),e("blush",59.5,51,3.4,2,"f"),
+  e("eye",43.5,42.5,2.1,2.5,"f"),e("eye",56.5,42.5,tq?1.7:2.1,2.5,"f"),c("catch",44.2,41.6,.75,"f"),c("catch",57.1,41.6,.75,"f"));
+ if(o.lashes)L.push(p("line","M41.6 41L40.2 39.7M58.4 41L59.8 39.7","f"));
+ L.push(p("brow","M39.5 37.2Q43.5 35 47.5 36.6","f"),p("brow","M52.5 36.6Q56.5 35 60.5 37.2","f"),
+  p("line",tq?"M51.5 44Q55 49.5 51.8 50.8":"M50 44Q48.6 49.5 50.8 50.5","f"));
+ if(!o.noMouth)L.push(p("line",o.mouth||"M46 55Q50 57.6 54 55","f"));
  return L}
-const lips=col=>p("lip","M45.2 55.6C47.5 54.4 49 54.6 50 55.2C51 54.6 52.5 54.4 54.8 55.6C52.8 58.6 47.2 58.6 45.2 55.6Z");
 
-/* ---------- Besetzung (in jedem Stil dieselbe) ---------- */
+/* Frisuren: back = hinter dem Kopf, front = über dem Gesicht */
+const HAIR={
+ kranz:{front:()=>{const s="M33.2 46C31.5 36 33 28.5 37.5 23.5C37 29 37.2 34 38 39C36.8 40.5 35.6 43 35 46.5Z";return[p("hair",s),p("hair",mir(s)),p("hshine","M42 21.5Q46 19.5 50 19.8")]}},
+ locken:{back:()=>[[50,21,15],[37.5,25,11.5],[62.5,25,11.5],[31,36,10],[69,36,10],[31,48,8.5],[69,48,8.5],[41.5,14,9],[58.5,14,9]].map(q=>c("hair",...q))
+   .concat([p("hshine","M40 12.5Q44 10 48 11M59 12Q63 11.5 65.5 14.5M24.5 40Q25 35 27.5 32.5")]),
+  front:()=>[p("hair","M35 33C36 24 42.5 20.5 50 20.5S64 24 65 33C62 29.5 59 28.6 56.5 29.6C54.5 27.6 51.5 27.4 50 28.6C48.5 27.4 45.5 27.6 43.5 29.6C41 28.6 38 29.5 35 33Z")]},
+ scheitel:{front:()=>[p("hair","M33.8 42C32.5 28 39 17.5 50.5 17.5C61 17.5 67.5 25 66.2 41C65 35 64 31 61.5 28.5C55 30 45 27.5 40 25C37 30 35 35 33.8 42Z"),p("hshine","M41 22Q48 18.5 58 20.5")]},
+ bob:{back:()=>[p("hair","M29.5 46C27 24 38 13.5 50 13.5S73 24 70.5 46L71 61C67 63.5 63 62.5 60.5 59.5L61 42H39L39.5 59.5C37 62.5 33 63.5 29 61Z")],
+  front:()=>{const s="M33.4 36C32 45 32.6 54 34.6 60.5C36.2 57 37 51 36.8 44C36.6 40 35.6 37.5 33.4 36Z";
+   return[p("hair","M33.6 40C33 25 41 17 50 17S67 25 66.4 40C65 35 63.5 32 61.5 30.5C57 33.5 51 34 46 32.6C42 31.6 38.5 30.5 36.5 30C35 32.5 34.2 36 33.6 40Z"),p("hair",s),p("hair",mir(s)),
+    p("hshine","M40 19Q46 16 53 16.7M64 25Q67 31 66.8 37M30.5 44Q30 52 31 58")]}},
+ kurz:{front:()=>[p("hair","M33.8 42C32 27 39 14 51 14C62 14 68.5 22 66.4 41C65 35 64 31.5 62 29.5C56 29.5 47 29 39.5 30.5C37 33 35 37 33.8 42Z"),
+  p("hair","M40 18C44 9 58 8 62 15C57 13 50 14 46 19Z"),p("hshine","M44 13Q50 10.5 56 11.5")]}
+};
+const HC={kranz:"#cfcac2",locken:"#1e1411",scheitel:"#4a2e1f",bob:"#c2532a",kurz:"#17181c"};
+
+/* Kleidung: Schultern/Hals bleiben dieselben, darüber das Kleidungsstück */
+const GARM={
+ smoking:()=>{const l="M41.5 66L50 95L46 96.5L34.5 80L40.5 75.5Z";return[p("cloth",JACKET),p("cshade",CSH),p("cshine",CSHINE),p("shirt",SHIRTV,"b"),
+  p("cloth2",l,"b"),p("cloth2",mir(l),"b"),...COLLAR(),...BOW(),c("gold",50,84,.9,"b"),c("gold",50,89.5,.9,"b")]},
+ dress:()=>{const s="M29.5 82.5L33.2 75.4L34.8 75.9L31.4 83.4Z";return[p("cloth","M17 100C18.5 90.5 23 85 29.5 82.5C36 86 43 87.5 50 87.5S64 86 70.5 82.5C77 85 81.5 90.5 83 100Z"),
+  p("cshade","M70.5 82.5C77 85 81.5 90.5 83 100H76C75.5 92 72.5 87 66.5 84.5Z"),p("trim","M29.5 82.5C36 86 43 87.5 50 87.5S64 86 70.5 82.5"),p("cloth2",s),p("cloth2",mir(s))]},
+ vest:()=>{const v="M42 67L50 88L50 100L31.5 100L29.5 79C36 76.5 40.5 72 42 67Z";return[p("shirt",JACKET),p("cshade",CSH),p("cshine",CSHINE),p("cloth",v),p("cloth",mir(v)),
+  p("cshade","M58 67L50 88L50 100L68.5 100L70.5 79C64 76.5 59.5 72 58 67Z"),...COLLAR(),...BOW(),c("gold",50,92,1,"b"),c("gold",50,97,1,"b")]},
+ velvet:()=>{const s="M41.5 66C40.5 75 44.5 87 50 95L46.5 96.5C40.5 88 36.5 77 38 69Z";return[p("cloth",JACKET),p("cshade",CSH),p("cshine",CSHINE),p("shirt",SHIRTV,"b"),
+  p("cloth2",s,"b"),p("cloth2",mir(s),"b"),...COLLAR(),...BOW(),p("shirt","M23 88.5L26.5 85L30.5 88.5Z")]},
+ roll:()=>[p("cloth","M41.5 57C45 60 55 60 58.5 57V66C60 71 67 74 77.5 77.3C86.5 80.5 91.5 88 92.5 100H7.5C8.5 88 13.5 80.5 22.5 77.3C33 74 40 71 41.5 66Z"),
+  p("cshade",CSH),p("cshine",CSHINE),p("fine","M42 60.5Q50 64 58 60.5M42 64Q50 67.5 58 64"),p("trim","M44 68Q50 80 56 68","b"),c("gold",50,79.5,2.2,"b")]
+};
+const GPAL={smoking:{cloth:"#16171a",cloth2:"#2c2f35",shirt:"#f4efe4",accent:"#16171a"},dress:{cloth:"#14684c",cloth2:"#0f5039"},
+ vest:{cloth:"#6b1f2a",shirt:"#f4efe4",accent:"#16171a"},velvet:{cloth:"#1d2740",cloth2:"#2c3a5c",shirt:"#f4efe4",accent:"#16171a"},roll:{cloth:"#3d2a3a"}};
+
+/* Kopfbedeckungen ("none" = keine) */
+const HATS={
+ none:()=>[],
+ fedora:()=>[p("hat","M35.5 30C35 17.5 41 11.5 50 12.5C59 11.5 65 17.5 64.5 30Z"),p("band","M35.4 25.5H64.6L64.5 30H35.5Z"),p("fine","M44 14Q50 18.5 56 14"),
+  p("hat","M22 31C30.5 26.5 69.5 26.5 78 31C76 34.6 69 34.6 65 32.8C57.5 30.6 42.5 30.6 35 32.8C31 34.6 24 34.6 22 31Z"),p("hshine","M39.5 19Q41.5 15.5 45.5 14.5")],
+ visor:()=>[p("shade","M34 37.5C41 35 59 35 66 37.5V41C59 38.5 41 38.5 34 41Z"),p("band","M31.5 30.5C40.5 25.5 59.5 25.5 68.5 30.5L69 33C59 28.5 41 28.5 31 33Z"),
+  p("visor","M29.5 33C40.5 28 59.5 28 70.5 33C69.5 39.5 60.5 38.5 50 37.5C39.5 38.5 30.5 39.5 29.5 33Z"),p("hshine","M34 33.5Q50 29.5 66 33.5")],
+ feather:()=>[p("feather","M41 31C35.5 22 36.5 10.5 42 4C43 12.5 44 22 42.6 31Z"),p("fine","M42 30Q40 18 42 5.5"),
+  p("band","M33.6 31.6C41 28 59 28 66.4 31.6L66.2 35.2C59 31.8 41 31.8 33.8 35.2Z"),c("gold",42,32.3,2.3),c("catch",41.3,31.6,.7)],
+ tophat:()=>[p("hat","M37 29V9.5C37 7.2 63 7.2 63 9.5V29Z"),p("band","M37 22.5H63V28.5H37Z"),
+  p("hat","M27 30C33 27 67 27 73 30C71.5 33 66 33.2 62 32.2C55 31 45 31 38 32.2C34 33.2 28.5 33 27 30Z"),p("hshine","M40.5 10.5V21")]
+};
+const HPAL={none:{},fedora:{hat:"#2f2b28",band:"#8e1f24"},visor:{visor:"#2e9a5c",band:"#1f6e43"},feather:{band:"#16171a",feather:"#f4efe4"},tophat:{hat:"#16171a",band:"#8e1f24"}};
+const SKIN=["#f3cba9","#e9b996","#e2b384","#c68a5c","#9a6440","#6e4128"];
+
+/* Figur aus Teilen zusammensetzen; gb/gh = Körper/Kopf nur als gestrichelter Platzhalter (für die Baukasten-Ansicht) */
+function compose(s,tq){const H=HAIR[s.hair]||{},X=s.x||{},L=[];
+ if(H.back&&!s.gh)L.push(...H.back());
+ if(s.gb)L.push(p("ghost",BODY));
+ else L.push(p("skin",BODY),p("shade",NECKSH),p("shade",TRAPSH),p("fine",CLAV),...GARM[s.garm]());
+ if(s.gh)L.push(p("ghost",HEAD));
+ else{L.push(...face(tq,X));if(X.face)L.push(...X.face);if(H.front)L.push(...H.front())}
+ if(X.top)L.push(...X.top);
+ L.push(...HATS[s.hat||"none"]());
+ return tq?L.filter(l=>l[3]!=="R"):L}
+const mkPal=(s,ov)=>Object.assign({},GPAL[s.garm]||{},HPAL[s.hat||"none"],{hair:s.hc||HC[s.hair]||"#333333",skin:SKIN[s.tone||0]},ov||{});
+
+/* Bot im „Smoking-Gehäuse": Metallkopf mit Bildschirm, Hals 16 breit (40 % der Kopfbreite) */
+function botL(){const lap="M38 77.5L44 77.5L50 95L45 97L33.5 82Z",ear="M26.5 37L31.5 37L31.5 50L26.5 50C25 50 24 49 24 47.5L24 39.5C24 38 25 37 26.5 37Z";return[
+ p("cloth","M10 100C10 88 17 80.5 30 77.5H70C83 80.5 90 88 90 100Z"),p("cshade","M70 77.5C83 80.5 90 88 90 100H83C82 90 77 83 66 80Z"),p("cshine",CSHINE),
+ p("shirt","M44 77.5H56L50 95Z","b"),p("cloth2",lap,"b"),p("cloth2",mir(lap),"b"),
+ p("accent","M44 79L50 81.5L56 79V85L50 82.5L44 85Z","b"),c("glow",50,82,1.5,"b"),c("gold",20,88,1.1),c("gold",80,88,1.1),
+ p("skin","M42 58H58V78H42Z"),p("shade","M53 58H58V78H53Z"),p("fine","M42 64H58M42 69H58M42 74H58"),
+ p("cloth2",ear),p("cloth2",mir(ear),"R"),p("skin","M49 12H51V21.5H49Z"),c("glow",50,10.5,2.8),
+ p("skin","M38 21H62C67.5 21 70 23.5 70 29V54C70 59.5 67.5 62 62 62H38C32.5 62 30 59.5 30 54V29C30 23.5 32.5 21 38 21Z"),
+ p("shade","M66 23C69 25 70 27 70 30V54C70 59.5 67.5 62 62 62H40C56 60 66 55 66 23Z"),p("shine","M34 27C36 23.5 39 23 44 23C39.5 24.5 36.5 26.5 35.5 30Z"),
+ p("screen","M35 31.5H65C66.5 31.5 67 32.5 67 34V44C67 47 65 48.5 62 48.5H38C35 48.5 33 47 33 44V34C33 32.5 33.5 31.5 35 31.5Z","f"),
+ e("glow",43,40,3.2,3.6,"f"),e("glow",57,40,3.2,3.6,"f"),c("catch",44,38.8,.9,"f"),c("catch",58,38.8,.9,"f"),p("line","M43 54.5Q50 57.5 57 54.5","f")]}
+
+/* ---------- Besetzung (in jedem Stil dieselbe); po = Farben im Plakat-Stil, sil = Rolle mit dem Goldakzent im Silhouetten-Stil ---------- */
+const IVORY="#f3e9d2",EM="#11644a",GOLD="#d9a441",INK="#16211c";
+const fig=(n,d,s,ov)=>Object.assign({n,d,pal:mkPal(s,ov)},s);
 const CAST=[
- {n:"Walt",d:{de:"älterer Mann mit grauem Bart, runder Brille und Fliege",en:"older man with grey beard, round glasses and bow tie"},
-  pal:{skin:"#e9b996",hair:"#c9c6c0",cloth:"#6e4b33",cloth2:"#4f3424",shirt:"#f4efe4",accent:"#b8322c",lip:"#b5655a",print:"#c8342b",card:"#c8342b"},
-  card:{s:"spade",i:{de:"K",en:"K"}},
-  L:()=>[p("cloth",TORSO),p("shirt","M40.5 74.5L50 90L59.5 74.5Z"),p("cloth2","M36 75L41.5 74.5L50 91L46 96L39 84Z"),p("cloth2","M64 75L58.5 74.5L50 91L54 96L61 84Z"),
-   p("fine","M21 90H31"),p("skin",NECK),p("shade",NECKSH),p("accent","M43.5 73.5L50 77L56.5 73.5V80.5L50 77L43.5 80.5Z"),c("accent",50,77,1.9),
-   ...face({mouth:null}),p("fine","M42 29.5Q50 27.5 58 29.5M44 32.5Q50 31 56 32.5"),
-   p("hair","M32.2 45C30.5 34 32 27 36.5 22.5C36 28 36.2 33 37 38C35.8 39.5 34.6 42 34 45.5Z"),p("hair","M67.8 45C69.5 34 68 27 63.5 22.5C64 28 63.8 33 63 38C64.2 39.5 65.4 42 66 45.5Z"),
-   p("hair","M33.5 45C34 57 41 66.5 50 66.5S66 57 66.5 45C64.5 50.5 61 53.5 57.5 53C55 52 52.5 51.8 50 52.2C47.5 51.8 45 52 42.5 53C39 53.5 35.5 50.5 33.5 45Z"),
-   p("hair","M42.8 54.6C45 52 48 52 50 53.4C52 52 55 52 57.2 54.6C55 55.6 52.5 55.6 50 54.8C47.5 55.6 45 55.6 42.8 54.6Z"),p("line","M47.5 57.6Q50 58.8 52.5 57.6"),
-   p("hshine","M38 58Q42 62.5 46 64M41 22Q45 19.5 49 19.8"),
-   c("glass",43.5,43,5.4),c("glass",56.5,43,5.4),p("line","M48.9 42.4Q50 41.2 51.1 42.4M38.1 42L33.6 40.6M61.9 42L66.4 40.6")]},
- {n:"Ama",d:{de:"junge Frau mit dunkler Haut, Lockenkopf und goldenen Creolen",en:"young woman with dark skin, curly hair and gold hoop earrings"},
-  pal:{skin:"#7b4a2e",hair:"#1e1411",cloth:"#d9a23e",cloth2:"#c48f30",shirt:"#d9a23e",accent:"#e3b552",lip:"#8e3d36",print:"#e0a232",card:"#2a4e9a",pr:{cloth2:"#e0a232"}},
-  card:{s:"heart",i:{de:"D",en:"Q"}},
-  L:()=>[c("hair",50,22,15),c("hair",37,26,11.5),c("hair",63,26,11.5),c("hair",30.5,37,10),c("hair",69.5,37,10),c("hair",30,49,8.5),c("hair",70,49,8.5),c("hair",41,14.5,9),c("hair",59,14.5,9),
-   p("hshine","M40 13Q44 10.5 48 11.5M58 12.5Q62 12 64.5 15M24 40Q24.5 35 27 32.5"),
-   p("cloth",TORSO),p("skin",NECK),p("cloth2","M40.5 62H59.5L60.5 75C55 78.5 45 78.5 39.5 75Z"),p("fine","M44 64V76M48 64V77.5M52 64V77.5M56 64V76"),
-   ...face({lashes:true,mouth:null,nose:"M47.8 49.8Q50 51.6 52.2 49.8"}),lips(),
-   p("hair","M34 33C35 24 42 20.5 50 20.5S65 24 66 33C63 29.5 60 28.6 57.5 29.6C55.5 27.6 52.5 27.4 50 28.6C47.5 27.4 44.5 27.6 42.5 29.6C40 28.6 37 29.5 34 33Z"),
-   c("hoop",32.4,52.8,3.2),c("hoop",67.6,52.8,3.2)]},
- {n:"Rico",d:{de:"Mann mit Hut, Schnurrbart und Weste",en:"man with fedora, moustache and waistcoat"},
-  pal:{skin:"#c68a5c",hair:"#2a1d18",cloth:"#3b4150",cloth2:"#2b2f3a",shirt:"#efe8da",accent:"#b8322c",hat:"#34302c",lip:"#9a5a44",print:"#c8342b",card:"#2a4e9a",pr:{accent:"#c8342b"}},
-  card:{s:"club",i:{de:"B",en:"J"}},
-  L:()=>[p("shirt",TORSO),p("cloth",VEST_L),p("cloth",VEST_R),p("skin",NECK),p("shade",NECKSH),p("skin","M45 72L50 81L55 72Z"),
-   p("shirt","M42 73L47.5 82L50 76L52.5 82L58 73L55 71L50 76L45 71Z"),c("gold",45.3,89,1),c("gold",47.2,95,1),p("fine","M22 88H32"),
-   ...face({mouth:null,under:[p("stubble","M35 48C37 58 43 63.5 50 63.5S63 58 65 48C62 54 57 56 50 56S38 54 35 48Z")]}),
-   p("hair","M32.5 42C32 36 32.5 32 34 30H37C36.5 34 36.4 37 36.6 40Z"),p("hair","M67.5 42C68 36 67.5 32 66 30H63C63.5 34 63.6 37 63.4 40Z"),
-   p("hair","M42.5 53.6C44.5 51 47.8 50.8 50 52.4C52.2 50.8 55.5 51 57.5 53.6C56 55.5 53 55.2 50 54C47 55.2 44 55.5 42.5 53.6Z"),p("line","M46.5 57.4Q50 58.6 53.5 57.4"),
-   p("hat","M34.5 31C34 18 40 11.5 50 12.5C60 11.5 66 18 65.5 31Z"),p("accent","M34.4 26.5H65.6L65.5 31H34.5Z"),p("fine","M44 14Q50 18.5 56 14"),
-   p("hat","M21 32C30 27.5 70 27.5 79 32C77 35.6 70 35.6 66 33.8C58 31.6 42 31.6 34 33.8C30 35.6 23 35.6 21 32Z"),p("hshine","M39 18.5Q41 15 45 14")]},
- {n:"Lena",d:{de:"Frau mit rotem Bob, Sommersprossen und Perlenkette",en:"woman with red bob, freckles and pearl necklace"},
-  pal:{skin:"#f3cba9",hair:"#c2532a",cloth:"#2e8783",cloth2:"#f4efe4",shirt:"#2e8783",accent:"#f4efe4",lip:"#c4544b",print:"#2a8a84",card:"#2a4e9a",pr:{cloth2:"#f1e6cc"}},
-  card:{s:"diamond",i:{de:"D",en:"Q"}},
-  L:()=>[p("hair","M28.5 46C26 24 37 13.5 50 13.5S74 24 71.5 46L72 61C68 63.5 64 62.5 61.5 59.5L62 42H38L38.5 59.5C36 62.5 32 63.5 28 61Z"),
-   p("cloth",TORSO),p("skin",NECK),p("shade",NECKSH),p("cloth2","M38 74C40 80 46 81 50 77C54 81 60 80 62 74L57 72.5C55 75.5 45 75.5 43 72.5Z"),
-   ...[[42.6,69.5],[45,71.4],[47.5,72.4],[50,72.7],[52.5,72.4],[55,71.4],[57.4,69.5]].map(q=>c("pearl",q[0],q[1],1.3)),
-   ...face({ears:false,lashes:true,mouth:null}),...[[39.5,49,.55],[41.5,50.5,.55],[38.6,51.6,.5],[60.5,49,.55],[58.5,50.5,.55],[61.4,51.6,.5]].map(q=>c("freckle",...q)),lips(),
-   p("hair","M32.8 40C32 25 40 17 50 17S68 25 67.2 40C66 35 64.5 32 62.5 30.5C58 33.5 52 34 47 32.6C43 31.6 39 30.5 36.5 30C35 32.5 33.6 36 32.8 40Z"),
-   p("hair","M32.5 36C31 45 31.6 54 33.6 60.5C35.2 57 36 51 35.8 44C35.6 40 34.6 37.5 32.5 36Z"),p("hair","M67.5 36C69 45 68.4 54 66.4 60.5C64.8 57 64 51 64.2 44C64.4 40 65.4 37.5 67.5 36Z"),
-   p("hshine","M40 19.5Q46 16.5 53 17.2M64 25Q67 31 66.8 37M30 44Q29.5 52 30.5 58")]},
- {n:"Kenji",d:{de:"junger Mann mit grünem Croupier-Schirm und Krawatte",en:"young man with green dealer visor and tie"},
-  pal:{skin:"#e2b384",hair:"#17181c",cloth:"#1f3b2c",cloth2:"#142a1f",shirt:"#f4efe4",accent:"#1d1a16",visor:"#2e9a5c",lip:"#a8604a",print:"#2e8a54",card:"#c8342b"},
-  card:{s:"spade",i:{de:"B",en:"J"}},
-  L:()=>[p("shirt",TORSO),p("cloth","M8 100C8 86 18 78 34 74.5H41L47 100Z"),p("cloth","M92 100C92 86 82 78 66 74.5H59L53 100Z"),p("skin",NECK),p("shade",NECKSH),
-   p("shirt","M41.5 72.5L46 79.5L50 75.5L54 79.5L58.5 72.5L55.5 71L50 75.5L44.5 71Z"),p("accent","M48.4 76H51.6L52.6 78.4L51.4 92L50 94.5L48.6 92L47.4 78.4Z"),
-   c("gold",44.4,87,.9),c("gold",45.8,94,.9),
-   ...face({mouth:"M46 56.4Q50.5 58.6 55 55.6",under:[p("shade","M33 38C40 35 60 35 67 38V41.5C60 39 40 39 33 41.5Z")]}),
-   p("hair","M32.8 42C31 27 38 14 51 14C62 14 69.5 22 67.4 41C66 35 65 31.5 63 29.5C57 29.5 47 29 38.5 30.5C36 33 34 37 32.8 42Z"),p("hair","M40 18C44 9 58 8 62 15C57 13 50 14 46 19Z"),
-   p("hshine","M44 13Q50 10.5 56 11.5"),
-   p("visor","M30.5 30.5C40 25.5 60 25.5 69.5 30.5L70 33C60 28.5 40 28.5 30 33Z"),p("visor","M28.5 33C40 28 60 28 71.5 33C70.5 39.5 61 38.5 50 37.5C39 38.5 29.5 39.5 28.5 33Z"),
-   p("hshine","M34 33.5Q50 29.5 66 33.5")]},
- {n:"Bot",bot:true,d:{de:"Roboter mit Antenne und Leuchtaugen (Beispiel für einen Bot)",en:"robot with antenna and glowing eyes (example of a bot)"},
-  pal:{skin:"#aebcc3",hair:"#5d6b73",cloth:"#6f7f88",cloth2:"#4d5960",shirt:"#2a3238",accent:"#5fe0b4",glow:"#5fe0b4",lip:"#2a3238",print:"#3e8e86",card:"#2a4e9a"},
-  card:{s:"star",i:{de:"",en:""}},
-  L:()=>[p("cloth","M8 100C8 88 16 80 30 77H70C84 80 92 88 92 100Z"),p("cloth2","M38 82H62L59 100H41Z"),c("glow",50,89,3.2),
-   c("cloth2",17,92,1.2),c("cloth2",83,92,1.2),c("cloth2",30,82,1.2),c("cloth2",70,82,1.2),
-   p("shirt","M43 61H57V78H43Z"),p("fine","M43 66.5H57M43 72H57"),
-   p("cloth2","M26.5 38H31.5V50H26.5A2.5 2.5 0 0 1 24 47.5V40.5A2.5 2.5 0 0 1 26.5 38Z"),p("cloth2","M73.5 38H68.5V50H73.5A2.5 2.5 0 0 0 76 47.5V40.5A2.5 2.5 0 0 0 73.5 38Z"),
-   p("line","M50 21V12.5"),c("glow",50,10.5,2.8),
-   p("skin","M38 21H62C67.5 21 70 23.5 70 29V54C70 59.5 67.5 62 62 62H38C32.5 62 30 59.5 30 54V29C30 23.5 32.5 21 38 21Z"),
-   p("shade","M66 23C69 25 70 27 70 30V54C70 59.5 67.5 62 62 62H40C56 60 66 55 66 23Z"),p("shine","M34 27C36 23.5 39 23 44 23C39.5 24.5 36.5 26.5 35.5 30Z"),
-   p("screen","M35 31.5H65C66.5 31.5 67 32.5 67 34V44C67 47 65 48.5 62 48.5H38C35 48.5 33 47 33 44V34C33 32.5 33.5 31.5 35 31.5Z"),
-   e("glow",43,40,3.2,3.6),e("glow",57,40,3.2,3.6),c("catch",44,38.8,.9),c("catch",58,38.8,.9),p("line","M43 54.5Q50 57.5 57 54.5")]}
+ fig("Walt",{de:"älterer Mann mit grauem Bart und runder Brille, im Smoking mit roter Fliege",en:"older man with grey beard and round glasses, in a tuxedo with a red bow tie"},
+  {garm:"smoking",hair:"kranz",tone:1,x:{noMouth:true,
+   face:[p("hair","M35 45C35.5 56 42 64.5 50 64.5S64.5 56 65 45C63 50.5 60 53 56.5 52.5C54.5 51.6 52.3 51.4 50 51.8C47.7 51.4 45.5 51.6 43.5 52.5C40 53 37 50.5 35 45Z","f"),
+    p("hair","M43 54C45 51.6 48 51.6 50 53C52 51.6 55 51.6 57 54C55 55 52.5 55 50 54.2C47.5 55 45 55 43 54Z","f"),p("line","M47.5 57Q50 58.2 52.5 57","f")],
+   top:[c("glass",43.5,42.5,5,"f"),c("glass",56.5,42.5,5,"f"),p("line","M48.6 41.8Q50 40.6 51.4 41.8M38.6 41.5L34.5 40.2M61.4 41.5L65.5 40.2","f")]}},
+  {accent:"#8e1f24",po:{cloth:INK,cloth2:"#2a3a32",accent:GOLD},sil:["accent"]}),
+ fig("Ama",{de:"junge Frau mit dunkler Haut und Locken, im goldenen Abendkleid mit Creolen",en:"young woman with dark skin and curls, in a gold evening dress with hoop earrings"},
+  {garm:"dress",hair:"locken",tone:5,x:{lashes:true,noMouth:true,face:[lips()],top:[c("hoop",33.8,53,3.1),c("hoop",66.2,53,3.1,"R")]}},
+  {cloth:"#d9a23e",cloth2:"#b8862c",lip:"#8e3d36",po:{cloth:GOLD,cloth2:GOLD},sil:["hoop"]}),
+ fig("Rico",{de:"Mann mit Hut, Schnurrbart und Bartschatten, im Samtjackett mit Einstecktuch",en:"man with fedora, moustache and stubble, in a velvet jacket with pocket square"},
+  {garm:"velvet",hair:"scheitel",hc:"#2a1d18",tone:3,hat:"fedora",x:{mouth:"M46.5 57Q50 58.4 53.5 57",
+   under:[p("stubble","M35.5 47C37.5 57 43 62 50 62S62.5 57 64.5 47C61.5 53 57 55 50 55S38.5 53 35.5 47Z","f")],
+   face:[p("hair","M42.8 53.6C44.8 51 48 50.8 50 52.4C52 50.8 55.2 51 57.2 53.6C55.8 55.4 53 55.2 50 54C47 55.2 44.2 55.4 42.8 53.6Z","f")]}},
+  {po:{cloth:EM,cloth2:"#0c4a36",accent:INK,hat:INK,band:GOLD},sil:["band"]}),
+ fig("Lena",{de:"Frau mit rotem Bob und Sommersprossen, im smaragdgrünen Abendkleid mit Perlenkette",en:"woman with red bob and freckles, in an emerald evening dress with pearl necklace"},
+  {garm:"dress",hair:"bob",tone:0,x:{lashes:true,noMouth:true,
+   face:[...[[40,48.5,.55],[42,50,.55],[39,51.2,.5],[60,48.5,.55],[58,50,.55],[61,51.2,.5]].map(q=>c("freckle",q[0],q[1],q[2],"f")),lips()],
+   top:[[43.5,67],[45.6,68.8],[47.8,69.8],[50,70.1],[52.2,69.8],[54.4,68.8],[56.5,67]].map(q=>c("pearl",q[0],q[1],1.35,"b"))}},
+  {lip:"#c4544b",po:{cloth:EM,cloth2:EM},sil:["pearl"]}),
+ fig("Kenji",{de:"junger Mann mit grünem Croupier-Schirm, in Weste mit Fliege",en:"young man with green dealer visor, in a waistcoat with bow tie"},
+  {garm:"vest",hair:"kurz",tone:2,hat:"visor",x:{mouth:"M46 55.6Q50.5 57.8 55 55"}},
+  {po:{cloth:EM,accent:INK,visor:GOLD,band:GOLD},sil:["visor"]}),
+ {n:"Bot",bot:true,d:{de:"Roboter im Smoking-Gehäuse mit Antenne und Leuchtaugen (Beispiel für einen Bot)",en:"robot in a tuxedo casing with antenna and glowing eyes (example of a bot)"},
+  pal:{skin:"#aebcc3",hair:"#5d6b73",cloth:"#1b1d21",cloth2:"#3a3f47",shirt:"#e9e4d8",accent:"#16171a",glow:"#5fe0b4",screen:"#22323a",
+   po:{skin:"#c9cfcb",cloth:INK,cloth2:"#2a3a32",glow:GOLD,screen:INK},sil:["glow"]}}
 ];
 
 /* ---------- Stile: paint(Rolle, Palette) liefert Attribute (null = Ebene weglassen), wrap() setzt Hintergrund und Rahmen ---------- */
-const FILL=["skin","hair","cloth","cloth2","shirt","accent","hat"];
+const FILLR=["skin","hair","cloth","cloth2","shirt","accent","hat","band","visor","feather","screen"];
 const RL=' stroke-linecap="round" stroke-linejoin="round"';
-const INK="#211b17",PAPER="#f1e6cc",GOLD="#d8ae55",NIGHT="#0c2018",CI="#1d1a16",CR="#c8342b",CB="#2a4e9a",CG="#e2b33c",CREAM="#fbf6ea";
-const ARCH="M12 100V44A38 38 0 0 1 88 44V100Z",ARCH2="M16.5 100V44A33.5 33.5 0 0 1 83.5 44V100";
-const RAYS=Array.from({length:15},(_,i)=>{const a=(200+i*10)*Math.PI/180;return`M50 64L${(50+70*Math.cos(a)).toFixed(1)} ${(64+70*Math.sin(a)).toFixed(1)}`}).join("");
-const SUIT={heart:"M5 9C1 6 0 4 0 2.8C0 1.2 1.2 0 2.6 0C3.7 0 4.5.7 5 1.6C5.5.7 6.3 0 7.4 0C8.8 0 10 1.2 10 2.8C10 4 9 6 5 9Z",
- diamond:"M5 0L9 5L5 10L1 5Z",spade:"M5 0C3 3 0 4.5 0 6.6C0 8 1.2 9 2.5 9C3.4 9 4 8.6 4.4 8L3.6 10H6.4L5.6 8C6 8.6 6.6 9 7.5 9C8.8 9 10 8 10 6.6C10 4.5 7 3 5 0Z",
- club:"M5 0A2.4 2.4 0 0 1 7.3 3.1A2.4 2.4 0 1 1 5.6 7.2L6.4 10H3.6L4.4 7.2A2.4 2.4 0 1 1 2.7 3.1A2.4 2.4 0 0 1 5 0Z",
- star:"M5 0L6.2 3.6L10 3.8L7 6.1L8.1 10L5 7.7L1.9 10L3 6.1L0 3.8L3.8 3.6Z"};
+/* natürliche Malweise mit Verläufen (Gatsby und Medaillon) */
+function nat(r,P,gold){
+ if(FILLR.includes(r))return r==="visor"?`fill="${grad(P.visor)}" opacity=".92"`:`fill="${grad(P[r]||"#888888")}"`;
+ switch(r){
+  case"gold":return'fill="url(#gld)"';case"trim":return`fill="none" stroke="url(#gld)" stroke-width="1.3"${RL}`;
+  case"shade":return`fill="${dk(P.skin,.55)}" opacity=".3"`;case"cshade":return'fill="#000" opacity=".26"';
+  case"cshine":return`fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.6"${RL}`;
+  case"shine":return'fill="#fff" opacity=".3"';case"hshine":return`fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"${RL}`;
+  case"brow":return`fill="none" stroke="${dk(P.hair,.25)}" stroke-width="1.9"${RL}`;
+  case"line":return`fill="none" stroke="#2a1c15" stroke-width="1.5" opacity=".9"${RL}`;
+  case"fine":return`fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1"${RL}`;
+  case"eye":return'fill="#1d1a16"';case"catch":return'fill="#fff"';
+  case"glass":return`fill="#fff" fill-opacity=".12" stroke="${gold?"#e3b552":"#2a2522"}" stroke-width="1.5"`;
+  case"hoop":return'fill="none" stroke="url(#gld)" stroke-width="1.8"';case"pearl":return`fill="${grad("#f4efe4")}"`;
+  case"lip":return`fill="${P.lip||dk(P.skin,.3)}"`;case"blush":return'fill="#e0675a" opacity=".2"';case"freckle":return`fill="${dk(P.skin,.4)}" opacity=".7"`;
+  case"stubble":return`fill="${P.hair}" opacity=".18"`;case"glow":return`fill="${P.glow}"`;
+  case"ghost":return'fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".45" stroke-width=".9" stroke-dasharray="2.2 1.8"'}
+ return null}
+/* Goldkontur: dieselben Flächen noch einmal dick in Gold dahinter, so entsteht ein Rand nur außen */
+const CONT=["skin","hair","cloth","cloth2","shirt","hat","band","visor","feather","screen"];
+const under=(L,a,tq)=>L.filter(l=>CONT.includes(l[0])).map(l=>shape(l,a,tq)).join("");
+const BEADS=Array.from({length:40},(_,i)=>{const a=i*9*Math.PI/180;return`<circle cx="${(50+44.4*Math.cos(a)).toFixed(2)}" cy="${(50+44.4*Math.sin(a)).toFixed(2)}" r=".95"/>`}).join("");
 const ST={
- gloss:{
-  paint(r,P){
-   if(FILL.includes(r))return`fill="${grad(P[r])}"`;
+ gatsby:{tq:true,paint:(r,P)=>nat(r,P,true),
+  wrap:(f,L,tq)=>`<rect x="2" y="2" width="96" height="96" rx="8" fill="url(#gbg)"/><g clip-path="url(#cpG)"><path d="M37 2H63L100 100H0Z" fill="url(#gcone)"/>`+
+   `<ellipse cx="51" cy="40" rx="37" ry="33" fill="url(#ghalo)"/>${under(L,'fill="#f1cf7a" stroke="#f1cf7a" stroke-width="2.8" stroke-linejoin="round"',tq)}${f}</g>`+
+   `<rect x="2" y="2" width="96" height="96" rx="8" fill="none" stroke="url(#gld)" stroke-width="1.8"/><rect x="5.5" y="5.5" width="89" height="89" rx="5.5" fill="none" stroke="${GOLD}" stroke-opacity=".55" stroke-width=".6"/>`+
+   `<path d="M41 2L50 8L59 2" fill="none" stroke="url(#gld)" stroke-width="1.3"/>`},
+ medal:{paint:(r,P)=>nat(r,P,false),
+  wrap:(f)=>`<circle cx="50" cy="50" r="48" fill="url(#mring)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#6b4712" stroke-width=".8"/><g fill="#fff3c4" opacity=".9">${BEADS}</g>`+
+   `<circle cx="50" cy="50" r="42" fill="#6b4712"/><g clip-path="url(#cpM)"><circle cx="50" cy="50" r="41" fill="url(#mfield)"/><g transform="matrix(.92 0 0 .92 4 9)">${f}</g>`+
+   `<path d="M17 34A35 35 0 0 1 40 14" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="50" cy="50" r="41" fill="none" stroke="url(#gld)" stroke-width="1.1"/>`},
+ poster:{
+  paint(r,P){const o=P.po||{},v=k=>o[k]||P[k];
+   if(FILLR.includes(r))return`fill="${v(r)||"#888888"}"`;
    switch(r){
-    case"gold":return`fill="${grad("#e3b552")}"`;case"visor":return`fill="${grad(P.visor)}" opacity=".88"`;
-    case"shade":return`fill="${dk(P.skin,.5)}" opacity=".26"`;case"brow":return`fill="none" stroke="${dk(P.hair,.2)}" stroke-width="2"${RL}`;
-    case"line":return`fill="none" stroke="#2a1c15" stroke-width="1.5" opacity=".9"${RL}`;case"fine":return`fill="none" stroke="#000" stroke-opacity=".24" stroke-width="1"${RL}`;
-    case"eye":return'fill="#1d1a16"';case"catch":return'fill="#fff"';case"glass":return'fill="#fff" fill-opacity=".14" stroke="#2a2522" stroke-width="1.6"';
-    case"hoop":return'fill="none" stroke="#e3b552" stroke-width="1.6"';case"pearl":return`fill="${grad("#f4efe4")}" stroke="#000" stroke-opacity=".18" stroke-width=".3"`;
-    case"lip":return`fill="${P.lip}"`;case"blush":return'fill="#e0675a" opacity=".2"';case"freckle":return`fill="${dk(P.skin,.4)}" opacity=".7"`;
-    case"stubble":return`fill="${P.hair}" opacity=".16"`;case"shine":return'fill="#fff" opacity=".32"';
-    case"hshine":return`fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"${RL}`;case"glow":return`fill="${P.glow}"`;case"screen":return`fill="${grad("#22323a")}"`}
-   return null},
-  wrap:(f)=>`<circle cx="50" cy="56" r="44" fill="url(#spot)"/><g filter="url(#soft)">${f}</g>`},
- print:{
+    case"gold":return`fill="${GOLD}"`;case"trim":return`fill="none" stroke="${GOLD}" stroke-width="1.5"${RL}`;case"hoop":return`fill="none" stroke="${GOLD}" stroke-width="2.1"`;
+    case"pearl":return`fill="${IVORY}" stroke="${INK}" stroke-width=".5"`;case"shade":return`fill="${dk(v("skin"),.5)}" opacity=".3"`;case"cshade":return'fill="#000" opacity=".22"';
+    case"eye":return`fill="${INK}"`;case"brow":return`fill="none" stroke="${INK}" stroke-width="2.2"${RL}`;case"line":return`fill="none" stroke="${INK}" stroke-width="1.8"${RL}`;
+    case"glass":return`fill="none" stroke="${INK}" stroke-width="1.8"`;case"lip":return`fill="${P.lip||dk(v("skin"),.3)}"`;case"freckle":return`fill="${INK}" opacity=".45"`;
+    case"stubble":return`fill="${INK}" opacity=".12"`;case"glow":return`fill="${v("glow")}"`}
+   return null}, /* Bewusst einfach: kein Glanz, keine Wangen, keine Lichtpunkte – das Plakat lebt von Flächen */
+  wrap:(f)=>`<rect x="2" y="2" width="96" height="96" rx="3" fill="${IVORY}"/><g clip-path="url(#cpP)"><circle cx="50" cy="40" r="35" fill="none" stroke="${GOLD}" stroke-width="2.4"/>`+
+   `<circle cx="50" cy="40" r="30.5" fill="${EM}"/><path d="M2 40H12M88 40H98" stroke="${GOLD}" stroke-width="2.4"/>${f}</g><rect x="2" y="2" width="96" height="96" rx="3" fill="none" stroke="${INK}" stroke-width="1.8"/>`},
+ sil:{tq:true,
   paint(r,P){
-   const O=` stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"`,pr=P.pr||{};
-   const m={skin:mix(P.skin,PAPER,.06),hair:P.hair,cloth:pr.cloth||P.print,cloth2:pr.cloth2||INK,shirt:PAPER,accent:pr.accent||INK,hat:INK,visor:P.print,gold:PAPER,glow:P.print,pearl:PAPER,screen:INK};
-   if(r in m)return`fill="${m[r]}"`+(r==="pearl"?` stroke="${INK}" stroke-width=".7"`:O);
-   switch(r){
-    case"shade":return'fill="url(#dots)"';case"stubble":return'fill="url(#dots)" opacity=".8"';case"brow":return`fill="none" stroke="${INK}" stroke-width="2.4"${RL}`;
-    case"line":return`fill="none" stroke="${INK}" stroke-width="2"${RL}`;case"fine":return`fill="none" stroke="${INK}" stroke-width="1.1"${RL}`;
-    case"eye":case"freckle":return`fill="${INK}"`;case"catch":return`fill="${PAPER}"`;case"glass":return`fill="none" stroke="${INK}" stroke-width="2"`;
-    case"hoop":return`fill="none" stroke="${INK}" stroke-width="1.8"`;case"lip":return`fill="${dk(P.skin,.3)}" stroke="${INK}" stroke-width=".9"`;
-    case"hshine":return`fill="none" stroke="${PAPER}" stroke-width="1.3"${RL}`}
+   if((P.sil||[]).includes(r))return r==="hoop"?'fill="none" stroke="url(#gld)" stroke-width="2.3"':'fill="url(#gld)"';
+   if(FILLR.includes(r))return'fill="url(#silg)"';
+   if(r==="hshine"||r==="cshine")return`fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.4"${RL}`;
    return null},
-  /* versetzter Farbdruck: Umriss der Figur in der Druckfarbe, leicht verschoben dahinter; Körnung als Rauschen über Stempel und Figur */
-  wrap:(f,ch)=>`<circle cx="50" cy="54" r="46" fill="${PAPER}" stroke="${INK}" stroke-width="1.4"/><g transform="translate(2.6 -1.8)" fill="${ch.pal.print}" opacity=".9">${ch.L().filter(l=>["hair","skin","cloth","cloth2","shirt","hat","visor"].includes(l[0])).map(l=>shape(l,"")).join("")}</g>${f}<rect width="100" height="100" filter="url(#grain)" clip-path="url(#cpS)" opacity=".38"/>`},
- deco:{
-  paint(r,P){
-   const O=` stroke="${GOLD}" stroke-width=".9" stroke-linejoin="round"`;
-   const m={skin:mix(P.skin,"#d6bf99",.15),hair:stripe(P.hair),cloth:"#151917",cloth2:"#0b0e0d",shirt:"#eee3cb",hat:"#151917",visor:"#1f5c40",screen:"#0b0e0d"};
-   if(r in m)return`fill="${m[r]}"`+O;
-   switch(r){
-    case"accent":case"gold":case"glow":return`fill="${GOLD}"`;case"shade":return'fill="#000" opacity=".2"';
-    case"brow":return`fill="none" stroke="${dk(P.hair,.25)}" stroke-width="1.6"${RL}`;case"line":return`fill="none" stroke="#2a1a10" stroke-width="1.3"${RL}`;
-    case"fine":return`fill="none" stroke="${GOLD}" stroke-width=".6" opacity=".85"${RL}`;case"eye":return'fill="#1b1410"';
-    case"glass":return`fill="none" stroke="${GOLD}" stroke-width="1.4"`;case"hoop":return`fill="none" stroke="${GOLD}" stroke-width="1.6"`;
-    case"pearl":return`fill="#eee3cb" stroke="${GOLD}" stroke-width=".4"`;case"lip":return`fill="${dk(P.skin,.32)}"`;case"freckle":return`fill="${dk(P.skin,.4)}"`;
-    case"stubble":return`fill="${P.hair}" opacity=".2"`;case"hshine":return`fill="none" stroke="${GOLD}" stroke-width=".7" opacity=".9"${RL}`}
-   return null},
-  wrap:(f)=>`<path d="${ARCH}" fill="${NIGHT}"/><g clip-path="url(#cpD)"><path d="${RAYS}" stroke="${GOLD}" stroke-width=".6" opacity=".42"/>${f}</g>`+
-   `<path d="${ARCH}" fill="none" stroke="${GOLD}" stroke-width="1.6"/><path d="${ARCH2}" fill="none" stroke="${GOLD}" stroke-width=".6"/><path d="M50 2.5L53.5 6L50 9.5L46.5 6Z" fill="${NIGHT}" stroke="${GOLD}" stroke-width="1"/>`},
- card:{
-  paint(r,P){
-   const O=` stroke="${CI}" stroke-width="1.1" stroke-linejoin="round"`;
-   const m={skin:P.skin,hair:P.hair,cloth:P.card,cloth2:CG,shirt:CREAM,accent:P.card===CR?CB:CR,hat:P.hat||CI,visor:"#2e8a54",gold:CG,glow:CG,pearl:CREAM,screen:CI,lip:CR};
-   if(r in m)return`fill="${m[r]}"`+O;
-   switch(r){
-    case"shade":return'fill="url(#hatch)"';case"stubble":return'fill="url(#hatch)" opacity=".6"';case"brow":return`fill="none" stroke="${CI}" stroke-width="1.8"${RL}`;
-    case"line":return`fill="none" stroke="${CI}" stroke-width="1.6"${RL}`;case"fine":return`fill="none" stroke="${CI}" stroke-width=".9"${RL}`;
-    case"eye":return`fill="${CI}"`;case"glass":return`fill="none" stroke="${CI}" stroke-width="1.6"`;case"hoop":return`fill="none" stroke="${CG}" stroke-width="2"`;
-    case"blush":return`fill="${CR}" opacity=".22"`;case"freckle":return`fill="${CI}" opacity=".5"`;case"hshine":return`fill="none" stroke="${CREAM}" stroke-width="1.1"${RL}`}
-   return null},
-  /* Spielkarte: Brustbild verkleinert in der oberen Hälfte (unten vom Mittelband angeschnitten), gespiegelt (180°) in der unteren, Eckzeichen je Sprache (K/D/B bzw. K/Q/J, Bot = Joker-Stern) */
-  wrap(f,ch,lang){
-   const s=ch.card.s,col=s==="heart"||s==="diamond"?CR:CI,half=`<g clip-path="url(#cpC)"><g transform="translate(50 55) scale(.56) translate(-50 -100)">${f}</g></g>`,
-    idx=ch.card.i[lang]?`<text x="18" y="12.6" text-anchor="middle" font-family="'Alfa Slab One',serif" font-size="8.5" fill="${col}">${ch.card.i[lang]}</text><path transform="translate(14.6 15) scale(.68)" d="${SUIT[s]}" fill="${col}"/>`
-     :`<path transform="translate(13.6 5) scale(.88)" d="${SUIT.star}" fill="${CR}"/><path transform="translate(15.3 15.6) scale(.52)" d="${SUIT.star}" fill="${CI}"/>`;
-   return`<rect x="12" y="1" width="76" height="98" rx="6" fill="${CREAM}" stroke="${CI}" stroke-width=".9"/><rect x="24" y="5" width="52" height="90" fill="#efe3c6"/>`+
-    half+`<g transform="rotate(180 50 50)">${half}</g><rect x="24" y="48.7" width="52" height="2.6" fill="${CG}" stroke="${CI}" stroke-width=".5"/>`+
-    [30,40,50,60,70].map(x=>`<path d="M${x} 48.2L${x+1.8} 50L${x} 51.8L${x-1.8} 50Z" fill="${col}"/>`).join("")+
-    `<rect x="24" y="5" width="52" height="90" fill="none" stroke="${CI}" stroke-width=".7"/><rect x="25.5" y="6.5" width="49" height="87" fill="none" stroke="${col}" stroke-width=".4"/>`+
-    idx+`<g transform="rotate(180 50 50)">${idx}</g>`}}
+  wrap:(f)=>`<ellipse cx="50" cy="50" rx="47.5" ry="49" fill="url(#gld)"/><ellipse cx="50" cy="50" rx="45.5" ry="47.5" fill="url(#cam)"/><g clip-path="url(#cpS)">${f}</g>`+
+   `<ellipse cx="50" cy="50" rx="45.5" ry="47.5" fill="none" stroke="#9c6c1c" stroke-width=".8"/>`}
 };
-const shape=(l,a)=>{const[,k,d]=l;
- return k==="p"?`<path d="${d}" ${a}/>`:k==="c"?`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}" ${a}/>`:`<ellipse cx="${d[0]}" cy="${d[1]}" rx="${d[2]}" ry="${d[3]}" ${a}/>`};
-function avatar(sk,ch,lang){const S=ST[sk],f=ch.L().map(l=>{const a=S.paint(l[0],ch.pal);return a==null?"":shape(l,a)}).join("");return S.wrap(f,ch,lang)}
+/* Dreiviertelansicht: Gesichtsteile rücken nach rechts und werden schmaler, die Brustmitte rückt leicht mit */
+const shape=(l,a,tq)=>{const[,k,d,fl]=l,t=tq&&fl==="f"?' transform="matrix(.86 0 0 1 10.5 0)"':tq&&fl==="b"?' transform="translate(2.5 0)"':"";
+ return k==="p"?`<path d="${d}" ${a}${t}/>`:k==="c"?`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}" ${a}${t}/>`:`<ellipse cx="${d[0]}" cy="${d[1]}" rx="${d[2]}" ry="${d[3]}" ${a}${t}/>`};
+function avatar(sk,ch){const S=ST[sk],tq=!!S.tq,L=ch.bot?botL().filter(l=>!(tq&&l[3]==="R")):compose(ch,tq),
+ f=L.map(l=>{const a=S.paint(l[0],ch.pal);return a==null?"":shape(l,a,tq)}).join("");return S.wrap(f,L,tq)}
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+/* ---------- Baukasten-Teile (nur Ansicht) ---------- */
+const BK={
+ garm:[["smoking","Smoking","Tuxedo"],["dress","Abendkleid","Evening dress"],["vest","Croupier-Weste","Dealer waistcoat"],["velvet","Samtjackett","Velvet jacket"],["roll","Rollkragen","Turtleneck"]],
+ hair:[["kranz","Grauer Kranz","Grey fringe"],["locken","Locken","Curls"],["scheitel","Seitenscheitel","Side parting"],["bob","Bob","Bob"],["kurz","Kurz","Short"]],
+ hat:[["none","Keine","None"],["fedora","Fedora","Fedora"],["visor","Croupier-Schirm","Dealer visor"],["feather","Federband","Feather headband"],["tophat","Zylinder","Top hat"]],
+ ex:[{s:{garm:"dress",hair:"bob",hc:"#2a1d18",tone:3,hat:"feather",x:{lashes:true,noMouth:true,face:[lips()]}},de:"Beispiel: Abendkleid · Bob · Ton 4 · Federband",en:"Example: evening dress · bob · tone 4 · feather headband"},
+  {s:{garm:"smoking",hair:"locken",tone:5,hat:"tophat"},de:"Beispiel: Smoking · Locken · Ton 6 · Zylinder",en:"Example: tuxedo · curls · tone 6 · top hat"},
+  {s:{garm:"vest",hair:"kurz",tone:1,hat:"visor"},de:"Bot „Ass“ (feste Kombination): Weste · Kurz · Ton 2 · Schirm",en:"Bot “Ace” (fixed combination): waistcoat · short · tone 2 · visor"}]
+};
+const tile=(s,lab,cls)=>`<figure class="tile${cls||""}"><svg viewBox="0 0 100 100" role="img" aria-label="${esc(lab)}">${avatar("medal",{pal:mkPal(s),...s})}</svg><figcaption>${esc(lab)}</figcaption></figure>`;
+function builder(t){const i=lang==="de"?1:2;
+ return`<section aria-labelledby="h-bk"><h2 id="h-bk"><span class="no">5 ·</span> ${esc(t.bkT)}</h2><p class="desc">${esc(t.bkI)}</p>`+
+  `<h3>${esc(t.bk1)}</h3><div class="parts">${BK.garm.map(g=>tile({garm:g[0],gh:true,tone:2},g[i])).join("")}</div>`+
+  `<h3>${esc(t.bk2)}</h3><div class="parts">${BK.hair.map((h,j)=>tile({hair:h[0],gb:true,tone:j},h[i])).join("")}</div>`+
+  `<p class="gsize">${esc(t.bkS)}</p><div class="skins">${SKIN.map((s,j)=>`<span class="sw"><i style="background:${s}"></i>${esc(t.bkTone)} ${j+1}</span>`).join("")}</div>`+
+  `<h3>${esc(t.bk3)}</h3><div class="parts">${BK.hat.map(h=>tile({hat:h[0],gb:true,gh:true},h[i])).join("")}</div>`+
+  `<h3>${esc(t.bk4)}</h3><div class="parts ex">${BK.ex.map(x=>tile(x.s,x[lang])).join("")}</div>`+
+  `<p class="desc" style="margin-top:12px">${esc(t.bkN)}</p><p class="desc">${esc(t.bkB)}</p></section>`}
 
 /* ---------- Seite zeichnen ---------- */
 let lang=(navigator.language||"").toLowerCase().startsWith("de")?"de":"en";
@@ -296,12 +374,12 @@ function render(){
  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t[el.dataset.t]});
  document.querySelectorAll("[data-t-label]").forEach(el=>el.setAttribute("aria-label",t[el.dataset.tLabel]));
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+ const strip=(k,sz)=>`<p class="gsize">${esc(t["g"+sz])}</p><div class="strip">`+CAST.map(ch=>`<div class="mini m${sz}"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">${avatar(k,ch)}</svg><span>${esc(ch.n)}</span></div>`).join("")+"</div>";
  document.getElementById("styles").innerHTML=STYLES.map((s,i)=>{
   const big=CAST.map(ch=>{const lab=esc(ch.n+": "+ch.d[lang]);
-   return`<figure class="scene"><svg class="bust" viewBox="0 0 100 100" role="img" aria-label="${lab}"><title>${lab}</title>${avatar(s.k,ch,lang)}</svg><figcaption class="plate">${esc(ch.n)}</figcaption></figure>`}).join("");
-  const mini=CAST.map(ch=>`<div class="mini"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">${avatar(s.k,ch,lang)}</svg><span>${esc(ch.n)}</span></div>`).join("");
+   return`<figure class="scene"><svg class="bust" viewBox="0 0 100 100" role="img" aria-label="${lab}"><title>${lab}</title>${avatar(s.k,ch)}</svg><figcaption class="plate">${esc(ch.n)}</figcaption></figure>`}).join("");
   return`<section aria-labelledby="h-${s.k}"><h2 id="h-${s.k}"><span class="no">${i+1} ·</span> ${esc(s.n[lang])}</h2><p class="desc">${esc(s.d[lang])}</p>`+
-   `<div class="grid">${big}</div><p class="gsize">${esc(t.gsize)}</p><div class="strip">${mini}</div></section>`}).join("");
+   `<div class="grid">${big}</div>${strip(s.k,48)}${strip(s.k,56)}</section>`}).join("")+builder(t);
  document.getElementById("dyn").innerHTML=[...DYN.values()].join("");
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(lang!==b.dataset.lang){lang=b.dataset.lang;render()}}));
