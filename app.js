@@ -737,13 +737,16 @@ function rematch(){ /* Revanche: gleiche Spieler und Einstellungen, neue Partie.
  lvGuard=Date.now()+600;toSetup();if(screen==="setup")newGame()} /* lvGuard: ein Doppeltipp startet nicht gleich die Schätzungen */
 /* ---------- Spielstatistik (nur mitzählen, ändert keine Spielrechnung) ----------
    G.st je Platz: r gewonnene Runden, w gewonnene / l verlorene Holds (Saldo je Hand: Gewinn minus eigener Einsatz), p größter gewonnener Pot,
-   d Summe der Abweichungen in % vom Antwortwert (je Hand höchstens 100), n Zahl der Schätzungen, f Folds. Solo und Gastgeber zählen, Gäste lesen pub.gs. */
+   d Summe der Abweichungen in % vom Antwortwert (je Hand höchstens 100), n Zahl der Schätzungen, f Folds. Solo und Gastgeber zählen, Gäste lesen pub.gs.
+   Runde und Pot zählen nur echten Gewinn: der Überhang eines All-ins, den niemand mitgehen konnte, kommt in settle an den Setzer zurück und ist kein Gewinn.
+   Abbruchgebühr beim Verlassen zählt als verloren (seatOut), so gilt gewonnen − verloren = Endstand − Start auch für Gegangene. */
 const ST0=()=>({r:0,w:0,l:0,p:0,d:0,n:0,f:0});
+function stFill(){if(!Array.isArray(G.st))G.st=[];for(let i=0;i<players.length;i++)G.st[i]=Object.assign(ST0(),G.st[i])} /* lückenlos, sonst macht Firebase aus der Liste ein Objekt mit Löchern */
 function stTrack(){
- if(!G||tut)return;if(!Array.isArray(G.st))G.st=[];
- for(let i=0;i<players.length;i++)G.st[i]=Object.assign(ST0(),G.st[i]); /* lückenlos, sonst macht Firebase aus der Liste ein Objekt mit Löchern */
- H.inHand.forEach(i=>{const s=G.st[i],won=(H.won&&H.won[i])||0,net=won-(H.total[i]||0),g=H.guess[i];
-  if(won>0){s.r++;s.p=Math.max(s.p,won)}if(net>0)s.w+=net;else s.l-=net;if(H.folded[i])s.f++;
+ if(!G||tut)return;stFill();
+ const back=i=>{if(!live(i))return 0;const o=Math.max(0,...H.inHand.filter(j=>j!==i).map(j=>H.total[j]||0));return Math.max(0,(H.total[i]||0)-o)}; /* Rückgabe: über dem höchsten Einsatz der anderen */
+ H.inHand.forEach(i=>{const s=G.st[i],won=(H.won&&H.won[i])||0,net=won-(H.total[i]||0),g=H.guess[i],pot=won-Math.min(won,back(i));
+  if(pot>0){s.r++;s.p=Math.max(s.p,pot)}if(net>0)s.w+=net;else s.l-=net;if(H.folded[i])s.f++;
   if(g!=null&&H.ans){const ref=Math.max(Math.abs(H.ans.lo),Math.abs(H.ans.hi),1);s.d=Math.round((s.d+Math.min(100,dist(g)/ref*100))*10)/10;s.n++}});
 }
 /* ---------- Endbildschirm „Spiel vorbei“ ----------
@@ -762,7 +765,7 @@ function endView(P){
  const diff=i=>val(i)-sc,dcl=d=>d>0?"up":d<0?"dn":"ev";
  endKey=(P?P.gg||0:G.id)+"|"+G.stack.join(",");
  $("winner").textContent=top.length>1?t("tie")(top.map(pName).join(", ")):t("winner")(pName(rank[0]));
- const pod=rank.slice(0,3),vis=pod.length===2?[1,0]:[1,0,2]; /* Bildschirm-Reihenfolge 2 – 1 – 3, vorgelesen wird nach Platz */
+ const pod=rank.slice(0,3),vis=pod.length===2?[1,0]:[1,0,2]; /* Bildschirm-Reihenfolge 2 – 1 – 3, vorgelesen wird nach Platz. Bewusst einfach: höchstens drei Stufen, bei Gleichstand an der Grenze (1., 2., 3., 3.) steht der weitere Dritte nur in der Liste */
  $("podium").innerHTML=pod.map((i,k)=>{const p=place(i);return `<li class="pod pl${Math.min(p,3)}" style="order:${vis.indexOf(k)}"><div class="podav">${p===1?`<i class="glow" aria-hidden="true"></i>${CROWN}`:""}${avatarBrust(i,p===1?104:78)}</div>`+
   `<span class="vh">${esc(t("endPlaceSr")(p))}:</span><span class="nm">${esc(pName(i))}</span><b class="v">${hold(val(i))}</b><small class="d ${dcl(diff(i))}">${signH(diff(i))}</small><div class="step" aria-hidden="true">${t("endPlace")(p)}</div></li>`}).join("");
  $("ranking").innerHTML=rank.map(i=>{const s=stOf(i),p=place(i),d=diff(i),it=(k,v)=>`<span>${esc(t(k))} <b>${v}</b></span>`;
@@ -1242,6 +1245,7 @@ function seatFold(i){ /* außer der Reihe aussteigen, ohne Hänger: am Zug norma
 function seatOut(i,mine){ /* Platz verlässt das Spiel (Gastgeber-Handy rechnet): Stand 0, l und z für pub; mine = eigener Platz des gehenden Gastgebers (nur markieren, weiter rechnet das neue Handy) */
  const p=players[i],x=Math.max(0,G.stack[i]||0),z=x-(H&&H.stage!=="intro"&&H.stage!=="done"?leaveFee(x):0);
  if(mine){if(H&&inH(i)&&H.stage!=="done"){H.folded[i]=true;H.need=H.need.filter(k=>k!==i)}}else seatFold(i);
+ if(x>z&&!tut){stFill();G.st[i].l+=x-z} /* Abbruchgebühr in der Statistik als verloren */
  G.stack[i]=0;p.l=Date.now();p.z=z;
  if(!mine){if(screen==="play"&&H)renderPlay();kickCheck();lastCheck()}
  return z;
@@ -1364,7 +1368,8 @@ function kickOut(uid){
    if(H.inHand.filter(live).length===1&&H.stage!=="intro")foldWin();
    else if(H.stage==="wait")afterGuesses()}
  }
- G.stack[i]=0;players[i].k=1;if(H)H.note=H.note?H.note+" · "+note:note;
+ if(screen!=="end")G.stack[i]=0; /* am Endstand ist das Ergebnis schon verteilt: Stand bleibt, sonst zeigen Gastgeber und Gäste verschiedene Listen */
+ players[i].k=1;if(H)H.note=H.note?H.note+" · "+note:note;
  if(H&&screen==="play")renderPlay();schedulePub();lastCheck();
 }
 function renderKick(){
