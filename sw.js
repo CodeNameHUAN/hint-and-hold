@@ -1,4 +1,4 @@
-const C="hhc-v15";const F=["./","app.js","fb.js","firebase-config.js","fonts/alfa-slab-one-latin-400-normal.woff2","fonts/figtree-latin-400-normal.woff2","fonts/figtree-latin-600-normal.woff2","fonts/figtree-latin-800-normal.woff2","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","index.html","questions/questions.json","questions/packs.json","manifest.webmanifest"];
+const C="hhc-v16";const F=["./","app.js","fb.js","firebase-config.js","fonts/alfa-slab-one-latin-400-normal.woff2","fonts/figtree-latin-400-normal.woff2","fonts/figtree-latin-600-normal.woff2","fonts/figtree-latin-800-normal.woff2","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","index.html","questions/questions.json","questions/packs.json","manifest.webmanifest"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 /* Alte Caches löschen: frühere Online-Versionen (hhc-*) und der Cache der früheren Spieleabend-Version im Root (hh-*).
    War die alte Root-Version noch aktiv, offene Seiten einmal neu laden, damit sofort die neue Version erscheint. */

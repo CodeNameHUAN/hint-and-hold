@@ -103,6 +103,21 @@
         }
       }
     },
+    "challenge": {
+      "$day": {
+        ".read": "auth != null && data.child(auth.uid).exists()",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && $day === '' + ((now - now % 86400000) / 86400000)",
+          ".validate": "newData.hasChildren(['s', 't']) && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() <= 500 && newData.child('s').val() % 1 === 0 && newData.child('t').val() === now",
+          "s": {},
+          "t": {},
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
     "feedback": {
       "$key": {
         "$uid": {
