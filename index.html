@@ -30,6 +30,17 @@ html,body{height:100%}
 body{margin:0;color:var(--card);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;
   background:radial-gradient(120% 80% at 50% 30%,var(--felt) 0%,var(--felt2) 70%,#072d1c 100%) fixed}
 .wrap{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 230px;min-height:100%}
+/* Hintergrund-Deko: Filzstruktur (selbst gezeichnetes SVG-Muster, einmal gerastert, steht still) und ein Lichtkegel von oben, der nur über Deckkraft und Skalierung ganz langsam atmet. Liegt hinter allem (z-index:-1), nimmt keine Eingaben an; der Regen am Rand kommt aus app.js (decoRain) */
+#deco{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 1 0 0 0 0 .88 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23a)' opacity='.18'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .1 0 0 0 0 .05 0 0 0 1.6 -.6'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23b)' opacity='.5'/%3E%3C/svg%3E")}
+#deco .lite{position:absolute;inset:0;transform-origin:50% 0;opacity:.9;will-change:transform,opacity;
+  background:conic-gradient(from 150deg at 50% -4%,rgba(255,238,190,0) 0deg,rgba(255,238,190,.1) 18deg,rgba(255,238,190,.2) 30deg,rgba(255,238,190,.1) 42deg,rgba(255,238,190,0) 60deg,rgba(255,238,190,0) 360deg);
+  -webkit-mask-image:linear-gradient(to bottom,#000 10%,rgba(0,0,0,0) 92%);mask-image:linear-gradient(to bottom,#000 10%,rgba(0,0,0,0) 92%);
+  animation:liteBreath 18s ease-in-out infinite alternate}
+@keyframes liteBreath{from{opacity:.72;transform:scaleY(.97)}to{opacity:1;transform:scaleY(1.04)}}
+body.tabhid #deco .lite{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#deco .lite{animation:none;opacity:.9}}
 h1,h2,.slab{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,9vw,48px);text-wrap:balance}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:var(--soft);font-size:14px}
@@ -394,6 +405,7 @@ button.avb .av{width:36px;height:36px}
 </style>
 </head>
 <body>
+<div id="deco" aria-hidden="true"><i class="lite"></i></div>
 <div class="wrap">
 
   <section id="setup">

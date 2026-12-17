@@ -255,8 +255,9 @@ function flyChips(){ /* Chips fliegen vom Spieler in den Pot */
 }
 /* Chip-Stapel neben dem Pot: eine Chip je 10 % der „Durchschnitts-Startchips“ (alle Chips am Tisch geteilt durch die Spielerzahl, am Handy des Gastes gleich wie beim Gastgeber), mindestens 1, höchstens 4 Stapel mit je 8 Chips (= 32). Stufen hier änderbar. */
 const POT_STEP=10,POT_PER=8,POT_STACKS=4;
+const avgChips=v=>Math.max(1,(G.stack.reduce((a,b)=>a+(b||0),0)+(v||0))/Math.max(1,players.length)); /* „Durchschnitts-Startchips“ (v = Pot, der noch nicht in den Stapeln steckt) */
 function potChips(v){ /* Pot → Anzahl Chips im Stapel (0 = leer) */
- if(!(v>0)||!G)return 0;const base=Math.max(1,(G.stack.reduce((a,b)=>a+(b||0),0)+v)/Math.max(1,players.length));
+ if(!(v>0)||!G)return 0;const base=avgChips(v);
  return Math.min(POT_PER*POT_STACKS,Math.max(1,Math.ceil(v/base*POT_STEP)))}
 function potStack(n){ /* nur Zeichnung, für Screenreader versteckt (der Betrag steht einmal im Pot) */
  if(!n)return `<div class="potstk" aria-hidden="true"><div class="pst c0" style="--x:24;--y:0;--z:2"><i class="pc emp" style="--k:0"></i></div></div>`;
@@ -290,6 +291,26 @@ function winFx(){ /* Gewinner-Effekt: Ring und Funken am Platz und an der Ergebn
   const s=document.querySelector(`#table .seat[data-i="${k}"]`),r=document.querySelector(`#result .rrow.win[data-i="${k}"]`);
   if(s)burst(s,"50%","50%");if(r)burst(r,"13px","50%")});
 }
+/* Hintergrund-Deko: kurzer Chip-/Konfettiregen nur in den Rändern links und rechts neben dem Inhalt (auf Handys im schmalen Streifen), hinter allem (#deco, z-index:-1, keine Eingaben); lokal je Gerät, nichts übers Netz. Höchstens DECO_N Teile gleichzeitig, läuft ein Regen noch, kommt kein zweiter dazu. Nur transform/opacity, bei Bewegungsreduzierung und verstecktem Tab kein Regen. */
+const DECO_POT=.5,DECO_N=20; /* großer Pot = mindestens halbe Durchschnitts-Startchips (Stufe hier änderbar) */
+let decoEnd=0;
+function decoRain(strong){
+ const host=$("deco"),w=document.querySelector(".wrap"),T=performance.now();
+ if(!host||!w||RM()||document.hidden||T<decoEnd)return;
+ const cs=getComputedStyle(w),r=w.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight,
+  zones=[[0,r.left+parseFloat(cs.paddingLeft)-2],[r.right-parseFloat(cs.paddingRight)+2,vw]].filter(z=>z[1]-z[0]>=8);
+ if(!zones.length)return;
+ const n=strong?DECO_N:Math.round(DECO_N*.6);let last=0;
+ for(let k=0;k<n;k++){const z=zones[k%zones.length],zw=z[1]-z[0],sc=Math.min(1,zw/18.4),R=9.2*sc,A=Math.min(15,Math.max(0,(zw-2*R)/2)),w=k%4===3?13:8, /* Teil samt Drehung und Schwung bleibt innerhalb des Randstreifens */
+   d=document.createElement("i");
+  d.className="cf c"+(k%4);d.setAttribute("aria-hidden","true");d.style.left="0";d.style.top="0";host.appendChild(d);
+  const x=z[0]+R+A+Math.random()*Math.max(0,zw-2*R-2*A)-w/2,dur=2400+Math.random()*1400,delay=Math.random()*(strong?1500:900),sw=(Math.random()*2-1)*A,rot=Math.random()*360;last=Math.max(last,delay+dur);
+  fxRun(d,[{transform:`translate(${x}px,-20px) scale(${sc}) rotate(${rot}deg)`,opacity:0},{transform:`translate(${x+sw*.3}px,${vh*.1}px) scale(${sc}) rotate(${rot+90}deg)`,opacity:1,offset:.1},
+   {transform:`translate(${x+sw}px,${vh*.85}px) scale(${sc}) rotate(${rot+360}deg)`,opacity:1,offset:.85},{transform:`translate(${x+sw}px,${vh+20}px) scale(${sc}) rotate(${rot+420}deg)`,opacity:0}],{duration:dur,delay,easing:"linear"})}
+ decoEnd=T+last+300;
+}
+function decoStop(){const h=$("deco");if(h)h.querySelectorAll(".cf").forEach(e=>e.remove());decoEnd=0}
+document.addEventListener("visibilitychange",()=>{document.body.classList.toggle("tabhid",document.hidden);if(document.hidden)decoStop()}); /* Tab nicht sichtbar: Licht pausiert, Regen weg */
 function popSlot(s){if(RM())return;s.classList.add("pop");setTimeout(()=>s.classList.remove("pop"),800)} /* aufgedeckte Karte leuchtet kurz auf, das Umdrehen selbst macht die CSS-Drehung */
 let wakeLock=null;
 const awake={
@@ -642,7 +663,7 @@ function renderResult(){
   `<span class="gv">${esc(showVal(g))}</span><small>${H.folded[i]?t("folded"):d===0?t("exact"):isFinite(d)?esc(t("off2")+" "+fmt(d)):""}</small>`+
   `<b>${H.won&&H.won[i]?"+"+chips(H.won[i]):""}</b></div>`}).join("")+fbBtnHtml(fbQKey());
  $("result").classList.remove("hidden");
- if(fresh)winFx();
+ if(fresh){winFx();if(G&&H.won&&Object.values(H.won).reduce((a,b)=>a+b,0)>=DECO_POT*avgChips(0))decoRain(false)} /* großer Pot: Regen am Rand, einmal je Hand */
  tutSync(); /* Ergebniszeilen stehen jetzt: Blase neu platzieren */
 }
 const roundTotal=()=>rounds?Math.min(rounds,Q.length):0; /* 0 = unbegrenzt */
@@ -781,6 +802,7 @@ function endView(P){
 }
 function endFx(){ /* Gewinner-Konfetti: Streifen und kleine Chips springen über Platz 1 auf und fallen (nur transform/opacity, ca. 2 s) */
  if(RM()||document.hidden||screen!=="end")return;
+ decoStop();decoRain(true); /* Sieg: Regen in den Rändern (ein Regen vom letzten Pot weicht) */
  document.querySelectorAll("#podium .pl1 .podav").forEach(h=>{for(let k=0;k<18;k++){const d=document.createElement("i");d.className="cf c"+(k%4);d.setAttribute("aria-hidden","true");h.appendChild(d);
   const a=k/18*Math.PI*2,r=55+(k*37%60),dx=Math.cos(a)*r,dy=Math.sin(a)*r*.55-45;
   fxRun(d,[{transform:"translate(-50%,-50%) scale(.3)",opacity:0},{transform:`translate(calc(-50% + ${dx*.7}px),calc(-50% + ${dy*.7}px)) scale(1) rotate(${k*40}deg)`,opacity:1,offset:.3},
