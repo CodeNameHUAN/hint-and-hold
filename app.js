@@ -251,13 +251,25 @@ function flyChips(){ /* Chips fliegen vom Spieler in den Pot */
     {transform:`translate(${(a.x+to.x)/2}px,${(a.y+to.y)/2+lift}px) scale(.95)`,opacity:1,offset:.55},
     {transform:`translate(${to.x}px,${to.y}px) scale(.6)`,opacity:0}],{duration:560,delay:k*70,easing:"cubic-bezier(.3,.6,.3,1)"})}});
 }
-let potSeen=null; /* zuletzt angezeigter Pot: {id: Hand, v: Wert, t0: Start der Animation, end: Ende} */
-function potFx(){ /* Pot-Zahl poppt auf und leuchtet, nur wenn die angezeigte Zahl in derselben Hand wirklich steigt (Solo, Gastgeber und Gast gleich, alles aus dem Tischzustand) */
- const b=document.querySelector("#table .potline b"),v=H.stage==="done"?0:pot(),id=H.id!=null?H.id:qi,p=potSeen,T=performance.now();
- potSeen={id,v,t0:p?p.t0:0,end:p?p.end:0};
+/* Chip-Stapel neben dem Pot: eine Chip je 10 % der „Durchschnitts-Startchips“ (alle Chips am Tisch geteilt durch die Spielerzahl, am Handy des Gastes gleich wie beim Gastgeber), mindestens 1, höchstens 4 Stapel mit je 8 Chips (= 32). Stufen hier änderbar. */
+const POT_STEP=10,POT_PER=8,POT_STACKS=4;
+function potChips(v){ /* Pot → Anzahl Chips im Stapel (0 = leer) */
+ if(!(v>0)||!G)return 0;const base=Math.max(1,(G.stack.reduce((a,b)=>a+(b||0),0)+v)/Math.max(1,players.length));
+ return Math.min(POT_PER*POT_STACKS,Math.max(1,Math.ceil(v/base*POT_STEP)))}
+function potStack(n){ /* nur Zeichnung, für Screenreader versteckt (der Betrag steht einmal im Pot) */
+ if(!n)return `<div class="potstk" aria-hidden="true"><div class="pst c0" style="--x:24;--y:0;--z:2"><i class="pc emp" style="--k:0"></i></div></div>`;
+ let h="";for(let s=0;s<Math.ceil(n/POT_PER);s++){h+=`<div class="pst c${s}" style="--x:${s*16};--y:${s%2?8:0};--z:${s%2?1:2}">`;
+  for(let k=0;k<Math.min(POT_PER,n-s*POT_PER);k++)h+=`<i class="pc" data-n="${s*POT_PER+k}" style="--k:${k}"></i>`;h+=`</div>`}
+ return `<div class="potstk" aria-hidden="true">${h}</div>`}
+function stackFx(from,d){ /* nur die neu hinzugekommenen Chips (Nummer ab from) fallen kurz ein, der Rest bleibt stehen */
+ document.querySelectorAll("#table .potstk .pc[data-n]").forEach(c=>{const k=+c.dataset.n;if(k<from)return;c.classList.add("nw");c.style.animationDelay=(d+Math.min(k-from,8)*60)+"ms"})}
+let potSeen=null; /* zuletzt angezeigter Pot: {id: Hand, v: Wert, n: Chips im Stapel, from: erster neuer Chip, t0: Start der Animation, end: Ende} */
+function potFx(){ /* Pot-Zahl poppt auf und leuchtet, Chips fallen ein, nur wenn die angezeigte Zahl in derselben Hand wirklich steigt (Solo, Gastgeber und Gast gleich, alles aus dem Tischzustand) */
+ const b=document.querySelector("#table .potline b"),v=H.stage==="done"?0:pot(),id=H.id!=null?H.id:qi,p=potSeen,T=performance.now(),n=potChips(v);
+ potSeen={id,v,n,from:n,t0:p?p.t0:0,end:p?p.end:0};
  if(!b||!p||p.id!==id||RM())return;
- if(v>p.v){const d=fx?500:0;potSeen.t0=T+d;potSeen.end=T+d+600;b.classList.add("grow");b.style.animationDelay=d+"ms"} /* mit Chip-Flug: erst beim Ankommen */
- else if(v===p.v&&T<p.end){b.classList.add("grow");b.style.animationDelay=(p.t0-T)+"ms"} /* Neuzeichnen mitten in der Animation: dort weitermachen */
+ if(v>p.v){const d=fx?500:0;potSeen.t0=T+d;potSeen.end=T+d+1100;potSeen.from=T<p.end?p.from:p.n;b.classList.add("grow");b.style.animationDelay=d+"ms";stackFx(potSeen.from,d)} /* mit Chip-Flug: erst beim Ankommen */
+ else if(v===p.v&&T<p.end){potSeen.from=p.from;b.classList.add("grow");b.style.animationDelay=(p.t0-T)+"ms";stackFx(p.from,p.t0-T)} /* Neuzeichnen mitten in der Animation: dort weitermachen */
 }
 function burst(host,x,y){ /* Ring und sechs Funken, mit dem Element mitgescrollt (der Bildschirm springt beim Aufdecken zur Antwort) */
  const mk=cls=>{const d=document.createElement("i");d.className=cls;d.style.left=x;d.style.top=y;d.setAttribute("aria-hidden","true");host.appendChild(d);return d};
@@ -607,7 +619,9 @@ function renderTable(){soundDiff();renderKick();
  if(!H){$("table").innerHTML="";potSeen=null;return}
  const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"")+(players[i]&&players[i].l?`<i class="tag off">${esc(t("lvLeft"))}</i>`:offSeat(i)?`<i class="tag off">${esc(t("offline"))}</i>`:"");
  const list=[...H.inHand,...players.map((_,i)=>i).filter(i=>!inH(i)&&leftShow(i))]; /* verlassene Plätze bleiben während der Frist sichtbar */
- $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
+ const pv=H.stage==="done"?0:pot(),ps=chips(pv);
+ $("table").innerHTML=`<div class="potline"><div class="potbox">`+["tl","tr","bl","br"].map(c=>`<svg class="pcn ${c}" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 0l7 7-7 7-7-7z"/><path class="in" d="M7 4l3 3-3 3-3-3z"/></svg>`).join("")+
+  `<div class="potmain"><span>${t("pot")}</span> <b style="--len:${Math.max(3,ps.length)}">${ps}</b></div>${potStack(potChips(pv))}</div></div><div class="seats">`+
   list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
  potFx();flyChips();
 }
