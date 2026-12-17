@@ -176,6 +176,51 @@ button:disabled{opacity:.4;cursor:default}
 .ranking{list-style:none;padding:0;margin:0;width:min(100%,360px);display:grid;gap:6px}
 .ranking li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 14px}
 .ranking li .nm{flex:1;text-align:left}
+/* Endbildschirm „Spiel vorbei“: Podest 2 – 1 – 3, Bank-Zähler, Liste mit Statistik, Auszeichnungen; Effekte nur transform/opacity */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.endscr{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;min-height:calc(100vh - 250px)}
+.endscr h1{margin:0}.endwin{margin:0;font-size:22px;color:var(--gold);line-height:1.25}
+.podium{list-style:none;margin:6px 0 0;padding:0;display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%}
+.pod{position:relative;flex:1 1 0;max-width:190px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px}
+.pod .nm{font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .v{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:19px;color:var(--gold);white-space:nowrap}.pod.pl1 .v{font-size:23px}
+.podav{position:relative;display:grid;place-items:center;padding-top:6px}.pl1 .podav{padding-top:30px}
+.brust{position:relative;z-index:1;display:block;width:calc(var(--s)*var(--k,1));height:calc(var(--s)*var(--k,1))}.brust .av{width:100%;height:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.crown{position:absolute;z-index:2;top:2px;left:50%;width:54px;height:34px;transform:translateX(-50%) rotate(-7deg);fill:var(--gold);stroke:#7a5a17;stroke-width:1;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.crown .cb{fill:#c99a2e}.crown .gem{fill:var(--red);stroke:#fff7df;stroke-width:.8}.crown .gem.b{fill:#2f6fd6}
+.glow{position:absolute;left:50%;top:60%;width:190%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(232,184,74,.5),rgba(232,184,74,0) 62%);pointer-events:none}
+.step{width:100%;margin-top:6px;border-radius:12px 12px 0 0;border:2px solid rgba(232,184,74,.45);border-bottom:0;background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.12));display:grid;place-items:center;font:400 26px/1 "Alfa Slab One",Georgia,serif;color:var(--gold)}
+.pl1 .step{height:90px;border-color:var(--gold);background:linear-gradient(180deg,rgba(232,184,74,.32),rgba(0,0,0,.14))}.pl2 .step{height:62px}.pl3 .step{height:42px}
+.d{font-weight:800;font-size:14px;white-space:nowrap}.d.up{color:#9be39a}.d.dn{color:#ffa79c}.d.ev{color:var(--soft)}
+.endbank{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 8px;padding:8px 18px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(232,184,74,.4);font-weight:600}
+.endbank b{font:400 24px/1.1 "Alfa Slab One",Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}.endbank i{font-style:normal;font-weight:800;color:var(--gold)}
+.endcols{width:100%;display:grid;gap:14px;align-items:start}
+.endst .label,.awards .label{color:var(--gold);margin:0 0 6px;text-align:left}
+#end .ranking{width:100%}
+#end .ranking li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;text-align:left;padding:8px 12px}
+.ranking .rk{font:400 17px/1 "Alfa Slab One",Georgia,serif;color:var(--gold);min-width:1.7em}
+.ranking .rn .nm{display:block;font-weight:800;overflow-wrap:anywhere}
+.ranking .sts{display:flex;flex-wrap:wrap;gap:1px 10px;color:var(--soft);font-size:12.5px;line-height:1.35}.ranking .sts b{color:var(--card)}
+.ranking .rv{display:grid;justify-items:end;gap:2px}.ranking .rv b{color:var(--gold);white-space:nowrap}
+.awards ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.awards li{display:flex;gap:10px;align-items:center;text-align:left;background:rgba(0,0,0,.25);border:1px solid rgba(232,184,74,.35);border-radius:12px;padding:8px 12px;font-size:14px}
+.awards li b{display:block;color:var(--gold)}.medal{flex:none;width:32px;height:32px}
+.endhint{color:var(--soft);margin:0;max-width:34ch}
+.endbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.endsec{flex:1 1 150px;max-width:260px;min-height:48px;padding:0 18px;border-radius:14px;background:transparent;border:2px solid rgba(247,241,227,.5);color:var(--card);font-weight:700;font-size:16px}
+.cf{position:absolute;left:50%;top:48%;z-index:3;width:8px;height:13px;border-radius:2px;opacity:0;pointer-events:none;will-change:transform,opacity}
+.cf.c0{background:var(--gold)}.cf.c1{background:var(--red)}.cf.c2{background:#f7f1e3}.cf.c3{width:13px;height:13px;border-radius:50%;background:#2f6fd6;box-shadow:inset 0 0 0 3px #f7f1e3}
+.endscr.fresh .pod{animation:podUp .6s cubic-bezier(.2,.8,.3,1) both}.endscr.fresh .pl3{animation-delay:.05s}.endscr.fresh .pl2{animation-delay:.2s}.endscr.fresh .pl1{animation-delay:.4s}
+.endscr.fresh .crown{animation:crownIn .6s 1s cubic-bezier(.2,.8,.3,1.3) both}.endscr.fresh .glow{animation:glowIn 1.1s .9s ease-out both}
+@keyframes podUp{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@keyframes crownIn{from{transform:translate(-50%,-16px) rotate(-20deg) scale(.5);opacity:0}to{transform:translateX(-50%) rotate(-7deg);opacity:1}}
+@keyframes glowIn{from{transform:translate(-50%,-50%) scale(.5);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+@media (prefers-reduced-motion:reduce){.endscr.fresh .pod,.endscr.fresh .crown,.endscr.fresh .glow{animation:none}.cf{display:none}}
+@media (max-height:700px){.endscr{gap:10px}.pl1 .step{height:64px}.pl2 .step{height:44px}.pl3 .step{height:30px}.podium .brust{--k:.82}}
+@media (min-width:900px){ /* Desktop: links Podest, Bank und Knöpfe, rechts Liste und Auszeichnungen */
+ body.endon .wrap{max-width:1180px}.endscr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;row-gap:16px;justify-items:center;align-content:start}
+ .endscr>h1,.endwin{grid-column:1/-1}.podium{grid-column:1;grid-row:3;align-self:end}.endbank{grid-column:1;grid-row:4}.endhint{grid-column:1;grid-row:5}.endbtns{grid-column:1;grid-row:6}
+ .endcols{grid-column:2;grid-row:3/span 4}.endwin{font-size:28px}.ranking .sts{font-size:13.5px}.podium .brust{--k:1.15}.pod{max-width:220px}.pl1 .step{height:100px}.pl2 .step{height:70px}.pl3 .step{height:46px}}
 .botrow{margin-top:10px}
 .mp{margin-top:22px;background:rgba(0,0,0,.2);border-radius:14px;padding:12px 16px;display:grid;gap:10px}
 .mp .label{color:var(--gold);margin:0}.mp p{margin:0;color:var(--soft);font-size:14px}
@@ -398,7 +443,7 @@ button.avb .av{width:36px;height:36px}
       <div class="opt"><span id="chipsLabel">Starting chips</span><div class="seg" id="chipsSeg"><button data-v="500">500</button><button data-v="1000">1000</button><button data-v="2000">2000</button></div></div>
     </div>
     <p class="money" data-i18n="playMoney">Play money only.</p>
-    <p class="money" style="opacity:.6">Version 18</p>
+    <p class="money" style="opacity:.6">Version 19</p>
   </section>
 
   <section id="hand" class="hand hidden">
@@ -445,12 +490,17 @@ button.avb .av{width:36px;height:36px}
     <div class="players" id="roomPlayers" style="width:min(100%,360px);text-align:left"></div>
   </section>
 
-  <section id="end" class="hand hidden">
+  <section id="end" class="endscr hidden">
     <h1 data-i18n="endTitle">Game over</h1>
-    <h2 id="winner" style="font-size:24px;color:var(--gold)"></h2>
-    <p data-i18n="endText">Final standings:</p>
-    <ol class="ranking" id="ranking"></ol>
-    <button type="button" class="ghost hidden" id="endClose" data-i18n="mpClose">Close room</button>
+    <h2 id="winner" class="endwin"></h2>
+    <ol class="podium" id="podium" data-i18n-al="endPod"></ol>
+    <div class="endbank" id="endBank"></div>
+    <div class="endcols">
+      <div class="endst"><p class="label" data-i18n="endText">Final standings:</p><ol class="ranking" id="ranking"></ol></div>
+      <div class="awards hidden" id="awards"></div>
+    </div>
+    <p class="endhint hidden" id="endHint" data-i18n="endWait">Stay in the room – the host can start a rematch.</p>
+    <div class="endbtns"><button type="button" class="endsec hidden" id="endNew" data-i18n="newGame">New game</button><button type="button" class="endsec hidden" id="endClose" data-i18n="mpClose">Close room</button></div>
   </section>
 
 </div>
