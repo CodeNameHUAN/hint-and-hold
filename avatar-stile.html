@@ -127,8 +127,8 @@ const T={
  de:{doc:"Avatar-Stile · Hint & Hold",title:"Avatar-Stile",sub:"Vorschläge für die Online-Version · neu: Pixelart",langLabel:"Sprache",
   pxIntro:"Neue Richtung: freundliche Pixelart-Brustbilder – Kopf und Schultern, klare Konturen, warme Farben. Zwölf eigene Figuren und ein Bot als Extra, jede groß über ihrem Namensschild und darunter in Spielgröße. Noch ist nichts davon im Spiel.",
   pxNote:"Technik: Jede Figur liegt auf einem festen Raster von 24 × 24 Pixeln und wird nur ganzzahlig vergrößert, damit jeder Pixel scharf bleibt – groß 4× oder 6× (96 bzw. 144 px), im Spiel 2× = 48 px. Für 56 px bleibt es bei 2×, nur die Kachel wächst auf 28 × 28 Raster (mehr Luft über dem Kopf). So sind die Figuren in beiden Spielgrößen gleich groß und gleich scharf.",
-  px1:"Pixelart",px1d:"Gemischte Besetzung: sechs Hauttöne, Locken, Dutt, Glatze, kurze und lange Haare, vier mit Brille, vier mit Bart. Kontur 1 Pixel, Licht von links oben, je Fläche ein Schattenton. Die helle Kachel hält dunkle Haare und Konturen auf dem grünen Filz lesbar.",
-  px2:"Mit Gold-Akzent",px2d:"Dieselben Figuren mit genau einem Gold-Detail als Poker-Note, wie bei „Silhouette mit Akzent“: Haarspange, Creolen, Ohrstecker, Brosche, Kette, Haargummi, Fliege, Kordelenden, Hutband, Einstecktuch, Goldbrille, Antenne.",
+  px1:"Pixelart",px1d:"Gemischte Besetzung: sechs Hauttöne, Locken, Dutt, Glatze, kurze und lange Haare, drei mit Brille, drei mit Bart, einer mit Mütze. Kontur 1 Pixel, Licht von links oben, je Fläche ein Schattenton. Die helle Kachel hält dunkle Haare und Konturen auf dem grünen Filz lesbar.",
+  px2:"Mit Gold-Akzent",px2d:"Dieselben Figuren mit genau einem Gold-Detail als Poker-Note, wie bei „Silhouette mit Akzent“: Haarspange, Creolen, Ohrstecker, Brosche, Kette, Haargummi, Fliege, Kordelenden, Ohrring, Hutband, Einstecktuch, Goldbrille, Antenne.",
   px3:"Baukasten (Pixel)",px3d:"Jede Figur oben ist aus denselben Ebenen gebaut: Schultern/Kleidung, Kopf mit Hautton, Frisur und Bart, Brille oder Kopfbedeckung, dazu auf Wunsch der Gold-Akzent. Später können Spieler die Teile selbst kombinieren; Bots bekommen feste Kombinationen. Nur Ansicht – nichts wird gespeichert, nichts ist im Spiel.",
   bp1:"1 · Schultern und Kleidung",bp2:"2 · Kopf und Hautton",bp3:"3 · Frisuren",bp3b:"… und Bärte (mit jeder Frisur kombinierbar):",bp4:"4 · Brille und Kopfbedeckung",bp5:"Zusammengesetzte Beispiele",bpTone:"Ton",
   bpN:"6 Kleidungen × 6 Hauttöne × 6 Frisuren × 4 Bärte × 5 Brillen/Kopfbedeckungen ergeben über 4000 Kombinationen – noch ohne eigene Haar- und Kleidungsfarben.",
@@ -146,8 +146,8 @@ const T={
  en:{doc:"Avatar styles · Hint & Hold",title:"Avatar styles",sub:"Proposals for the online version · new: pixel art",langLabel:"Language",
   pxIntro:"New direction: friendly pixel-art busts – head and shoulders, clear outlines, warm colours. Twelve original characters plus a bot as an extra, each shown large above its name plate and below at game size. None of this is in the game yet.",
   pxNote:"How it works: every character sits on a fixed grid of 24 × 24 pixels and is only scaled by whole numbers, so every pixel stays sharp – large at 4× or 6× (96 or 144 px), in the game at 2× = 48 px. For 56 px it stays at 2×; only the tile grows to a 28 × 28 grid (more room above the head). That way the characters are the same size and equally sharp at both game sizes.",
-  px1:"Pixel art",px1d:"A mixed cast: six skin tones, curls, a bun, bald, short and long hair, four with glasses, four with beards. 1-pixel outline, light from the top left, one shadow tone per area. The light tile keeps dark hair and outlines readable on the green felt.",
-  px2:"With a gold accent",px2d:"The same characters with exactly one gold detail as a poker touch, like in “Silhouette with accent”: hair clip, hoop earrings, ear stud, brooch, necklace, hair tie, bow tie, cord tips, hat band, pocket square, gold glasses, antenna.",
+  px1:"Pixel art",px1d:"A mixed cast: six skin tones, curls, a bun, bald, short and long hair, three with glasses, three with beards, one with a beanie. 1-pixel outline, light from the top left, one shadow tone per area. The light tile keeps dark hair and outlines readable on the green felt.",
+  px2:"With a gold accent",px2d:"The same characters with exactly one gold detail as a poker touch, like in “Silhouette with accent”: hair clip, hoop earrings, ear stud, brooch, necklace, hair tie, bow tie, cord tips, single earring, hat band, pocket square, gold glasses, antenna.",
   px3:"Avatar builder (pixel)",px3d:"Every character above is built from the same layers: shoulders/clothing, head with skin tone, hairstyle and beard, glasses or headwear, plus the gold accent if wanted. Later, players can combine the parts themselves; bots get fixed combinations. View only – nothing is saved, nothing is in the game.",
   bp1:"1 · Shoulders and clothing",bp2:"2 · Head and skin tone",bp3:"3 · Hairstyles",bp3b:"… and beards (work with every hairstyle):",bp4:"4 · Glasses and headwear",bp5:"Combined examples",bpTone:"Tone",
   bpN:"6 outfits × 6 skin tones × 6 hairstyles × 4 beards × 5 glasses/headwear options make more than 4000 combinations – before any hair or clothing colours.",
@@ -416,6 +416,7 @@ const PX={
  body:Ly(17,".....sssssss","...sssssssss","..ssssssssss",".sssssssssss",".sssssssssss",".sssssssssss",".sssssssssss"),
  face:Ly(7,"........BB....BB........","","........ge....ge........","........ee....ee........",".......b....S...b......."),
  faceNB:Ly(9,"........ge....ge........","........ee....ee........",".......b....S...b......."),
+ sclera:Ly(9,".......w........w.......",".......w........w......."), /* Augenweiß außen: dunkle Augen bleiben auf dunkler Haut lesbar */
  lash:Ly(8,".......e........e......."),
  grin:Ly(12,".........mwwwwm.........","..........mmmm.........."),
  smile:Ly(12,".........m....m.........","..........mmmm.........."),
@@ -461,27 +462,27 @@ const PXBEARD={
 /* Glas j hell neben dem Auge, damit die Brille nicht wie eine Sonnenbrille wirkt; mit Brille entfallen die Brauen (der Rahmen ersetzt sie) */
 const PXGLS={eckig:Ly(8,"......kkkkk.","......kj..kk","......kj..k.","......kkkkk."),rund:Ly(8,".......kkk..","......kj..kk","......kj..k.",".......kkk..")};
 const PXHAT={hut:Ly(0,".........ttt","........tttt","........nnnn","....tttttttt","......TTTTTT"),
- muetze:Ly(0,"...........x","........tttt",".......ttttt","......tttttt","......nnnnnn","......nnnnnn")};
+ muetze:Ly(0,"...........n","........tttt",".......ttttt","......tttttt","......nnnnnn","......nnnnnn")};
 /* Ebene 5: Gold-Akzent (eigene Pixel oder nur eine Farbe in Gold, siehe accPal bei den Figuren) */
 const PXACC={
  spange:Ly(5,".......GY..............."),creolen:Ly(11,".....Y......","....G.......",".....G......"),stecker:Ly(11,".....G......"),
  brosche:Ly(20,"......GY................"),kette:Ly(17,".........G..","..........G.","...........Y"),kette2:Ly(17,".........G..","..........GG"),
- gummi:Ly(5,"..................GG...."),fliege:Ly(18,".........GGQQGG.........",".........GG..GG........."),tuch:Ly(20,"................YGG.....")
+ gummi:Ly(5,"..................GG...."),ohr1:Ly(11,".....G.................."),fliege:Ly(18,".........GGQQGG.........",".........GG..GG........."),tuch:Ly(20,"................YGG.....")
 };
 const PXSKIN=["#f7d6b8","#efc39c","#dfa877","#c28455","#94603a","#6b4128"];
 
 /* Besetzung: 6 eher weiblich, 6 eher männlich, dazu der Bot als Extra. Alle Namen und Figuren frei erfunden. */
 const PF=(n,o,de,en,ade,aen)=>Object.assign({n,d:{de,en},a:{de:ade,en:aen}},o);
 const PXFIGS=[
- PF("Mia",{tone:0,hair:"wellig",hc:"#e2b955",garm:"tee",cloth:"#5fa3d6",lash:1,m:"#a8433a",acc:"spange"},"helle Haut, blonde wellige Haare, hellblaues Shirt","fair skin, wavy blonde hair, light blue T-shirt","Haarspange","hair clip"),
- PF("Ama",{tone:5,hair:"locken",hc:"#1d1513",garm:"top",cloth:"#2f9a6a",lash:1,m:"#5e2420",acc:"creolen"},"dunkle Haut, große Locken, grünes Trägertop","dark skin, big curls, green strappy top","Creolen","hoop earrings"),
- PF("Lena",{tone:0,hair:"dutt",hc:"#c4532a",garm:"strick",cloth:"#7d4a8a",glasses:"rund",k:"#7a2a22",lash:1,mouth:"smile",m:"#a8433a",acc:"stecker"},"helle Haut, roter Dutt, runde Brille, lila Strickjacke","fair skin, red bun, round glasses, purple cardigan","Ohrstecker","ear studs"),
+ PF("Mia",{tone:0,hair:"dutt",hc:"#e2b955",garm:"tee",cloth:"#5fb89a",lash:1,m:"#a8433a",acc:"stecker"},"helle Haut, blonder Dutt, mintgrünes Shirt","fair skin, blonde bun, mint-green T-shirt","Ohrstecker","ear studs"),
+ PF("Ama",{tone:5,hair:"locken",hc:"#1d1513",garm:"top",cloth:"#d9603b",lash:1,sclera:1,m:"#5e2420",acc:"creolen"},"dunkle Haut, große Locken, korallrotes Trägertop","dark skin, big curls, coral strappy top","Creolen","hoop earrings"),
+ PF("Lena",{tone:0,hair:"wellig",hc:"#5a3a26",garm:"strick",cloth:"#6f7d3a",glasses:"rund",k:"#5a4f4a",lash:1,mouth:"smile",m:"#a8433a",acc:"spange"},"helle Haut, dunkelbraune wellige Haare, runde Brille, olivgrüne Strickjacke","fair skin, wavy dark brown hair, round glasses, olive cardigan","Haarspange","hair clip"),
  PF("Yuki",{tone:1,hair:"bob",hc:"#1f1a1d",garm:"hemd",cloth:"#e48fa6",lash:1,m:"#a8433a",acc:"brosche"},"helle Haut, schwarzer Bob mit Pony, rosa Bluse","light skin, black bob with fringe, pink blouse","Brosche","brooch"),
- PF("Sofia",{tone:3,hair:"lang",hc:"#4a2c1c",garm:"vneck",cloth:"#d96b4f",lash:1,m:"#8a3530",acc:"kette"},"gebräunte Haut, lange dunkle Haare mit Mittelscheitel, Shirt mit V-Ausschnitt","tanned skin, long dark hair with a centre parting, V-neck top","Kette mit Anhänger","necklace with pendant"),
+ PF("Sofia",{tone:3,hair:"lang",hc:"#4a2c1c",garm:"vneck",cloth:"#7d4a8a",lash:1,m:"#8a3530",acc:"kette"},"gebräunte Haut, lange dunkle Haare mit Mittelscheitel, Shirt mit V-Ausschnitt","tanned skin, long dark hair with a centre parting, V-neck top","Kette mit Anhänger","necklace with pendant"),
  PF("Priya",{tone:4,hair:"zopf",hc:"#1b1416",garm:"sakko",cloth:"#3b4f8a",glasses:"eckig",lash:1,mouth:"smile",m:"#6e2a26",acc:"gummi"},"braune Haut, zurückgebundene Haare, eckige Brille, blauer Blazer","brown skin, tied-back hair, square glasses, blue blazer","Haargummi","hair tie"),
- PF("Tom",{tone:1,hair:"scheitel",hc:"#5a3a24",beard:"voll",garm:"hemd",cloth:"#7fb36a",glasses:"eckig",acc:"fliege"},"helle Haut, Seitenscheitel, Vollbart, eckige Brille, grünes Hemd","light skin, side parting, full beard, square glasses, green shirt","Fliege","bow tie"),
- PF("Finn",{tone:0,hair:"kurz",hc:"#c85a28",beard:"voll",garm:"hoodie",cloth:"#4a4f57",shirt:"#e9e4d8",accPal:{x:PXGOLD}},"helle Haut, kurze rote Haare, roter Vollbart, grauer Kapuzenpulli","fair skin, short red hair, red full beard, grey hoodie","Kordelenden","cord tips"),
- PF("Kwame",{tone:5,hair:"kraus",hc:"#17110f",beard:"kinn",garm:"tee",cloth:"#8e2e3a",m:"#5e2420",acc:"kette2"},"dunkle Haut, kurze krause Haare, Kinnbart, weinrotes Shirt","dark skin, short curly hair, chin beard, wine-red T-shirt","Kette","chain"),
+ PF("Tom",{tone:1,hair:"kurz",hc:"#5a3a24",beard:"voll",hat:"muetze",hatc:"#c0603a",band:"#93452a",garm:"hemd",cloth:"#2f4a73",acc:"fliege"},"helle Haut, rostrote Mütze, Vollbart, dunkelblaues Hemd","light skin, rust-red beanie, full beard, dark blue shirt","Fliege","bow tie"),
+ PF("Finn",{tone:0,hair:"kurz",hc:"#9a7444",beard:"kinn",garm:"hoodie",cloth:"#3f6f4a",shirt:"#e9e4d8",accPal:{x:PXGOLD}},"helle Haut, kurze dunkelblonde Haare, Kinnbart, waldgrüner Kapuzenpulli","fair skin, short dark-blond hair, chin beard, forest-green hoodie","Kordelenden","cord tips"),
+ PF("Kwame",{tone:5,hair:"kraus",hc:"#17110f",garm:"tee",cloth:"#e0a83a",sclera:1,m:"#5e2420",acc:"ohr1"},"dunkle Haut, kurze krause Haare, senfgelbes Shirt","dark skin, short curly hair, mustard T-shirt","Ohrring (ein Ohr)","single earring"),
  PF("Ben",{tone:3,hair:"glatze",garm:"sakko",cloth:"#26314a",acc:"tuch"},"gebräunte Haut, Glatze, dunkelblaues Sakko","tanned skin, bald, dark blue blazer","Einstecktuch","pocket square"),
  PF("Raul",{tone:2,hair:"kurz",hc:"#2a1d18",hat:"hut",hatc:"#5b4636",band:"#2a1d18",garm:"tee",cloth:"#2f7f86",accPal:{n:PXGOLD}},"mittlerer Hautton, Hut, türkises Shirt","medium skin tone, hat, teal T-shirt","Hutband","hat band"),
  PF("Jonas",{tone:1,hair:"kranz",hc:"#c9c3ba",beard:"schnurr",garm:"strick",cloth:"#7a5a3a",shirt:"#dfe7ef",glasses:"rund",mouth:"smile",accPal:{k:PXGOLD}},"helle Haut, grauer Haarkranz, Schnurrbart, runde Brille, braune Strickjacke","light skin, grey fringe of hair, moustache, round glasses, brown cardigan","Goldbrille","gold glasses"),
@@ -500,7 +501,7 @@ function pxPal(f,gold){const s=PXSKIN[f.tone||0],h=f.hc||"#3a2a20",c=f.cloth||"#
 function pxLayers(f,gold){
  if(f.bot)return[PX.bot,PXGARM[f.garm]];
  const H=PXHAIR[f.hair]||{};
- return[H.b,PX.body,PX.head,PXGARM[f.garm],f.glasses?PX.faceNB:PX.face,f.lash&&PX.lash,PXBEARD[f.beard],PX[f.mouth||"grin"],H.f,PXGLS[f.glasses],PXHAT[f.hat],gold&&PXACC[f.acc]].filter(Boolean)}
+ return[H.b,PX.body,PX.head,PXGARM[f.garm],f.glasses?PX.faceNB:PX.face,f.sclera&&PX.sclera,f.lash&&PX.lash,PXBEARD[f.beard],PX[f.mouth||"grin"],H.f,PXGLS[f.glasses],PXHAT[f.hat],gold&&PXACC[f.acc]].filter(Boolean)}
 const pxGhost=L=>({y:L.y,r:L.r.map(s=>s.replace(/[^.]/g,"#"))}); /* Platzhalter für die Baukasten-Ansicht */
 function pxGrid(layers){const g=Array.from({length:24},()=>Array(24).fill(""));
  for(const L of layers)L.r.forEach((row,i)=>{const y=L.y+i+PXOFF;if(y<0||y>23||!row)return;
@@ -540,7 +541,7 @@ const PXBK={
  extra:[["none","Keine","None"],["eckig","Eckige Brille","Square glasses"],["rund","Runde Brille","Round glasses"],["muetze","Mütze","Beanie"],["hut","Hut","Hat"]],
  ex:[{s:{tone:4,hair:"dutt",hc:"#1b1416",garm:"hoodie",cloth:"#3f7f5f",glasses:"rund",lash:1,m:"#6e2a26"},de:"Kapuzenpulli · Ton 5 · Dutt · runde Brille",en:"hoodie · tone 5 · bun · round glasses"},
   {s:{tone:2,hair:"glatze",hc:"#2a1d18",beard:"kinn",hat:"hut",hatc:"#2f3b52",band:"#8e1f24",garm:"sakko",cloth:"#5a2a38"},de:"Sakko · Ton 3 · Kinnbart · Hut",en:"blazer · tone 3 · chin beard · hat"},
-  {s:{tone:2,hair:"kurz",hc:"#6b4426",garm:"hemd",cloth:"#9cc3e6",glasses:"eckig"},de:"Bot „Ass“ (feste Kombination): Hemd · Ton 3 · Kurz · eckige Brille",en:"Bot “Ace” (fixed combination): shirt · tone 3 · short · square glasses"}]
+  {s:{tone:2,hair:"kurz",hc:"#6b4426",hat:"muetze",hatc:"#2f6f8a",band:"#1f4f63",garm:"hemd",cloth:"#b5523a"},de:"Bot „Ass“ (feste Kombination): Hemd · Ton 3 · Kurz · Mütze",en:"Bot “Ace” (fixed combination): shirt · tone 3 · short · beanie"}]
 };
 function pxBuilder(t){const i=lang==="de"?1:2,G=pxGhost,gb=G(PX.body),gh=G(PX.head),base={tone:1,hc:"#5a3a24",cloth:"#5b7fa8"},P=pxPal(base,false);
  const tl=(layers,lab,pal,sc)=>`<figure class="tile">${pxCv(layers,pal||P,sc||3,24,lab)}<figcaption>${esc(lab)}</figcaption></figure>`;
