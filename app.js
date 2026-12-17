@@ -261,15 +261,19 @@ function potStack(n){ /* nur Zeichnung, für Screenreader versteckt (der Betrag 
  let h="";for(let s=0;s<Math.ceil(n/POT_PER);s++){h+=`<div class="pst c${s}" style="--x:${s*16};--y:${s%2?8:0};--z:${s%2?1:2}">`;
   for(let k=0;k<Math.min(POT_PER,n-s*POT_PER);k++)h+=`<i class="pc" data-n="${s*POT_PER+k}" style="--k:${k}"></i>`;h+=`</div>`}
  return `<div class="potstk" aria-hidden="true">${h}</div>`}
-function stackFx(from,d){ /* nur die neu hinzugekommenen Chips (Nummer ab from) fallen kurz ein, der Rest bleibt stehen */
- document.querySelectorAll("#table .potstk .pc[data-n]").forEach(c=>{const k=+c.dataset.n;if(k<from)return;c.classList.add("nw");c.style.animationDelay=(d+Math.min(k-from,8)*60)+"ms"})}
-let potSeen=null; /* zuletzt angezeigter Pot: {id: Hand, v: Wert, n: Chips im Stapel, from: erster neuer Chip, t0: Start der Animation, end: Ende} */
+const CHIP_MS=450; /* Dauer chipDrop (index.html) */
+function stackFx(st,T){ /* Chips mit gemerkter Startzeit fallen ein (Start in der Zukunft) oder fallen dort weiter, wo sie waren (Start vorbei, negative Verzögerung); gelandete bleiben ruhig */
+ document.querySelectorAll("#table .potstk .pc[data-n]").forEach(c=>{const s=st[+c.dataset.n];if(s==null||T>=s+CHIP_MS)return;c.classList.add("nw");c.style.animationDelay=(s-T)+"ms"})}
+let potSeen=null; /* zuletzt angezeigter Pot: {id: Hand, v: Wert, n: Chips im Stapel, st: Startzeit je fallendem Chip (Nummer → ms), t0: Start der Animation, end: Ende} */
 function potFx(){ /* Pot-Zahl poppt auf und leuchtet, Chips fallen ein, nur wenn die angezeigte Zahl in derselben Hand wirklich steigt (Solo, Gastgeber und Gast gleich, alles aus dem Tischzustand) */
  const b=document.querySelector("#table .potline b"),v=H.stage==="done"?0:pot(),id=H.id!=null?H.id:qi,p=potSeen,T=performance.now(),n=potChips(v);
- potSeen={id,v,n,from:n,t0:p?p.t0:0,end:p?p.end:0};
+ potSeen={id,v,n,st:{},t0:p?p.t0:0,end:p?p.end:0};
  if(!b||!p||p.id!==id||RM())return;
- if(v>p.v){const d=fx?500:0;potSeen.t0=T+d;potSeen.end=T+d+1100;potSeen.from=T<p.end?p.from:p.n;b.classList.add("grow");b.style.animationDelay=d+"ms";stackFx(potSeen.from,d)} /* mit Chip-Flug: erst beim Ankommen */
- else if(v===p.v&&T<p.end){potSeen.from=p.from;b.classList.add("grow");b.style.animationDelay=(p.t0-T)+"ms";stackFx(p.from,p.t0-T)} /* Neuzeichnen mitten in der Animation: dort weitermachen */
+ for(const k in p.st)if(+k<n&&T<p.st[k]+CHIP_MS)potSeen.st[k]=p.st[k]; /* noch fallende Chips behalten ihre Startzeit, nie neu starten */
+ if(v>p.v){const d=fx?500:0;potSeen.t0=T+d;potSeen.end=T+d+600;b.classList.add("grow");b.style.animationDelay=d+"ms"; /* mit Chip-Flug: erst beim Ankommen */
+  for(let k=p.n;k<n;k++)potSeen.st[k]=T+d+Math.min(k-p.n,8)*60} /* nur wirklich neue Chips (ab der alten Anzahl), gestaffelt */
+ else if(v===p.v&&T<p.end){b.classList.add("grow");b.style.animationDelay=(p.t0-T)+"ms"} /* Neuzeichnen mitten in der Animation: dort weitermachen */
+ stackFx(potSeen.st,T);
 }
 function burst(host,x,y){ /* Ring und sechs Funken, mit dem Element mitgescrollt (der Bildschirm springt beim Aufdecken zur Antwort) */
  const mk=cls=>{const d=document.createElement("i");d.className=cls;d.style.left=x;d.style.top=y;d.setAttribute("aria-hidden","true");host.appendChild(d);return d};
@@ -1433,7 +1437,7 @@ async function submitRemoteGuess(){
  if(fbOffline()){$("gPrev").textContent=t("fbeOff");return}
  const h=H.id;$("gIn").blur();sfx.lock();haptic.tap();
  try{await room.F.set(R("guess/"+room.uid),{h,v});await room.F.set(R("in/"+room.uid),h);myGuess={h,v};onPub(lastPub)}
- catch(e){$("gPrev").textContent=fbErrMsg(e,"Schätzung senden","rooms/"+room.code+"/guess/UID, in/UID")}
+ catch(e){$("gPrev").textContent=fbErrMsg(e,"Schätzung senden","rooms/"+(room?room.code:"?")+"/guess/UID, in/UID")}
 }
 function sendAct(k,to){
  if(!H||H.turn!==room.me)return;haptic.tap();raising=false;
