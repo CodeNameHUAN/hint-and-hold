@@ -251,13 +251,29 @@ function flyChips(){ /* Chips fliegen vom Spieler in den Pot */
     {transform:`translate(${(a.x+to.x)/2}px,${(a.y+to.y)/2+lift}px) scale(.95)`,opacity:1,offset:.55},
     {transform:`translate(${to.x}px,${to.y}px) scale(.6)`,opacity:0}],{duration:560,delay:k*70,easing:"cubic-bezier(.3,.6,.3,1)"})}});
 }
-let potSeen=null; /* zuletzt angezeigter Pot: {id: Hand, v: Wert, t0: Start der Animation, end: Ende} */
-function potFx(){ /* Pot-Zahl poppt auf und leuchtet, nur wenn die angezeigte Zahl in derselben Hand wirklich steigt (Solo, Gastgeber und Gast gleich, alles aus dem Tischzustand) */
- const b=document.querySelector("#table .potline b"),v=H.stage==="done"?0:pot(),id=H.id!=null?H.id:qi,p=potSeen,T=performance.now();
- potSeen={id,v,t0:p?p.t0:0,end:p?p.end:0};
+/* Chip-Stapel neben dem Pot: eine Chip je 10 % der „Durchschnitts-Startchips“ (alle Chips am Tisch geteilt durch die Spielerzahl, am Handy des Gastes gleich wie beim Gastgeber), mindestens 1, höchstens 4 Stapel mit je 8 Chips (= 32). Stufen hier änderbar. */
+const POT_STEP=10,POT_PER=8,POT_STACKS=4;
+function potChips(v){ /* Pot → Anzahl Chips im Stapel (0 = leer) */
+ if(!(v>0)||!G)return 0;const base=Math.max(1,(G.stack.reduce((a,b)=>a+(b||0),0)+v)/Math.max(1,players.length));
+ return Math.min(POT_PER*POT_STACKS,Math.max(1,Math.ceil(v/base*POT_STEP)))}
+function potStack(n){ /* nur Zeichnung, für Screenreader versteckt (der Betrag steht einmal im Pot) */
+ if(!n)return `<div class="potstk" aria-hidden="true"><div class="pst c0" style="--x:24;--y:0;--z:2"><i class="pc emp" style="--k:0"></i></div></div>`;
+ let h="";for(let s=0;s<Math.ceil(n/POT_PER);s++){h+=`<div class="pst c${s}" style="--x:${s*16};--y:${s%2?8:0};--z:${s%2?1:2}">`;
+  for(let k=0;k<Math.min(POT_PER,n-s*POT_PER);k++)h+=`<i class="pc" data-n="${s*POT_PER+k}" style="--k:${k}"></i>`;h+=`</div>`}
+ return `<div class="potstk" aria-hidden="true">${h}</div>`}
+const CHIP_MS=450; /* Dauer chipDrop (index.html) */
+function stackFx(st,T){ /* Chips mit gemerkter Startzeit fallen ein (Start in der Zukunft) oder fallen dort weiter, wo sie waren (Start vorbei, negative Verzögerung); gelandete bleiben ruhig */
+ document.querySelectorAll("#table .potstk .pc[data-n]").forEach(c=>{const s=st[+c.dataset.n];if(s==null||T>=s+CHIP_MS)return;c.classList.add("nw");c.style.animationDelay=(s-T)+"ms"})}
+let potSeen=null; /* zuletzt angezeigter Pot: {id: Hand, v: Wert, n: Chips im Stapel, st: Startzeit je fallendem Chip (Nummer → ms), t0: Start der Animation, end: Ende} */
+function potFx(){ /* Pot-Zahl poppt auf und leuchtet, Chips fallen ein, nur wenn die angezeigte Zahl in derselben Hand wirklich steigt (Solo, Gastgeber und Gast gleich, alles aus dem Tischzustand) */
+ const b=document.querySelector("#table .potline b"),v=H.stage==="done"?0:pot(),id=H.id!=null?H.id:qi,p=potSeen,T=performance.now(),n=potChips(v);
+ potSeen={id,v,n,st:{},t0:p?p.t0:0,end:p?p.end:0};
  if(!b||!p||p.id!==id||RM())return;
- if(v>p.v){const d=fx?500:0;potSeen.t0=T+d;potSeen.end=T+d+600;b.classList.add("grow");b.style.animationDelay=d+"ms"} /* mit Chip-Flug: erst beim Ankommen */
+ for(const k in p.st)if(+k<n&&T<p.st[k]+CHIP_MS)potSeen.st[k]=p.st[k]; /* noch fallende Chips behalten ihre Startzeit, nie neu starten */
+ if(v>p.v){const d=fx?500:0;potSeen.t0=T+d;potSeen.end=T+d+600;b.classList.add("grow");b.style.animationDelay=d+"ms"; /* mit Chip-Flug: erst beim Ankommen */
+  for(let k=p.n;k<n;k++)potSeen.st[k]=T+d+Math.min(k-p.n,8)*60} /* nur wirklich neue Chips (ab der alten Anzahl), gestaffelt */
  else if(v===p.v&&T<p.end){b.classList.add("grow");b.style.animationDelay=(p.t0-T)+"ms"} /* Neuzeichnen mitten in der Animation: dort weitermachen */
+ stackFx(potSeen.st,T);
 }
 function burst(host,x,y){ /* Ring und sechs Funken, mit dem Element mitgescrollt (der Bildschirm springt beim Aufdecken zur Antwort) */
  const mk=cls=>{const d=document.createElement("i");d.className=cls;d.style.left=x;d.style.top=y;d.setAttribute("aria-hidden","true");host.appendChild(d);return d};
@@ -607,7 +623,9 @@ function renderTable(){soundDiff();renderKick();
  if(!H){$("table").innerHTML="";potSeen=null;return}
  const tag=i=>(H.stage!=="intro"&&i===H.sb?`<i class="tag">SB</i>`:"")+(H.stage!=="intro"&&i===H.bb?`<i class="tag">BB</i>`:"")+(H.allin[i]&&G.stack[i]===0&&H.stage!=="done"?`<i class="tag red">All-in</i>`:"")+(players[i]&&players[i].l?`<i class="tag off">${esc(t("lvLeft"))}</i>`:offSeat(i)?`<i class="tag off">${esc(t("offline"))}</i>`:"");
  const list=[...H.inHand,...players.map((_,i)=>i).filter(i=>!inH(i)&&leftShow(i))]; /* verlassene Plätze bleiben während der Frist sichtbar */
- $("table").innerHTML=`<div class="potline"><span>${t("pot")}</span> <b>${chips(H.stage==="done"?0:pot())}</b></div><div class="seats">`+
+ const pv=H.stage==="done"?0:pot(),ps=chips(pv);
+ $("table").innerHTML=`<div class="potline"><div class="potbox">`+["tl","tr","bl","br"].map(c=>`<svg class="pcn ${c}" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 0l7 7-7 7-7-7z"/><path class="in" d="M7 4l3 3-3 3-3-3z"/></svg>`).join("")+
+  `<div class="potmain"><span>${t("pot")}</span> <b style="--len:${Math.max(3,ps.length)}">${ps}</b></div>${potStack(potChips(pv))}</div></div><div class="seats">`+
   list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
  potFx();flyChips();
 }
@@ -965,7 +983,9 @@ function fbKind(e){
  if(fbOffline()||!e||/network|offline|unavailable|disconnect/i.test(x)||(typeof Event!=="undefined"&&e instanceof Event))return "off"; /* kein Fehlerobjekt / fb.js nicht ladbar (Event) = nicht erreichbar */
  return "other";
 }
-const fbErrMsg=e=>t({off:"fbeOff",denied:"fbeDenied",other:"fbeOther"}[fbKind(e)]);
+/* Konsole: Fehler, die als fbe*-Meldung erscheinen, mit Vorgang, Pfad und Code (statt UIDs nur der Platzhalter UID, keine persönlichen Daten) */
+function fbLog(e,w,p){console.error("[Firebase] "+w+" · Pfad "+p+" · Code "+(e&&e.code?e.code:fbKind(e)==="denied"?"PERMISSION_DENIED":"–")+ /* get() liefert kein e.code, nur die Meldung */" · "+(e&&e.message?String(e.message).slice(0,120):String(e)))}
+const fbErrMsg=(e,w,p)=>{if(w)fbLog(e,w,p);return t({off:"fbeOff",denied:"fbeDenied",other:"fbeOther"}[fbKind(e)])}; /* mit w (Vorgang) und p (Pfad): zusätzlich loggen */
 const R=(k)=>room.F.ref(room.db,"rooms/"+room.code+(k?"/"+k:""));
 const CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const newCode=()=>Array.from({length:5},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("");
@@ -997,7 +1017,7 @@ async function openRoom(code){
   if(code)restoreGame(code);else store("hhc-game",null);
   presence();hostListen();
   mpMsg("");renderMp();schedulePub();
- }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":fbErrMsg(e));
+ }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":fbErrMsg(e,"Raum anlegen","rooms/<neuer Code>"));
   if(code){const s=load("hhc-game",null);store("hhc-game",null);if(s&&s.c===code&&s.G&&s.G.paid)coinAdd(s.G.stack[s.G.own]||0)} /* Raum weg: letzter eigener Stand zurück in die Bank, normaler Start */
   renderMp()}
 }
@@ -1342,7 +1362,7 @@ async function joinRoom(code,name){
   room.unsub.push(c.F.onValue(R("host"),s=>{if(!room||room.host)return;if(!s.exists()){leaveRoom(t("mpClosed"));return}
    const u=s.val();if(u===room.hostUid)return;room.hostUid=u;if(u!==room.uid){room.taking=false;const p=arr(lastPub&&lastPub.players).find(x=>x&&x.r===u);toast(t("hostNew")(p?p.n:"?"),4000)}}));
   mpMsg("");awake.on();onPub(null);
- }catch(e){room=null;mpMsg(fbErrMsg(e))}
+ }catch(e){room=null;mpMsg(fbErrMsg(e,"Raum beitreten","rooms/"+code+" (host, players/UID)"))}
 }
 function leaveRoom(msg){
  bankLock(()=>{cashG();store("hhc-lv",null)}); /* Rest in die Bank, Merker „Spiel verlassen“ erledigt */
@@ -1417,7 +1437,7 @@ async function submitRemoteGuess(){
  if(fbOffline()){$("gPrev").textContent=t("fbeOff");return}
  const h=H.id;$("gIn").blur();sfx.lock();haptic.tap();
  try{await room.F.set(R("guess/"+room.uid),{h,v});await room.F.set(R("in/"+room.uid),h);myGuess={h,v};onPub(lastPub)}
- catch(e){$("gPrev").textContent=fbErrMsg(e)}
+ catch(e){$("gPrev").textContent=fbErrMsg(e,"Schätzung senden","rooms/"+(room?room.code:"?")+"/guess/UID, in/UID")}
 }
 function sendAct(k,to){
  if(!H||H.turn!==room.me)return;haptic.tap();raising=false;
@@ -1744,7 +1764,7 @@ function fbSend(){
   const v={r:s.r,t:c.F.serverTimestamp()};if(x)v.x=x;
   c.F.set(c.F.ref(c.db,"feedback/"+s.k+"/"+c.uid),v).catch(()=>{}); /* offline gepuffert; abgelehnt = war schon gemeldet */
   fbMark(s.k);if(fbS===s)fbClose();toast(t("fbThanks"),2600);
- },e=>{if(fbS===s){s.busy=false;$("fbSend").disabled=false;$("fbMsg").textContent=fbErrMsg(e)}});
+ },e=>{if(fbS===s){s.busy=false;$("fbSend").disabled=false;$("fbMsg").textContent=fbErrMsg(e,"Anmelden (Frage melden)","auth")}});
 }
 $("fbReasons").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b||!fbS)return;
  fbS.r=+b.dataset.r;$("fbMsg").textContent="";$("fbReasons").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"))});
@@ -1811,16 +1831,17 @@ function chalOpen(){
  const run=++chalRun,d=dlyToday();chal={d,qs:null,uid:null,busy:false,rev:false,i:-1};
  show("daily");$("dQ").textContent="";$("dStep").textContent="";$("dForm").classList.add("hidden");$("dRes").classList.add("hidden");$("dRes").innerHTML="";bar("",t("cancel"));
  if(!fbReady()){chalMsg(t("dlyNoFb"));return}
- chalMsg(t("dlyLoad"));
+ chalMsg(t("dlyLoad"));let w="Anmelden",p="auth"; /* Vorgang und Pfad für die Konsole */
  (packsP||Promise.resolve()).then(()=>{
   if(run!==chalRun)return;const qs=chalQs(d);if(!qs){chalMsg(t("dlyErr"));return}
   chal.qs=qs;
   return dlyLim(fb()).then(c=>{if(run!==chalRun)return;chal.F=c.F;chal.db=c.db;chal.uid=c.uid;
    if(fbOffline())throw new Error("offline"); /* sofort melden statt 8 s warten */
+   w="challenge lesen";p="challenge/"+d+"/UID";
    return dlyLim(c.F.get(chalRef(c.uid))).then(s=>{if(run!==chalRun)return;const o=s.val();chalMsg("");
     if(o&&typeof o.s==="number"){chalKeep(o.s,d);chalFinal(run,true);return} /* heute schon eingetragen (anderer Tab, Neuladen nach dem Senden) */
     chalStep()})})
-  .catch(e=>{if(run!==chalRun)return;const c=chalGet(d);if(c.p.length>=5||typeof c.s==="number"){chal.cerr=e;chalMsg("");chalFinal(run,true)}else chalMsg(fbErrMsg(e))}); /* offline/Fehler: wer fertig ist, sieht sein Ergebnis */
+  .catch(e=>{if(run!==chalRun)return;fbLog(e,w,p);const c=chalGet(d);if(c.p.length>=5||typeof c.s==="number"){chal.cerr=e;chalMsg("");chalFinal(run,true)}else chalMsg(fbErrMsg(e))}); /* offline/Fehler: wer fertig ist, sieht sein Ergebnis */
  });
 }
 function chalKeep(s,d){const c=chalGet(d);c.s=s;c.w=1;store("hhc-chal",c)} /* Stand des Servers gilt */
@@ -1858,7 +1879,7 @@ function chalSend(run,again){
  if(!chal.uid||fbOffline()){chalRender(again,{err:chal.uid?new Error("offline"):chal.cerr||new Error("offline"),unsent:true});return} /* offline würde der Schreibvorgang nur warten */
  o.busy=true;
  chalPut(chal.F,chalRef(chal.uid),s)
-  .then(v=>{o.busy=false;chalKeep(v,d);chalFinished(d,v);chalSync();if(run===chalRun)chalCmp(run,again)},e=>{o.busy=false;if(run===chalRun)chalRender(again,{err:e,unsent:true})}); /* angekommen zählt immer (auch wenn der Spieler schon zurück ist), nur das Zeichnen hängt am Lauf */
+  .then(v=>{o.busy=false;chalKeep(v,d);chalFinished(d,v);chalSync();if(run===chalRun)chalCmp(run,again)},e=>{o.busy=false;fbLog(e,"challenge schreiben","challenge/"+d+"/UID");if(run===chalRun)chalRender(again,{err:e,unsent:true})}); /* angekommen zählt immer (auch wenn der Spieler schon zurück ist), nur das Zeichnen hängt am Lauf */
 }
 function chalPut(F,ref,s){ /* Punkte einmal eintragen; abgelehnt: vielleicht schon aus einem anderen Tab eingetragen, sonst bleibt der ursprüngliche Fehler */
  return dlyLim(F.set(ref,{s,t:F.serverTimestamp()})).then(()=>s,e0=>dlyLim(F.get(ref)).then(x=>{const o=x.val();if(o&&typeof o.s==="number")return o.s;throw e0},()=>{throw e0}));
@@ -1873,7 +1894,7 @@ function chalResend(){ /* beim Start und wenn das Netz zurückkommt: heute ferti
 addEventListener("online",()=>setTimeout(chalResend,1500));
 function chalCmp(run,again){
  if(!chal.uid||fbOffline()){chalRender(again,{err:chal.cerr||new Error("offline")});return}
- dlyLim(chal.F.get(chalRef())).then(x=>x.val()||{}).then(list=>{if(run===chalRun)chalRender(again,{list})},err=>{if(run===chalRun)chalRender(again,{err})});
+ dlyLim(chal.F.get(chalRef())).then(x=>x.val()||{}).then(list=>{if(run===chalRun)chalRender(again,{list})},err=>{fbLog(err,"challenge Tagesliste lesen","challenge/"+chal.d);if(run===chalRun)chalRender(again,{err})});
 }
 /* Übergabe für Serie und Bonus (Teil C2): kommt an, sobald die Punkte s eines Tages d beim Server sind (frisch gesendet oder beim Öffnen gefunden).
    Kann je Tag mehrfach kommen (Neuladen, zweiter Tab, erneutes Öffnen): dort je Tag nur einmal zählen und gutschreiben. */

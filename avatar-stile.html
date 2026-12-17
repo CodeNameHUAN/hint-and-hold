@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Avatar-Stile · Hint &amp; Hold</title>
+<!-- Vergleichsseite für Issue #24: vier Avatar-Stile als Vorschlag. Nicht im Spiel verlinkt, nicht im Offline-Cache (sw.js).
+     Alles in dieser Datei: CSS, SVG-Bausteine und ein kleines Skript, Schriften nur lokal aus fonts/. Lädt nichts nach, speichert nichts. -->
+<style>
+@font-face{font-family:"Alfa Slab One";font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(fonts/figtree-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--felt:#0e5a3a;--felt2:#0a4229;--card:#f7f1e3;--ink:#1d1a16;--gold:#e8b84a;--soft:rgba(247,241,227,.72)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#072d1c}
+body{margin:0;min-height:100vh;font:400 16px/1.45 Figtree,system-ui,sans-serif;color:var(--card);
+ background:radial-gradient(120% 80% at 50% 30%,var(--felt) 0%,var(--felt2) 70%,#072d1c 100%) fixed}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+h1{font:400 28px/1.1 "Alfa Slab One",serif;color:var(--gold);margin:6px 0 2px;letter-spacing:.3px}
+.sub{margin:0;color:var(--soft);font-weight:600;font-size:14px}
+.lang{display:flex;gap:6px;flex:none}
+.lang button{min-width:48px;min-height:44px;border-radius:10px;border:1px solid rgba(247,241,227,.35);background:rgba(0,0,0,.2);
+ color:var(--card);font:800 15px Figtree,sans-serif;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.intro{margin:14px 0 6px;max-width:70ch}
+.note{margin:0 0 8px;color:var(--soft);font-size:14px;max-width:70ch}
+section{margin-top:26px}
+h2{font:400 22px/1.15 "Alfa Slab One",serif;margin:0 0 4px;color:var(--card)}
+h2 .no{color:var(--gold)}
+.desc{margin:0 0 12px;color:var(--soft);font-size:15px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scene{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px 8px 10px;border-radius:14px;
+ background:radial-gradient(110% 90% at 50% 18%,#13704a 0%,var(--felt) 48%,var(--felt2) 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -12px 18px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.25)}
+.bust{display:block;width:100%;max-width:128px;aspect-ratio:1;height:auto}
+.plate{position:relative;z-index:1;margin-top:-1px;min-width:72%;max-width:100%;padding:4px 10px 5px;border-radius:8px;text-align:center;
+ font:800 14px/1.2 Figtree,sans-serif;color:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ background:linear-gradient(180deg,#2a1a10,#150c07);border:1px solid rgba(232,184,74,.6);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.gsize{margin:12px 0 4px;font-size:13px;font-weight:600;color:var(--soft)}
+.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 5px;padding:10px 6px;border-radius:12px;
+ background:radial-gradient(120% 120% at 50% 0%,var(--felt) 0%,var(--felt2) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mini{display:flex;flex-direction:column;align-items:center;width:52px}
+.mini svg{display:block;width:48px;height:48px}
+.mini span{margin-top:-1px;width:100%;padding:2px 4px;border-radius:6px;text-align:center;font:800 12px/1.2 Figtree,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ background:linear-gradient(180deg,#2a1a10,#150c07);border:1px solid rgba(232,184,74,.55)}
+footer{margin-top:30px;color:var(--soft);font-size:13px;max-width:70ch}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+@media (min-width:760px){
+ .wrap{padding:26px 28px 56px}
+ h1{font-size:38px}
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ .bust{max-width:140px}
+ .strip{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+ <defs>
+  <radialGradient id="spot" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#f3d27a" stop-opacity=".34"/><stop offset=".7" stop-color="#f3d27a" stop-opacity=".08"/><stop offset="1" stop-color="#f3d27a" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#000" flood-opacity=".38"/></filter>
+  <pattern id="dots" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1.2" cy="1.2" r=".62" fill="#211b17"/></pattern>
+  <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 1.1H2.2" stroke="#1d1a16" stroke-width=".55" opacity=".75"/></pattern>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .1  0 0 0 0 .08  0 0 0 -2.2 1.35"/></filter>
+  <clipPath id="cpS"><circle cx="50" cy="54" r="46"/><path d="M8 100C8 86 18 78 34 74.5H66C82 78 92 86 92 100Z"/></clipPath>
+  <clipPath id="cpD"><path d="M12 100V44A38 38 0 0 1 88 44V100Z"/></clipPath>
+  <clipPath id="cpC"><rect x="24" y="5" width="52" height="45"/></clipPath>
+ </defs>
+ <defs id="dyn"></defs>
+</svg>
+
+<div class="wrap">
+ <header>
+  <div><h1 data-t="title"></h1><p class="sub" data-t="sub"></p></div>
+  <div class="lang" role="group" data-t-label="langLabel">
+   <button type="button" data-lang="de" lang="de">DE</button><button type="button" data-lang="en" lang="en">EN</button>
+  </div>
+ </header>
+ <p class="intro" data-t="intro"></p>
+ <p class="note" data-t="note"></p>
+ <main id="styles"></main>
+ <footer data-t="foot"></footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- Texte DE/EN ---------- */
+const T={
+ de:{doc:"Avatar-Stile · Hint & Hold",title:"Avatar-Stile",sub:"Vorschläge für die Online-Version",langLabel:"Sprache",
+  intro:"Vier Stilrichtungen für hochwertigere Spieler-Avatare. Jede Figur ist ein Brustbild – Kopf und Schultern – und sitzt wie am Pokertisch direkt über ihrem Namensschild. In jedem Stil spielt dieselbe Besetzung mit, so lassen sich die Stile gut vergleichen.",
+  note:"Noch ist nichts davon im Spiel. Leo wählt einen Stil, erst dann kommt er für Spieler und Bots ins Spiel.",
+  gsize:"In Spielgröße (48 px):",foot:"Alles selbst gezeichnet, direkt in dieser Datei (SVG). Die Seite lädt nichts nach und speichert nichts."},
+ en:{doc:"Avatar styles · Hint & Hold",title:"Avatar styles",sub:"Proposals for the online version",langLabel:"Language",
+  intro:"Four directions for higher-quality player avatars. Every character is a bust – head and shoulders – sitting right above its name plate, like at a poker table. The same cast appears in every style, so the styles are easy to compare.",
+  note:"None of this is in the game yet. Leo picks one style, and only then does it go into the game for players and bots.",
+  gsize:"At game size (48 px):",foot:"Everything drawn by hand, right in this file (SVG). The page loads nothing else and stores nothing."}
+};
+const STYLES=[
+ {k:"gloss",n:{de:"Samtglanz",en:"Velvet Gloss"},
+  d:{de:"Flächiger Vektor-Stil mit weichen Verläufen, Glanzlichtern und sanftem Schatten – modern und freundlich, wie liebevoll gemachte App-Figuren.",
+     en:"Flat vector style with soft gradients, highlights and a gentle shadow – modern and friendly, like carefully made app characters."}},
+ {k:"print",n:{de:"Siebdruck",en:"Screen Print"},
+  d:{de:"Wenige kräftige Farben, dunkle Kontur, Rasterpunkte und Papierkörnung – mit leicht versetztem Farbdruck wie ein Plakat aus der Werkstatt.",
+     en:"A few bold inks, dark outlines, halftone dots and paper grain – with a slightly offset colour pass, like a workshop poster."}},
+ {k:"deco",n:{de:"Art déco",en:"Art Deco"},
+  d:{de:"Dunkler Bogen mit Goldlinien, Strahlenkranz und gestreiftem Haar – elegant wie ein Casino der 1920er-Jahre.",
+     en:"A dark arch with gold lines, a sunburst and striped hair – elegant like a 1920s casino."}},
+ {k:"card",n:{de:"Hofkarte",en:"Court Card"},
+  d:{de:"Jede Figur als Spielkarte mit Doppelbild, Eckzeichen und Ornamentband – König, Dame, Bube, und der Bot als Joker.",
+     en:"Every character as a playing card with a mirrored double image, corner index and ornament band – king, queen, jack, and the bot as the joker."}}
+];
+
+/* ---------- Farben ---------- */
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+const dk=(c,t)=>mix(c,"#000000",t),lt=(c,t)=>mix(c,"#ffffff",t);
+const DYN=new Map(); /* Verläufe und Streifenmuster, je Farbe einmal, landen in <defs id="dyn"> */
+const grad=c=>{const id="g"+c.slice(1);if(!DYN.has(id))DYN.set(id,`<linearGradient id="${id}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${lt(c,.24)}"/><stop offset="1" stop-color="${dk(c,.24)}"/></linearGradient>`);return`url(#${id})`};
+const stripe=c=>{const id="s"+c.slice(1);if(!DYN.has(id))DYN.set(id,`<pattern id="${id}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="3" height="3" fill="${dk(c,.15)}"/><path d="M0 .6H3" stroke="#d8ae55" stroke-width=".55" opacity=".8"/></pattern>`);return`url(#${id})`};
+
+/* ---------- Bausteine: Ebenen [Rolle, Form, Daten], Koordinaten 0-100, Brustbild endet unten bei 100 ---------- */
+const p=(r,d)=>[r,"p",d],c=(r,x,y,R)=>[r,"c",[x,y,R]],e=(r,x,y,rx,ry)=>[r,"e",[x,y,rx,ry]];
+const TORSO="M8 100C8 86 18 78 34 74.5H66C82 78 92 86 92 100Z",
+ NECK="M42.5 56V72C45 77 55 77 57.5 72V56Z",NECKSH="M42.5 58C45 64 55 64 57.5 58V64.5C55 68 45 68 42.5 64.5Z",
+ HEAD="M32.5 40C32.5 24 40.5 17 50 17S67.5 24 67.5 40C67.5 54 60 63.5 50 63.5S32.5 54 32.5 40Z",
+ FACESH="M61 25C66 30 67.5 36 67.5 41C67.5 54 60 63.5 50 63.5C56 60 63 52 63 41C63 34 62.5 29 61 25Z",
+ SHINE="M38 29C40 23.5 44.5 21 49 21.5C45 23.5 41.5 26.5 39.8 31Z",
+ VEST_L="M8 100C8 86 18 78 34 74.5H42L50 100Z",VEST_R="M92 100C92 86 82 78 66 74.5H58L50 100Z";
+/* Gesicht: Ohren, Kopf, Schatten, Glanz, Wangen, Augen, Brauen, Nase, Mund; o.under = Ebenen direkt nach dem Gesichtsschatten */
+function face(o){o=o||{};const L=[];
+ if(o.ears!==false)L.push(e("skin",32.6,44,3.6,5.4),e("skin",67.4,44,3.6,5.4),e("shade",33,44.4,1.5,3),e("shade",67,44.4,1.5,3));
+ L.push(p("skin",HEAD),p("shade",FACESH),...(o.under||[]),p("shine",SHINE),e("blush",40,51.5,3.6,2.2),e("blush",60,51.5,3.6,2.2),
+  e("eye",43.5,43,2.2,2.6),e("eye",56.5,43,2.2,2.6),c("catch",44.3,42,.8),c("catch",57.3,42,.8));
+ if(o.lashes)L.push(p("line","M41.6 41.3L40.2 40M58.4 41.3L59.8 40"));
+ L.push(p("brow","M39 37.6Q43.5 35.2 47.5 37"),p("brow","M52.5 37Q56.5 35.2 61 37.6"),p("line",o.nose||"M50 44.5Q48.6 50 50.8 51"));
+ if(o.mouth!==null)L.push(p("line",o.mouth||"M45.5 56Q50 59 54.5 56"));
+ return L}
+const lips=col=>p("lip","M45.2 55.6C47.5 54.4 49 54.6 50 55.2C51 54.6 52.5 54.4 54.8 55.6C52.8 58.6 47.2 58.6 45.2 55.6Z");
+
+/* ---------- Besetzung (in jedem Stil dieselbe) ---------- */
+const CAST=[
+ {n:"Walt",d:{de:"älterer Mann mit grauem Bart, runder Brille und Fliege",en:"older man with grey beard, round glasses and bow tie"},
+  pal:{skin:"#e9b996",hair:"#c9c6c0",cloth:"#6e4b33",cloth2:"#4f3424",shirt:"#f4efe4",accent:"#b8322c",lip:"#b5655a",print:"#c8342b",card:"#c8342b"},
+  card:{s:"spade",i:{de:"K",en:"K"}},
+  L:()=>[p("cloth",TORSO),p("shirt","M40.5 74.5L50 90L59.5 74.5Z"),p("cloth2","M36 75L41.5 74.5L50 91L46 96L39 84Z"),p("cloth2","M64 75L58.5 74.5L50 91L54 96L61 84Z"),
+   p("fine","M21 90H31"),p("skin",NECK),p("shade",NECKSH),p("accent","M43.5 73.5L50 77L56.5 73.5V80.5L50 77L43.5 80.5Z"),c("accent",50,77,1.9),
+   ...face({mouth:null}),p("fine","M42 29.5Q50 27.5 58 29.5M44 32.5Q50 31 56 32.5"),
+   p("hair","M32.2 45C30.5 34 32 27 36.5 22.5C36 28 36.2 33 37 38C35.8 39.5 34.6 42 34 45.5Z"),p("hair","M67.8 45C69.5 34 68 27 63.5 22.5C64 28 63.8 33 63 38C64.2 39.5 65.4 42 66 45.5Z"),
+   p("hair","M33.5 45C34 57 41 66.5 50 66.5S66 57 66.5 45C64.5 50.5 61 53.5 57.5 53C55 52 52.5 51.8 50 52.2C47.5 51.8 45 52 42.5 53C39 53.5 35.5 50.5 33.5 45Z"),
+   p("hair","M42.8 54.6C45 52 48 52 50 53.4C52 52 55 52 57.2 54.6C55 55.6 52.5 55.6 50 54.8C47.5 55.6 45 55.6 42.8 54.6Z"),p("line","M47.5 57.6Q50 58.8 52.5 57.6"),
+   p("hshine","M38 58Q42 62.5 46 64M41 22Q45 19.5 49 19.8"),
+   c("glass",43.5,43,5.4),c("glass",56.5,43,5.4),p("line","M48.9 42.4Q50 41.2 51.1 42.4M38.1 42L33.6 40.6M61.9 42L66.4 40.6")]},
+ {n:"Ama",d:{de:"junge Frau mit dunkler Haut, Lockenkopf und goldenen Creolen",en:"young woman with dark skin, curly hair and gold hoop earrings"},
+  pal:{skin:"#7b4a2e",hair:"#1e1411",cloth:"#d9a23e",cloth2:"#c48f30",shirt:"#d9a23e",accent:"#e3b552",lip:"#8e3d36",print:"#e0a232",card:"#2a4e9a",pr:{cloth2:"#e0a232"}},
+  card:{s:"heart",i:{de:"D",en:"Q"}},
+  L:()=>[c("hair",50,22,15),c("hair",37,26,11.5),c("hair",63,26,11.5),c("hair",30.5,37,10),c("hair",69.5,37,10),c("hair",30,49,8.5),c("hair",70,49,8.5),c("hair",41,14.5,9),c("hair",59,14.5,9),
+   p("hshine","M40 13Q44 10.5 48 11.5M58 12.5Q62 12 64.5 15M24 40Q24.5 35 27 32.5"),
+   p("cloth",TORSO),p("skin",NECK),p("cloth2","M40.5 62H59.5L60.5 75C55 78.5 45 78.5 39.5 75Z"),p("fine","M44 64V76M48 64V77.5M52 64V77.5M56 64V76"),
+   ...face({lashes:true,mouth:null,nose:"M47.8 49.8Q50 51.6 52.2 49.8"}),lips(),
+   p("hair","M34 33C35 24 42 20.5 50 20.5S65 24 66 33C63 29.5 60 28.6 57.5 29.6C55.5 27.6 52.5 27.4 50 28.6C47.5 27.4 44.5 27.6 42.5 29.6C40 28.6 37 29.5 34 33Z"),
+   c("hoop",32.4,52.8,3.2),c("hoop",67.6,52.8,3.2)]},
+ {n:"Rico",d:{de:"Mann mit Hut, Schnurrbart und Weste",en:"man with fedora, moustache and waistcoat"},
+  pal:{skin:"#c68a5c",hair:"#2a1d18",cloth:"#3b4150",cloth2:"#2b2f3a",shirt:"#efe8da",accent:"#b8322c",hat:"#34302c",lip:"#9a5a44",print:"#c8342b",card:"#2a4e9a",pr:{accent:"#c8342b"}},
+  card:{s:"club",i:{de:"B",en:"J"}},
+  L:()=>[p("shirt",TORSO),p("cloth",VEST_L),p("cloth",VEST_R),p("skin",NECK),p("shade",NECKSH),p("skin","M45 72L50 81L55 72Z"),
+   p("shirt","M42 73L47.5 82L50 76L52.5 82L58 73L55 71L50 76L45 71Z"),c("gold",45.3,89,1),c("gold",47.2,95,1),p("fine","M22 88H32"),
+   ...face({mouth:null,under:[p("stubble","M35 48C37 58 43 63.5 50 63.5S63 58 65 48C62 54 57 56 50 56S38 54 35 48Z")]}),
+   p("hair","M32.5 42C32 36 32.5 32 34 30H37C36.5 34 36.4 37 36.6 40Z"),p("hair","M67.5 42C68 36 67.5 32 66 30H63C63.5 34 63.6 37 63.4 40Z"),
+   p("hair","M42.5 53.6C44.5 51 47.8 50.8 50 52.4C52.2 50.8 55.5 51 57.5 53.6C56 55.5 53 55.2 50 54C47 55.2 44 55.5 42.5 53.6Z"),p("line","M46.5 57.4Q50 58.6 53.5 57.4"),
+   p("hat","M34.5 31C34 18 40 11.5 50 12.5C60 11.5 66 18 65.5 31Z"),p("accent","M34.4 26.5H65.6L65.5 31H34.5Z"),p("fine","M44 14Q50 18.5 56 14"),
+   p("hat","M21 32C30 27.5 70 27.5 79 32C77 35.6 70 35.6 66 33.8C58 31.6 42 31.6 34 33.8C30 35.6 23 35.6 21 32Z"),p("hshine","M39 18.5Q41 15 45 14")]},
+ {n:"Lena",d:{de:"Frau mit rotem Bob, Sommersprossen und Perlenkette",en:"woman with red bob, freckles and pearl necklace"},
+  pal:{skin:"#f3cba9",hair:"#c2532a",cloth:"#2e8783",cloth2:"#f4efe4",shirt:"#2e8783",accent:"#f4efe4",lip:"#c4544b",print:"#2a8a84",card:"#2a4e9a",pr:{cloth2:"#f1e6cc"}},
+  card:{s:"diamond",i:{de:"D",en:"Q"}},
+  L:()=>[p("hair","M28.5 46C26 24 37 13.5 50 13.5S74 24 71.5 46L72 61C68 63.5 64 62.5 61.5 59.5L62 42H38L38.5 59.5C36 62.5 32 63.5 28 61Z"),
+   p("cloth",TORSO),p("skin",NECK),p("shade",NECKSH),p("cloth2","M38 74C40 80 46 81 50 77C54 81 60 80 62 74L57 72.5C55 75.5 45 75.5 43 72.5Z"),
+   ...[[42.6,69.5],[45,71.4],[47.5,72.4],[50,72.7],[52.5,72.4],[55,71.4],[57.4,69.5]].map(q=>c("pearl",q[0],q[1],1.3)),
+   ...face({ears:false,lashes:true,mouth:null}),...[[39.5,49,.55],[41.5,50.5,.55],[38.6,51.6,.5],[60.5,49,.55],[58.5,50.5,.55],[61.4,51.6,.5]].map(q=>c("freckle",...q)),lips(),
+   p("hair","M32.8 40C32 25 40 17 50 17S68 25 67.2 40C66 35 64.5 32 62.5 30.5C58 33.5 52 34 47 32.6C43 31.6 39 30.5 36.5 30C35 32.5 33.6 36 32.8 40Z"),
+   p("hair","M32.5 36C31 45 31.6 54 33.6 60.5C35.2 57 36 51 35.8 44C35.6 40 34.6 37.5 32.5 36Z"),p("hair","M67.5 36C69 45 68.4 54 66.4 60.5C64.8 57 64 51 64.2 44C64.4 40 65.4 37.5 67.5 36Z"),
+   p("hshine","M40 19.5Q46 16.5 53 17.2M64 25Q67 31 66.8 37M30 44Q29.5 52 30.5 58")]},
+ {n:"Kenji",d:{de:"junger Mann mit grünem Croupier-Schirm und Krawatte",en:"young man with green dealer visor and tie"},
+  pal:{skin:"#e2b384",hair:"#17181c",cloth:"#1f3b2c",cloth2:"#142a1f",shirt:"#f4efe4",accent:"#1d1a16",visor:"#2e9a5c",lip:"#a8604a",print:"#2e8a54",card:"#c8342b"},
+  card:{s:"spade",i:{de:"B",en:"J"}},
+  L:()=>[p("shirt",TORSO),p("cloth","M8 100C8 86 18 78 34 74.5H41L47 100Z"),p("cloth","M92 100C92 86 82 78 66 74.5H59L53 100Z"),p("skin",NECK),p("shade",NECKSH),
+   p("shirt","M41.5 72.5L46 79.5L50 75.5L54 79.5L58.5 72.5L55.5 71L50 75.5L44.5 71Z"),p("accent","M48.4 76H51.6L52.6 78.4L51.4 92L50 94.5L48.6 92L47.4 78.4Z"),
+   c("gold",44.4,87,.9),c("gold",45.8,94,.9),
+   ...face({mouth:"M46 56.4Q50.5 58.6 55 55.6",under:[p("shade","M33 38C40 35 60 35 67 38V41.5C60 39 40 39 33 41.5Z")]}),
+   p("hair","M32.8 42C31 27 38 14 51 14C62 14 69.5 22 67.4 41C66 35 65 31.5 63 29.5C57 29.5 47 29 38.5 30.5C36 33 34 37 32.8 42Z"),p("hair","M40 18C44 9 58 8 62 15C57 13 50 14 46 19Z"),
+   p("hshine","M44 13Q50 10.5 56 11.5"),
+   p("visor","M30.5 30.5C40 25.5 60 25.5 69.5 30.5L70 33C60 28.5 40 28.5 30 33Z"),p("visor","M28.5 33C40 28 60 28 71.5 33C70.5 39.5 61 38.5 50 37.5C39 38.5 29.5 39.5 28.5 33Z"),
+   p("hshine","M34 33.5Q50 29.5 66 33.5")]},
+ {n:"Bot",bot:true,d:{de:"Roboter mit Antenne und Leuchtaugen (Beispiel für einen Bot)",en:"robot with antenna and glowing eyes (example of a bot)"},
+  pal:{skin:"#aebcc3",hair:"#5d6b73",cloth:"#6f7f88",cloth2:"#4d5960",shirt:"#2a3238",accent:"#5fe0b4",glow:"#5fe0b4",lip:"#2a3238",print:"#3e8e86",card:"#2a4e9a"},
+  card:{s:"star",i:{de:"",en:""}},
+  L:()=>[p("cloth","M8 100C8 88 16 80 30 77H70C84 80 92 88 92 100Z"),p("cloth2","M38 82H62L59 100H41Z"),c("glow",50,89,3.2),
+   c("cloth2",17,92,1.2),c("cloth2",83,92,1.2),c("cloth2",30,82,1.2),c("cloth2",70,82,1.2),
+   p("shirt","M43 61H57V78H43Z"),p("fine","M43 66.5H57M43 72H57"),
+   p("cloth2","M26.5 38H31.5V50H26.5A2.5 2.5 0 0 1 24 47.5V40.5A2.5 2.5 0 0 1 26.5 38Z"),p("cloth2","M73.5 38H68.5V50H73.5A2.5 2.5 0 0 0 76 47.5V40.5A2.5 2.5 0 0 0 73.5 38Z"),
+   p("line","M50 21V12.5"),c("glow",50,10.5,2.8),
+   p("skin","M38 21H62C67.5 21 70 23.5 70 29V54C70 59.5 67.5 62 62 62H38C32.5 62 30 59.5 30 54V29C30 23.5 32.5 21 38 21Z"),
+   p("shade","M66 23C69 25 70 27 70 30V54C70 59.5 67.5 62 62 62H40C56 60 66 55 66 23Z"),p("shine","M34 27C36 23.5 39 23 44 23C39.5 24.5 36.5 26.5 35.5 30Z"),
+   p("screen","M35 31.5H65C66.5 31.5 67 32.5 67 34V44C67 47 65 48.5 62 48.5H38C35 48.5 33 47 33 44V34C33 32.5 33.5 31.5 35 31.5Z"),
+   e("glow",43,40,3.2,3.6),e("glow",57,40,3.2,3.6),c("catch",44,38.8,.9),c("catch",58,38.8,.9),p("line","M43 54.5Q50 57.5 57 54.5")]}
+];
+
+/* ---------- Stile: paint(Rolle, Palette) liefert Attribute (null = Ebene weglassen), wrap() setzt Hintergrund und Rahmen ---------- */
+const FILL=["skin","hair","cloth","cloth2","shirt","accent","hat"];
+const RL=' stroke-linecap="round" stroke-linejoin="round"';
+const INK="#211b17",PAPER="#f1e6cc",GOLD="#d8ae55",NIGHT="#0c2018",CI="#1d1a16",CR="#c8342b",CB="#2a4e9a",CG="#e2b33c",CREAM="#fbf6ea";
+const ARCH="M12 100V44A38 38 0 0 1 88 44V100Z",ARCH2="M16.5 100V44A33.5 33.5 0 0 1 83.5 44V100";
+const RAYS=Array.from({length:15},(_,i)=>{const a=(200+i*10)*Math.PI/180;return`M50 64L${(50+70*Math.cos(a)).toFixed(1)} ${(64+70*Math.sin(a)).toFixed(1)}`}).join("");
+const SUIT={heart:"M5 9C1 6 0 4 0 2.8C0 1.2 1.2 0 2.6 0C3.7 0 4.5.7 5 1.6C5.5.7 6.3 0 7.4 0C8.8 0 10 1.2 10 2.8C10 4 9 6 5 9Z",
+ diamond:"M5 0L9 5L5 10L1 5Z",spade:"M5 0C3 3 0 4.5 0 6.6C0 8 1.2 9 2.5 9C3.4 9 4 8.6 4.4 8L3.6 10H6.4L5.6 8C6 8.6 6.6 9 7.5 9C8.8 9 10 8 10 6.6C10 4.5 7 3 5 0Z",
+ club:"M5 0A2.4 2.4 0 0 1 7.3 3.1A2.4 2.4 0 1 1 5.6 7.2L6.4 10H3.6L4.4 7.2A2.4 2.4 0 1 1 2.7 3.1A2.4 2.4 0 0 1 5 0Z",
+ star:"M5 0L6.2 3.6L10 3.8L7 6.1L8.1 10L5 7.7L1.9 10L3 6.1L0 3.8L3.8 3.6Z"};
+const ST={
+ gloss:{
+  paint(r,P){
+   if(FILL.includes(r))return`fill="${grad(P[r])}"`;
+   switch(r){
+    case"gold":return`fill="${grad("#e3b552")}"`;case"visor":return`fill="${grad(P.visor)}" opacity=".88"`;
+    case"shade":return`fill="${dk(P.skin,.5)}" opacity=".26"`;case"brow":return`fill="none" stroke="${dk(P.hair,.2)}" stroke-width="2"${RL}`;
+    case"line":return`fill="none" stroke="#2a1c15" stroke-width="1.5" opacity=".9"${RL}`;case"fine":return`fill="none" stroke="#000" stroke-opacity=".24" stroke-width="1"${RL}`;
+    case"eye":return'fill="#1d1a16"';case"catch":return'fill="#fff"';case"glass":return'fill="#fff" fill-opacity=".14" stroke="#2a2522" stroke-width="1.6"';
+    case"hoop":return'fill="none" stroke="#e3b552" stroke-width="1.6"';case"pearl":return`fill="${grad("#f4efe4")}" stroke="#000" stroke-opacity=".18" stroke-width=".3"`;
+    case"lip":return`fill="${P.lip}"`;case"blush":return'fill="#e0675a" opacity=".2"';case"freckle":return`fill="${dk(P.skin,.4)}" opacity=".7"`;
+    case"stubble":return`fill="${P.hair}" opacity=".16"`;case"shine":return'fill="#fff" opacity=".32"';
+    case"hshine":return`fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"${RL}`;case"glow":return`fill="${P.glow}"`;case"screen":return`fill="${grad("#22323a")}"`}
+   return null},
+  wrap:(f)=>`<circle cx="50" cy="56" r="44" fill="url(#spot)"/><g filter="url(#soft)">${f}</g>`},
+ print:{
+  paint(r,P){
+   const O=` stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"`,pr=P.pr||{};
+   const m={skin:mix(P.skin,PAPER,.06),hair:P.hair,cloth:pr.cloth||P.print,cloth2:pr.cloth2||INK,shirt:PAPER,accent:pr.accent||INK,hat:INK,visor:P.print,gold:PAPER,glow:P.print,pearl:PAPER,screen:INK};
+   if(r in m)return`fill="${m[r]}"`+(r==="pearl"?` stroke="${INK}" stroke-width=".7"`:O);
+   switch(r){
+    case"shade":return'fill="url(#dots)"';case"stubble":return'fill="url(#dots)" opacity=".8"';case"brow":return`fill="none" stroke="${INK}" stroke-width="2.4"${RL}`;
+    case"line":return`fill="none" stroke="${INK}" stroke-width="2"${RL}`;case"fine":return`fill="none" stroke="${INK}" stroke-width="1.1"${RL}`;
+    case"eye":case"freckle":return`fill="${INK}"`;case"catch":return`fill="${PAPER}"`;case"glass":return`fill="none" stroke="${INK}" stroke-width="2"`;
+    case"hoop":return`fill="none" stroke="${INK}" stroke-width="1.8"`;case"lip":return`fill="${dk(P.skin,.3)}" stroke="${INK}" stroke-width=".9"`;
+    case"hshine":return`fill="none" stroke="${PAPER}" stroke-width="1.3"${RL}`}
+   return null},
+  /* versetzter Farbdruck: Umriss der Figur in der Druckfarbe, leicht verschoben dahinter; Körnung als Rauschen über Stempel und Figur */
+  wrap:(f,ch)=>`<circle cx="50" cy="54" r="46" fill="${PAPER}" stroke="${INK}" stroke-width="1.4"/><g transform="translate(2.6 -1.8)" fill="${ch.pal.print}" opacity=".9">${ch.L().filter(l=>["hair","skin","cloth","cloth2","shirt","hat","visor"].includes(l[0])).map(l=>shape(l,"")).join("")}</g>${f}<rect width="100" height="100" filter="url(#grain)" clip-path="url(#cpS)" opacity=".38"/>`},
+ deco:{
+  paint(r,P){
+   const O=` stroke="${GOLD}" stroke-width=".9" stroke-linejoin="round"`;
+   const m={skin:mix(P.skin,"#d6bf99",.15),hair:stripe(P.hair),cloth:"#151917",cloth2:"#0b0e0d",shirt:"#eee3cb",hat:"#151917",visor:"#1f5c40",screen:"#0b0e0d"};
+   if(r in m)return`fill="${m[r]}"`+O;
+   switch(r){
+    case"accent":case"gold":case"glow":return`fill="${GOLD}"`;case"shade":return'fill="#000" opacity=".2"';
+    case"brow":return`fill="none" stroke="${dk(P.hair,.25)}" stroke-width="1.6"${RL}`;case"line":return`fill="none" stroke="#2a1a10" stroke-width="1.3"${RL}`;
+    case"fine":return`fill="none" stroke="${GOLD}" stroke-width=".6" opacity=".85"${RL}`;case"eye":return'fill="#1b1410"';
+    case"glass":return`fill="none" stroke="${GOLD}" stroke-width="1.4"`;case"hoop":return`fill="none" stroke="${GOLD}" stroke-width="1.6"`;
+    case"pearl":return`fill="#eee3cb" stroke="${GOLD}" stroke-width=".4"`;case"lip":return`fill="${dk(P.skin,.32)}"`;case"freckle":return`fill="${dk(P.skin,.4)}"`;
+    case"stubble":return`fill="${P.hair}" opacity=".2"`;case"hshine":return`fill="none" stroke="${GOLD}" stroke-width=".7" opacity=".9"${RL}`}
+   return null},
+  wrap:(f)=>`<path d="${ARCH}" fill="${NIGHT}"/><g clip-path="url(#cpD)"><path d="${RAYS}" stroke="${GOLD}" stroke-width=".6" opacity=".42"/>${f}</g>`+
+   `<path d="${ARCH}" fill="none" stroke="${GOLD}" stroke-width="1.6"/><path d="${ARCH2}" fill="none" stroke="${GOLD}" stroke-width=".6"/><path d="M50 2.5L53.5 6L50 9.5L46.5 6Z" fill="${NIGHT}" stroke="${GOLD}" stroke-width="1"/>`},
+ card:{
+  paint(r,P){
+   const O=` stroke="${CI}" stroke-width="1.1" stroke-linejoin="round"`;
+   const m={skin:P.skin,hair:P.hair,cloth:P.card,cloth2:CG,shirt:CREAM,accent:P.card===CR?CB:CR,hat:P.hat||CI,visor:"#2e8a54",gold:CG,glow:CG,pearl:CREAM,screen:CI,lip:CR};
+   if(r in m)return`fill="${m[r]}"`+O;
+   switch(r){
+    case"shade":return'fill="url(#hatch)"';case"stubble":return'fill="url(#hatch)" opacity=".6"';case"brow":return`fill="none" stroke="${CI}" stroke-width="1.8"${RL}`;
+    case"line":return`fill="none" stroke="${CI}" stroke-width="1.6"${RL}`;case"fine":return`fill="none" stroke="${CI}" stroke-width=".9"${RL}`;
+    case"eye":return`fill="${CI}"`;case"glass":return`fill="none" stroke="${CI}" stroke-width="1.6"`;case"hoop":return`fill="none" stroke="${CG}" stroke-width="2"`;
+    case"blush":return`fill="${CR}" opacity=".22"`;case"freckle":return`fill="${CI}" opacity=".5"`;case"hshine":return`fill="none" stroke="${CREAM}" stroke-width="1.1"${RL}`}
+   return null},
+  /* Spielkarte: Brustbild verkleinert in der oberen Hälfte (unten vom Mittelband angeschnitten), gespiegelt (180°) in der unteren, Eckzeichen je Sprache (K/D/B bzw. K/Q/J, Bot = Joker-Stern) */
+  wrap(f,ch,lang){
+   const s=ch.card.s,col=s==="heart"||s==="diamond"?CR:CI,half=`<g clip-path="url(#cpC)"><g transform="translate(50 55) scale(.56) translate(-50 -100)">${f}</g></g>`,
+    idx=ch.card.i[lang]?`<text x="18" y="12.6" text-anchor="middle" font-family="'Alfa Slab One',serif" font-size="8.5" fill="${col}">${ch.card.i[lang]}</text><path transform="translate(14.6 15) scale(.68)" d="${SUIT[s]}" fill="${col}"/>`
+     :`<path transform="translate(13.6 5) scale(.88)" d="${SUIT.star}" fill="${CR}"/><path transform="translate(15.3 15.6) scale(.52)" d="${SUIT.star}" fill="${CI}"/>`;
+   return`<rect x="12" y="1" width="76" height="98" rx="6" fill="${CREAM}" stroke="${CI}" stroke-width=".9"/><rect x="24" y="5" width="52" height="90" fill="#efe3c6"/>`+
+    half+`<g transform="rotate(180 50 50)">${half}</g><rect x="24" y="48.7" width="52" height="2.6" fill="${CG}" stroke="${CI}" stroke-width=".5"/>`+
+    [30,40,50,60,70].map(x=>`<path d="M${x} 48.2L${x+1.8} 50L${x} 51.8L${x-1.8} 50Z" fill="${col}"/>`).join("")+
+    `<rect x="24" y="5" width="52" height="90" fill="none" stroke="${CI}" stroke-width=".7"/><rect x="25.5" y="6.5" width="49" height="87" fill="none" stroke="${col}" stroke-width=".4"/>`+
+    idx+`<g transform="rotate(180 50 50)">${idx}</g>`}}
+};
+const shape=(l,a)=>{const[,k,d]=l;
+ return k==="p"?`<path d="${d}" ${a}/>`:k==="c"?`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}" ${a}/>`:`<ellipse cx="${d[0]}" cy="${d[1]}" rx="${d[2]}" ry="${d[3]}" ${a}/>`};
+function avatar(sk,ch,lang){const S=ST[sk],f=ch.L().map(l=>{const a=S.paint(l[0],ch.pal);return a==null?"":shape(l,a)}).join("");return S.wrap(f,ch,lang)}
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+/* ---------- Seite zeichnen ---------- */
+let lang=(navigator.language||"").toLowerCase().startsWith("de")?"de":"en";
+function render(){
+ const t=T[lang];document.documentElement.lang=lang;document.title=t.doc;
+ document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t[el.dataset.t]});
+ document.querySelectorAll("[data-t-label]").forEach(el=>el.setAttribute("aria-label",t[el.dataset.tLabel]));
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+ document.getElementById("styles").innerHTML=STYLES.map((s,i)=>{
+  const big=CAST.map(ch=>{const lab=esc(ch.n+": "+ch.d[lang]);
+   return`<figure class="scene"><svg class="bust" viewBox="0 0 100 100" role="img" aria-label="${lab}"><title>${lab}</title>${avatar(s.k,ch,lang)}</svg><figcaption class="plate">${esc(ch.n)}</figcaption></figure>`}).join("");
+  const mini=CAST.map(ch=>`<div class="mini"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">${avatar(s.k,ch,lang)}</svg><span>${esc(ch.n)}</span></div>`).join("");
+  return`<section aria-labelledby="h-${s.k}"><h2 id="h-${s.k}"><span class="no">${i+1} ·</span> ${esc(s.n[lang])}</h2><p class="desc">${esc(s.d[lang])}</p>`+
+   `<div class="grid">${big}</div><p class="gsize">${esc(t.gsize)}</p><div class="strip">${mini}</div></section>`}).join("");
+ document.getElementById("dyn").innerHTML=[...DYN.values()].join("");
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(lang!==b.dataset.lang){lang=b.dataset.lang;render()}}));
+render();
+</script>
+</body>
+</html>
