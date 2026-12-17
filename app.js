@@ -965,7 +965,9 @@ function fbKind(e){
  if(fbOffline()||!e||/network|offline|unavailable|disconnect/i.test(x)||(typeof Event!=="undefined"&&e instanceof Event))return "off"; /* kein Fehlerobjekt / fb.js nicht ladbar (Event) = nicht erreichbar */
  return "other";
 }
-const fbErrMsg=e=>t({off:"fbeOff",denied:"fbeDenied",other:"fbeOther"}[fbKind(e)]);
+/* Konsole: Fehler, die als fbe*-Meldung erscheinen, mit Vorgang, Pfad und Code (statt UIDs nur der Platzhalter UID, keine persönlichen Daten) */
+function fbLog(e,w,p){console.error("[Firebase] "+w+" · Pfad "+p+" · Code "+(e&&e.code?e.code:fbKind(e)==="denied"?"PERMISSION_DENIED":"–")+ /* get() liefert kein e.code, nur die Meldung */" · "+(e&&e.message?String(e.message).slice(0,120):String(e)))}
+const fbErrMsg=(e,w,p)=>{if(w)fbLog(e,w,p);return t({off:"fbeOff",denied:"fbeDenied",other:"fbeOther"}[fbKind(e)])}; /* mit w (Vorgang) und p (Pfad): zusätzlich loggen */
 const R=(k)=>room.F.ref(room.db,"rooms/"+room.code+(k?"/"+k:""));
 const CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const newCode=()=>Array.from({length:5},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("");
@@ -997,7 +999,7 @@ async function openRoom(code){
   if(code)restoreGame(code);else store("hhc-game",null);
   presence();hostListen();
   mpMsg("");renderMp();schedulePub();
- }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":fbErrMsg(e));
+ }catch(e){room=null;store("hhc-room",null);mpMsg(code?"":fbErrMsg(e,"Raum anlegen","rooms/<neuer Code>"));
   if(code){const s=load("hhc-game",null);store("hhc-game",null);if(s&&s.c===code&&s.G&&s.G.paid)coinAdd(s.G.stack[s.G.own]||0)} /* Raum weg: letzter eigener Stand zurück in die Bank, normaler Start */
   renderMp()}
 }
@@ -1342,7 +1344,7 @@ async function joinRoom(code,name){
   room.unsub.push(c.F.onValue(R("host"),s=>{if(!room||room.host)return;if(!s.exists()){leaveRoom(t("mpClosed"));return}
    const u=s.val();if(u===room.hostUid)return;room.hostUid=u;if(u!==room.uid){room.taking=false;const p=arr(lastPub&&lastPub.players).find(x=>x&&x.r===u);toast(t("hostNew")(p?p.n:"?"),4000)}}));
   mpMsg("");awake.on();onPub(null);
- }catch(e){room=null;mpMsg(fbErrMsg(e))}
+ }catch(e){room=null;mpMsg(fbErrMsg(e,"Raum beitreten","rooms/"+code+" (host, players/UID)"))}
 }
 function leaveRoom(msg){
  bankLock(()=>{cashG();store("hhc-lv",null)}); /* Rest in die Bank, Merker „Spiel verlassen“ erledigt */
@@ -1417,7 +1419,7 @@ async function submitRemoteGuess(){
  if(fbOffline()){$("gPrev").textContent=t("fbeOff");return}
  const h=H.id;$("gIn").blur();sfx.lock();haptic.tap();
  try{await room.F.set(R("guess/"+room.uid),{h,v});await room.F.set(R("in/"+room.uid),h);myGuess={h,v};onPub(lastPub)}
- catch(e){$("gPrev").textContent=fbErrMsg(e)}
+ catch(e){$("gPrev").textContent=fbErrMsg(e,"Schätzung senden","rooms/"+room.code+"/guess/UID, in/UID")}
 }
 function sendAct(k,to){
  if(!H||H.turn!==room.me)return;haptic.tap();raising=false;
@@ -1744,7 +1746,7 @@ function fbSend(){
   const v={r:s.r,t:c.F.serverTimestamp()};if(x)v.x=x;
   c.F.set(c.F.ref(c.db,"feedback/"+s.k+"/"+c.uid),v).catch(()=>{}); /* offline gepuffert; abgelehnt = war schon gemeldet */
   fbMark(s.k);if(fbS===s)fbClose();toast(t("fbThanks"),2600);
- },e=>{if(fbS===s){s.busy=false;$("fbSend").disabled=false;$("fbMsg").textContent=fbErrMsg(e)}});
+ },e=>{if(fbS===s){s.busy=false;$("fbSend").disabled=false;$("fbMsg").textContent=fbErrMsg(e,"Anmelden (Frage melden)","auth")}});
 }
 $("fbReasons").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b||!fbS)return;
  fbS.r=+b.dataset.r;$("fbMsg").textContent="";$("fbReasons").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"))});
@@ -1811,16 +1813,17 @@ function chalOpen(){
  const run=++chalRun,d=dlyToday();chal={d,qs:null,uid:null,busy:false,rev:false,i:-1};
  show("daily");$("dQ").textContent="";$("dStep").textContent="";$("dForm").classList.add("hidden");$("dRes").classList.add("hidden");$("dRes").innerHTML="";bar("",t("cancel"));
  if(!fbReady()){chalMsg(t("dlyNoFb"));return}
- chalMsg(t("dlyLoad"));
+ chalMsg(t("dlyLoad"));let w="Anmelden",p="auth"; /* Vorgang und Pfad für die Konsole */
  (packsP||Promise.resolve()).then(()=>{
   if(run!==chalRun)return;const qs=chalQs(d);if(!qs){chalMsg(t("dlyErr"));return}
   chal.qs=qs;
   return dlyLim(fb()).then(c=>{if(run!==chalRun)return;chal.F=c.F;chal.db=c.db;chal.uid=c.uid;
    if(fbOffline())throw new Error("offline"); /* sofort melden statt 8 s warten */
+   w="challenge lesen";p="challenge/"+d+"/UID";
    return dlyLim(c.F.get(chalRef(c.uid))).then(s=>{if(run!==chalRun)return;const o=s.val();chalMsg("");
     if(o&&typeof o.s==="number"){chalKeep(o.s,d);chalFinal(run,true);return} /* heute schon eingetragen (anderer Tab, Neuladen nach dem Senden) */
     chalStep()})})
-  .catch(e=>{if(run!==chalRun)return;const c=chalGet(d);if(c.p.length>=5||typeof c.s==="number"){chal.cerr=e;chalMsg("");chalFinal(run,true)}else chalMsg(fbErrMsg(e))}); /* offline/Fehler: wer fertig ist, sieht sein Ergebnis */
+  .catch(e=>{if(run!==chalRun)return;fbLog(e,w,p);const c=chalGet(d);if(c.p.length>=5||typeof c.s==="number"){chal.cerr=e;chalMsg("");chalFinal(run,true)}else chalMsg(fbErrMsg(e))}); /* offline/Fehler: wer fertig ist, sieht sein Ergebnis */
  });
 }
 function chalKeep(s,d){const c=chalGet(d);c.s=s;c.w=1;store("hhc-chal",c)} /* Stand des Servers gilt */
@@ -1858,7 +1861,7 @@ function chalSend(run,again){
  if(!chal.uid||fbOffline()){chalRender(again,{err:chal.uid?new Error("offline"):chal.cerr||new Error("offline"),unsent:true});return} /* offline würde der Schreibvorgang nur warten */
  o.busy=true;
  chalPut(chal.F,chalRef(chal.uid),s)
-  .then(v=>{o.busy=false;chalKeep(v,d);chalFinished(d,v);chalSync();if(run===chalRun)chalCmp(run,again)},e=>{o.busy=false;if(run===chalRun)chalRender(again,{err:e,unsent:true})}); /* angekommen zählt immer (auch wenn der Spieler schon zurück ist), nur das Zeichnen hängt am Lauf */
+  .then(v=>{o.busy=false;chalKeep(v,d);chalFinished(d,v);chalSync();if(run===chalRun)chalCmp(run,again)},e=>{o.busy=false;fbLog(e,"challenge schreiben","challenge/"+d+"/UID");if(run===chalRun)chalRender(again,{err:e,unsent:true})}); /* angekommen zählt immer (auch wenn der Spieler schon zurück ist), nur das Zeichnen hängt am Lauf */
 }
 function chalPut(F,ref,s){ /* Punkte einmal eintragen; abgelehnt: vielleicht schon aus einem anderen Tab eingetragen, sonst bleibt der ursprüngliche Fehler */
  return dlyLim(F.set(ref,{s,t:F.serverTimestamp()})).then(()=>s,e0=>dlyLim(F.get(ref)).then(x=>{const o=x.val();if(o&&typeof o.s==="number")return o.s;throw e0},()=>{throw e0}));
@@ -1873,7 +1876,7 @@ function chalResend(){ /* beim Start und wenn das Netz zurückkommt: heute ferti
 addEventListener("online",()=>setTimeout(chalResend,1500));
 function chalCmp(run,again){
  if(!chal.uid||fbOffline()){chalRender(again,{err:chal.cerr||new Error("offline")});return}
- dlyLim(chal.F.get(chalRef())).then(x=>x.val()||{}).then(list=>{if(run===chalRun)chalRender(again,{list})},err=>{if(run===chalRun)chalRender(again,{err})});
+ dlyLim(chal.F.get(chalRef())).then(x=>x.val()||{}).then(list=>{if(run===chalRun)chalRender(again,{list})},err=>{fbLog(err,"challenge Tagesliste lesen","challenge/"+chal.d);if(run===chalRun)chalRender(again,{err})});
 }
 /* Übergabe für Serie und Bonus (Teil C2): kommt an, sobald die Punkte s eines Tages d beim Server sind (frisch gesendet oder beim Öffnen gefunden).
    Kann je Tag mehrfach kommen (Neuladen, zweiter Tab, erneutes Öffnen): dort je Tag nur einmal zählen und gutschreiben. */
