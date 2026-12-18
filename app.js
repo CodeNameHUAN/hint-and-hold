@@ -347,7 +347,8 @@ const storeP=()=>store("hhc-players",players.filter(p=>!p.r));
    0-9 Menschen (Kopf im Profil nach rechts, kräftiger Hals, natürliche Schultern), 10-12 Bots je Stufe (Automaten von vorn, kantige Schultern).
    p.a = Avatar, p.f = Farbe (Index in COLORS); fehlt eine Angabe (alte gespeicherte Spieler, Bots) oder liegt sie außerhalb, vergibt look() den nächsten freien Wert.
    Baukasten-fähig: jede Figur besteht aus benannten Ebenen (AV_LAYERS, in Zeichenreihenfolge): back = Haar hinter dem Kopf, body = Schultern/Kleidung,
-   head = Kopf, hair = Frisur/Bart, top = Kopfbedeckung/Accessoire. Teile sind [Rolle, Form]; die Rolle sagt nur, WAS ein Teil ist (s = Fläche,
+   head = Kopf, hair = Frisur/Bart, top = Kopfbedeckung/Accessoire am Kopf (Brille, Monokel, Creole); Hals-Accessoires (Fliege, Krawatte, Perlen)
+   gehören bewusst zur Kleidung in body und wechseln mit ihr. Jede Spielerfigur braucht einen eigenen dunklen Umriss, nicht nur einen anderen Akzent. Teile sind [Rolle, Form]; die Rolle sagt nur, WAS ein Teil ist (s = Fläche,
    g = Gold-Fläche, gl = Gold-Linie, hl = feine Linie), WIE es aussieht, entscheidet allein der Stil. Stilwechsel (z. B. Pixelart): neuen Eintrag
    in AV_STYLE mit paint/wrap anlegen und AV_LOOK umstellen; Figuren, Auswahl und Firebase-Feld a bleiben gleich. */
 const AVN=10,okN=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
@@ -359,7 +360,7 @@ const AV_HEAD="M42 59C36 55 33.5 47 34.5 39C35.5 29 42.5 22.5 51.5 22.5C59 22.5 
 const avHum=(body,o)=>Object.assign({back:[],body,head:[["s",AV_HEAD]],hair:[],top:[]},o);
 const avBot=(head,top,body)=>({back:[],body:body||AV_BOT,head,hair:[],top});
 const AV_FIG=[
- avHum([...AV_SAKKO,["g","M42.5 67.5L50 70.8L57.5 67.5V75L50 71.7L42.5 75Z"],["g",[50,71.2,2.3]]],{hair:[["s","M34.2 41C33 29 40.5 20.5 51.5 20.5C59.5 20.5 64.5 25 65.5 31.5C61 29 55 28.5 50 30C45.5 31.5 42.5 35 41.5 40C40 43 37.5 45.5 35 46Z"]]}), /* 0 Fliege */
+ avHum([...AV_SAKKO,["g","M41 66.5L50 70.5L59 66.5V76L50 72L41 76Z"],["g",[50,71.2,2.6]]],{hair:[["s","M35 46C32 36 32.5 25 39 17.5C44 11.5 52 8 60 8.5C66.5 9 71 12 72 16.5C69.5 15.5 67 16 65.5 18C66 22 65.3 25.5 64.2 28.5C59 26.5 53 27 48 29.5C44 32 42 36 41.5 41C39.5 44 37.5 45.5 35 46Z"]]}), /* 0 Fliege, hohe Tolle */
  avHum(AV_SAKKO,{hair:[["s","M34.5 43C31.5 30 37 18.5 50 16C58 14.5 66.5 16 70 21.5C66 23 62 24.5 59.5 27C54 28.5 47.5 31.5 43.5 36.5C41 40 38 43 34.5 43Z"]],
   top:[["gl","M57 37.6L45 37"],["g","M56.5 35.5H66.5L65.6 40.5C65.2 42 64.2 42.8 62.6 42.8H59C57.6 42.8 56.6 41.8 56.5 40.4Z"]]}), /* 1 Sonnenbrille */
  avHum(AV_SAKKO,{top:[["s","M38 30.5C37 21 41.5 14.5 50 14.5C58 14.5 62.5 20 62 30.5Z"],["s","M19 28.5C25 33.5 36 35 50 34.5S75 33 82 27C81 33 72 38.8 50 39S22 36 19 28.5Z"],
@@ -367,7 +368,7 @@ const AV_FIG=[
  avHum(AV_SAKKO,{hair:[["s","M63.5 48.2C66.5 46.8 70 47.4 72.5 50.2C69.5 49.6 67.4 50 65.2 50.6Z"]],
   top:[["s","M39 30V8.5C39 6.5 61 6.5 61 8.5V30Z"],["s","M29.5 31C36 28 64 28 70.5 31C69.5 34 64.5 34.5 60.5 33.5C53.5 32.4 46.5 32.4 39.5 33.5C35.5 34.5 30.5 34 29.5 31Z"],
   ["gl","M57.2 43.6Q52 55 55.5 67"],["gl",[60,40,4.4]]]}), /* 3 Zylinder mit Monokel */
- avHum(AV_SAKKO,{top:[["s","M34.6 33.5C43 29.5 56 28.5 64.5 29.8L64.8 34C56 33 44 34 35 37.5Z"],["g","M57.5 29.8C64 29.2 71 30.3 77.5 33.5C72 36.4 65 36.4 58.5 35.2Z"]]}), /* 4 Croupier mit Schirm */
+ avHum(AV_SAKKO,{top:[["s","M34.6 33.5C43 29.5 56 28.5 64.5 29.8L64.8 34C56 33 44 34 35 37.5Z"],["s","M58 29C67.5 28 78 30 88 35.5C80 40.5 69 41.5 59 38Z"],["gl","M60 39C69 42 79 41.2 87.5 36"]]}), /* 4 Croupier: weit vorstehender dunkler Schirm, Goldkante */
  avHum(AV_KLEID,{back:[["s","M36 40C33 50 34 60 38.5 66.5L47 64C43.5 58 42.5 50 43.5 42Z"]],top:[["g","M37 30L36 13.5L43.5 20.5L50.5 9.5L57.5 20.5L65 13.5L64 30Z"]]}), /* 5 Königin */
  avHum(AV_KLEID,{back:[[50,27,13],[39,29,11.5],[61,26,10.5],[32.5,39,10],[34.5,51,9],[43,18.5,9],[56,17.5,8.5],[65.5,33,6.5]].map(c=>["s",c]),
   top:[["gl",[44,56,4.3]]]}), /* 6 Locken mit Creole */
@@ -375,8 +376,10 @@ const AV_FIG=[
   {back:[["s",[33.5,30,8.2]]],hair:[["s","M34.5 42C33.5 30 41 22 51.5 22C58.5 22 63 26 64.5 31C60 28.5 54 28.5 49 30.5C44 32.5 40.5 36.5 39.5 42Z"]]}), /* 7 Dutt mit Perlenkette */
  avHum(AV_KLEID,{hair:[["s","M33.5 47C30 31 38 20 50.5 20C59.5 20 65 25 66 32.5C60.5 30.5 55 30.5 51 32.5C51 41 53 49 57 56.5C52.5 59.5 46 60.5 41.5 59.5C37.5 58 35 54 33.5 47Z"]],
   top:[["g","M41 31C35 23 34.5 12 39.5 4.5C42 12.5 43.5 22 42.8 31Z"]]}), /* 8 Bob mit Feder */
- avHum([...AV_SAKKO,["g","M47.6 71H52.4L53.6 75L51.5 93L50 95L48.5 93L46.4 75Z"]],
-  {hair:[["s","M51 46C56 49.5 61.5 51 66.5 51.5C68.5 57 67.5 64 63 69.5L59.5 72.5L55.5 69.5C51 69.5 47 67 45 63C47 57 49 51.5 51 46Z"]]}), /* 9 Vollbart mit Krawatte */
+ avHum([...AV_SAKKO,["g","M47.6 71H52.4L54.8 79L52.6 94L50 97L47.4 94L45.2 79Z"]],
+  {hair:[["s","M36.5 33C31 38 30 48 34 55.5L40.5 52C38 46.5 38 40 40.5 35Z"],
+  ["s","M47 47C52 51 59 52.5 66 51.5C70.5 52 74 55 74.5 59.5C76 62 75.5 65.5 73.5 67C74 70.5 72 73.5 69 74.5C68 78 64.5 80 61 79.5C58.5 82 54 81.5 52 79C48.5 79 46 76 46 73C43.5 70 43 65.5 44.5 62C43.5 57 45 51 47 47Z"],
+  ["s","M63 52.5C66 50.5 70 50 73 51.5C74.5 50 76 49 77.5 49.5C76.5 52 74 53.5 71 53.5C68 53.5 65.5 53.5 63 52.5Z"],["hl","M47.5 48.5C53 52 60 53.5 66 52.5"]]}), /* 9 Glatze mit Haarkranz, buschiger Vollbart mit Zwirbelbart, Krawatte */
  avBot([["s",[50,40,17]],["s",[33,41,3.2]],["s",[67,41,3.2]],["hl",[44,38.5,2.6]],["hl",[56,38.5,2.6]],["hl","M44 47Q50 51 56 47"]],
   [["s","M48.6 24H51.4V13H48.6Z"],["g",[50,11.5,4.8]]]), /* 10 Bot Anfänger: rund, Antenne mit Goldkugel */
  avBot([["s","M35 23H65C67 23 68 24 68 26V54C68 56 67 57 65 57H35C33 57 32 56 32 54V26C32 24 33 23 35 23Z"],["s","M26.5 33H32V47H26.5Z"],["s","M68 33H73.5V47H68Z"],["hl","M41 49.5H59M41 53H59"]],
