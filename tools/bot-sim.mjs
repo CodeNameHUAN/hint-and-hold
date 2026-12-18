@@ -62,7 +62,7 @@ const outside = (g, R) => g == null || g < R.L - 1e-9 * Math.max(1, Math.abs(R.L
 /* Der Treiber läuft im selben Scope wie die ausgeschnittenen Teile (er sieht H, G, phase, botAct ...) */
 function driver(o) {
   const { hands, rng, qs, rangeOf, relErr, outside, pctErr } = o, recs = [], errs = { 1: [], 2: [], 3: [] }, pcs = { 1: [], 2: [], 3: [] }, out = { n: 0, bad: 0, ex: [] },
-    net = { 1: [0, 0], 2: [0, 0], 3: [0, 0] }, hs = { n: 0, showdown: 0, raises: 0, maxRaises: 0 };
+    net = { 1: [0, 0], 2: [0, 0], 3: [0, 0] }, hs = { n: 0, showdown: 0, raises: 0, maxRaises: 0, dup: 0 };
   Q = qs; order = qs.map((_, i) => i); startChips = 1000;
   const newGame = () => {
     const k = 3 + Math.floor(rng() * 2); let lv;
@@ -74,6 +74,7 @@ function driver(o) {
     if (!G || seats().length < 2) newGame();
     qi = Math.floor(rng() * Q.length); phase = 0; newHand();
     const q = Q[order[qi]], R = rangeOf(q), errOf = {}, s0 = [...G.stack];
+    if (new Set(H.inHand.map(i => H.guess[i])).size < H.inHand.length) hs.dup++; /* mindestens zwei Bots mit derselben Zahl */
     H.inHand.forEach(i => {
       const g = H.guess[i];
       if (R) { out.n++; if (outside(g, R)) { out.bad++; if (out.ex.length < 5) out.ex.push(`${q.id} [${R.L}, ${R.U}] Stufe ${players[i].b}: ${g}`); } }
@@ -183,6 +184,14 @@ for (const lv of [1, 2, 3]) {
   const rs = recs.filter(r => r.lv === lv && r.ph === 0 && r.toCall > 0);
   const nm = rs.filter(r => r.toCall <= .15 * r.st), hi = rs.filter(r => r.toCall > .4 * r.st);
   out.push(`${LV[lv].padEnd(9)} ${pct(nm.filter(fold).length, nm.length).padStart(14)}  ${String(nm.length).padStart(7)}  ${pct(hi.filter(fold).length, hi.length).padStart(11)}  ${String(hi.length).padStart(7)}`);
+}
+/* Gleiche Zahlen (#32: wirkte wie kopiert): je Frage und Stufe 3 Schätzungen, Anteil „alle drei gleich“ und „mindestens zwei gleich“ */
+out.push(`\nGleiche Zahlen: Hände mit mindestens zwei gleichen Bot-Schätzungen ${(100 * hs.dup / hs.n).toFixed(1)}%. Je Frage und Stufe 3 Schätzungen:`);
+out.push(`Stufe     alle drei gleich  mind. zwei gleich  Fragen`);
+for (const lv of [1, 2, 3]) {
+  let a3 = 0, a2 = 0;
+  for (const q of qs) { const g = [0, 1, 2].map(() => sim.botGuess(lv, q)), n = new Set(g).size; if (n === 1) a3++; if (n < 3) a2++; }
+  out.push(`${LV[lv].padEnd(9)} ${pct(a3, qs.length).padStart(16)}  ${pct(a2, qs.length).padStart(17)}  ${String(qs.length).padStart(6)}`);
 }
 out.push(`\nSpielfluss: Showdown in ${(100 * hs.showdown / hs.n).toFixed(1)}% der Hände, Erhöhungen je Hand Ø ${(hs.raises / hs.n).toFixed(2)}, Maximum ${hs.maxRaises} in einer Hand.`);
 console.log(out.join("\n"));

@@ -652,9 +652,10 @@ function bRound(g,q,R,a){ /* sichtbare Tipps wie „ungerade“ oder „durch 60
 function botGuess(lv,q){ /* schätzt zu Beginn der Hand, passt aber zu allen drei Tipps: nur innerhalb [L,U].
  Relative Abweichung m (log-normal um DEV, Schwierigkeit +15 % je Stufe), Richtung zufällig: Zahl × (1+m) bzw. ÷ (1+m), damit sie mit der
  Zahl skaliert. Jahre: ± m × Abstand bis heute (mind. 10 Jahre); Antwort 0: ± m × halbe Breite von [L,U]. Passt nur die Gegenrichtung, die nehmen;
- passt keine (enger Bereich nach den Tipps), den Anteil 1−e^(−m/0,12) des Wegs zum weiteren Rand (Profi nah, Anfänger fast am Rand). Kein gewollter Volltreffer: neu ziehen,
+ passt keine (enger Bereich nach den Tipps), einen zufälligen Anteil u^(0,06/m) des Wegs zu einem Rand (der weitere ist wahrscheinlicher) (Profi meist nah, Anfänger meist weit, aber gestreut). Kein gewollter Volltreffer: neu ziehen,
  wenn die gerundete Schätzung genau auf der Antwort landet. */
  const a=parseAnswer(q),R=a&&botRange(q,3,a);if(!R)return null;
+ if(bTaken.q!==q){bTaken.q=q;bTaken.v=[]}
  const c=Math.min(R.U,Math.max(R.L,(a.lo+a.hi)/2)),yr=isYearQ(q,a)||/^(BC|AD)$/.test(a.unit),mul=!yr&&c>0;
  const sc=yr?Math.max(10,/v\. Chr\.|BC/.test(a.unit)?a.lo+NOWY:NOWY-a.lo):mul?c:(R.U-R.L)/2||1;
  const hit=Math.random()<HIT[lv],dm=DEV[lv]*(1+.15*((q.difficulty||2)-1));
@@ -663,11 +664,14 @@ function botGuess(lv,q){ /* schätzt zu Beginn der Hand, passt aber zu allen dre
  for(let n=0;n<30;n++){
   const m=hit?Math.random()*.015:Math.min(4,dm*Math.exp(.5*gauss())),s=Math.random()<.5?1:-1;
   let g=at(m,s);if(!ok(g))g=at(m,-s);
-  if(!ok(g)){const e=R.U-c>c-R.L?R.U:R.L;g=c+(e-c)*(1-Math.exp(-m/.12))}
-  r=bRound(g,q,R,a);if(hit||r<a.lo||r>a.hi)return r;
+  if(!ok(g)){const e=Math.random()*(R.U-R.L)<R.U-c?R.U:R.L;g=c+(e-c)*Math.pow(Math.random(),.06/m)} /* gestreut, nicht am Rand: sonst gaben Bots derselben Stufe oft dieselbe Zahl ab */
+  r=bRound(g,q,R,a);if(hit||(r<a.lo||r>a.hi)&&(n>19||!bTaken.v.includes(r)))break;
  }
- return r; /* Bewusst einfach: lässt der Bereich nur die Antwort zu, ist das eben ein Volltreffer */
+ bTaken.v.push(r);return r; /* Bewusst einfach: lässt der Bereich nur die Antwort zu, ist das eben ein Volltreffer */
 }
+/* Zahlen der Bots in derselben Hand (botGuess wird je Hand für alle Bots nacheinander mit derselben Frage aufgerufen):
+   eine schon genannte Zahl wird neu gezogen (bis 20 Versuche), sonst gaben Bots bei engem Bereich oft dieselbe Zahl ab (#32) */
+const bTaken={q:null,v:[]};
 function botErr(g,R,a){ /* bereichsbezogener Fehler: Abstand zur Antwort geteilt durch die Breite von [L,U] (0 = getroffen, 1 = ganze Breite daneben) */
  if(g==null||!R||!a)return 1;
  const y=bSc(R,g),lo=bSc(R,a.lo),hi=bSc(R,a.hi),d=y<lo?lo-y:y>hi?y-hi:0,w=bSc(R,R.U)-bSc(R,R.L);
@@ -714,7 +718,7 @@ function renderTable(){soundDiff();renderKick();
  const list=[...H.inHand,...players.map((_,i)=>i).filter(i=>!inH(i)&&leftShow(i))]; /* verlassene Plätze bleiben während der Frist sichtbar */
  const pv=H.stage==="done"?0:pot(),ps=chips(pv);
  $("table").innerHTML=`<div class="potline"><div class="potbox">`+["tl","tr","bl","br"].map(c=>`<svg class="pcn ${c}" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 0l7 7-7 7-7-7z"/><path class="in" d="M7 4l3 3-3 3-3-3z"/></svg>`).join("")+
-  `<div class="pothd"><svg class="orn" viewBox="0 0 44 10" aria-hidden="true" focusable="false"><path d="M0 5h33" stroke="url(#pog)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 1.6h20M6 8.4h20" stroke="url(#pog)" stroke-width="1" fill="none"/><path d="M39 0l4.5 5-4.5 5-4.5-5z"/><defs><linearGradient id="pog"><stop offset="0" stop-color="#e8b84a" stop-opacity="0"/><stop offset="1" stop-color="#e8b84a"/></linearGradient></defs></svg><span>${t("pot")}</span><svg class="orn r" viewBox="0 0 44 10" aria-hidden="true" focusable="false"><path d="M0 5h33" stroke="url(#pog)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 1.6h20M6 8.4h20" stroke="url(#pog)" stroke-width="1" fill="none"/><path d="M39 0l4.5 5-4.5 5-4.5-5z"/></svg></div><b style="--len:${Math.max(3,ps.length)}">${ps}</b>${potStack(potChips(pv))}</div></div><div class="seats">`+
+  `<div class="pothd"><svg class="orn" viewBox="0 0 44 10" aria-hidden="true" focusable="false"><path d="M0 5h33" stroke="url(#pom)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 1.6h20M6 8.4h20" stroke="url(#pog)" stroke-width="1" fill="none"/><path d="M39 0l4.5 5-4.5 5-4.5-5z"/><defs><linearGradient id="pog"><stop offset="0" stop-color="#e8b84a" stop-opacity="0"/><stop offset="1" stop-color="#e8b84a"/></linearGradient><linearGradient id="pom" gradientUnits="userSpaceOnUse" x1="0" x2="33"><stop offset="0" stop-color="#e8b84a" stop-opacity="0"/><stop offset="1" stop-color="#e8b84a"/></linearGradient></defs></svg><span>${t("pot")}</span><svg class="orn r" viewBox="0 0 44 10" aria-hidden="true" focusable="false"><path d="M0 5h33" stroke="url(#pom)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 1.6h20M6 8.4h20" stroke="url(#pog)" stroke-width="1" fill="none"/><path d="M39 0l4.5 5-4.5 5-4.5-5z"/></svg></div><b style="--len:${Math.max(3,ps.length)}">${ps}</b>${potStack(potChips(pv))}</div></div><div class="seats">`+
   list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"bu")}<div class="plate"><span class="nm">${esc(pName(i))}</span><span class="sv">${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</span></div></div>`).join("")+`</div>`; /* Brustbild steht direkt auf dem Namensschild */
  potFx();flyChips();
 }
