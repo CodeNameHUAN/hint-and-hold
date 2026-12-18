@@ -176,6 +176,12 @@ for (const lv of [1, 2, 3]) for (const [nm, s] of [["(a) vor dem ersten Tipp", p
   if (!s.length) { out.push(`${LV[lv].padEnd(9)} ${nm.padEnd(28)}  nicht messbar (alte app.js ohne k)`); continue; }
   const [a, m, h] = pRow(s); out.push(`${LV[lv].padEnd(9)} ${nm.padEnd(28)}  ${a}  ${m}  ${h.padStart(11)}  ${String(s.length).padStart(11)}`);
 }
+/* Enger Bereich: welcher Anteil des Spielraums genutzt wird (Abweichung / größte mögliche Abweichung), 1 = genau auf dem Rand */
+out.push(`Enger Bereich (unter ±10 %): genutzter Anteil des Spielraums (Abweichung geteilt durch die größte erlaubte), Median / Anteil genau auf dem Rand.`);
+for (const lv of [1, 2, 3]) {
+  const sh = pcs[lv].filter(x => x.room < 10 && x.room > 0).map(x => x.p / x.room);
+  out.push(`${LV[lv].padEnd(9)} ${(sh.length ? med(sh) : 0).toFixed(2).padStart(5)}  ${pct(sh.filter(x => x > .999).length, sh.length)}  (${sh.length})`);
+}
 out.push(`\nFold-Rate = Folds je Entscheidung mit Einsatz zum Mitgehen. Raise = Erhöhungen je Entscheidung (inkl. Check).`);
 out.push(`gut/schlecht = bessere/schlechtere Hälfte der Schätzungen der Stufe nach Fehler. Bluff = Raise-Anteil bei schwacher Hand (Fehler > 0,25).`);
 out.push(`Stufe     Phase  Entsch.(Einsatz)  Fold   Fold gut  Fold schlecht  Raise   Bluff`);

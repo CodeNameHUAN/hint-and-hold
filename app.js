@@ -633,7 +633,7 @@ const bSc=(R,x)=>R.lg?Math.log(Math.max(x,1e-9)):x;
    Volltreffer (unter 1,5 %), MIN = Mindestabstand ohne gewollten Volltreffer (sofern der Bereich ihn zulässt),
    FR = Anteil des Spielraums [von, bis], wenn die Tipps den Bereich enger machen als die gezogene Abweichung (Anfänger nah am Rand, Profi nah an der Antwort).
    Werte per tools/bot-sim.mjs eingestellt, Messung in Prozent der Antwort (Jahre: des Abstands bis heute). */
-const DEV=[0,.3,.15,.04],SIG=[0,.45,.45,.6],HIT=[0,0,.03,.12],MIN=[0,.06,.03,0],FR=[0,[.8,1],[.4,.95],[.1,.6]];
+const DEV=[0,.3,.15,.04],SIG=[0,.45,.45,.6],HIT=[0,0,.03,.12],MIN=[0,.06,.03,0],FR=[0,[.7,.98],[.3,.7],[.03,.35]];
 /* Tipp-Bedingungen als 3. Element von hb: {m,r} = Rest r bei Teilung durch m (gerade, teilbar, endet auf, runde Zahl), {q} = Quersumme */
 const bFits=(v,c)=>{if(c.m){const k=(v-(c.r||0))/c.m;if(Math.abs(k-Math.round(k))>1e-6)return false}
  return c.q==null||Number.isInteger(v)&&[...String(Math.abs(v))].reduce((s,d)=>s+ +d,0)===c.q};
@@ -669,7 +669,7 @@ function botGuess(lv,q,k){ /* schätzt zu Beginn der Hand, passt aber zu allen d
   /* Anfänger und Mittel: jeder neue Versuch weiter weg (× 1,25), sonst rasten sie bei Tipps wie „durch 1000 teilbar“ immer wieder auf der Antwort ein */
   let s=Math.random()<.5?1:-1,m=hit?Math.random()*.015:Math.max(MIN[lv],dm*Math.exp(SIG[lv]*gauss()))*(lv<3?Math.pow(1.25,n):1);
   if(m>mx(s))s=-s;
-  if(m>mx(s)){s=Math.random()*(mx(1)+mx(-1))<mx(1)?1:-1;m=hit?mx(s):Math.max(Math.min(MIN[lv],mx(s)),mx(s)*(fr[0]+Math.random()*(fr[1]-fr[0])))}
+  if(m>mx(s)){s=Math.random()*(mx(1)+mx(-1))<mx(1)?1:-1;const w=mx(s);m=hit?w:w*(fr[0]+Math.random()*(fr[1]-fr[0]));if(!hit&&w>MIN[lv])m=Math.max(m,MIN[lv])} /* MIN nur, wenn der Spielraum ihn zulässt; sonst Anteil FR, nie genau der Rand */
   r=bRound(at(m,s),q,R,a);if(hit||(r<a.lo||r>a.hi)&&(n>19||!bTaken.v.includes(r)))break;
  }
  bTaken.v.push(r);return r; /* Bewusst einfach: lässt der Bereich nur die Antwort zu, ist das eben ein Volltreffer */
