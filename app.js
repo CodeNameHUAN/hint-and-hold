@@ -35,7 +35,7 @@ const T={
   copied:"Copied",hostMe:"The host is gone. Your phone runs the game now.",hostNew:n=>`The host is gone. ${n} runs the game now.`,hostOther:"Another phone ran the game while you were away. You keep playing at your seat.",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
   rxTitle:"Emotes",rxBtn:"Send an emote",rxOnBtn:"Emotes are off. Tap to turn on",rxs:["Laugh","Angry","Cry","Thumbs up","Cheer","Shock"],rxOff:"All emotes off",rxOnT:"Emotes on",rxOffT:"Emotes off",
   rxPmT:"Mute a player",rxPm:n=>`Mute emotes from ${n}`,rxPmOn:n=>`Unmute emotes from ${n}`,rxPmMuted:n=>`Emotes from ${n} muted`,rxPmBack:n=>`Emotes from ${n} back on`,rxPmWin:n=>`Emotes from ${n}`,
-  avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"],
+  avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Bow tie","Sunglasses","Cowboy","Top hat and monocle","Croupier","Queen","Curls and hoop earring","Bun and pearls","Bob with feather","Beard and tie"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"],
   dlyBtn:"Challenge of the day",dlyDone:"done today",dlyInfo:"Five questions, the same for everyone, from easy to hard. One guess each, no hints – the closer, the more points.",
   dlySend:"Send guess",dlyLoad:"Loading the challenge …",dlyNoFb:"This version of the app is not connected to a server, so there is no challenge of the day here.",
   fbeOff:"No internet connection – please try again in a moment.",fbeDenied:"The server isn’t allowing this right now. That’s not your fault – please try again later.",fbeOther:"That didn’t work. Please try again in a moment.",dlyErr:"That didn’t work. Please try again in a moment.",dlyBad:"Please type a number.",
@@ -81,7 +81,7 @@ const T={
   copied:"Kopiert",hostMe:"Der Gastgeber ist weg. Dein Handy rechnet jetzt das Spiel.",hostNew:n=>`Der Gastgeber ist weg. ${n} rechnet jetzt das Spiel.`,hostOther:"Ein anderes Handy hat übernommen, während du weg warst. Du spielst auf deinem Platz weiter.",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
   rxTitle:"Emotes",rxBtn:"Emote senden",rxOnBtn:"Emotes sind aus. Zum Einschalten tippen",rxs:["Lachen","Wut","Weinen","Daumen hoch","Jubel","Schock"],rxOff:"Alle Emotes aus",rxOnT:"Emotes an",rxOffT:"Emotes aus",
   rxPmT:"Mitspieler stummschalten",rxPm:n=>`Emotes von ${n} stummschalten`,rxPmOn:n=>`Emotes von ${n} wieder an`,rxPmMuted:n=>`Emotes von ${n} stumm`,rxPmBack:n=>`Emotes von ${n} wieder an`,rxPmWin:n=>`Emotes von ${n}`,
-  avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"],
+  avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Fliege","Sonnenbrille","Cowboy","Zylinder und Monokel","Croupier","Königin","Locken und Creole","Dutt und Perlen","Bob mit Feder","Bart und Krawatte"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"],
   dlyBtn:"Challenge des Tages",dlyDone:"heute erledigt",dlyInfo:"Fünf Fragen, für alle gleich, von leicht bis schwer. Je eine Schätzung ohne Tipps – je näher, desto mehr Punkte.",
   dlySend:"Schätzung abschicken",dlyLoad:"Challenge wird geladen …",dlyNoFb:"Diese Fassung der App ist mit keinem Server verbunden, deshalb gibt es hier keine Challenge des Tages.",
   fbeOff:"Keine Internetverbindung – versuch es gleich nochmal.",fbeDenied:"Der Server lässt das gerade nicht zu. Das liegt nicht an dir – bitte später nochmal.",fbeOther:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyErr:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyBad:"Bitte eine Zahl eingeben.",
@@ -245,7 +245,7 @@ function fxEl(cls,x,y,txt){const d=document.createElement("div");d.className=cls
 function fxRun(d,frames,o){if(!d.animate){d.remove();return}const a=d.animate(frames,{fill:"both",...o});a.onfinish=a.oncancel=()=>d.remove();setTimeout(()=>d.remove(),(o.duration||700)+(o.delay||0)+300)}
 function flyChips(){ /* Chips fliegen vom Spieler in den Pot */
  const f=fx;fx=null;if(!f||RM()||document.hidden)return;
- const to=mid(document.querySelector("#table .potline b"));if(!to)return;
+ const to=mid(document.querySelector("#table .potstk"))||mid(document.querySelector("#table .potline b"));if(!to)return; /* Ziel: Mitte des Chip-Haufens */
  document.querySelectorAll(".fxchip").forEach((o,k,all)=>{if(all.length>10)o.remove()});
  f.from.forEach(i=>{const a=mid(document.querySelector(`#table .seat[data-i="${i}"]`));if(!a)return;
   for(let k=0;k<f.n;k++){const d=fxEl("fxchip",0,0),lift=-18-k*5;
@@ -253,16 +253,23 @@ function flyChips(){ /* Chips fliegen vom Spieler in den Pot */
     {transform:`translate(${(a.x+to.x)/2}px,${(a.y+to.y)/2+lift}px) scale(.95)`,opacity:1,offset:.55},
     {transform:`translate(${to.x}px,${to.y}px) scale(.6)`,opacity:0}],{duration:560,delay:k*70,easing:"cubic-bezier(.3,.6,.3,1)"})}});
 }
-/* Chip-Stapel neben dem Pot: eine Chip je 10 % der „Durchschnitts-Startchips“ (alle Chips am Tisch geteilt durch die Spielerzahl, am Handy des Gastes gleich wie beim Gastgeber), mindestens 1, höchstens 4 Stapel mit je 8 Chips (= 32). Stufen hier änderbar. */
-const POT_STEP=10,POT_PER=8,POT_STACKS=4;
+/* Chip-Haufen unter der Pot-Zahl: wächst logarithmisch zum Pot in die Breite, nie in die Höhe. Feste Wachstumsfolge POT_SHAPES: je Schritt ein neuer niedriger Stapel (2 Chips) oder ein Chip mehr auf dem niedrigsten Stapel; Stapel 2–4 Chips, 2 bis 9 Stapel, 4 bis 36 Chips; gezeichnet immer mittig und symmetrisch. Bezug: Anteil des Pots an allen Chips am Tisch (am Handy des Gastes gleich wie beim Gastgeber). Stufen hier änderbar. */
+const POT_MAXS=9,POT_PITCH=24,POT_MIN=4,POT_CAP=36,POT_K=12; /* Chips = 4 + 32·log2(1+K·Anteil)/log2(1+K), Anteil = Pot / alle Chips am Tisch (0…1) */
+const POT_SHAPES=(()=>{const L=[[2,2]];let s=[2,2],add=false;for(;;){let q=null;if(add&&s.length<POT_MAXS)q=s.concat(2);else{let m=4,ix=-1;s.forEach((z,i)=>{if(z<m){m=z;ix=i}});if(ix>=0){q=s.slice();q[ix]++}else if(s.length<POT_MAXS)q=s.concat(2)}if(!q)break;L.push(q);s=q;add=!add}return L})(); /* Größen je Rang (0 = Mitte, 1 = rechts daneben, 2 = links, …) */
+const potSum=sz=>sz.reduce((a,b)=>a+b,0);
+const potHas=(sz,id)=>(sz[id>>2]||0)>(id&3); /* Chip-Nummer = Rang*4 + Lage im Stapel, bleibt beim Wachsen gleich */
 const avgChips=v=>Math.max(1,(G.stack.reduce((a,b)=>a+(b||0),0)+(v||0))/Math.max(1,players.length)); /* „Durchschnitts-Startchips“ (v = Pot, der noch nicht in den Stapeln steckt) */
-function potChips(v){ /* Pot → Anzahl Chips im Stapel (0 = leer) */
- if(!(v>0)||!G)return 0;const base=avgChips(v);
- return Math.min(POT_PER*POT_STACKS,Math.max(1,Math.ceil(v/base*POT_STEP)))}
-function potStack(n){ /* nur Zeichnung, für Screenreader versteckt (der Betrag steht einmal im Pot) */
- if(!n)return `<div class="potstk" aria-hidden="true"><div class="pst c0" style="--x:24;--y:0;--z:2"><i class="pc emp" style="--k:0"></i></div></div>`;
- let h="";for(let s=0;s<Math.ceil(n/POT_PER);s++){h+=`<div class="pst c${s}" style="--x:${s*16};--y:${s%2?8:0};--z:${s%2?1:2}">`;
-  for(let k=0;k<Math.min(POT_PER,n-s*POT_PER);k++)h+=`<i class="pc" data-n="${s*POT_PER+k}" style="--k:${k}"></i>`;h+=`</div>`}
+function potShape(fr){ /* Anteil des Pots an allen Chips am Tisch → Stapelgrößen (leer = Pot 0) */
+ if(!(fr>0))return[];const t=Math.min(POT_CAP,Math.round(POT_MIN+(POT_CAP-POT_MIN)*Math.log2(1+POT_K*Math.min(1,fr))/Math.log2(1+POT_K)));let sh=POT_SHAPES[0];
+ for(const q of POT_SHAPES){if(potSum(q)<=t)sh=q;else break}return sh}
+const potChips=v=>v>0&&G?potShape(v/Math.max(1,G.stack.reduce((a,b)=>a+(b||0),0)+v)):[];
+const potRnd=(id,k)=>{let x=Math.imul(id*977+k*131+7,2654435761)>>>0;x=Math.imul(x^(x>>>15),2246822519)>>>0;x^=x>>>13;return(x>>>0)/4294967296}; /* feste Streuung je Chip, kein Zufall beim Neuzeichnen */
+function potStack(sz){ /* nur Zeichnung, für Screenreader versteckt (der Betrag steht einmal im Pot) */
+ const S=sz.length;if(!S)return `<div class="potstk" aria-hidden="true"><div class="pst" style="--x:0;--y:0;--r:0;--z:1"><i class="pc emp" style="--k:0"></i></div></div>`;
+ const b0=S%2?(S-1)/2:S/2-1,at=r=>r?(r%2?b0+(r+1)/2:b0-r/2):b0; /* Rang → Platz von links: Mitte, dann rechts, links, … */
+ let h="";for(let r=0;r<S;r++){const id0=r*4,x=(at(r)-(S-1)/2)*POT_PITCH,y=Math.round(potRnd(id0,1)*4),rot=((potRnd(id0,2)-.5)*8).toFixed(1);
+  h+=`<div class="pst" style="--x:${x};--y:${y};--r:${rot};--z:${9-y}">`;
+  for(let k=0;k<sz[r];k++){const id=id0+k;h+=`<i class="pc c${Math.floor(potRnd(id,3)*4)}" data-n="${id}" style="--k:${k};--tx:${((potRnd(id,4)-.5)*4).toFixed(1)};--rt:${((potRnd(id,5)-.5)*14).toFixed(1)}"></i>`}h+=`</div>`}
  return `<div class="potstk" aria-hidden="true">${h}</div>`}
 const CHIP_MS=450; /* Dauer chipDrop (index.html) */
 function stackFx(st,T){ /* Chips mit gemerkter Startzeit fallen ein (Start in der Zukunft) oder fallen dort weiter, wo sie waren (Start vorbei, negative Verzögerung); gelandete bleiben ruhig */
@@ -272,9 +279,9 @@ function potFx(){ /* Pot-Zahl poppt auf und leuchtet, Chips fallen ein, nur wenn
  const b=document.querySelector("#table .potline b"),v=H.stage==="done"?0:pot(),id=H.id!=null?H.id:qi,p=potSeen,T=performance.now(),n=potChips(v);
  potSeen={id,v,n,st:{},t0:p?p.t0:0,end:p?p.end:0};
  if(!b||!p||p.id!==id||RM())return;
- for(const k in p.st)if(+k<n&&T<p.st[k]+CHIP_MS)potSeen.st[k]=p.st[k]; /* noch fallende Chips behalten ihre Startzeit, nie neu starten */
+ for(const k in p.st)if(potHas(n,+k)&&T<p.st[k]+CHIP_MS)potSeen.st[k]=p.st[k]; /* noch fallende Chips behalten ihre Startzeit, nie neu starten */
  if(v>p.v){const d=fx?500:0;potSeen.t0=T+d;potSeen.end=T+d+600;b.classList.add("grow");b.style.animationDelay=d+"ms"; /* mit Chip-Flug: erst beim Ankommen */
-  for(let k=p.n;k<n;k++)potSeen.st[k]=T+d+Math.min(k-p.n,8)*60} /* nur wirklich neue Chips (ab der alten Anzahl), gestaffelt */
+  let j=0;for(let k=0;k<POT_MAXS*4;k++)if(potHas(n,k)&&!potHas(p.n,k))potSeen.st[k]=T+d+Math.min(j++,8)*60} /* nur wirklich neue Chips (nicht im alten Haufen), gestaffelt */
  else if(v===p.v&&T<p.end){b.classList.add("grow");b.style.animationDelay=(p.t0-T)+"ms"} /* Neuzeichnen mitten in der Animation: dort weitermachen */
  stackFx(potSeen.st,T);
 }
@@ -343,26 +350,62 @@ const isBot=i=>!!(players[i]&&players[i].b);
 const isRemote=i=>!!(players[i]&&players[i].r); /* r: Spieler auf eigenem Handy (Raum-Modus) */
 const storeP=()=>store("hhc-players",players.filter(p=>!p.r));
 /* ---------- Avatare und Farben ----------
-   Eigene kleine SVG-Figuren (0-9 Menschen, 10-12 Bots je Stufe) in der Spielerfarbe. p.a = Avatar, p.f = Farbe (Index in COLORS);
-   fehlt eine Angabe (alte gespeicherte Spieler, Bots), vergibt look() automatisch den nächsten freien Wert. */
+   Stil „Silhouette mit Akzent“ (#32): Schattenriss-Brustbild in einem hellen Art-déco-Bogen, Rand in der Spielerfarbe, je Figur genau ein Gold-Akzent.
+   0-9 Menschen (Kopf im Profil nach rechts, kräftiger Hals, natürliche Schultern), 10-12 Bots je Stufe (Automaten von vorn, kantige Schultern).
+   p.a = Avatar, p.f = Farbe (Index in COLORS); fehlt eine Angabe (alte gespeicherte Spieler, Bots) oder liegt sie außerhalb, vergibt look() den nächsten freien Wert.
+   Baukasten-fähig: jede Figur besteht aus benannten Ebenen (AV_LAYERS, in Zeichenreihenfolge): back = Haar hinter dem Kopf, body = Schultern/Kleidung,
+   head = Kopf, hair = Frisur/Bart, top = Kopfbedeckung/Accessoire am Kopf (Brille, Monokel, Creole); Hals-Accessoires (Fliege, Krawatte, Perlen)
+   gehören bewusst zur Kleidung in body und wechseln mit ihr. Jede Spielerfigur braucht einen eigenen dunklen Umriss, nicht nur einen anderen Akzent. Teile sind [Rolle, Form]; die Rolle sagt nur, WAS ein Teil ist (s = Fläche,
+   g = Gold-Fläche, gl = Gold-Linie, hl = feine Linie), WIE es aussieht, entscheidet allein der Stil. Stilwechsel (z. B. Pixelart): neuen Eintrag
+   in AV_STYLE mit paint/wrap anlegen und AV_LOOK umstellen; Figuren, Auswahl und Firebase-Feld a bleiben gleich. */
 const AVN=10,okN=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
-const AV_BASE='<path class="f" d="M10 33c0-6 4.5-8.5 10-8.5s10 2.5 10 8.5z"/><circle class="f" cx="20" cy="16.5" r="7.5"/>',
- AV_EYES='<circle class="e" cx="17" cy="16" r="1.2"/><circle class="e" cx="23" cy="16" r="1.2"/>';
-const AVS=[
- AV_BASE+AV_EYES+'<path class="e" d="M16.5 20.2h7v1.3h-7z"/>', /* 0 Pokerface */
- AV_BASE+'<path class="k" d="M12.5 13.5h15v3.4c0 1.7-1.2 2.4-2.6 2.4h-2.3c-1.2 0-2-.8-2.2-2.2h-1.8c-.2 1.4-1 2.2-2.2 2.2h-2.3c-1.4 0-2.6-.7-2.6-2.4z"/><path class="es" d="M17 21.6q3 2 6 0"/>', /* 1 Sonnenbrille */
- AV_BASE+AV_EYES+'<path class="g" d="M13.5 12.5c0-4.5 2-7 6.5-7s6.5 2.5 6.5 7z"/><path class="g" d="M8.5 13c4 2.4 19 2.4 23 0-.8 2.6-5 3.8-11.500 3.800S9.300 15.600 8.500 13z"/><path class="es" d="M17 21.4q3 2 6 0"/>', /* 2 Cowboy */
- AV_BASE+AV_EYES+'<rect class="k" x="14" y="3.500" width="12" height="9" rx="1"/><rect class="k" x="11" y="11.500" width="18" height="2.600" rx="1.300"/><path class="e" d="M15.500 20.500c1.500-1.300 3-1.300 4.500 0 1.500-1.300 3-1.300 4.500 0-1.500 2-3 2-4.500.8-1.500 1.200-3 1.200-4.500-.8z"/>', /* 3 Zylinder */
- AV_BASE+AV_EYES+'<path class="g" d="M12.300 14c.6-4.500 3.600-6.500 7.700-6.500s7.100 2 7.700 6.500z"/><path class="g" d="M19 13.300h11.500c0 1.800-2 2.800-5.200 2.800H19z"/><path class="es" d="M17 21.4q3 2 6 0"/>', /* 4 Schirmmütze */
- AV_BASE+AV_EYES+'<path class="g" d="M12.500 11.800l1.200-6.300 3.800 3.600 2.500-4.600 2.500 4.600 3.800-3.600 1.200 6.300z"/><path class="es" d="M17 21.400q3 2 6 0"/>', /* 5 Krone */
- '<path class="f" d="M10 33c0-6 4.500-8.500 10-8.500s10 2.500 10 8.500z"/><path class="f" d="M12 13.500L12.800 4.500 19 9h2l6.200-4.500.8 9z"/><circle class="f" cx="20" cy="17" r="7.500"/><circle class="e" cx="17" cy="16" r="1.200"/><circle class="e" cx="23" cy="16" r="1.200"/><path class="e" d="M18 19.800h4l-2 2.400z"/>', /* 6 Fuchs */
- '<rect class="f" x="11" y="5.500" width="18" height="27" rx="2.500"/><path class="e" d="M20 10.500c-4.500 3.800-6.500 6.200-6.500 8.500a3 3 0 0 0 5.200 2c-.2 2.200-.8 3.200-1.800 4.500h6.200c-1-1.300-1.600-2.300-1.800-4.500a3 3 0 0 0 5.200-2c0-2.300-2-4.700-6.500-8.500z"/>', /* 7 Pik-Ass */
- '<g class="f"><rect x="10" y="24.500" width="20" height="6.500" rx="3.200"/><rect x="10" y="17.500" width="20" height="6.500" rx="3.200"/><rect x="10" y="10.500" width="20" height="6.500" rx="3.200"/></g><path class="es" d="M14 27.800h2.500M18.800 27.800h2.500M23.500 27.800H26M14 20.800h2.500M18.800 20.800h2.500M23.500 20.800H26M14 13.800h2.500M18.800 13.800h2.500M23.500 13.800H26"/>', /* 8 Chipstapel */
- '<rect class="f" x="9.500" y="9.500" width="21" height="21" rx="5"/><circle class="e" cx="14.500" cy="14.500" r="1.800"/><circle class="e" cx="25.500" cy="14.500" r="1.800"/><circle class="e" cx="20" cy="20" r="1.800"/><circle class="e" cx="14.500" cy="25.500" r="1.800"/><circle class="e" cx="25.500" cy="25.500" r="1.800"/>', /* 9 Würfel */
- '<path class="es" d="M20 12.500V7.500"/><circle class="e" cx="20" cy="6.500" r="2"/><circle class="f" cx="20" cy="21" r="10"/><circle class="e" cx="16.300" cy="20" r="2.100"/><circle class="e" cx="23.700" cy="20" r="2.100"/><path class="es" d="M16.500 25.500q3.500 2 7 0"/>', /* 10 Bot Anfänger: rund, eine Antenne */
- '<path class="es" d="M15.500 12.500L13.500 7.500M24.500 12.500L26.500 7.500"/><circle class="e" cx="13.300" cy="7" r="1.800"/><circle class="e" cx="26.700" cy="7" r="1.800"/><rect class="f" x="10.500" y="12" width="19" height="17" rx="4.500"/><rect class="e" x="14.500" y="17.500" width="4" height="4" rx=".8"/><rect class="e" x="21.500" y="17.500" width="4" height="4" rx=".8"/><path class="es" d="M15.500 25.500h9"/>', /* 11 Bot Mittel: eckig, zwei Antennen */
- '<path class="g" d="M13.500 12.500l1.500-5 5 3.500 5-3.500 1.500 5z"/><rect class="f" x="10.500" y="12" width="19" height="17" rx="4.500"/><rect class="k" x="12.500" y="16.500" width="15" height="6.500" rx="3.200"/><circle class="g" cx="17" cy="19.700" r="1.700"/><circle class="g" cx="23" cy="19.700" r="1.700"/><path class="es" d="M16 26.200h8"/>' /* 12 Bot Profi: Visier und Krone */
+const AV_LAYERS=["back","body","head","hair","top"];
+const AV_HEAD="M42 59C36 55 33.5 47 34.5 39C35.5 29 42.5 22.5 51.5 22.5C59 22.5 63.5 27.5 64.5 34L64.5 38.5L70 45.5L65.6 47.6L66.3 50L64.9 51.4L65.9 53.6C65.6 57.5 63 60 59 60.5C57.5 60.8 56.8 62 57 64L44 64Z", /* Profil: Stirn, Nase, Lippen, Kinn */
+ AV_SAKKO=[["s","M42 56L43 67C41 72 34 74.5 24 77.5C14.5 80.5 9.5 88 9 100H91C90.5 88 85.5 80.5 76 77.5C66 74.5 59 72 57.5 67L57 58Z"],["hl","M43.5 69.5L50 87L56.5 69.5"]],
+ AV_KLEID=[["s","M42.5 56L43 67C41.5 72 35.5 75 27 78C18 81 13.5 88 13 100H87C86.5 88 82 81 73 78C64.5 75 58.5 72 57 67L56.5 58Z"],["hl","M35 81Q50 91 65 81"]],
+ AV_BOT=[["s","M43 58H57V66H62C74 67.5 84 72 87 80L90 100H10L13 80C16 72 26 67.5 38 66H43Z"],["hl","M43 61H57M43 64H57"]];
+const avHum=(body,o)=>Object.assign({back:[],body,head:[["s",AV_HEAD]],hair:[],top:[]},o);
+const avBot=(head,top,body)=>({back:[],body:body||AV_BOT,head,hair:[],top});
+const AV_FIG=[
+ avHum([...AV_SAKKO,["g","M41 66.5L50 70.5L59 66.5V76L50 72L41 76Z"],["g",[50,71.2,2.6]]],{hair:[["s","M35 46C32 36 32.5 25 39 17.5C44 11.5 52 8 60 8.5C66.5 9 71 12 72 16.5C69.5 15.5 67 16 65.5 18C66 22 65.3 25.5 64.2 28.5C59 26.5 53 27 48 29.5C44 32 42 36 41.5 41C39.5 44 37.5 45.5 35 46Z"]]}), /* 0 Fliege, hohe Tolle */
+ avHum(AV_SAKKO,{hair:[["s","M34.5 43C31.5 30 37 18.5 50 16C58 14.5 66.5 16 70 21.5C66 23 62 24.5 59.5 27C54 28.5 47.5 31.5 43.5 36.5C41 40 38 43 34.5 43Z"]],
+  top:[["gl","M57 37.6L45 37"],["g","M56.5 35.5H66.5L65.6 40.5C65.2 42 64.2 42.8 62.6 42.8H59C57.6 42.8 56.6 41.8 56.5 40.4Z"]]}), /* 1 Sonnenbrille */
+ avHum(AV_SAKKO,{top:[["s","M38 30.5C37 21 41.5 14.5 50 14.5C58 14.5 62.5 20 62 30.5Z"],["s","M19 28.5C25 33.5 36 35 50 34.5S75 33 82 27C81 33 72 38.8 50 39S22 36 19 28.5Z"],
+  ["g","M37.6 24.5H62.4L62.1 30.5H37.9Z"]]}), /* 2 Cowboy */
+ avHum(AV_SAKKO,{hair:[["s","M63.5 48.2C66.5 46.8 70 47.4 72.5 50.2C69.5 49.6 67.4 50 65.2 50.6Z"]],
+  top:[["s","M39 30V8.5C39 6.5 61 6.5 61 8.5V30Z"],["s","M29.5 31C36 28 64 28 70.5 31C69.5 34 64.5 34.5 60.5 33.5C53.5 32.4 46.5 32.4 39.5 33.5C35.5 34.5 30.5 34 29.5 31Z"],
+  ["gl","M57.2 43.6Q52 55 55.5 67"],["gl",[60,40,4.4]]]}), /* 3 Zylinder mit Monokel */
+ avHum(AV_SAKKO,{top:[["s","M34.6 33.5C43 29.5 56 28.5 64.5 29.8L64.8 34C56 33 44 34 35 37.5Z"],["s","M58 29C67.5 28 78 30 88 35.5C80 40.5 69 41.5 59 38Z"],["gl","M60 39C69 42 79 41.2 87.5 36"]]}), /* 4 Croupier: weit vorstehender dunkler Schirm, Goldkante */
+ avHum(AV_KLEID,{back:[["s","M36 40C33 50 34 60 38.5 66.5L47 64C43.5 58 42.5 50 43.5 42Z"]],top:[["g","M37 30L36 13.5L43.5 20.5L50.5 9.5L57.5 20.5L65 13.5L64 30Z"]]}), /* 5 Königin */
+ avHum(AV_KLEID,{back:[[50,27,13],[39,29,11.5],[61,26,10.5],[32.5,39,10],[34.5,51,9],[43,18.5,9],[56,17.5,8.5],[65.5,33,6.5]].map(c=>["s",c]),
+  top:[["gl",[44,56,4.3]]]}), /* 6 Locken mit Creole */
+ avHum([...AV_KLEID,...[[41,68],[44,70.4],[47,72],[50,72.5],[53,72],[56,70.4],[59,68]].map(q=>["g",[q[0],q[1],2.1]])],
+  {back:[["s",[33.5,30,8.2]]],hair:[["s","M34.5 42C33.5 30 41 22 51.5 22C58.5 22 63 26 64.5 31C60 28.5 54 28.5 49 30.5C44 32.5 40.5 36.5 39.5 42Z"]]}), /* 7 Dutt mit Perlenkette */
+ avHum(AV_KLEID,{hair:[["s","M33.5 47C30 31 38 20 50.5 20C59.5 20 65 25 66 32.5C60.5 30.5 55 30.5 51 32.5C51 41 53 49 57 56.5C52.5 59.5 46 60.5 41.5 59.5C37.5 58 35 54 33.5 47Z"]],
+  top:[["g","M41 31C35 23 34.5 12 39.5 4.5C42 12.5 43.5 22 42.8 31Z"]]}), /* 8 Bob mit Feder */
+ avHum([...AV_SAKKO,["g","M47.6 71H52.4L54.8 79L52.6 94L50 97L47.4 94L45.2 79Z"]],
+  {hair:[["s","M36.5 33C31 38 30 48 34 55.5L40.5 52C38 46.5 38 40 40.5 35Z"],
+  ["s","M47 47C52 51 59 52.5 66 51.5C70.5 52 74 55 74.5 59.5C76 62 75.5 65.5 73.5 67C74 70.5 72 73.5 69 74.5C68 78 64.5 80 61 79.5C58.5 82 54 81.5 52 79C48.5 79 46 76 46 73C43.5 70 43 65.5 44.5 62C43.5 57 45 51 47 47Z"],
+  ["s","M63 52.5C66 50.5 70 50 73 51.5C74.5 50 76 49 77.5 49.5C76.5 52 74 53.5 71 53.5C68 53.5 65.5 53.5 63 52.5Z"],["hl","M47.5 48.5C53 52 60 53.5 66 52.5"]]}), /* 9 Glatze mit Haarkranz, buschiger Vollbart mit Zwirbelbart, Krawatte */
+ avBot([["s",[50,40,17]],["s",[33,41,3.2]],["s",[67,41,3.2]],["hl",[44,38.5,2.6]],["hl",[56,38.5,2.6]],["hl","M44 47Q50 51 56 47"]],
+  [["s","M48.6 24H51.4V13H48.6Z"],["g",[50,11.5,4.8]]]), /* 10 Bot Anfänger: rund, Antenne mit Goldkugel */
+ avBot([["s","M35 23H65C67 23 68 24 68 26V54C68 56 67 57 65 57H35C33 57 32 56 32 54V26C32 24 33 23 35 23Z"],["s","M26.5 33H32V47H26.5Z"],["s","M68 33H73.5V47H68Z"],["hl","M41 49.5H59M41 53H59"]],
+  [["s","M38 23L32.5 12.5L35 11.5L41 23Z"],["s","M62 23L67.5 12.5L65 11.5L59 23Z"],["g","M38 33.5H47V42H38Z"],["g","M53 33.5H62V42H53Z"]]), /* 11 Bot Mittel: eckig, Ohren, Goldaugen */
+ avBot([["s","M33 58V37C33 24 40.5 17 50 17S67 24 67 37V58Z"],["hl","M40 51H60"]],
+  [["s","M46.5 18.5L50 4.5L53.5 18.5Z"],["g","M35.5 33.5H64.5V43C64.5 45 63.5 46 61.5 46H38.5C36.5 46 35.5 45 35.5 43Z"]],
+  [["s","M43 58H57V65L70 66C80 67 88 71 90 78L92 100H8L10 78C12 71 20 67 30 66L43 65Z"],["hl","M43 61H57M15 79Q22 71 32 69.5M85 79Q78 71 68 69.5"]]) /* 12 Bot Profi: Kuppel mit Kamm, Goldvisier, Schulterplatten */
 ];
+/* Stile: paint(Rolle) → Attribute (Liste = Teil mehrfach zeichnen, z. B. dunkle Kante unter Gold-Linien), wrap(Inhalt, Spielerfarbe) → Grund und Rahmen */
+const AV_ARCH="M6 98V47A44 44 0 0 1 94 47V98Z",AV_RL=' stroke-linecap="round" stroke-linejoin="round"';
+const AV_STYLE={
+ sil:{ /* Schattenriss dunkel, Gold mit dunkler Kante (bleibt auch auf dem hellen Grund sichtbar), heller Bogen für den grünen Filz */
+  paint:r=>r==="s"?'fill="#17201b"':r==="g"?'fill="#e6ae3e" stroke="#5e400c" stroke-width="1.3" stroke-linejoin="round"':
+   r==="gl"?[`fill="none" stroke="#5e400c" stroke-width="4.4"${AV_RL}`,`fill="none" stroke="#e6ae3e" stroke-width="2.4"${AV_RL}`]:`fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"${AV_RL}`,
+  wrap:(f,c)=>`<path d="${AV_ARCH}" fill="#f2e6cb"/><ellipse cx="50" cy="42" rx="31" ry="30" fill="#fffaf0"/>${f}<path d="${AV_ARCH}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linejoin="round"/>`}
+};
+const AV_LOOK="sil",AV_MEMO={};
+const avShape=(d,a)=>Array.isArray(d)?(d.length===3?`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}" ${a}/>`:`<ellipse cx="${d[0]}" cy="${d[1]}" rx="${d[2]}" ry="${d[3]}" ${a}/>`):`<path d="${d}" ${a}/>`;
+const avInner=a=>AV_MEMO[a]||(AV_MEMO[a]=AV_LAYERS.map(k=>AV_FIG[a][k].map(([r,d])=>[].concat(AV_STYLE[AV_LOOK].paint(r)).map(x=>avShape(d,x)).join("")).join("")).join("")); /* je Figur einmal gebaut */
 /* look: je Platz [Avatar, Farbe]. Bots: fester Avatar je Stufe. Doppelte Farben bekommt nur der erste, die anderen rücken auf die nächste freie. */
 function look(L){
  L=L||players;const ua=new Set(),seen=new Set();
@@ -371,7 +414,7 @@ function look(L){
   ff=[...Array(COLORS.length).keys()].filter(x=>!seen.has(x));let ia=0,ic=0;
  return L.map((p,i)=>[p.b?9+(+p.b||1):okN(p.a,AVN)?p.a:fa.length?fa[ia++%fa.length]:i%AVN,fx[i]>=0?fx[i]:ff.length?ff[ic++%ff.length]:i%COLORS.length]);
 }
-const avHtml=(a,f,cls)=>`<svg class="av${cls?" "+cls:""}" viewBox="0 0 40 40" style="--c:${COLORS[f]}" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18.500"/>${AVS[a]}</svg>`;
+const avHtml=(a,f,cls)=>{const c=COLORS[f]||COLORS[0];return `<svg class="av${cls?" "+cls:""}" viewBox="0 0 100 100" style="--c:${c}" aria-hidden="true" focusable="false">${AV_STYLE[AV_LOOK].wrap(avInner(okN(a,AV_FIG.length)?a:0),c)}</svg>`}; /* ungültige Nummer → Figur 0 */
 const avOf=(i,cls,L)=>{const k=look(L)[i]||[0,0];return avHtml(k[0],k[1],cls)};
 const pColor=i=>COLORS[(look()[i]||[0,i%COLORS.length])[1]];
 const myLook=()=>{let v=load("hhc-myav",null);if(!(v&&okN(v.a,AVN)&&okN(v.f,COLORS.length))){v={a:Math.floor(Math.random()*AVN),f:Math.floor(Math.random()*COLORS.length)};store("hhc-myav",v)}return v}; /* eigener Avatar fürs Handy im Raum, beim ersten Mal zufällig, danach gemerkt */
@@ -584,8 +627,13 @@ function botRange(q,k,a){
  L=Math.max(0,L);if(!(L<=U)){L=a.lo;U=a.hi} /* Bewusst einfach: widersprüchliche Daten (fängt tools/check-ranges.mjs) = nur die Antwort */
  return{L,U,lg:L>0&&U/L>20};
 }
-const bSc=(R,x)=>R.lg?Math.log(Math.max(x,1e-9)):x,bInv=(R,y)=>R.lg?Math.exp(y):y;
-const SIG=[0,.8,.18,.07]; /* Streuung der Schätzung je Stufe als Anteil der Breite von [L,U] */
+const bSc=(R,x)=>R.lg?Math.log(Math.max(x,1e-9)):x;
+/* Abweichung der Schätzung je Stufe (#32: Mittel war oft auf 1 % genau, Anfänger kaum ungenauer als Mittel):
+   DEV = typische relative Abweichung (Median, vor Schwierigkeit), SIG = Streuung um DEV (log-normal), HIT = Chance auf einen gewollten
+   Volltreffer (unter 1,5 %), MIN = Mindestabstand ohne gewollten Volltreffer (sofern der Bereich ihn zulässt),
+   FR = Anteil des Spielraums [von, bis], wenn die Tipps den Bereich enger machen als die gezogene Abweichung (Anfänger nah am Rand, Profi nah an der Antwort).
+   Werte per tools/bot-sim.mjs eingestellt, Messung in Prozent der Antwort (Jahre: des Abstands bis heute). */
+const DEV=[0,.3,.15,.04],SIG=[0,.45,.45,.6],HIT=[0,0,.03,.12],MIN=[0,.06,.03,0],FR=[0,[.7,.98],[.3,.7],[.03,.35]];
 /* Tipp-Bedingungen als 3. Element von hb: {m,r} = Rest r bei Teilung durch m (gerade, teilbar, endet auf, runde Zahl), {q} = Quersumme */
 const bFits=(v,c)=>{if(c.m){const k=(v-(c.r||0))/c.m;if(Math.abs(k-Math.round(k))>1e-6)return false}
  return c.q==null||Number.isInteger(v)&&[...String(Math.abs(v))].reduce((s,d)=>s+ +d,0)===c.q};
@@ -595,23 +643,47 @@ function bSnap(g,q,R){ /* nächster Wert in [L,U], der alle Tipp-Bedingungen erf
  for(let d=0;d<=n;d++)for(const k of d?[k0+d,k0-d]:[k0]){const v=+(r+k*m).toFixed(6);if(v>=R.L&&v<=R.U&&C.every(c=>bFits(v,c)))return v}
  return null;
 }
-function botGuess(lv,q){ /* schätzt zu Beginn der Hand, passt aber zu allen drei Tipps: nur innerhalb [L,U] */
- const a=parseAnswer(q),R=a&&botRange(q,3,a);if(!R)return null;
- const x0=bSc(R,R.L),x1=bSc(R,R.U),xt=bSc(R,Math.min(R.U,Math.max(R.L,(a.lo+a.hi)/2))),s=SIG[lv]*(1+.15*((q.difficulty||2)-1))*(x1-x0);
- let y=xt;for(let n=0;n<30;n++){y=xt+gauss()*s;if(y>=x0&&y<=x1)break}
- const g=bInv(R,Math.min(x1,Math.max(x0,y))),sn=bSnap(g,q,R);if(sn!=null)return sn; /* sichtbare Tipps wie „ungerade“ oder „durch 60 teilbar“ beachten */
+function bRound(g,q,R,a){ /* sichtbare Tipps wie „ungerade“ oder „durch 60 teilbar“ beachten, sonst runden */
+ const sn=bSnap(g,q,R);if(sn!=null)return sn;
  const dec=v=>{const s=String(v),i=s.indexOf(".");return i<0?0:Math.min(6,s.length-i-1)};
  /* runden: Jahre und Anzahlen ganz (große Zahlen auf 3 Stellen), sonst so fein wie die Antwort; was dadurch aus [L,U] fiele, feiner */
  const steps=Number.isInteger(a.lo)&&Number.isInteger(a.hi)?[g>=1e4?10**(Math.floor(Math.log10(g))-2):1,1]:[10**-Math.max(dec(a.lo),dec(a.hi)),1e-3,1e-6];
  for(const st of steps){const r=+(Math.round(g/st)*st).toFixed(6);if(r>=R.L&&r<=R.U)return r}
  return g;
 }
+function botGuess(lv,q,k){ /* schätzt zu Beginn der Hand, passt aber zu allen drei Tipps: nur innerhalb [L,U] (k = Zahl der beachteten Tipps,
+ Standard 3; tools/bot-sim.mjs misst mit k = 0 die Streuung, die ein Bot ohne Tipps hätte).
+ Relative Abweichung m (log-normal um DEV mit Streuung SIG, Schwierigkeit +15 % je Stufe, mind. MIN), Richtung zufällig: Zahl × (1+m) bzw. ÷ (1+m),
+ damit sie mit der Zahl skaliert. Jahre: ± m × Abstand bis heute (mind. 10 Jahre); Antwort 0: ± m × halbe Breite von [L,U]. Passt nur die Gegenrichtung,
+ die nehmen; passt keine (enger Bereich nach den Tipps), einen Rand wählen (der weitere ist wahrscheinlicher) und einen Anteil FR des Wegs dorthin:
+ so bleiben die Stufen auch bei engen Bereichen unterscheidbar. Kein gewollter Volltreffer: neu ziehen, wenn die gerundete Schätzung auf der Antwort landet. */
+ const a=parseAnswer(q),R=a&&botRange(q,k==null?3:k,a);if(!R)return null;
+ if(bTaken.q!==q){bTaken.q=q;bTaken.v=[]}
+ const c=Math.min(R.U,Math.max(R.L,(a.lo+a.hi)/2)),yr=isYearQ(q,a)||/^(BC|AD)$/.test(a.unit),mul=!yr&&c>0;
+ const sc=yr?Math.max(10,/v\. Chr\.|BC/.test(a.unit)?a.lo+NOWY:NOWY-a.lo):mul?c:(R.U-R.L)/2||1;
+ const hit=Math.random()<HIT[lv],dm=DEV[lv]*(1+.15*((q.difficulty||2)-1)),fr=FR[lv];
+ const at=(m,s)=>mul?c*Math.pow(1+m,s):c+s*m*sc;
+ const mx=s=>mul?(s>0?R.U/c-1:R.L>0?c/R.L-1:Infinity):(s>0?R.U-c:c-R.L)/sc; /* größte Abweichung, die [L,U] in Richtung s zulässt */
+ let r=null;
+ for(let n=0;n<30;n++){
+  /* Anfänger und Mittel: jeder neue Versuch weiter weg (× 1,25), sonst rasten sie bei Tipps wie „durch 1000 teilbar“ immer wieder auf der Antwort ein */
+  let s=Math.random()<.5?1:-1,m=hit?Math.random()*.015:Math.max(MIN[lv],dm*Math.exp(SIG[lv]*gauss()))*(lv<3?Math.pow(1.25,n):1);
+  if(m>mx(s))s=-s;
+  if(m>mx(s)){s=Math.random()*(mx(1)+mx(-1))<mx(1)?1:-1;const w=mx(s);m=hit?w:w*(fr[0]+Math.random()*(fr[1]-fr[0]));if(!hit&&w>MIN[lv])m=Math.max(m,MIN[lv])} /* MIN nur, wenn der Spielraum ihn zulässt; sonst Anteil FR, nie genau der Rand */
+  r=bRound(at(m,s),q,R,a);if(hit||(r<a.lo||r>a.hi)&&(n>19||!bTaken.v.includes(r)))break;
+ }
+ bTaken.v.push(r);return r; /* Bewusst einfach: lässt der Bereich nur die Antwort zu, ist das eben ein Volltreffer */
+}
+/* Zahlen der Bots in derselben Hand (botGuess wird je Hand für alle Bots nacheinander mit derselben Frage aufgerufen):
+   eine schon genannte Zahl wird neu gezogen (bis 20 Versuche), sonst gaben Bots bei engem Bereich oft dieselbe Zahl ab (#32) */
+const bTaken={q:null,v:[]};
 function botErr(g,R,a){ /* bereichsbezogener Fehler: Abstand zur Antwort geteilt durch die Breite von [L,U] (0 = getroffen, 1 = ganze Breite daneben) */
  if(g==null||!R||!a)return 1;
  const y=bSc(R,g),lo=bSc(R,a.lo),hi=bSc(R,a.hi),d=y<lo?lo-y:y>hi?y-hi:0,w=bSc(R,R.U)-bSc(R,R.L);
  return w>0?d/w:d>0?1:0;
 }
-const SURE0=[0,.2,.14,.07]; /* ab welchem bereichsbezogenen Fehler sich ein Bot unsicher fühlt: Profi merkt kleine Fehler, Anfänger kaum */
+const SURE0=[0,.6,.42,.21]; /* ab welchem bereichsbezogenen Fehler sich ein Bot unsicher fühlt: Profi merkt kleine Fehler, Anfänger kaum.
+ #32: wie die Gewinn-Schwelle in botStrength (.06 → .32) angehoben, weil die Schätzungen gröber sind; sonst erhöhen Bots fast nur noch per Bluff */
 function botStrength(i){ /* Wie gut fühlt sich der Bot? Je mehr Tipps offen, desto genauer weiß er es.
  sure = Sicherheit bei der eigenen Schätzung (steuert Aussteigen), win = Gewinnchance gegen alle Gegner (steuert Erhöhen) */
  const k=i+"-"+phase;if(H.botP[k]!=null)return H.botP[k];
@@ -620,7 +692,7 @@ function botStrength(i){ /* Wie gut fühlt sich der Bot? Je mehr Tipps offen, de
  const felt=e*Math.exp(gauss()*[.9,.6,.35,.15][phase]*(lv===1?1.4:1));
  const wob=(Math.random()-.5)*.4,f=x=>{const s=1/(1+Math.pow(felt/x,1.4));return lv===1?Math.min(1,Math.max(0,s+wob)):s};
  const opp=H.inHand.filter(x=>live(x)&&x!==i).length;
- return H.botP[k]={sure:f(SURE0[lv]),win:Math.pow(f(.06),.6*Math.max(1,opp))};
+ return H.botP[k]={sure:f(SURE0[lv]),win:Math.pow(f(.32),.6*Math.max(1,opp))};
 }
 let botTimer=null;
 function botTurn(){
@@ -629,7 +701,7 @@ function botTurn(){
 }
 function botAct(i){
  const lv=players[i].b,{sure,win:p}=botStrength(i),toCall=H.cur-H.bet[i],st=G.stack[i],pt=pot();
- const bluff=Math.random()<[0,.03,.06,phase>0&&sure<.5?.18:.1][lv]; /* Profi blufft gezielt, wenn er sich unsicher fühlt */
+ const bluff=Math.random()<[0,.03,.08,phase>0&&sure<.5?.18:.1][lv]; /* Profi blufft gezielt, wenn er sich unsicher fühlt */
  const{min,max}=raiseBounds();
  const raiseAmt=f=>{const x=H.cur+Math.max(H.minR,Math.round(pt*f/BB())*BB());return Math.max(min,Math.min(max,x))};
  const canRaise=st>toCall;
@@ -651,8 +723,8 @@ function renderTable(){soundDiff();renderKick();
  const list=[...H.inHand,...players.map((_,i)=>i).filter(i=>!inH(i)&&leftShow(i))]; /* verlassene Plätze bleiben während der Frist sichtbar */
  const pv=H.stage==="done"?0:pot(),ps=chips(pv);
  $("table").innerHTML=`<div class="potline"><div class="potbox">`+["tl","tr","bl","br"].map(c=>`<svg class="pcn ${c}" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 0l7 7-7 7-7-7z"/><path class="in" d="M7 4l3 3-3 3-3-3z"/></svg>`).join("")+
-  `<div class="potmain"><span>${t("pot")}</span> <b style="--len:${Math.max(3,ps.length)}">${ps}</b></div>${potStack(potChips(pv))}</div></div><div class="seats">`+
-  list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
+  `<div class="pothd"><svg class="orn" viewBox="0 0 44 10" aria-hidden="true" focusable="false"><path d="M0 5h33" stroke="url(#pom)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 1.6h20M6 8.4h20" stroke="url(#pog)" stroke-width="1" fill="none"/><path d="M39 0l4.5 5-4.5 5-4.5-5z"/><defs><linearGradient id="pog"><stop offset="0" stop-color="#e8b84a" stop-opacity="0"/><stop offset="1" stop-color="#e8b84a"/></linearGradient><linearGradient id="pom" gradientUnits="userSpaceOnUse" x1="0" x2="33"><stop offset="0" stop-color="#e8b84a" stop-opacity="0"/><stop offset="1" stop-color="#e8b84a"/></linearGradient></defs></svg><span>${t("pot")}</span><svg class="orn r" viewBox="0 0 44 10" aria-hidden="true" focusable="false"><path d="M0 5h33" stroke="url(#pom)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 1.6h20M6 8.4h20" stroke="url(#pog)" stroke-width="1" fill="none"/><path d="M39 0l4.5 5-4.5 5-4.5-5z"/></svg></div><b style="--len:${Math.max(3,ps.length)}">${ps}</b>${potStack(potChips(pv))}</div></div><div class="seats">`+
+  list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"bu")}<div class="plate"><span class="nm">${esc(pName(i))}</span><span class="sv">${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</span></div></div>`).join("")+`</div>`; /* Brustbild steht direkt auf dem Namensschild */
  potFx();flyChips();
 }
 function renderResult(){
