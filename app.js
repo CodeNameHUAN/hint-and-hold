@@ -35,7 +35,7 @@ const T={
   copied:"Copied",hostMe:"The host is gone. Your phone runs the game now.",hostNew:n=>`The host is gone. ${n} runs the game now.`,hostOther:"Another phone ran the game while you were away. You keep playing at your seat.",copyFail:"Couldn't copy",linkCopied:"Link copied",tapCopy:"Tap the code to copy it",share:"Share",shareTitle:"Hint & Hold",shareText:c=>`Come play Hint & Hold with me! Room code: ${c}`,mpBadLink:"This invite link has no valid room code.",mpLinkName:c=>`Room ${c}: enter your name and tap Join.`,
   rxTitle:"Emotes",rxBtn:"Send an emote",rxOnBtn:"Emotes are off. Tap to turn on",rxs:["Laugh","Angry","Cry","Thumbs up","Cheer","Shock"],rxOff:"All emotes off",rxOnT:"Emotes on",rxOffT:"Emotes off",
   rxPmT:"Mute a player",rxPm:n=>`Mute emotes from ${n}`,rxPmOn:n=>`Unmute emotes from ${n}`,rxPmMuted:n=>`Emotes from ${n} muted`,rxPmBack:n=>`Emotes from ${n} back on`,rxPmWin:n=>`Emotes from ${n}`,
-  avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Poker face","Shades","Cowboy","Top hat","Cap","Crown","Fox","Ace of spades","Chip stack","Die"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"],
+  avTitle:"Avatar and colour",avMine:"Your avatar and colour",avBtn:n=>`Change avatar of ${n}`,done:"Done",avs:["Bow tie","Sunglasses","Cowboy","Top hat and monocle","Croupier","Queen","Curls and hoop earring","Bun and pearls","Bob with feather","Beard and tie"],cols:["Red","Blue","Purple","Teal","Pink","Green","Grey","Brown"],
   dlyBtn:"Challenge of the day",dlyDone:"done today",dlyInfo:"Five questions, the same for everyone, from easy to hard. One guess each, no hints – the closer, the more points.",
   dlySend:"Send guess",dlyLoad:"Loading the challenge …",dlyNoFb:"This version of the app is not connected to a server, so there is no challenge of the day here.",
   fbeOff:"No internet connection – please try again in a moment.",fbeDenied:"The server isn’t allowing this right now. That’s not your fault – please try again later.",fbeOther:"That didn’t work. Please try again in a moment.",dlyErr:"That didn’t work. Please try again in a moment.",dlyBad:"Please type a number.",
@@ -81,7 +81,7 @@ const T={
   copied:"Kopiert",hostMe:"Der Gastgeber ist weg. Dein Handy rechnet jetzt das Spiel.",hostNew:n=>`Der Gastgeber ist weg. ${n} rechnet jetzt das Spiel.`,hostOther:"Ein anderes Handy hat übernommen, während du weg warst. Du spielst auf deinem Platz weiter.",copyFail:"Kopieren nicht möglich",linkCopied:"Link kopiert",tapCopy:"Zum Kopieren auf den Code tippen",share:"Teilen",shareTitle:"Hint & Hold",shareText:c=>`Komm mit in meinen Hint-&-Hold-Raum! Code: ${c}`,mpBadLink:"Dieser Einladungslink enthält keinen gültigen Raum-Code.",mpLinkName:c=>`Raum ${c}: Name eingeben und auf „Beitreten“ tippen.`,
   rxTitle:"Emotes",rxBtn:"Emote senden",rxOnBtn:"Emotes sind aus. Zum Einschalten tippen",rxs:["Lachen","Wut","Weinen","Daumen hoch","Jubel","Schock"],rxOff:"Alle Emotes aus",rxOnT:"Emotes an",rxOffT:"Emotes aus",
   rxPmT:"Mitspieler stummschalten",rxPm:n=>`Emotes von ${n} stummschalten`,rxPmOn:n=>`Emotes von ${n} wieder an`,rxPmMuted:n=>`Emotes von ${n} stumm`,rxPmBack:n=>`Emotes von ${n} wieder an`,rxPmWin:n=>`Emotes von ${n}`,
-  avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Pokerface","Sonnenbrille","Cowboy","Zylinder","Schirmmütze","Krone","Fuchs","Pik-Ass","Chipstapel","Würfel"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"],
+  avTitle:"Avatar und Farbe",avMine:"Dein Avatar und deine Farbe",avBtn:n=>`Avatar von ${n} ändern`,done:"Fertig",avs:["Fliege","Sonnenbrille","Cowboy","Zylinder und Monokel","Croupier","Königin","Locken und Creole","Dutt und Perlen","Bob mit Feder","Bart und Krawatte"],cols:["Rot","Blau","Lila","Türkis","Pink","Grün","Grau","Braun"],
   dlyBtn:"Challenge des Tages",dlyDone:"heute erledigt",dlyInfo:"Fünf Fragen, für alle gleich, von leicht bis schwer. Je eine Schätzung ohne Tipps – je näher, desto mehr Punkte.",
   dlySend:"Schätzung abschicken",dlyLoad:"Challenge wird geladen …",dlyNoFb:"Diese Fassung der App ist mit keinem Server verbunden, deshalb gibt es hier keine Challenge des Tages.",
   fbeOff:"Keine Internetverbindung – versuch es gleich nochmal.",fbeDenied:"Der Server lässt das gerade nicht zu. Das liegt nicht an dir – bitte später nochmal.",fbeOther:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyErr:"Das hat nicht geklappt. Versuch es gleich noch einmal.",dlyBad:"Bitte eine Zahl eingeben.",
@@ -343,26 +343,59 @@ const isBot=i=>!!(players[i]&&players[i].b);
 const isRemote=i=>!!(players[i]&&players[i].r); /* r: Spieler auf eigenem Handy (Raum-Modus) */
 const storeP=()=>store("hhc-players",players.filter(p=>!p.r));
 /* ---------- Avatare und Farben ----------
-   Eigene kleine SVG-Figuren (0-9 Menschen, 10-12 Bots je Stufe) in der Spielerfarbe. p.a = Avatar, p.f = Farbe (Index in COLORS);
-   fehlt eine Angabe (alte gespeicherte Spieler, Bots), vergibt look() automatisch den nächsten freien Wert. */
+   Stil „Silhouette mit Akzent“ (#32): Schattenriss-Brustbild in einem hellen Art-déco-Bogen, Rand in der Spielerfarbe, je Figur genau ein Gold-Akzent.
+   0-9 Menschen (Kopf im Profil nach rechts, kräftiger Hals, natürliche Schultern), 10-12 Bots je Stufe (Automaten von vorn, kantige Schultern).
+   p.a = Avatar, p.f = Farbe (Index in COLORS); fehlt eine Angabe (alte gespeicherte Spieler, Bots) oder liegt sie außerhalb, vergibt look() den nächsten freien Wert.
+   Baukasten-fähig: jede Figur besteht aus benannten Ebenen (AV_LAYERS, in Zeichenreihenfolge): back = Haar hinter dem Kopf, body = Schultern/Kleidung,
+   head = Kopf, hair = Frisur/Bart, top = Kopfbedeckung/Accessoire. Teile sind [Rolle, Form]; die Rolle sagt nur, WAS ein Teil ist (s = Fläche,
+   g = Gold-Fläche, gl = Gold-Linie, hl = feine Linie), WIE es aussieht, entscheidet allein der Stil. Stilwechsel (z. B. Pixelart): neuen Eintrag
+   in AV_STYLE mit paint/wrap anlegen und AV_LOOK umstellen; Figuren, Auswahl und Firebase-Feld a bleiben gleich. */
 const AVN=10,okN=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
-const AV_BASE='<path class="f" d="M10 33c0-6 4.5-8.5 10-8.5s10 2.5 10 8.5z"/><circle class="f" cx="20" cy="16.5" r="7.5"/>',
- AV_EYES='<circle class="e" cx="17" cy="16" r="1.2"/><circle class="e" cx="23" cy="16" r="1.2"/>';
-const AVS=[
- AV_BASE+AV_EYES+'<path class="e" d="M16.5 20.2h7v1.3h-7z"/>', /* 0 Pokerface */
- AV_BASE+'<path class="k" d="M12.5 13.5h15v3.4c0 1.7-1.2 2.4-2.6 2.4h-2.3c-1.2 0-2-.8-2.2-2.2h-1.8c-.2 1.4-1 2.2-2.2 2.2h-2.3c-1.4 0-2.6-.7-2.6-2.4z"/><path class="es" d="M17 21.6q3 2 6 0"/>', /* 1 Sonnenbrille */
- AV_BASE+AV_EYES+'<path class="g" d="M13.5 12.5c0-4.5 2-7 6.5-7s6.5 2.5 6.5 7z"/><path class="g" d="M8.5 13c4 2.4 19 2.4 23 0-.8 2.6-5 3.8-11.500 3.800S9.300 15.600 8.500 13z"/><path class="es" d="M17 21.4q3 2 6 0"/>', /* 2 Cowboy */
- AV_BASE+AV_EYES+'<rect class="k" x="14" y="3.500" width="12" height="9" rx="1"/><rect class="k" x="11" y="11.500" width="18" height="2.600" rx="1.300"/><path class="e" d="M15.500 20.500c1.500-1.300 3-1.300 4.500 0 1.500-1.300 3-1.300 4.500 0-1.500 2-3 2-4.500.8-1.500 1.200-3 1.200-4.500-.8z"/>', /* 3 Zylinder */
- AV_BASE+AV_EYES+'<path class="g" d="M12.300 14c.6-4.500 3.600-6.500 7.700-6.500s7.100 2 7.700 6.500z"/><path class="g" d="M19 13.300h11.500c0 1.800-2 2.800-5.200 2.800H19z"/><path class="es" d="M17 21.4q3 2 6 0"/>', /* 4 Schirmmütze */
- AV_BASE+AV_EYES+'<path class="g" d="M12.500 11.800l1.200-6.300 3.800 3.600 2.500-4.600 2.500 4.600 3.800-3.600 1.200 6.300z"/><path class="es" d="M17 21.400q3 2 6 0"/>', /* 5 Krone */
- '<path class="f" d="M10 33c0-6 4.500-8.500 10-8.500s10 2.500 10 8.500z"/><path class="f" d="M12 13.500L12.800 4.500 19 9h2l6.200-4.500.8 9z"/><circle class="f" cx="20" cy="17" r="7.500"/><circle class="e" cx="17" cy="16" r="1.200"/><circle class="e" cx="23" cy="16" r="1.200"/><path class="e" d="M18 19.800h4l-2 2.400z"/>', /* 6 Fuchs */
- '<rect class="f" x="11" y="5.500" width="18" height="27" rx="2.500"/><path class="e" d="M20 10.500c-4.500 3.800-6.500 6.200-6.500 8.500a3 3 0 0 0 5.200 2c-.2 2.200-.8 3.200-1.800 4.500h6.200c-1-1.300-1.600-2.300-1.800-4.500a3 3 0 0 0 5.200-2c0-2.300-2-4.700-6.500-8.500z"/>', /* 7 Pik-Ass */
- '<g class="f"><rect x="10" y="24.500" width="20" height="6.500" rx="3.200"/><rect x="10" y="17.500" width="20" height="6.500" rx="3.200"/><rect x="10" y="10.500" width="20" height="6.500" rx="3.200"/></g><path class="es" d="M14 27.800h2.500M18.800 27.800h2.500M23.500 27.800H26M14 20.800h2.500M18.800 20.800h2.500M23.500 20.800H26M14 13.800h2.500M18.800 13.800h2.500M23.500 13.800H26"/>', /* 8 Chipstapel */
- '<rect class="f" x="9.500" y="9.500" width="21" height="21" rx="5"/><circle class="e" cx="14.500" cy="14.500" r="1.800"/><circle class="e" cx="25.500" cy="14.500" r="1.800"/><circle class="e" cx="20" cy="20" r="1.800"/><circle class="e" cx="14.500" cy="25.500" r="1.800"/><circle class="e" cx="25.500" cy="25.500" r="1.800"/>', /* 9 Würfel */
- '<path class="es" d="M20 12.500V7.500"/><circle class="e" cx="20" cy="6.500" r="2"/><circle class="f" cx="20" cy="21" r="10"/><circle class="e" cx="16.300" cy="20" r="2.100"/><circle class="e" cx="23.700" cy="20" r="2.100"/><path class="es" d="M16.500 25.500q3.500 2 7 0"/>', /* 10 Bot Anfänger: rund, eine Antenne */
- '<path class="es" d="M15.500 12.500L13.500 7.500M24.500 12.500L26.500 7.500"/><circle class="e" cx="13.300" cy="7" r="1.800"/><circle class="e" cx="26.700" cy="7" r="1.800"/><rect class="f" x="10.500" y="12" width="19" height="17" rx="4.500"/><rect class="e" x="14.500" y="17.500" width="4" height="4" rx=".8"/><rect class="e" x="21.500" y="17.500" width="4" height="4" rx=".8"/><path class="es" d="M15.500 25.500h9"/>', /* 11 Bot Mittel: eckig, zwei Antennen */
- '<path class="g" d="M13.500 12.500l1.500-5 5 3.500 5-3.500 1.500 5z"/><rect class="f" x="10.500" y="12" width="19" height="17" rx="4.500"/><rect class="k" x="12.500" y="16.500" width="15" height="6.500" rx="3.200"/><circle class="g" cx="17" cy="19.700" r="1.700"/><circle class="g" cx="23" cy="19.700" r="1.700"/><path class="es" d="M16 26.200h8"/>' /* 12 Bot Profi: Visier und Krone */
+const AV_LAYERS=["back","body","head","hair","top"];
+const AV_HEAD="M42 59C36 55 33.5 47 34.5 39C35.5 29 42.5 22.5 51.5 22.5C59 22.5 63.5 27.5 64.5 34L64.5 38.5L70 45.5L65.6 47.6L66.3 50L64.9 51.4L65.9 53.6C65.6 57.5 63 60 59 60.5C57.5 60.8 56.8 62 57 64L44 64Z", /* Profil: Stirn, Nase, Lippen, Kinn */
+ AV_SAKKO=[["s","M42 56L43 67C41 72 34 74.5 24 77.5C14.5 80.5 9.5 88 9 100H91C90.5 88 85.5 80.5 76 77.5C66 74.5 59 72 57.5 67L57 58Z"],["hl","M43.5 69.5L50 87L56.5 69.5"]],
+ AV_KLEID=[["s","M42.5 56L43 67C41.5 72 35.5 75 27 78C18 81 13.5 88 13 100H87C86.5 88 82 81 73 78C64.5 75 58.5 72 57 67L56.5 58Z"],["hl","M35 81Q50 91 65 81"]],
+ AV_BOT=[["s","M43 58H57V66H62C74 67.5 84 72 87 80L90 100H10L13 80C16 72 26 67.5 38 66H43Z"],["hl","M43 61H57M43 64H57"]];
+const avHum=(body,o)=>Object.assign({back:[],body,head:[["s",AV_HEAD]],hair:[],top:[]},o);
+const avBot=(head,top,body)=>({back:[],body:body||AV_BOT,head,hair:[],top});
+const AV_FIG=[
+ avHum([...AV_SAKKO,["g","M42.5 67.5L50 70.8L57.5 67.5V75L50 71.7L42.5 75Z"],["g",[50,71.2,2.3]]],{hair:[["s","M34.2 41C33 29 40.5 20.5 51.5 20.5C59.5 20.5 64.5 25 65.5 31.5C61 29 55 28.5 50 30C45.5 31.5 42.5 35 41.5 40C40 43 37.5 45.5 35 46Z"]]}), /* 0 Fliege */
+ avHum(AV_SAKKO,{hair:[["s","M34.5 43C31.5 30 37 18.5 50 16C58 14.5 66.5 16 70 21.5C66 23 62 24.5 59.5 27C54 28.5 47.5 31.5 43.5 36.5C41 40 38 43 34.5 43Z"]],
+  top:[["gl","M57 37.6L45 37"],["g","M56.5 35.5H66.5L65.6 40.5C65.2 42 64.2 42.8 62.6 42.8H59C57.6 42.8 56.6 41.8 56.5 40.4Z"]]}), /* 1 Sonnenbrille */
+ avHum(AV_SAKKO,{top:[["s","M38 30.5C37 21 41.5 14.5 50 14.5C58 14.5 62.5 20 62 30.5Z"],["s","M19 28.5C25 33.5 36 35 50 34.5S75 33 82 27C81 33 72 38.8 50 39S22 36 19 28.5Z"],
+  ["g","M37.6 24.5H62.4L62.1 30.5H37.9Z"]]}), /* 2 Cowboy */
+ avHum(AV_SAKKO,{hair:[["s","M63.5 48.2C66.5 46.8 70 47.4 72.5 50.2C69.5 49.6 67.4 50 65.2 50.6Z"]],
+  top:[["s","M39 30V8.5C39 6.5 61 6.5 61 8.5V30Z"],["s","M29.5 31C36 28 64 28 70.5 31C69.5 34 64.5 34.5 60.5 33.5C53.5 32.4 46.5 32.4 39.5 33.5C35.5 34.5 30.5 34 29.5 31Z"],
+  ["gl","M57.2 43.6Q52 55 55.5 67"],["gl",[60,40,4.4]]]}), /* 3 Zylinder mit Monokel */
+ avHum(AV_SAKKO,{top:[["s","M34.6 33.5C43 29.5 56 28.5 64.5 29.8L64.8 34C56 33 44 34 35 37.5Z"],["g","M57.5 29.8C64 29.2 71 30.3 77.5 33.5C72 36.4 65 36.4 58.5 35.2Z"]]}), /* 4 Croupier mit Schirm */
+ avHum(AV_KLEID,{back:[["s","M36 40C33 50 34 60 38.5 66.5L47 64C43.5 58 42.5 50 43.5 42Z"]],top:[["g","M37 30L36 13.5L43.5 20.5L50.5 9.5L57.5 20.5L65 13.5L64 30Z"]]}), /* 5 Königin */
+ avHum(AV_KLEID,{back:[[50,27,13],[39,29,11.5],[61,26,10.5],[32.5,39,10],[34.5,51,9],[43,18.5,9],[56,17.5,8.5],[65.5,33,6.5]].map(c=>["s",c]),
+  top:[["gl",[44,56,4.3]]]}), /* 6 Locken mit Creole */
+ avHum([...AV_KLEID,...[[41,68],[44,70.4],[47,72],[50,72.5],[53,72],[56,70.4],[59,68]].map(q=>["g",[q[0],q[1],2.1]])],
+  {back:[["s",[33.5,30,8.2]]],hair:[["s","M34.5 42C33.5 30 41 22 51.5 22C58.5 22 63 26 64.5 31C60 28.5 54 28.5 49 30.5C44 32.5 40.5 36.5 39.5 42Z"]]}), /* 7 Dutt mit Perlenkette */
+ avHum(AV_KLEID,{hair:[["s","M33.5 47C30 31 38 20 50.5 20C59.5 20 65 25 66 32.5C60.5 30.5 55 30.5 51 32.5C51 41 53 49 57 56.5C52.5 59.5 46 60.5 41.5 59.5C37.5 58 35 54 33.5 47Z"]],
+  top:[["g","M41 31C35 23 34.5 12 39.5 4.5C42 12.5 43.5 22 42.8 31Z"]]}), /* 8 Bob mit Feder */
+ avHum([...AV_SAKKO,["g","M47.6 71H52.4L53.6 75L51.5 93L50 95L48.5 93L46.4 75Z"]],
+  {hair:[["s","M51 46C56 49.5 61.5 51 66.5 51.5C68.5 57 67.5 64 63 69.5L59.5 72.5L55.5 69.5C51 69.5 47 67 45 63C47 57 49 51.5 51 46Z"]]}), /* 9 Vollbart mit Krawatte */
+ avBot([["s",[50,40,17]],["s",[33,41,3.2]],["s",[67,41,3.2]],["hl",[44,38.5,2.6]],["hl",[56,38.5,2.6]],["hl","M44 47Q50 51 56 47"]],
+  [["s","M48.6 24H51.4V13H48.6Z"],["g",[50,11.5,4.8]]]), /* 10 Bot Anfänger: rund, Antenne mit Goldkugel */
+ avBot([["s","M35 23H65C67 23 68 24 68 26V54C68 56 67 57 65 57H35C33 57 32 56 32 54V26C32 24 33 23 35 23Z"],["s","M26.5 33H32V47H26.5Z"],["s","M68 33H73.5V47H68Z"],["hl","M41 49.5H59M41 53H59"]],
+  [["s","M38 23L32.5 12.5L35 11.5L41 23Z"],["s","M62 23L67.5 12.5L65 11.5L59 23Z"],["g","M38 33.5H47V42H38Z"],["g","M53 33.5H62V42H53Z"]]), /* 11 Bot Mittel: eckig, Ohren, Goldaugen */
+ avBot([["s","M33 58V37C33 24 40.5 17 50 17S67 24 67 37V58Z"],["hl","M40 51H60"]],
+  [["s","M46.5 18.5L50 4.5L53.5 18.5Z"],["g","M35.5 33.5H64.5V43C64.5 45 63.5 46 61.5 46H38.5C36.5 46 35.5 45 35.5 43Z"]],
+  [["s","M43 58H57V65L70 66C80 67 88 71 90 78L92 100H8L10 78C12 71 20 67 30 66L43 65Z"],["hl","M43 61H57M15 79Q22 71 32 69.5M85 79Q78 71 68 69.5"]]) /* 12 Bot Profi: Kuppel mit Kamm, Goldvisier, Schulterplatten */
 ];
+/* Stile: paint(Rolle) → Attribute (Liste = Teil mehrfach zeichnen, z. B. dunkle Kante unter Gold-Linien), wrap(Inhalt, Spielerfarbe) → Grund und Rahmen */
+const AV_ARCH="M6 98V47A44 44 0 0 1 94 47V98Z",AV_RL=' stroke-linecap="round" stroke-linejoin="round"';
+const AV_STYLE={
+ sil:{ /* Schattenriss dunkel, Gold mit dunkler Kante (bleibt auch auf dem hellen Grund sichtbar), heller Bogen für den grünen Filz */
+  paint:r=>r==="s"?'fill="#17201b"':r==="g"?'fill="#e6ae3e" stroke="#5e400c" stroke-width="1.3" stroke-linejoin="round"':
+   r==="gl"?[`fill="none" stroke="#5e400c" stroke-width="4.4"${AV_RL}`,`fill="none" stroke="#e6ae3e" stroke-width="2.4"${AV_RL}`]:`fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"${AV_RL}`,
+  wrap:(f,c)=>`<path d="${AV_ARCH}" fill="#f2e6cb"/><ellipse cx="50" cy="42" rx="31" ry="30" fill="#fffaf0"/>${f}<path d="${AV_ARCH}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linejoin="round"/>`}
+};
+const AV_LOOK="sil",AV_MEMO={};
+const avShape=(d,a)=>Array.isArray(d)?(d.length===3?`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}" ${a}/>`:`<ellipse cx="${d[0]}" cy="${d[1]}" rx="${d[2]}" ry="${d[3]}" ${a}/>`):`<path d="${d}" ${a}/>`;
+const avInner=a=>AV_MEMO[a]||(AV_MEMO[a]=AV_LAYERS.map(k=>AV_FIG[a][k].map(([r,d])=>[].concat(AV_STYLE[AV_LOOK].paint(r)).map(x=>avShape(d,x)).join("")).join("")).join("")); /* je Figur einmal gebaut */
 /* look: je Platz [Avatar, Farbe]. Bots: fester Avatar je Stufe. Doppelte Farben bekommt nur der erste, die anderen rücken auf die nächste freie. */
 function look(L){
  L=L||players;const ua=new Set(),seen=new Set();
@@ -371,7 +404,7 @@ function look(L){
   ff=[...Array(COLORS.length).keys()].filter(x=>!seen.has(x));let ia=0,ic=0;
  return L.map((p,i)=>[p.b?9+(+p.b||1):okN(p.a,AVN)?p.a:fa.length?fa[ia++%fa.length]:i%AVN,fx[i]>=0?fx[i]:ff.length?ff[ic++%ff.length]:i%COLORS.length]);
 }
-const avHtml=(a,f,cls)=>`<svg class="av${cls?" "+cls:""}" viewBox="0 0 40 40" style="--c:${COLORS[f]}" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18.500"/>${AVS[a]}</svg>`;
+const avHtml=(a,f,cls)=>{const c=COLORS[f]||COLORS[0];return `<svg class="av${cls?" "+cls:""}" viewBox="0 0 100 100" style="--c:${c}" aria-hidden="true" focusable="false">${AV_STYLE[AV_LOOK].wrap(avInner(okN(a,AV_FIG.length)?a:0),c)}</svg>`}; /* ungültige Nummer → Figur 0 */
 const avOf=(i,cls,L)=>{const k=look(L)[i]||[0,0];return avHtml(k[0],k[1],cls)};
 const pColor=i=>COLORS[(look()[i]||[0,i%COLORS.length])[1]];
 const myLook=()=>{let v=load("hhc-myav",null);if(!(v&&okN(v.a,AVN)&&okN(v.f,COLORS.length))){v={a:Math.floor(Math.random()*AVN),f:Math.floor(Math.random()*COLORS.length)};store("hhc-myav",v)}return v}; /* eigener Avatar fürs Handy im Raum, beim ersten Mal zufällig, danach gemerkt */
@@ -652,7 +685,7 @@ function renderTable(){soundDiff();renderKick();
  const pv=H.stage==="done"?0:pot(),ps=chips(pv);
  $("table").innerHTML=`<div class="potline"><div class="potbox">`+["tl","tr","bl","br"].map(c=>`<svg class="pcn ${c}" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 0l7 7-7 7-7-7z"/><path class="in" d="M7 4l3 3-3 3-3-3z"/></svg>`).join("")+
   `<div class="potmain"><span>${t("pot")}</span> <b style="--len:${Math.max(3,ps.length)}">${ps}</b></div>${potStack(potChips(pv))}</div></div><div class="seats">`+
-  list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"sm")}<span class="nm">${esc(pName(i))}</span>${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</div>`).join("")+`</div>`;
+  list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"bu")}<div class="plate"><span class="nm">${esc(pName(i))}</span><span class="sv">${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</span></div></div>`).join("")+`</div>`; /* Brustbild steht direkt auf dem Namensschild */
  potFx();flyChips();
 }
 function renderResult(){
