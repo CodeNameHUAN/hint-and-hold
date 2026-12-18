@@ -245,7 +245,7 @@ function fxEl(cls,x,y,txt){const d=document.createElement("div");d.className=cls
 function fxRun(d,frames,o){if(!d.animate){d.remove();return}const a=d.animate(frames,{fill:"both",...o});a.onfinish=a.oncancel=()=>d.remove();setTimeout(()=>d.remove(),(o.duration||700)+(o.delay||0)+300)}
 function flyChips(){ /* Chips fliegen vom Spieler in den Pot */
  const f=fx;fx=null;if(!f||RM()||document.hidden)return;
- const to=mid(document.querySelector("#table .potline b"));if(!to)return;
+ const to=mid(document.querySelector("#table .potstk"))||mid(document.querySelector("#table .potline b"));if(!to)return; /* Ziel: Mitte des Chip-Haufens */
  document.querySelectorAll(".fxchip").forEach((o,k,all)=>{if(all.length>10)o.remove()});
  f.from.forEach(i=>{const a=mid(document.querySelector(`#table .seat[data-i="${i}"]`));if(!a)return;
   for(let k=0;k<f.n;k++){const d=fxEl("fxchip",0,0),lift=-18-k*5;
@@ -253,16 +253,23 @@ function flyChips(){ /* Chips fliegen vom Spieler in den Pot */
     {transform:`translate(${(a.x+to.x)/2}px,${(a.y+to.y)/2+lift}px) scale(.95)`,opacity:1,offset:.55},
     {transform:`translate(${to.x}px,${to.y}px) scale(.6)`,opacity:0}],{duration:560,delay:k*70,easing:"cubic-bezier(.3,.6,.3,1)"})}});
 }
-/* Chip-Stapel neben dem Pot: eine Chip je 10 % der „Durchschnitts-Startchips“ (alle Chips am Tisch geteilt durch die Spielerzahl, am Handy des Gastes gleich wie beim Gastgeber), mindestens 1, höchstens 4 Stapel mit je 8 Chips (= 32). Stufen hier änderbar. */
-const POT_STEP=10,POT_PER=8,POT_STACKS=4;
+/* Chip-Haufen unter der Pot-Zahl: wächst logarithmisch zum Pot in die Breite, nie in die Höhe. Feste Wachstumsfolge POT_SHAPES: je Schritt ein neuer niedriger Stapel (2 Chips) oder ein Chip mehr auf dem niedrigsten Stapel; Stapel 2–4 Chips, 2 bis 9 Stapel, 4 bis 36 Chips; gezeichnet immer mittig und symmetrisch. Bezug: Anteil des Pots an allen Chips am Tisch (am Handy des Gastes gleich wie beim Gastgeber). Stufen hier änderbar. */
+const POT_MAXS=9,POT_PITCH=24,POT_MIN=4,POT_CAP=36,POT_K=12; /* Chips = 4 + 32·log2(1+K·Anteil)/log2(1+K), Anteil = Pot / alle Chips am Tisch (0…1) */
+const POT_SHAPES=(()=>{const L=[[2,2]];let s=[2,2],add=false;for(;;){let q=null;if(add&&s.length<POT_MAXS)q=s.concat(2);else{let m=4,ix=-1;s.forEach((z,i)=>{if(z<m){m=z;ix=i}});if(ix>=0){q=s.slice();q[ix]++}else if(s.length<POT_MAXS)q=s.concat(2)}if(!q)break;L.push(q);s=q;add=!add}return L})(); /* Größen je Rang (0 = Mitte, 1 = rechts daneben, 2 = links, …) */
+const potSum=sz=>sz.reduce((a,b)=>a+b,0);
+const potHas=(sz,id)=>(sz[id>>2]||0)>(id&3); /* Chip-Nummer = Rang*4 + Lage im Stapel, bleibt beim Wachsen gleich */
 const avgChips=v=>Math.max(1,(G.stack.reduce((a,b)=>a+(b||0),0)+(v||0))/Math.max(1,players.length)); /* „Durchschnitts-Startchips“ (v = Pot, der noch nicht in den Stapeln steckt) */
-function potChips(v){ /* Pot → Anzahl Chips im Stapel (0 = leer) */
- if(!(v>0)||!G)return 0;const base=avgChips(v);
- return Math.min(POT_PER*POT_STACKS,Math.max(1,Math.ceil(v/base*POT_STEP)))}
-function potStack(n){ /* nur Zeichnung, für Screenreader versteckt (der Betrag steht einmal im Pot) */
- if(!n)return `<div class="potstk" aria-hidden="true"><div class="pst c0" style="--x:24;--y:0;--z:2"><i class="pc emp" style="--k:0"></i></div></div>`;
- let h="";for(let s=0;s<Math.ceil(n/POT_PER);s++){h+=`<div class="pst c${s}" style="--x:${s*16};--y:${s%2?8:0};--z:${s%2?1:2}">`;
-  for(let k=0;k<Math.min(POT_PER,n-s*POT_PER);k++)h+=`<i class="pc" data-n="${s*POT_PER+k}" style="--k:${k}"></i>`;h+=`</div>`}
+function potShape(fr){ /* Anteil des Pots an allen Chips am Tisch → Stapelgrößen (leer = Pot 0) */
+ if(!(fr>0))return[];const t=Math.min(POT_CAP,Math.round(POT_MIN+(POT_CAP-POT_MIN)*Math.log2(1+POT_K*Math.min(1,fr))/Math.log2(1+POT_K)));let sh=POT_SHAPES[0];
+ for(const q of POT_SHAPES){if(potSum(q)<=t)sh=q;else break}return sh}
+const potChips=v=>v>0&&G?potShape(v/Math.max(1,G.stack.reduce((a,b)=>a+(b||0),0)+v)):[];
+const potRnd=(id,k)=>{let x=Math.imul(id*977+k*131+7,2654435761)>>>0;x=Math.imul(x^(x>>>15),2246822519)>>>0;x^=x>>>13;return(x>>>0)/4294967296}; /* feste Streuung je Chip, kein Zufall beim Neuzeichnen */
+function potStack(sz){ /* nur Zeichnung, für Screenreader versteckt (der Betrag steht einmal im Pot) */
+ const S=sz.length;if(!S)return `<div class="potstk" aria-hidden="true"><div class="pst" style="--x:0;--y:0;--r:0;--z:1"><i class="pc emp" style="--k:0"></i></div></div>`;
+ const b0=S%2?(S-1)/2:S/2-1,at=r=>r?(r%2?b0+(r+1)/2:b0-r/2):b0; /* Rang → Platz von links: Mitte, dann rechts, links, … */
+ let h="";for(let r=0;r<S;r++){const id0=r*4,x=(at(r)-(S-1)/2)*POT_PITCH,y=Math.round(potRnd(id0,1)*4),rot=((potRnd(id0,2)-.5)*8).toFixed(1);
+  h+=`<div class="pst" style="--x:${x};--y:${y};--r:${rot};--z:${9-y}">`;
+  for(let k=0;k<sz[r];k++){const id=id0+k;h+=`<i class="pc c${Math.floor(potRnd(id,3)*4)}" data-n="${id}" style="--k:${k};--tx:${((potRnd(id,4)-.5)*4).toFixed(1)};--rt:${((potRnd(id,5)-.5)*14).toFixed(1)}"></i>`}h+=`</div>`}
  return `<div class="potstk" aria-hidden="true">${h}</div>`}
 const CHIP_MS=450; /* Dauer chipDrop (index.html) */
 function stackFx(st,T){ /* Chips mit gemerkter Startzeit fallen ein (Start in der Zukunft) oder fallen dort weiter, wo sie waren (Start vorbei, negative Verzögerung); gelandete bleiben ruhig */
@@ -272,9 +279,9 @@ function potFx(){ /* Pot-Zahl poppt auf und leuchtet, Chips fallen ein, nur wenn
  const b=document.querySelector("#table .potline b"),v=H.stage==="done"?0:pot(),id=H.id!=null?H.id:qi,p=potSeen,T=performance.now(),n=potChips(v);
  potSeen={id,v,n,st:{},t0:p?p.t0:0,end:p?p.end:0};
  if(!b||!p||p.id!==id||RM())return;
- for(const k in p.st)if(+k<n&&T<p.st[k]+CHIP_MS)potSeen.st[k]=p.st[k]; /* noch fallende Chips behalten ihre Startzeit, nie neu starten */
+ for(const k in p.st)if(potHas(n,+k)&&T<p.st[k]+CHIP_MS)potSeen.st[k]=p.st[k]; /* noch fallende Chips behalten ihre Startzeit, nie neu starten */
  if(v>p.v){const d=fx?500:0;potSeen.t0=T+d;potSeen.end=T+d+600;b.classList.add("grow");b.style.animationDelay=d+"ms"; /* mit Chip-Flug: erst beim Ankommen */
-  for(let k=p.n;k<n;k++)potSeen.st[k]=T+d+Math.min(k-p.n,8)*60} /* nur wirklich neue Chips (ab der alten Anzahl), gestaffelt */
+  let j=0;for(let k=0;k<POT_MAXS*4;k++)if(potHas(n,k)&&!potHas(p.n,k))potSeen.st[k]=T+d+Math.min(j++,8)*60} /* nur wirklich neue Chips (nicht im alten Haufen), gestaffelt */
  else if(v===p.v&&T<p.end){b.classList.add("grow");b.style.animationDelay=(p.t0-T)+"ms"} /* Neuzeichnen mitten in der Animation: dort weitermachen */
  stackFx(potSeen.st,T);
 }
@@ -687,7 +694,7 @@ function renderTable(){soundDiff();renderKick();
  const list=[...H.inHand,...players.map((_,i)=>i).filter(i=>!inH(i)&&leftShow(i))]; /* verlassene Plätze bleiben während der Frist sichtbar */
  const pv=H.stage==="done"?0:pot(),ps=chips(pv);
  $("table").innerHTML=`<div class="potline"><div class="potbox">`+["tl","tr","bl","br"].map(c=>`<svg class="pcn ${c}" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 0l7 7-7 7-7-7z"/><path class="in" d="M7 4l3 3-3 3-3-3z"/></svg>`).join("")+
-  `<div class="potmain"><span>${t("pot")}</span> <b style="--len:${Math.max(3,ps.length)}">${ps}</b></div>${potStack(potChips(pv))}</div></div><div class="seats">`+
+  `<div class="pothd"><svg class="orn" viewBox="0 0 44 10" aria-hidden="true" focusable="false"><path d="M0 5h33" stroke="url(#pog)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 1.6h20M6 8.4h20" stroke="url(#pog)" stroke-width="1" fill="none"/><path d="M39 0l4.5 5-4.5 5-4.5-5z"/><defs><linearGradient id="pog"><stop offset="0" stop-color="#e8b84a" stop-opacity="0"/><stop offset="1" stop-color="#e8b84a"/></linearGradient></defs></svg><span>${t("pot")}</span><svg class="orn r" viewBox="0 0 44 10" aria-hidden="true" focusable="false"><path d="M0 5h33" stroke="url(#pog)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 1.6h20M6 8.4h20" stroke="url(#pog)" stroke-width="1" fill="none"/><path d="M39 0l4.5 5-4.5 5-4.5-5z"/></svg></div><b style="--len:${Math.max(3,ps.length)}">${ps}</b>${potStack(potChips(pv))}</div></div><div class="seats">`+
   list.map(i=>`<div class="seat${i===H.turn?" turn":""}${H.stage==="done"&&H.won&&H.won[i]>0?" won":""}${H.folded[i]||!inH(i)?" out":""}${offSeat(i)||leftShow(i)?" off":""}" data-i="${i}">${avOf(i,"bu")}<div class="plate"><span class="nm">${esc(pName(i))}</span><span class="sv">${tag(i)}<b>${chips(G.stack[i])}</b>${H.bet[i]&&H.stage==="bet"?`<small>+${chips(H.bet[i])}</small>`:""}</span></div></div>`).join("")+`</div>`; /* Brustbild steht direkt auf dem Namensschild */
  potFx();flyChips();
 }
