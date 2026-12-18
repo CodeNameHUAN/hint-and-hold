@@ -627,8 +627,11 @@ function botRange(q,k,a){
  L=Math.max(0,L);if(!(L<=U)){L=a.lo;U=a.hi} /* Bewusst einfach: widersprüchliche Daten (fängt tools/check-ranges.mjs) = nur die Antwort */
  return{L,U,lg:L>0&&U/L>20};
 }
-const bSc=(R,x)=>R.lg?Math.log(Math.max(x,1e-9)):x,bInv=(R,y)=>R.lg?Math.exp(y):y;
-const SIG=[0,.8,.18,.07]; /* Streuung der Schätzung je Stufe als Anteil der Breite von [L,U] */
+const bSc=(R,x)=>R.lg?Math.log(Math.max(x,1e-9)):x;
+/* Abweichung der Schätzung je Stufe (#32: Mittel war mit 0,18 × Breite von [L,U] oft auf 1 % genau):
+   DEV = typische relative Abweichung (Median, vor Schwierigkeit), HIT = Chance auf einen gewollten Volltreffer (unter 1,5 %).
+   Werte per tools/bot-sim.mjs eingestellt, Messung in Prozent der Antwort (Jahre: des Abstands bis heute). */
+const DEV=[0,.5,.2,.05],HIT=[0,.01,.04,.15];
 /* Tipp-Bedingungen als 3. Element von hb: {m,r} = Rest r bei Teilung durch m (gerade, teilbar, endet auf, runde Zahl), {q} = Quersumme */
 const bFits=(v,c)=>{if(c.m){const k=(v-(c.r||0))/c.m;if(Math.abs(k-Math.round(k))>1e-6)return false}
  return c.q==null||Number.isInteger(v)&&[...String(Math.abs(v))].reduce((s,d)=>s+ +d,0)===c.q};
@@ -638,23 +641,40 @@ function bSnap(g,q,R){ /* nächster Wert in [L,U], der alle Tipp-Bedingungen erf
  for(let d=0;d<=n;d++)for(const k of d?[k0+d,k0-d]:[k0]){const v=+(r+k*m).toFixed(6);if(v>=R.L&&v<=R.U&&C.every(c=>bFits(v,c)))return v}
  return null;
 }
-function botGuess(lv,q){ /* schätzt zu Beginn der Hand, passt aber zu allen drei Tipps: nur innerhalb [L,U] */
- const a=parseAnswer(q),R=a&&botRange(q,3,a);if(!R)return null;
- const x0=bSc(R,R.L),x1=bSc(R,R.U),xt=bSc(R,Math.min(R.U,Math.max(R.L,(a.lo+a.hi)/2))),s=SIG[lv]*(1+.15*((q.difficulty||2)-1))*(x1-x0);
- let y=xt;for(let n=0;n<30;n++){y=xt+gauss()*s;if(y>=x0&&y<=x1)break}
- const g=bInv(R,Math.min(x1,Math.max(x0,y))),sn=bSnap(g,q,R);if(sn!=null)return sn; /* sichtbare Tipps wie „ungerade“ oder „durch 60 teilbar“ beachten */
+function bRound(g,q,R,a){ /* sichtbare Tipps wie „ungerade“ oder „durch 60 teilbar“ beachten, sonst runden */
+ const sn=bSnap(g,q,R);if(sn!=null)return sn;
  const dec=v=>{const s=String(v),i=s.indexOf(".");return i<0?0:Math.min(6,s.length-i-1)};
  /* runden: Jahre und Anzahlen ganz (große Zahlen auf 3 Stellen), sonst so fein wie die Antwort; was dadurch aus [L,U] fiele, feiner */
  const steps=Number.isInteger(a.lo)&&Number.isInteger(a.hi)?[g>=1e4?10**(Math.floor(Math.log10(g))-2):1,1]:[10**-Math.max(dec(a.lo),dec(a.hi)),1e-3,1e-6];
  for(const st of steps){const r=+(Math.round(g/st)*st).toFixed(6);if(r>=R.L&&r<=R.U)return r}
  return g;
 }
+function botGuess(lv,q){ /* schätzt zu Beginn der Hand, passt aber zu allen drei Tipps: nur innerhalb [L,U].
+ Relative Abweichung m (log-normal um DEV, Schwierigkeit +15 % je Stufe), Richtung zufällig: Zahl × (1+m) bzw. ÷ (1+m), damit sie mit der
+ Zahl skaliert. Jahre: ± m × Abstand bis heute (mind. 10 Jahre); Antwort 0: ± m × halbe Breite von [L,U]. Passt nur die Gegenrichtung, die nehmen;
+ passt keine (enger Bereich nach den Tipps), den Anteil 1−e^(−m/0,12) des Wegs zum weiteren Rand (Profi nah, Anfänger fast am Rand). Kein gewollter Volltreffer: neu ziehen,
+ wenn die gerundete Schätzung genau auf der Antwort landet. */
+ const a=parseAnswer(q),R=a&&botRange(q,3,a);if(!R)return null;
+ const c=Math.min(R.U,Math.max(R.L,(a.lo+a.hi)/2)),yr=isYearQ(q,a)||/^(BC|AD)$/.test(a.unit),mul=!yr&&c>0;
+ const sc=yr?Math.max(10,/v\. Chr\.|BC/.test(a.unit)?a.lo+NOWY:NOWY-a.lo):mul?c:(R.U-R.L)/2||1;
+ const hit=Math.random()<HIT[lv],dm=DEV[lv]*(1+.15*((q.difficulty||2)-1));
+ const at=(m,s)=>mul?c*Math.pow(1+m,s):c+s*m*sc,ok=g=>g>=R.L&&g<=R.U;
+ let r=null;
+ for(let n=0;n<30;n++){
+  const m=hit?Math.random()*.015:Math.min(4,dm*Math.exp(.5*gauss())),s=Math.random()<.5?1:-1;
+  let g=at(m,s);if(!ok(g))g=at(m,-s);
+  if(!ok(g)){const e=R.U-c>c-R.L?R.U:R.L;g=c+(e-c)*(1-Math.exp(-m/.12))}
+  r=bRound(g,q,R,a);if(hit||r<a.lo||r>a.hi)return r;
+ }
+ return r; /* Bewusst einfach: lässt der Bereich nur die Antwort zu, ist das eben ein Volltreffer */
+}
 function botErr(g,R,a){ /* bereichsbezogener Fehler: Abstand zur Antwort geteilt durch die Breite von [L,U] (0 = getroffen, 1 = ganze Breite daneben) */
  if(g==null||!R||!a)return 1;
  const y=bSc(R,g),lo=bSc(R,a.lo),hi=bSc(R,a.hi),d=y<lo?lo-y:y>hi?y-hi:0,w=bSc(R,R.U)-bSc(R,R.L);
  return w>0?d/w:d>0?1:0;
 }
-const SURE0=[0,.2,.14,.07]; /* ab welchem bereichsbezogenen Fehler sich ein Bot unsicher fühlt: Profi merkt kleine Fehler, Anfänger kaum */
+const SURE0=[0,.6,.42,.21]; /* ab welchem bereichsbezogenen Fehler sich ein Bot unsicher fühlt: Profi merkt kleine Fehler, Anfänger kaum.
+ #32: wie die Gewinn-Schwelle in botStrength (.06 → .32) angehoben, weil die Schätzungen gröber sind; sonst erhöhen Bots fast nur noch per Bluff */
 function botStrength(i){ /* Wie gut fühlt sich der Bot? Je mehr Tipps offen, desto genauer weiß er es.
  sure = Sicherheit bei der eigenen Schätzung (steuert Aussteigen), win = Gewinnchance gegen alle Gegner (steuert Erhöhen) */
  const k=i+"-"+phase;if(H.botP[k]!=null)return H.botP[k];
@@ -663,7 +683,7 @@ function botStrength(i){ /* Wie gut fühlt sich der Bot? Je mehr Tipps offen, de
  const felt=e*Math.exp(gauss()*[.9,.6,.35,.15][phase]*(lv===1?1.4:1));
  const wob=(Math.random()-.5)*.4,f=x=>{const s=1/(1+Math.pow(felt/x,1.4));return lv===1?Math.min(1,Math.max(0,s+wob)):s};
  const opp=H.inHand.filter(x=>live(x)&&x!==i).length;
- return H.botP[k]={sure:f(SURE0[lv]),win:Math.pow(f(.06),.6*Math.max(1,opp))};
+ return H.botP[k]={sure:f(SURE0[lv]),win:Math.pow(f(.32),.6*Math.max(1,opp))};
 }
 let botTimer=null;
 function botTurn(){
