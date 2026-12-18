@@ -628,10 +628,12 @@ function botRange(q,k,a){
  return{L,U,lg:L>0&&U/L>20};
 }
 const bSc=(R,x)=>R.lg?Math.log(Math.max(x,1e-9)):x;
-/* Abweichung der Schätzung je Stufe (#32: Mittel war mit 0,18 × Breite von [L,U] oft auf 1 % genau):
-   DEV = typische relative Abweichung (Median, vor Schwierigkeit), HIT = Chance auf einen gewollten Volltreffer (unter 1,5 %).
+/* Abweichung der Schätzung je Stufe (#32: Mittel war oft auf 1 % genau, Anfänger kaum ungenauer als Mittel):
+   DEV = typische relative Abweichung (Median, vor Schwierigkeit), SIG = Streuung um DEV (log-normal), HIT = Chance auf einen gewollten
+   Volltreffer (unter 1,5 %), MIN = Mindestabstand ohne gewollten Volltreffer (sofern der Bereich ihn zulässt),
+   FR = Anteil des Spielraums [von, bis], wenn die Tipps den Bereich enger machen als die gezogene Abweichung (Anfänger nah am Rand, Profi nah an der Antwort).
    Werte per tools/bot-sim.mjs eingestellt, Messung in Prozent der Antwort (Jahre: des Abstands bis heute). */
-const DEV=[0,.5,.2,.05],HIT=[0,.01,.04,.15];
+const DEV=[0,.3,.15,.04],SIG=[0,.45,.45,.6],HIT=[0,0,.03,.12],MIN=[0,.06,.03,0],FR=[0,[.8,1],[.4,.95],[.1,.6]];
 /* Tipp-Bedingungen als 3. Element von hb: {m,r} = Rest r bei Teilung durch m (gerade, teilbar, endet auf, runde Zahl), {q} = Quersumme */
 const bFits=(v,c)=>{if(c.m){const k=(v-(c.r||0))/c.m;if(Math.abs(k-Math.round(k))>1e-6)return false}
  return c.q==null||Number.isInteger(v)&&[...String(Math.abs(v))].reduce((s,d)=>s+ +d,0)===c.q};
@@ -649,23 +651,26 @@ function bRound(g,q,R,a){ /* sichtbare Tipps wie „ungerade“ oder „durch 60
  for(const st of steps){const r=+(Math.round(g/st)*st).toFixed(6);if(r>=R.L&&r<=R.U)return r}
  return g;
 }
-function botGuess(lv,q){ /* schätzt zu Beginn der Hand, passt aber zu allen drei Tipps: nur innerhalb [L,U].
- Relative Abweichung m (log-normal um DEV, Schwierigkeit +15 % je Stufe), Richtung zufällig: Zahl × (1+m) bzw. ÷ (1+m), damit sie mit der
- Zahl skaliert. Jahre: ± m × Abstand bis heute (mind. 10 Jahre); Antwort 0: ± m × halbe Breite von [L,U]. Passt nur die Gegenrichtung, die nehmen;
- passt keine (enger Bereich nach den Tipps), einen zufälligen Anteil u^(0,06/m) des Wegs zu einem Rand (der weitere ist wahrscheinlicher) (Profi meist nah, Anfänger meist weit, aber gestreut). Kein gewollter Volltreffer: neu ziehen,
- wenn die gerundete Schätzung genau auf der Antwort landet. */
- const a=parseAnswer(q),R=a&&botRange(q,3,a);if(!R)return null;
+function botGuess(lv,q,k){ /* schätzt zu Beginn der Hand, passt aber zu allen drei Tipps: nur innerhalb [L,U] (k = Zahl der beachteten Tipps,
+ Standard 3; tools/bot-sim.mjs misst mit k = 0 die Streuung, die ein Bot ohne Tipps hätte).
+ Relative Abweichung m (log-normal um DEV mit Streuung SIG, Schwierigkeit +15 % je Stufe, mind. MIN), Richtung zufällig: Zahl × (1+m) bzw. ÷ (1+m),
+ damit sie mit der Zahl skaliert. Jahre: ± m × Abstand bis heute (mind. 10 Jahre); Antwort 0: ± m × halbe Breite von [L,U]. Passt nur die Gegenrichtung,
+ die nehmen; passt keine (enger Bereich nach den Tipps), einen Rand wählen (der weitere ist wahrscheinlicher) und einen Anteil FR des Wegs dorthin:
+ so bleiben die Stufen auch bei engen Bereichen unterscheidbar. Kein gewollter Volltreffer: neu ziehen, wenn die gerundete Schätzung auf der Antwort landet. */
+ const a=parseAnswer(q),R=a&&botRange(q,k==null?3:k,a);if(!R)return null;
  if(bTaken.q!==q){bTaken.q=q;bTaken.v=[]}
  const c=Math.min(R.U,Math.max(R.L,(a.lo+a.hi)/2)),yr=isYearQ(q,a)||/^(BC|AD)$/.test(a.unit),mul=!yr&&c>0;
  const sc=yr?Math.max(10,/v\. Chr\.|BC/.test(a.unit)?a.lo+NOWY:NOWY-a.lo):mul?c:(R.U-R.L)/2||1;
- const hit=Math.random()<HIT[lv],dm=DEV[lv]*(1+.15*((q.difficulty||2)-1));
- const at=(m,s)=>mul?c*Math.pow(1+m,s):c+s*m*sc,ok=g=>g>=R.L&&g<=R.U;
+ const hit=Math.random()<HIT[lv],dm=DEV[lv]*(1+.15*((q.difficulty||2)-1)),fr=FR[lv];
+ const at=(m,s)=>mul?c*Math.pow(1+m,s):c+s*m*sc;
+ const mx=s=>mul?(s>0?R.U/c-1:R.L>0?c/R.L-1:Infinity):(s>0?R.U-c:c-R.L)/sc; /* größte Abweichung, die [L,U] in Richtung s zulässt */
  let r=null;
  for(let n=0;n<30;n++){
-  const m=hit?Math.random()*.015:Math.min(4,dm*Math.exp(.5*gauss())),s=Math.random()<.5?1:-1;
-  let g=at(m,s);if(!ok(g))g=at(m,-s);
-  if(!ok(g)){const e=Math.random()*(R.U-R.L)<R.U-c?R.U:R.L;g=c+(e-c)*Math.pow(Math.random(),.06/m)} /* gestreut, nicht am Rand: sonst gaben Bots derselben Stufe oft dieselbe Zahl ab */
-  r=bRound(g,q,R,a);if(hit||(r<a.lo||r>a.hi)&&(n>19||!bTaken.v.includes(r)))break;
+  /* Anfänger und Mittel: jeder neue Versuch weiter weg (× 1,25), sonst rasten sie bei Tipps wie „durch 1000 teilbar“ immer wieder auf der Antwort ein */
+  let s=Math.random()<.5?1:-1,m=hit?Math.random()*.015:Math.max(MIN[lv],dm*Math.exp(SIG[lv]*gauss()))*(lv<3?Math.pow(1.25,n):1);
+  if(m>mx(s))s=-s;
+  if(m>mx(s)){s=Math.random()*(mx(1)+mx(-1))<mx(1)?1:-1;m=hit?mx(s):Math.max(Math.min(MIN[lv],mx(s)),mx(s)*(fr[0]+Math.random()*(fr[1]-fr[0])))}
+  r=bRound(at(m,s),q,R,a);if(hit||(r<a.lo||r>a.hi)&&(n>19||!bTaken.v.includes(r)))break;
  }
  bTaken.v.push(r);return r; /* Bewusst einfach: lässt der Bereich nur die Antwort zu, ist das eben ein Volltreffer */
 }
@@ -696,7 +701,7 @@ function botTurn(){
 }
 function botAct(i){
  const lv=players[i].b,{sure,win:p}=botStrength(i),toCall=H.cur-H.bet[i],st=G.stack[i],pt=pot();
- const bluff=Math.random()<[0,.03,.06,phase>0&&sure<.5?.18:.1][lv]; /* Profi blufft gezielt, wenn er sich unsicher fühlt */
+ const bluff=Math.random()<[0,.03,.08,phase>0&&sure<.5?.18:.1][lv]; /* Profi blufft gezielt, wenn er sich unsicher fühlt */
  const{min,max}=raiseBounds();
  const raiseAmt=f=>{const x=H.cur+Math.max(H.minR,Math.round(pt*f/BB())*BB());return Math.max(min,Math.min(max,x))};
  const canRaise=st>toCall;

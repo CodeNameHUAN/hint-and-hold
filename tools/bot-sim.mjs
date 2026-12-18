@@ -5,6 +5,9 @@
    --lang: Fragen der Tische (Standard de; all = alle 600 Fragen DE und EN).
    Abweichung in Prozent: Abstand zur Antwort in Prozent der richtigen Antwort; bei Jahresfragen in Prozent des Abstands
    bis heute (mindestens 10 Jahre), sonst wäre jede Jahreszahl ein „Volltreffer“. Volltreffer = unter 2 %.
+   Getrennt gemessen: (a) vor dem ersten Tipp = dieselben Bots mit botGuess(lv, q, 0), also nur mit p (zeigt die Streuung je Stufe,
+   wenn die Tipps nichts erzwingen; alte Stände ohne k: nicht messbar); (b) nach allen Tipps = echte Schätzung im Spiel, aufgeteilt
+   danach, ob [L,U] nach allen Tipps ±10 % überhaupt zulässt. Dazu der Anteil der Fragen, bei denen das nicht geht.
    --app: andere app.js zum Vergleich (z. B. einen alten Stand als Datei). Ausgabe: Text auf stdout.
    --probe <id>: statt Händen nur Schätzungen zu einer Frage (DE und EN), --n je Stufe; Min/Max und Treffer außerhalb [L,U].
    [L,U] = p ∩ hb1 ∩ hb2 ∩ hb3 aus questions.json, hier unabhängig von app.js berechnet. „Außerhalb“ zählt auch Schätzungen,
@@ -61,7 +64,7 @@ const outside = (g, R) => g == null || g < R.L - 1e-9 * Math.max(1, Math.abs(R.L
 
 /* Der Treiber läuft im selben Scope wie die ausgeschnittenen Teile (er sieht H, G, phase, botAct ...) */
 function driver(o) {
-  const { hands, rng, qs, rangeOf, relErr, outside, pctErr } = o, recs = [], errs = { 1: [], 2: [], 3: [] }, pcs = { 1: [], 2: [], 3: [] }, out = { n: 0, bad: 0, ex: [] },
+  const { hands, rng, qs, rangeOf, relErr, outside, pctErr } = o, recs = [], errs = { 1: [], 2: [], 3: [] }, pcs = { 1: [], 2: [], 3: [] }, pcs0 = { 1: [], 2: [], 3: [] }, k0 = botGuess.length >= 3, out = { n: 0, bad: 0, ex: [] },
     net = { 1: [0, 0], 2: [0, 0], 3: [0, 0] }, hs = { n: 0, showdown: 0, raises: 0, maxRaises: 0, dup: 0 };
   Q = qs; order = qs.map((_, i) => i); startChips = 1000;
   const newGame = () => {
@@ -81,6 +84,8 @@ function driver(o) {
       errOf[i] = relErr(g, R, H.ans); errs[players[i].b].push(errOf[i]);
       const pe = pctErr(g, q, H.ans, R); if (pe) pcs[players[i].b].push(pe);
     });
+    /* (a) dieselben Bots ohne Tipps (k = 0, nur p): zeigt die Streuung je Stufe, wenn die Tipps nichts erzwingen; nur neue app.js */
+    if (k0 && R) H.inHand.forEach(i => { const pe = pctErr(botGuess(players[i].b, q, 0), q, H.ans, { L: q.p[0], U: q.p[1] }); if (pe) pcs0[players[i].b].push(pe); });
     let raises = 0, guard = 0;
     startRound(1);
     for (;;) {
@@ -102,7 +107,7 @@ function driver(o) {
     hs.n++; hs.raises += raises; hs.maxRaises = Math.max(hs.maxRaises, raises);
     dealer = nextSeat(dealer, i => G.stack[i] > 0);
   }
-  return { recs, errs, pcs, out, net, hs };
+  return { recs, errs, pcs, pcs0, out, net, hs };
 }
 
 function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -113,7 +118,7 @@ const client=()=>false,haptic={tap(){}},startTimer=()=>{},renderPlay=()=>{};
 function roundDone(){H.turn=-1;H.stage="reveal"}
 function foldWin(){H.won=settle();H.stage="done"}
 ${parts.join("\n")}
-return {driver:${driver.toString()},botGuess};`;
+return {driver:${driver.toString()},botGuess,parseAnswer};`;
 const sim = new Function("rng", body)(rng);
 const all = JSON.parse(fs.readFileSync(path.join(root, "questions", "questions.json"), "utf8"));
 const LV = { 1: "Anfänger", 2: "Mittel", 3: "Profi" };
@@ -134,7 +139,7 @@ if (PROBE) { /* Einzelfrage: viele Schätzungen je Stufe und Sprache */
 }
 
 const qs = LANG === "all" ? all : all.filter(q => q.lang === LANG);
-const { recs, errs, pcs, out: ov, net, hs } = sim.driver({ hands: HANDS, rng, qs, rangeOf, relErr, outside, pctErr });
+const { recs, errs, pcs, pcs0, out: ov, net, hs } = sim.driver({ hands: HANDS, rng, qs, rangeOf, relErr, outside, pctErr });
 
 /* Auswertung */
 const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
@@ -161,6 +166,15 @@ out.push(`Stufe     Spielraum   Abw. Ø  Median  Volltreffer  Schätzungen`);
 for (const lv of [1, 2, 3]) for (const [nm, f] of [["unter 10 %", x => x.room < 10], ["10–30 %", x => x.room >= 10 && x.room < 30], ["ab 30 %", x => x.room >= 30]]) {
   const s = pcs[lv].filter(f), [a, m, h] = pRow(s);
   out.push(`${LV[lv].padEnd(9)} ${nm.padEnd(10)}  ${a}  ${m}  ${h.padStart(11)}  ${String(s.length).padStart(11)}`);
+}
+/* Getrennt: (a) vor dem ersten Tipp = Schätzung ohne Tipps (k = 0); (b) nach allen Tipps = echte Schätzung, aufgeteilt danach, ob [L,U] ±10 % überhaupt zulässt */
+out.push(`\nGetrennt: (a) vor dem ersten Tipp (Bot schätzt nur mit p, ohne Tipps), (b) nach allen Tipps (echte Schätzung im Spiel).`);
+const qRoom = qs.map(q => { const a = sim.parseAnswer(q), R = rangeOf(q), pe = a && R && pctErr(a.lo, q, a, R); return pe ? pe.room : null; }).filter(x => x != null);
+out.push(`Fragen mit erlaubtem Bereich nach allen Tipps enger als ±10 %: ${pct(qRoom.filter(x => x < 10).length, qRoom.length).trim()} (enger als ±2 %: ${pct(qRoom.filter(x => x < 2).length, qRoom.length).trim()}) von ${qRoom.length}.`);
+out.push(`Stufe     Teil                          Abw. Ø  Median  Volltreffer  Schätzungen`);
+for (const lv of [1, 2, 3]) for (const [nm, s] of [["(a) vor dem ersten Tipp", pcs0[lv]], ["(b) nach allen Tipps, gesamt", pcs[lv]], ["(b) Bereich lässt ±10 % zu", pcs[lv].filter(x => x.room >= 10)], ["(b) Bereich enger als ±10 %", pcs[lv].filter(x => x.room < 10)]]) {
+  if (!s.length) { out.push(`${LV[lv].padEnd(9)} ${nm.padEnd(28)}  nicht messbar (alte app.js ohne k)`); continue; }
+  const [a, m, h] = pRow(s); out.push(`${LV[lv].padEnd(9)} ${nm.padEnd(28)}  ${a}  ${m}  ${h.padStart(11)}  ${String(s.length).padStart(11)}`);
 }
 out.push(`\nFold-Rate = Folds je Entscheidung mit Einsatz zum Mitgehen. Raise = Erhöhungen je Entscheidung (inkl. Check).`);
 out.push(`gut/schlecht = bessere/schlechtere Hälfte der Schätzungen der Stufe nach Fehler. Bluff = Raise-Anteil bei schwacher Hand (Fehler > 0,25).`);
